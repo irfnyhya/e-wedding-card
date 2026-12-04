@@ -474,6 +474,9 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                 </div></div></div>
               <div className="toggle-row"><Toggle label="Gift wishlist" checked={c.x_wishlist} onChange={(v) => set('x_wishlist', v)} /><div className="body"><div className="top"><b>Gift wishlist</b>{tag('Permata')}<button type="button" className="btn btn-ghost btn-sm" style={{ marginLeft: 'auto' }} disabled={c.wishlist.length >= 12} onClick={() => { setC((o) => ({ ...o, x_wishlist: true, wishlist: [...o.wishlist, { name: '', price: '', link: '' }] })); dirty.current = true; }}>Add item</button></div>
                 <p className="muted" style={{ fontSize: 13 }}>Guests reserve an item so nobody brings the same gift. You see who reserved what in the dashboard.</p>
+                <div className="field full" style={{ ...dim(c.x_wishlist), margin: '6px 0 10px' }}><label htmlFor="f-wlmsg">Wording above the wishlist (optional)</label>
+                  <textarea id="f-wlmsg" rows={2} maxLength={300} value={c.wlMsg || ''} placeholder={T[c.lang === 'en' ? 'en' : 'ms'].wlSub} onChange={(e) => set('wlMsg', e.target.value)} />
+                  <span className="hint">Leave empty to use the default wording shown here.</span></div>
                 <div className="rows" style={dim(c.x_wishlist)}>
                   {c.wishlist.map((w, i) => (
                     <div className="row-line wl" key={i}>
