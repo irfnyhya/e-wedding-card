@@ -130,8 +130,16 @@ function FEATURES(el,o,th,L,mode,opts){
       gal.addEventListener('scroll',sync,{passive:true});sync()}
     imgs.forEach(im=>im.addEventListener('click',()=>{const bg=document.createElement('div');bg.className='lightbox';bg.innerHTML=`<img src="${im.src}" alt=""><button type="button" aria-label="Close">✕</button>`;bg.onclick=()=>bg.remove();el.appendChild(bg)}))}
   // several gift accounts
-  const gc=$('[data-s="gift"] .giftcard',el);if(gc){const list=giftList(o);const qr=o.qr?`<img class="gift-qr" src="${esc(o.qr)}" alt="DuitNow QR">`:'';
-    gc.outerHTML=`<div class="gifts">${list.map(g=>`<div class="giftcard"><span class="caps" style="font-size:10px">${esc(g.bank)}</span><span class="acc">${esc(g.accNo||'—')}</span><span>${esc(g.accName)}</span><button type="button" class="ibtn" data-copy="${esc((g.accNo||'').replace(/[\s-]/g,''))}">${ICON.copy}<span>${L.copy}</span></button></div>`).join('')}${qr}</div>`}
+  const gc=$('[data-s="gift"] .giftcard',el);if(gc){const list=giftList(o);const en=o.lang==='en',sv=en?'Save QR':'Simpan QR';
+    const dl='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+    const qrBox=(src,alt)=>`<figure class="gc-qrbox"><img class="gift-qr" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" data-qrzoom><button type="button" class="ibtn" data-qrsave="${esc(src)}">${dl}<span>${sv}</span></button></figure>`;
+    const qr=o.qr?`<div class="giftcard gc-duit"><span class="caps gc-bank" style="font-size:10px">DuitNow QR</span>${qrBox(o.qr,'DuitNow QR')}</div>`:'';
+    gc.outerHTML=`<div class="gifts">${list.map(g=>`<div class="giftcard"><span class="caps gc-bank" style="font-size:10px">${esc(g.bank)}</span><span class="acc">${esc(g.accNo||'—')}</span><span class="gc-name">${esc(g.accName)}</span><div class="gc-act"><button type="button" class="ibtn" data-copy="${esc((g.accNo||'').replace(/[\s-]/g,''))}">${ICON.copy}<span>${L.copy}</span></button></div>${g.qr?qrBox(g.qr,'QR '+g.bank):''}</div>`).join('')}${qr}</div>`;
+    $$('[data-qrzoom]',el).forEach(im=>im.addEventListener('click',()=>{const bg=document.createElement('div');bg.className='lightbox lb-qr';bg.innerHTML=`<img src="${esc(im.src)}" alt=""><button type="button" aria-label="Close">✕</button>`;bg.onclick=()=>bg.remove();el.appendChild(bg)}));
+    $$('[data-qrsave]',el).forEach(b=>b.addEventListener('click',async()=>{const u=b.dataset.qrsave;let href=u,tmp=null;
+      try{if(!u.startsWith('data:')){tmp=URL.createObjectURL(await (await fetch(u)).blob());href=tmp}}catch(e){window.open(u,'_blank','noopener');return}
+      const a=document.createElement('a');a.href=href;a.download='qr-salam-kaut.png';document.body.appendChild(a);a.click();a.remove();if(tmp)setTimeout(()=>URL.revokeObjectURL(tmp),4000);
+      const t=$('span',b),t0=t.textContent;t.textContent=en?'Saved':'Disimpan';setTimeout(()=>{t.textContent=t0},1600)}))}
   // wishlist with reservations
   const items=(o.wishlist||[]).filter(w=>w&&w.name).slice(0,12);
   if(o.x_wishlist&&items.length){const html=`<section class="sec" data-s="wishlist"><h2>${L.wl}</h2><p class="it">${L.wlSub}</p><div class="wl" data-wl>${items.map((w,i)=>`<div class="wl-item" data-i="${i}"><div class="wl-t"><b>${esc(w.name)}</b>${w.price?`<span>${esc(w.price)}</span>`:''}</div><div class="wl-a">${safeUrl(w.link)?`<a class="ibtn" href="${esc(safeUrl(w.link))}" target="_blank" rel="noopener" aria-label="${L.shop}">${ICON.bag}</a>`:''}<button type="button" class="ibtn solid" data-res="${i}">${L.reserve}</button></div></div>`).join('')}</div></section>`;
@@ -181,7 +189,8 @@ function GIFTSHEET(el,o,L,mode){
   if(!parts.length||!$('.dock [data-dock="gift"]',el))return;
   const en=o.lang==='en',title=parts.length>1?(en?'Money Gift & Wishlist':'Salam Kaut & Hadiah Kahwin'):parts[0][1];
   const bg=document.createElement('div');bg.className='sheet-bg gsheet-bg';bg.hidden=true;
-  bg.innerHTML=`<div class="sheet-pop gsheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="gs-head"><h3>${esc(title)}</h3><button type="button" class="gs-x" aria-label="${en?'Close':'Tutup'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  const sub=en?'Thank you for remembering us':'Terima kasih atas ingatan anda';
+  bg.innerHTML=`<div class="sheet-pop gsheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><span class="gs-grab" aria-hidden="true"></span><div class="gs-head"><span class="gs-ico" aria-hidden="true">${ICON.gift}</span><div class="gs-ttl"><h3>${esc(title)}</h3><p>${sub}</p></div><button type="button" class="gs-x" aria-label="${en?'Close':'Tutup'}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     ${parts.length>1?`<div class="gs-tabs" role="tablist">${parts.map(([,t],i)=>`<button type="button" role="tab" aria-selected="${!i}" data-gt="${i}">${esc(t)}</button>`).join('')}</div>`:''}<div class="gs-body"></div></div>`;
   const body=$('.gs-body',bg);
   parts.forEach(([s],i)=>{const p=document.createElement('div');p.className='gs-pane';p.setAttribute('role','tabpanel');p.hidden=i>0;p.dataset.gp=i;s.classList.add('in');p.append(s);body.append(p)});

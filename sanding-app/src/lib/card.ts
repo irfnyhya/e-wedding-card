@@ -7,7 +7,7 @@ export type { EventItem };
 
 export type ScheduleItem = { time: string; label: string };
 export type Contact = { name: string; role: string; phone: string };
-export type GiftAccount = { bank: string; accName: string; accNo: string };
+export type GiftAccount = { bank: string; accName: string; accNo: string; qr?: string };
 export type WishItem = { name: string; price: string; link: string };
 export type Card = {
   template: string; lang: 'ms' | 'en'; jawi: string;
@@ -141,7 +141,7 @@ const mediaUrl = (v: unknown) => {
 export function sanitizeCard(input: unknown): Card {
   const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   const arr = (v: unknown) => (Array.isArray(v) ? v : []);
-  const gift = (g: Record<string, unknown>): GiftAccount => ({ bank: oneOf(g?.bank, BANKS, 'Maybank'), accName: str(g?.accName, 80), accNo: str(g?.accNo, 40) });
+  const gift = (g: Record<string, unknown>): GiftAccount => ({ bank: oneOf(g?.bank, BANKS, 'Maybank'), accName: str(g?.accName, 80), accNo: str(g?.accNo, 40), qr: mediaUrl(g?.qr) });
   const gifts = (arr(o.gifts).length ? arr(o.gifts) : [{ bank: o.bank, accName: o.accName, accNo: o.accNo }]).slice(0, 3).map(gift);
   return {
     template: templateId(o.template) || 'sampul-merah',

@@ -183,8 +183,8 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
     return () => clearTimeout(t);
   }, [c]);
 
-  async function upload(file: File, kind: Media) {
-    setUploading(kind);
+  async function upload(file: File, kind: Media, idx?: number) {
+    setUploading(idx == null ? kind : `${kind}${idx}`);
     try {
       const info: MonoInfo = {};
       const blob = kind === 'mono' ? await monoPng(file, info) : kind === 'qr' ? await shrink(file, 480, 'image/png') : kind === 'own' ? await shrink(file, 1600, 'image/jpeg', 0.8) : kind === 'og' ? await crop(file, 1200, 630) : kind === 'couple' ? await shrink(file, 1200, 'image/jpeg', 0.8) : await shrink(file, 1080, 'image/jpeg', 0.75);
@@ -195,7 +195,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
       const url = sb.storage.from('card-media').getPublicUrl(path).data.publicUrl;
       dirty.current = true;
       if (info.small) flash(`Your monogram is small and may look blurry on the card. A PNG or SVG at least ${MONO_MIN_PX} px wide works best.`);
-      setC((o) => (kind === 'mono' ? { ...o, monoImg: url, coverShow: o.coverShow || (coverOk(themeOf(o.template).fam, 'mono') ? 'both' : ''), monoRing: info.framed ? 'none' : o.monoRing } : kind === 'qr' ? { ...o, qr: url } : kind === 'own' ? { ...o, ownDesign: url } : kind === 'og' ? { ...o, ogImage: url } : kind === 'couple' ? { ...o, couplePhoto: url, photoChosen: true } : { ...o, photos: [...o.photos, url].slice(0, MAX_PHOTOS), x_gallery: true }));
+      setC((o) => (kind === 'mono' ? { ...o, monoImg: url, coverShow: o.coverShow || (coverOk(themeOf(o.template).fam, 'mono') ? 'both' : ''), monoRing: info.framed ? 'none' : o.monoRing } : kind === 'qr' ? (idx == null ? { ...o, qr: url } : { ...o, gifts: o.gifts.map((g, j) => (j === idx ? { ...g, qr: url } : g)) }) : kind === 'own' ? { ...o, ownDesign: url } : kind === 'og' ? { ...o, ogImage: url } : kind === 'couple' ? { ...o, couplePhoto: url, photoChosen: true } : { ...o, photos: [...o.photos, url].slice(0, MAX_PHOTOS), x_gallery: true }));
     } catch (e) { flash((e as Error).message || 'Upload failed.'); } finally { setUploading(null); }
   }
   /** Several gallery photos picked at once: uploads them one after another, up to the free slots. */
@@ -204,9 +204,9 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
     if (files.length > room) flash(`Only ${room} more photo${room === 1 ? '' : 's'} fit (up to ${MAX_PHOTOS}). Added the first ${room}.`);
     for (const f of files.slice(0, room)) await upload(f, 'photo');
   }
-  async function removeMedia(url: string, kind: Media) {
+  async function removeMedia(url: string, kind: Media, idx?: number) {
     dirty.current = true;
-    setC((o) => (kind === 'mono' ? { ...o, monoImg: '' } : kind === 'qr' ? { ...o, qr: '' } : kind === 'own' ? { ...o, ownDesign: '' } : kind === 'og' ? { ...o, ogImage: '' } : kind === 'couple' ? { ...o, couplePhoto: '', photoChosen: true } : { ...o, photos: o.photos.filter((p) => p !== url) }));
+    setC((o) => (kind === 'mono' ? { ...o, monoImg: '' } : kind === 'qr' ? (idx == null ? { ...o, qr: '' } : { ...o, gifts: o.gifts.map((g, j) => (j === idx ? { ...g, qr: '' } : g)) }) : kind === 'own' ? { ...o, ownDesign: '' } : kind === 'og' ? { ...o, ogImage: '' } : kind === 'couple' ? { ...o, couplePhoto: '', photoChosen: true } : { ...o, photos: o.photos.filter((p) => p !== url) }));
     const m = url.match(/\/card-media\/(.+)$/);
     if (m) supabaseBrowser().storage.from('card-media').remove([decodeURIComponent(m[1])]).catch(() => {});
   }
@@ -458,12 +458,16 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                           <input type="text" aria-label="Account holder" placeholder="Account holder" value={g.accName} maxLength={80} onChange={(e) => setGifts(c.gifts.map((x, j) => (j === i ? { ...x, accName: e.target.value } : x)))} />
                           <input type="text" aria-label="Account number" placeholder="Account number" inputMode="numeric" value={g.accNo} maxLength={40} onChange={(e) => setGifts(c.gifts.map((x, j) => (j === i ? { ...x, accNo: e.target.value } : x)))} />
                           <button type="button" className="icon-btn" aria-label="Remove account" disabled={c.gifts.length <= 1} onClick={() => setGifts(c.gifts.filter((_, j) => j !== i))}>✕</button>
+                          <div className="gift-qr-row" style={{ gridColumn: '1 / -1' }}>
+                            {g.qr ? <><span className="gq-thumb"><img src={g.qr} alt={`QR for ${g.bank}`} /><button type="button" className="icon-btn" aria-label="Remove QR" onClick={() => removeMedia(g.qr!, 'qr', i)}>✕</button></span><span className="muted" style={{ fontSize: 13 }}>QR for this account</span></>
+                              : <><label className="btn btn-ghost btn-sm gq-add">{uploading === `qr${i}` ? 'Uploading…' : 'Upload QR for this account'}<input type="file" accept="image/*" hidden disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'qr', i); }} /></label><span className="muted" style={{ fontSize: 13 }}>Optional. Guests can zoom in or save it to pay from their bank app.</span></>}
+                          </div>
                         </div>
                       ))}
                     </div>
                     <button type="button" className="btn btn-ghost btn-sm" style={{ alignSelf: 'flex-start', marginTop: 8 }} disabled={c.gifts.length >= 3} onClick={() => setGifts([...c.gifts, { bank: 'Touch ’n Go eWallet', accName: '', accNo: '' }])}>Add account</button>
                   </div>
-                  <div className="field full"><span className="lbl">DuitNow QR (optional)</span><div className="uploads">
+                  <div className="field full"><span className="lbl">One QR for all accounts, e.g. DuitNow (optional)</span><div className="uploads">
                     {c.qr ? <div className="ph"><img src={c.qr} alt="DuitNow QR" /><button type="button" aria-label="Remove QR" onClick={() => removeMedia(c.qr, 'qr')}>✕</button></div>
                       : <label className="add">{uploading === 'qr' ? 'Uploading…' : 'Upload QR'}<input type="file" accept="image/*" disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'qr'); }} /></label>}
                   </div></div>
