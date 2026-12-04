@@ -185,12 +185,32 @@ function renderContacts(){const box=$('#contact-rows');box.innerHTML=draft.conta
   $$('[data-del]',box).forEach(b=>b.onclick=()=>{draft.contacts.splice(+b.dataset.del,1);renderContacts();changed()})}
 $('#add-contact').onclick=()=>{if(draft.contacts.length<3){draft.contacts.push({name:'',role:'',phone:''});renderContacts();changed()}};
 function shrink(file,max,type,q){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);res(c.toDataURL(type,q))};img.onerror=()=>rej(new Error('That file is not an image we can read.'));img.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+/* the couple's own monogram: a trimmed transparent PNG; ink on a white ground becomes the shape. Same rules as the app */
+function monoPng(file,max=900){return new Promise((res,rej)=>{
+  if(file.size>10*1024*1024){rej(new Error('That file is over 10 MB. Export your monogram as a PNG or SVG under 10 MB.'));return}
+  const r=new FileReader();r.onerror=rej;r.onload=()=>{const img=new Image();img.onerror=()=>rej(new Error('That file is not an image we can read. Use a PNG, JPG or SVG.'));
+    img.onload=()=>{const svg=/svg/.test(file.type),small=!svg&&Math.max(img.width,img.height)<500,fit=max/Math.max(img.width||max,img.height||max),k=svg?fit:Math.min(1,fit);
+      const w=Math.max(1,Math.round((img.width||max)*k)),h=Math.max(1,Math.round((img.height||max)*k)),c=document.createElement('canvas');c.width=w;c.height=h;
+      const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h),p=d.data;
+      let clear=0;for(let i=3;i<p.length;i+=4)if(p[i]<250)clear++;
+      if(clear<p.length/4*.02)for(let i=0;i<p.length;i+=4){const l=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=p[i+1]=p[i+2]=0;p[i+3]=Math.max(0,Math.min(255,(255-l)*1.15))}
+      let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(p[(y*w+x)*4+3]>12){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+      if(x1<0){rej(new Error('That image looks empty. Use your monogram on a plain or clear background.'));return}
+      const pad=Math.round(Math.max(x1-x0,y1-y0)*.03);x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);
+      g.putImageData(d,0,0);const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+      res({url:o.toDataURL('image/png'),small})};img.src=r.result};r.readAsDataURL(file)})}
+function renderMonoUpload(){const n=$('#mono-upload .mono-up');if(!n)return;const u=draft.monoImg||'';if(n.dataset.k===u)return;n.dataset.k=u;
+  n.innerHTML=`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">${u?`<span aria-hidden="true" style="width:56px;height:56px;flex:none;background:var(--ink,#2a2420);-webkit-mask:url(${u}) center/contain no-repeat;mask:url(${u}) center/contain no-repeat"></span>`:''}
+    <label class="btn btn-ghost btn-sm">${u?'Change monogram':'Upload monogram'}<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></label>${u?'<button type="button" class="btn btn-ghost btn-sm" data-rmmono>Remove</button>':''}</div>`;
+  $('[data-rmmono]',n)?.addEventListener('click',()=>{draft.monoImg='';renderMonoUpload();changed()});
+  $('input[type=file]',n).addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+    try{const m=await monoPng(f);draft.monoImg=m.url;renderMonoUpload();changed();if(m.small)toast('Your monogram is small and may look blurry on the card. A PNG or SVG at least 500 px wide works best.')}catch(err){toast(err.message)}})}
 /* photo designs are built on the couple photo, so offer the upload right in the design step */
 function renderFotoNote(){const n=$('#foto-note');if(!n)return;const on=typeof PHOTO_DESIGNS!=='undefined'&&PHOTO_DESIGNS.has(themeOf(draft.template).fam);n.hidden=!on;if(!on)return;
   const demo=!draft.couplePhoto||/couple-demo\.jpg$/.test(draft.couplePhoto);const key=(draft.couplePhoto||'')+demo;if(n.dataset.k===key)return;n.dataset.k=key;
   n.innerHTML=`${draft.couplePhoto?`<img src="${esc(draft.couplePhoto)}" alt="">`:''}<div><b>This design is built on your photo</b><p>${demo?'It shows a sample photo now. Upload yours, a landscape or portrait photo of you both.':'Using your couple photo. You can change it any time.'}</p><label class="btn btn-ghost btn-sm">${demo?'Upload your photo':'Change photo'}<input type="file" accept="image/*" hidden id="fn-in"></label></div>`;
   $('#fn-in',n).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{draft.couplePhoto=await shrink(f,900,'image/jpeg',.74);renderUploads();changed()}catch(err){toast(err.message)}})}
-function renderUploads(){renderFotoNote();
+function renderUploads(){renderFotoNote();renderMonoUpload();
   const g=$('#gal-uploads');g.innerHTML=draft.photos.map((p,i)=>`<div class="ph"><img src="${p}" alt="Photo ${i+1}"><button type="button" data-rm="${i}" aria-label="Remove photo">✕</button></div>`).join('')+(draft.photos.length<6?`<label class="add" for="gal-in">Add photos<br><small>pick several at once</small><input type="file" id="gal-in" accept="image/*" multiple></label>`:'');
   $$('[data-rm]',g).forEach(b=>b.onclick=()=>{draft.photos.splice(+b.dataset.rm,1);renderUploads();changed()});
   $('#gal-in')?.addEventListener('change',async e=>{e.stopPropagation();const fs=[...e.target.files];if(!fs.length)return;const room=6-draft.photos.length;if(fs.length>room)toast(`Only ${room} more photo${room===1?'':'s'} fit (up to 6). Added the first ${room}.`);
