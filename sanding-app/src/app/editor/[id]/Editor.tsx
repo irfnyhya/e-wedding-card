@@ -36,10 +36,13 @@ function shrink(file: File, max: number, type: string, q?: number): Promise<Blob
 
 /** A monogram image as a transparent PNG: drawn on a clear canvas and trimmed. An image with no transparency
  *  (a scan, a JPG, black on white) has its ink turned into the shape, so the card can colour it like its own text. */
-function monoPng(file: File, max = 900): Promise<Blob> {
+const MONO_MAX_MB = 10, MONO_MIN_PX = 500;
+function monoPng(file: File, onSmall?: () => void, max = 900): Promise<Blob> {
   return new Promise((res, rej) => {
+    if (file.size > MONO_MAX_MB * 1024 * 1024) { rej(new Error(`That file is over ${MONO_MAX_MB} MB. Export your monogram as a PNG or SVG under ${MONO_MAX_MB} MB.`)); return; }
     const img = new Image();
     img.onload = () => {
+      if (!/svg/.test(file.type) && Math.max(img.width, img.height) < MONO_MIN_PX) onSmall?.();
       // an SVG has no real pixel size, so draw it at full size; other images are only ever shrunk
       const fit = max / Math.max(img.width || max, img.height || max), k = /svg/.test(file.type) ? fit : Math.min(1, fit);
       const w = Math.max(1, Math.round((img.width || max) * k)), h = Math.max(1, Math.round((img.height || max) * k));
@@ -149,13 +152,15 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
   async function upload(file: File, kind: Media) {
     setUploading(kind);
     try {
-      const blob = kind === 'mono' ? await monoPng(file) : kind === 'qr' ? await shrink(file, 480, 'image/png') : kind === 'own' ? await shrink(file, 1600, 'image/jpeg', 0.8) : kind === 'og' ? await crop(file, 1200, 630) : kind === 'couple' ? await shrink(file, 1200, 'image/jpeg', 0.8) : await shrink(file, 1080, 'image/jpeg', 0.75);
+      let small = false;
+      const blob = kind === 'mono' ? await monoPng(file, () => { small = true; }) : kind === 'qr' ? await shrink(file, 480, 'image/png') : kind === 'own' ? await shrink(file, 1600, 'image/jpeg', 0.8) : kind === 'og' ? await crop(file, 1200, 630) : kind === 'couple' ? await shrink(file, 1200, 'image/jpeg', 0.8) : await shrink(file, 1080, 'image/jpeg', 0.75);
       const path = `${userId}/${orderId}/${kind}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${kind === 'qr' || kind === 'mono' ? 'png' : 'jpg'}`;
       const sb = supabaseBrowser();
       const { error } = await sb.storage.from('card-media').upload(path, blob, { contentType: blob.type, cacheControl: '31536000' });
       if (error) throw error;
       const url = sb.storage.from('card-media').getPublicUrl(path).data.publicUrl;
       dirty.current = true;
+      if (small) flash(`Your monogram is small and may look blurry on the card. A PNG or SVG at least ${MONO_MIN_PX} px wide works best.`);
       setC((o) => (kind === 'mono' ? { ...o, monoImg: url } : kind === 'qr' ? { ...o, qr: url } : kind === 'own' ? { ...o, ownDesign: url } : kind === 'og' ? { ...o, ogImage: url } : kind === 'couple' ? { ...o, couplePhoto: url, photoChosen: true } : { ...o, photos: [...o.photos, url].slice(0, MAX_PHOTOS), x_gallery: true }));
     } catch (e) { flash((e as Error).message || 'Upload failed.'); } finally { setUploading(null); }
   }
@@ -227,7 +232,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                     <label className="btn btn-ghost btn-sm">{uploading === 'mono' ? 'Uploading…' : c.monoImg ? 'Change monogram' : 'Upload monogram'}<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'mono'); }} /></label>
                     {c.monoImg && <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeMedia(c.monoImg, 'mono')}>Remove</button>}
                   </div>
-                  <span className="hint">Have a monogram from your designer? Upload it as a PNG or SVG. It replaces your initials everywhere the design shows a monogram and takes the design&apos;s colour.</span></div>
+                  <span className="hint">Have a monogram from your designer? Upload it as a PNG or SVG, at least {MONO_MIN_PX} px and up to {MONO_MAX_MB} MB. It replaces your initials everywhere the design shows a monogram, in one colour: the design&apos;s own.</span></div>
               </div>
               <p className="muted" style={{ fontSize: 13, margin: '-4px 0 14px' }}>Tap a design to see its colours. The phone on the right shows it exactly as guests will, so open it there to try the opening.</p>
               <div className="fam-scroll"><div className="fam-pick">
