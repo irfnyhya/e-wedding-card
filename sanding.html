@@ -2279,6 +2279,28 @@ tr:last-child td{border-bottom:0}
 .inv .gsheet .gs-pane .giftcard.gc-duit{grid-template-areas:"bank bank" "qr qr"}
 .inv .gsheet .gs-pane .wl{display:flex;flex-direction:column}
 .inv .gsheet .gs-pane .wl-item{border:0;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--ink) 5%,var(--sheet))}
+.inv .gsheet button,.inv .gsheet .ibtn,.inv .gc-qrbox .ibtn,.inv .giftcard .ibtn{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.inv .gsheet .gs-tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv .gsheet .gc-qrbox .ibtn{white-space:nowrap}
+@container (max-width:360px){
+.inv .gsheet{padding-left:14px;padding-right:14px;gap:12px}
+.inv .gsheet .gs-body{margin:0 -14px;padding:2px 14px 6px}
+.inv .gsheet .gs-head{gap:10px}
+.inv .gsheet .gs-ico{width:34px;height:34px}
+.inv .gsheet .gs-ico svg{width:17px;height:17px}
+.inv .gsheet .gs-ttl h3{font-size:11px;letter-spacing:.1em}
+.inv .gsheet .gs-ttl p{font-size:11.5px}
+.inv .gsheet .gs-x{width:32px;height:32px}
+.inv .gsheet .gs-tabs button{font-size:9.5px;letter-spacing:.08em;padding:8px 4px}
+.inv .gsheet .gs-pane>.sec>.it{font-size:13px;margin-bottom:12px}
+.inv .gsheet .gs-pane .giftcard{grid-template-columns:1fr;grid-template-areas:"bank" "acc" "name" "act" "qr";padding:14px}
+.inv .gsheet .gs-pane .giftcard.gc-duit{grid-template-areas:"bank" "qr"}
+.inv .gsheet .gs-pane .giftcard .acc{font-size:18px;letter-spacing:.04em}
+.inv .gsheet .gs-pane .giftcard .gc-act{justify-content:flex-start;margin-top:8px}
+.inv .gsheet .gs-pane .giftcard .gc-qrbox{flex-direction:column;align-items:center;gap:10px}
+.inv .gsheet .gs-pane .giftcard .gift-qr{width:132px;height:132px}
+.inv .gsheet .gs-pane .wl-item{padding:11px 12px}
+}
 /* immersive reading (live cards only) */
 .inv.immersive.live:not(.opened) .scroller > .page .reveal{animation-play-state:paused}
 .inv.immersive .scroller > .page{transform:translate3d(0,var(--drift,0),0);opacity:var(--fade,1);will-change:transform,opacity}
