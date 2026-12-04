@@ -44,6 +44,8 @@ export type Card = {
   ogImage: string;
   /** The couple's photo, framed at the top of the card. */
   couplePhoto: string;
+  /** The couple's own monogram artwork: a transparent PNG drawn in the design's colour wherever the monogram shows. */
+  monoImg: string;
   /** true once the couple has uploaded or removed a photo themselves; until then drafts show the sample */
   photoChosen?: boolean;
 };
@@ -185,6 +187,7 @@ export function sanitizeCard(input: unknown): Card {
     photoChosen: o.photoChosen === true,
     couplePhoto: mediaUrl(o.couplePhoto) || (/^\/?assets\/[\w.-]+$/.test(String(o.couplePhoto ?? '')) ? String(o.couplePhoto) : ''),
     ogImage: mediaUrl(o.ogImage),
+    monoImg: mediaUrl(o.monoImg),
   };
 }
 

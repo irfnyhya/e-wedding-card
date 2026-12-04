@@ -5,7 +5,7 @@
    Skin: liner-notes cards with track numbers before each heading and a fine double rule. */
 const vyVars=c=>`--board:${c.board};--label:${c.label};--foil:${c.foil};--art:url(${A}${c.art});--artpos:${c.artpos||'50% 40%'}`;
 const vyDate=o=>esc(fmtShort(o.date)).replace(/\./g,' · ');
-const vyMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="vy-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}<i>&amp;</i>${esc(b)}</b>`};
+const vyMono=o=>{const j=monoJ(o);if(j)return `<b class="vy-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}<i>&amp;</i>${esc(b)}</b>`};
 // the record: grooves, sheen and a printed paper label
 const vyDisc=(o,L,cls='')=>{const en=o.lang==='en';return `<div class="vy-disc ${cls}"><i class="vy-sheen"></i><div class="vy-label">
   <svg class="vy-ring" viewBox="0 0 100 100"><defs><path id="vyc${cls}" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1 -76 0"/></defs>

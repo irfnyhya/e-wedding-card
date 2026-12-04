@@ -60,7 +60,7 @@ function tbSprig(c){const sh=c.shade.replace('#','').match(/../g).map(h=>parseIn
     <feColorMatrix in="d" result="a" values="0 0 0 0 ${sh[0].toFixed(3)}  0 0 0 0 ${sh[1].toFixed(3)}  0 0 0 0 ${sh[2].toFixed(3)}  -1.0 0 0 0 .5"/><feColorMatrix in="d" result="b" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 0 0 0 -.75"/>
     <feMerge><feMergeNode in="a"/><feMergeNode in="b"/></feMerge></filter></defs><g filter="url(#s)">${art}</g></svg>`}
 let tbN=0;
-const tbMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="tb-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const tbMono=o=>{const j=monoJ(o);if(j)return `<span class="tb-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 FAMILY({key:'timbul',name:'Timbul',meaning:'Blind embossed',
   blurb:'A thick cotton card blind-embossed white on white: a raised floral border and an oval cameo that show only in the light, the names letterpressed in one ink. The card tilts in the light and lifts.',
   fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1450,

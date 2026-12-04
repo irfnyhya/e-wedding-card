@@ -19,7 +19,7 @@ function kiRing(){let s='';const cx=100,cy=100;
 const kiRule=()=>`<svg ${NS} viewBox="0 0 120 10"><path d="M0 5H50M70 5H120" stroke="#fff" stroke-width=".8"/><path d="M60 1L64 5L60 9L56 5Z" fill="#fff"/><circle cx="53" cy="5" r=".9" fill="#fff"/><circle cx="67" cy="5" r=".9" fill="#fff"/></svg>`;
 // an engraved border for the card: a fine double rule with small fleurons in the corners
 const kiCorner=()=>`<svg ${NS} viewBox="0 0 40 40"><path d="M2 38V14C2 7 7 2 14 2H38" fill="none" stroke="#fff" stroke-width="1"/><path d="M8 38V18C8 12 12 8 18 8H38" fill="none" stroke="#fff" stroke-width=".5"/><path d="M12 12L17 7L17 12L12 17Z" fill="#fff"/><circle cx="24" cy="5" r="1.2" fill="#fff"/><circle cx="5" cy="24" r="1.2" fill="#fff"/><path d="M30 2Q34 5 38 2M2 30Q5 34 2 38" fill="none" stroke="#fff" stroke-width=".6"/></svg>`;
-const kiMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="kil-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i>&amp;</i><b>${esc(b)}</b>`};
+const kiMono=o=>{const j=monoJ(o);if(j)return `<b class="kil-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i>&amp;</i><b>${esc(b)}</b>`};
 const kiNames=(o,tag='p')=>{const [n1,n2]=coverNames(o);return `<${tag} class="kil-names kil-foil">${esc(n1)}<span>&amp;</span>${esc(n2)}</${tag}>`};
 const kiParts=o=>{const m=String(o.date||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?[m[3],m[2],m[1].slice(2)]:['00','00','00']};
 const kiNum=o=>{const [d,m,y]=kiParts(o);return `<p class="kil-num kil-foil">${d}<i>·</i>${m}<i>·</i>${y}</p>`};

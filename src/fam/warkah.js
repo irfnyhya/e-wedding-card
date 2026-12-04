@@ -15,7 +15,7 @@ function warkahLace(c){const n=11,pts=[];
     ${pts.map(([x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".55" fill="${c.lace}"/>`).join('')}
     <path d="M1.6 1L50 59.2L98.4 1" fill="none" stroke="${c.accent}" stroke-width=".35" stroke-dasharray=".9 .9" opacity=".8"/></svg>`}
 const wkFl=(n,style)=>`<img class="wk-fl" src="${A}flower-${n}.webp" alt="" style="${style}">`;
-const wkMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="wk-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const wkMono=o=>{const j=monoJ(o);if(j)return `<span class="wk-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 FAMILY({key:'warkah',name:'Mohor Emas',meaning:'Sealed love letter',
   blurb:'A linen envelope with a lace-edged flap and a gold wax seal, resting on satin with painted roses. Touch the seal and the letter slides out.',
   fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1650,

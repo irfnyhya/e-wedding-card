@@ -167,7 +167,15 @@ const NAME_FONTS={italianno:['Italianno',"'Italianno',cursive",'s'],greatvibes:[
 const COVER_OK={font:new Set('akhbar akrilik akuarel alhambra anggur angsa anyaman azulejo bahagia baroque batik bauhaus bingkai buku bulan bungaraya bungatelur catur cermin chinoiserie debos deco dongeng editorial foto garis gerbang herb hibiskus hutan inai istana iznik jam jianzhi jubin kaca kalendar kaligrafi kalkir kampung kaset kerang kering kerongsang kertas kipas kolam komik konservatori kotak kraft kubah kunci label ladang lakaran lanskap lengkung lentera liar lili lilin lukisan majalah mancis marmar mawarhitam merak mihrab monogram monoline mughal muzium neon nouveau origami pasport pawagam payung pelamin peranakan pergola permaidani peta piksel pisang popup poskad pulau qandil quilling rama renda renda2 resit retro rimba riso rococo sakura sampul santorini satin sianotip silangkata sireh skrol songket sutera taman tasik teh tekan tekat tembikar tenun tezhip tiket timbul tingkap tipografi tirai tropika tulle ukiran vinyl warkah washi wau wayang'.split(' ')),mono:new Set('anyaman bulan bungatelur catur cermin chinoiserie dongeng herb hibiskus hutan inai jianzhi jubin kaca kaligrafi kampung kastil kerang kering kerongsang kertas kipas komik konservatori kubah kunci ladang lengkung lentera lukisan marmar mawarhitam merak mihrab monoline mughal muzium neon origami orkid pawagam payung pelamin peranakan pisang renda renda2 resit retro rimba riso sakura santorini satin sianotip sireh skrol tasik teh tekan telegram tembikar timbul tingkap tipografi tirai tulle ukiran washi wau wayang'.split(' ')),mid:new Set('anggur anyaman batik bungaraya catair catur cermin debos deco dongeng gerbang herb hutan jubin kaca kaligrafi kampung kastil kerang kerongsang kertas kolam komik konservatori kubah kunci ladang lakaran lanskap lengkung lili lilin lukisan marmar merak mihrab muzium nouveau orkid pawagam payung pelamin permaidani piksel pisang popup qandil renda renda2 resit riso rococo sakura satin sianotip songket taman tasik teh tekan tekat tembikar tezhip timbul tingkap tirai ukiran vinyl wau wayang'.split(' '))};
 const coverOk=(fam,opt)=>!!(FAMILIES[fam]?.custom?.[opt]||COVER_OK[opt].has(fam));
 // the couple's monogram as HTML: their own initials (o.jawi, any script) or the first letters of the cover names
-const monoHTML=o=>{const own=String(o.jawi||'').trim();if(own)return `<span class="mono-own" dir="auto">${esc(own)}</span>`;
+// the couple's own monogram artwork (an uploaded transparent PNG). It is drawn as a mask filled with the colour
+// around it, so it takes each design's ink; fixMonoImg (3d-render.js) gives it the foil where the text is foil.
+const monoImgOk=u=>/^(https?:\/\/|assets\/|data:image\/png;base64,)[^"'<>\s()\;]+$/.test(String(u||''));
+const monoImg=o=>{if(!monoImgOk(o.monoImg))return '';const [a,b]=coverNames(o);
+  return `<span class="mono-img" role="img" aria-label="${esc(((a||'A').trim()[0]||'')+' & '+((b||'A').trim()[0]||''))}" style="--mi:url(${o.monoImg})"></span>`};
+// for designs that draw their own initials: truthy when there is an image or Jawi initials, then the HTML to show
+const monoJ=o=>monoImgOk(o.monoImg)?'':String(o.jawi||'').trim();
+const monoJH=(o,j)=>j===''?monoImg(o):esc(j);
+const monoHTML=o=>{const mi=monoImg(o);if(mi)return mi;const own=String(o.jawi||'').trim();if(own)return `<span class="mono-own" dir="auto">${esc(own)}</span>`;
   const [a,b]=coverNames(o);return `${esc(((a||'A').trim()[0]||'A').toUpperCase())}<i>&amp;</i>${esc(((b||'A').trim()[0]||'A').toUpperCase())}`};
 const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='6'+d;return d};
 
@@ -263,7 +271,7 @@ function frontPage(o,th,L){
     <span class="keystone">${star8svg(c.gold)}</span>
     <div class="arch"><div class="arch-fill tex">${FL(a,`width:64%;left:-16%;bottom:-3%`)}${FL(b,`width:60%;right:-16%;bottom:-4%;transform:scaleX(-1)`)}
       ${o.bismillah?`<p class="bismillah reveal">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>`:''}<p class="kicker reveal d1">${ev}</p>${names('reveal d1')}<div class="reveal d2">${dateLine}</div></div>${archOutline(c.gold)}</div></section>`}
-  if(th.fam==='ukiran'){const [a,b]=th.eng;const mono=o.jawi?`<span class="jawi">${esc(o.jawi)}</span>`:`<span class="lat">${esc((n1||'A')[0])}&thinsp;&amp;&thinsp;${esc((n2||'A')[0])}</span>`;
+  if(th.fam==='ukiran'){const [a,b]=th.eng;const mono=monoImg(o)?`<span class="jawi">${monoImg(o)}</span>`:o.jawi?`<span class="jawi">${esc(o.jawi)}</span>`:`<span class="lat">${esc((n1||'A')[0])}&thinsp;&amp;&thinsp;${esc((n2||'A')[0])}</span>`;
     return `<section class="page pg-ukiran tex">${ENG(a,`width:70%;right:-15%;top:-7%;transform:rotate(180deg)`)}${ENG(b,`width:64%;left:-16%;bottom:-6%`)}<div class="border2"></div>
     <div class="oval reveal">${mono}</div><p class="kicker reveal d1" style="color:var(--ink)">${ev}</p>${names('reveal d1')}<div class="reveal d2">${dateLine}</div></section>`}
   const [a,b]=th.fl;
@@ -283,11 +291,11 @@ function coverHTML(o,th,L,guest,mode){
       <div class="env-pocket"><div class="fold"></div><div class="emb" style="--m:url(${A}eng-${th.emb}.webp);left:-14%;bottom:-6%;aspect-ratio:${ASP[th.emb]}"><i class="hi"></i><i class="lo"></i></div><div class="emb" style="--m:url(${A}eng-${th.emb}.webp);right:-16%;bottom:-10%;aspect-ratio:${ASP[th.emb]};transform:scaleX(-1);width:54%"><i class="hi"></i><i class="lo"></i></div></div>
       <div class="env-flap"><div class="face"></div></div>
       ${guest?`<div class="env-to"><span class="caps">${L.dear}</span><b>${esc(guest)}</b></div>`:''}
-      <${btnTag} class="seal" ${mode==='thumb'?'':'type="button" data-open'} style="--seal:url(${A}seal-${th.seal}.webp)" aria-label="${L.open}">${o.jawi&&String(o.jawi).trim()?`<span class="jw">${esc(String(o.jawi).trim())}</span>`:`<span>${esc((n1||'A')[0])}${esc((n2||'A')[0])}</span>`}</${btnTag}>
+      <${btnTag} class="seal" ${mode==='thumb'?'':'type="button" data-open'} style="--seal:url(${A}seal-${th.seal}.webp)" aria-label="${L.open}">${monoJ(o)?`<span class="jw">${monoJH(o,monoJ(o))}</span>`:`<span>${esc((n1||'A')[0])}${esc((n2||'A')[0])}</span>`}</${btnTag}>
       <div class="env-meta"><span class="caps" style="font-size:13px">${esc(n1)} &amp; ${esc(n2)}</span><span class="hint">${L.tapSeal}</span></div>
     </div></div>`}
   if(th.fam==='mihrab'){
-    const mono=o.jawi?`<span class="mono jawi">${esc(o.jawi)}</span>`:`<span class="mono">${esc((n1||'A')[0])}&amp;${esc((n2||'A')[0])}</span>`;
+    const mono=monoImg(o)?`<span class="mono jawi">${monoImg(o)}</span>`:o.jawi?`<span class="mono jawi">${esc(o.jawi)}</span>`:`<span class="mono">${esc((n1||'A')[0])}&amp;${esc((n2||'A')[0])}</span>`;
     const door=side=>`<div class="door ${side} linen"><div class="frame"></div><div class="jali"></div></div>`;
     return `<div class="cover cv-mihrab" style="--lattice:${latticeUri(c.gold,.9)}">${door('l')}${door('r')}
       ${guest?`<div class="door-to"><span class="caps" style="font-size:10px">${L.dear}</span><b>${esc(guest)}</b></div>`:''}
@@ -351,6 +359,17 @@ function applyCoverOpts(el,o,fam,key){const cu=fam.custom||{},cover=$('.cover',e
       t.style.top='50%';t.style.bottom='auto';t.style.translate='0 -50%';
       const btn=$('[data-open]',cover)||$('.open,[class*="open"]',cover),a=t.getBoundingClientRect(),b=btn?.getBoundingClientRect();
       if(b&&b.height&&!(t.contains(btn))&&a.bottom>b.top-6&&a.top<b.bottom)t.setAttribute('style',before)}}}
+
+/* an uploaded monogram is a mask filled with currentColor; where the design paints its text with a clipped
+   background (foil) the colour is transparent, so the image takes that background instead */
+function fixMonoImg(el,o){
+  // a design that shows no monogram (or a skin that replaced it, e.g. with the couple photo) gets a small seal in the invitation text
+  if(monoImg(o)&&!$('.mono-img',el)){const intro=$('[data-s="intro"]',el);if(intro)intro.insertAdjacentHTML('afterbegin',`<div class="jawi-seal mi-seal">${monoImg(o)}</div>`)}
+  $$('.mono-img',el).forEach(m=>{const cs=getComputedStyle(m),c=cs.webkitTextFillColor||cs.color;
+  if(!/rgba\([^)]*,\s*0\)|transparent/.test(c))return;
+  for(let p=m.parentElement;p&&p!==el;p=p.parentElement){const s=getComputedStyle(p);
+    if(/text/.test(s.webkitBackgroundClip||s.backgroundClip||'')){m.style.backgroundImage=s.backgroundImage;m.style.backgroundSize=s.backgroundSize;m.style.backgroundBlendMode=s.backgroundBlendMode;m.style.backgroundColor=s.backgroundColor;return}}
+  m.style.background='var(--gold,var(--ink))'})}
 
 /* ================= invitation renderer =================
    mode: 'thumb' (front only, static) | 'preview' (editor/gallery, nothing saved) | 'live' (guests, saves RSVP + wishes) */
@@ -421,6 +440,7 @@ function renderInvite(host,o,opts={}){
   el.__order=o;try{typeof FEATURES!=='undefined'&&FEATURES(el,o,th,L,mode,opts)}catch(e){console.warn('features',e)}
   el.classList.add('skin');try{typeof SKINS!=='undefined'&&SKINS[th.fam]&&SKINS[th.fam](el,o,th,L,mode)}catch(e){console.warn('skin',th.fam,e)}
   try{applyCoverOpts(el,o,fam,th.fam)}catch(e){console.warn('cover options',th.fam,e)}
+  try{fixMonoImg(el,o)}catch(e){}
   try{typeof IMMERSIVE!=='undefined'&&IMMERSIVE(el,o,th,mode)}catch(e){console.warn('immersive',e)}
   const musicBtn=$('[data-music]',el);
   const yt=o.x_music&&mode!=='thumb'?Tube.attach(el,ytIdOf(o.ytMusic),ytStartOf(o.ytStart)):null;
@@ -551,11 +571,11 @@ const FAM2={
  songket:{ms:1150,
   page(o,th,L){const [n1,n2]=coverNames(o),c=th.c;const band=`<div class="band foil fmask l" style="--m:${SONGKET_BAND};--ms:100% auto;--mr:repeat-y"></div><div class="band foil fmask r" style="--m:${SONGKET_BAND};--ms:100% auto;--mr:repeat-y"></div>`;
    return `<section class="page pg-songket silk">${band}<div class="tabur foil fmask" style="--m:${TABUR};--ms:120px;opacity:.4"></div><div class="mid">
-    ${o.jawi?`<p class="mono foil-text reveal">${esc(o.jawi)}</p>`:''}<p class="kicker reveal" style="color:var(--gold)">${esc(L.ev[o.eventTitle]||L.ev.walimah)}</p>
+    ${monoJ(o)?`<p class="mono foil-text reveal">${monoJH(o,monoJ(o))}</p>`:''}<p class="kicker reveal" style="color:var(--gold)">${esc(L.ev[o.eventTitle]||L.ev.walimah)}</p>
     <h1 class="names foil-text reveal d1">${esc(n1)}<span class="amp">&amp;</span>${esc(n2)}</h1><p class="caps reveal d2">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="small it reveal d2">${esc(o.hijri)}</p>`:''}<p class="small reveal d3">${esc(o.venue)}</p></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o);const cl=s=>`<div class="cloth ${s} silk"><div class="band foil fmask" style="--m:${SONGKET_BAND};--ms:100% auto;--mr:repeat-y"></div><div class="foil fmask" style="position:absolute;inset:0;--m:${TABUR};--ms:96px;opacity:.6"></div></div>`;
    return `<div class="cover cv-songket">${cl('l')}${cl('r')}${guest?`<div class="to"><span class="caps" style="font-size:10px;color:var(--gold)">${L.dear}</span><b class="foil-text" style="display:block;font-family:var(--s);font-size:26px;font-weight:400;margin-top:4px">${esc(guest)}</b></div>`:''}
-    <${tag} class="clasp" ${attr} style="--seal:url(${A}seal-${th.seal}.webp)" aria-label="${L.open}"><span>${esc(o.jawi||((n1||'A')[0]+(n2||'A')[0]))}</span></${tag}><p class="hint">${L.tapSeal.replace(/mohor|seal/,o.lang==='en'?'clasp':'kancing')}</p></div>`}},
+    <${tag} class="clasp" ${attr} style="--seal:url(${A}seal-${th.seal}.webp)" aria-label="${L.open}"><span>${monoImg(o)||esc(o.jawi||((n1||'A')[0]+(n2||'A')[0]))}</span></${tag}><p class="hint">${L.tapSeal.replace(/mohor|seal/,o.lang==='en'?'clasp':'kancing')}</p></div>`}},
  tiket:{ms:1300,
   page(o,th,L){const [n1,n2]=coverNames(o);const code=s=>esc((s||'XXX').normalize('NFD').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase());const en=o.lang==='en';
    return `<section class="page pg-tiket linen"><div class="ticket reveal"><div class="hd"><span>${en?'Boarding pass':'Pas masuk'}</span><span>SND ${esc(fmtShort(o.date).slice(0,5).replace('.',''))}</span></div>
@@ -674,7 +694,7 @@ Object.assign(FAM2,{
  kaligrafi:{ms:1300,
   page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';return `<section class="page pg-kaligrafi linen">${kframe(th.c.gold)}<p class="callig ${th.foil?'foil-text':''} reveal" style="color:var(--gold)">${CALLIG}</p><p class="small it reveal d1">${en?'May Allah bless you both':'Semoga Allah memberkati kalian berdua'}</p>
    <div class="rule reveal d1"><i></i></div><p class="kicker reveal d2" style="color:var(--pagefg)">${ev(o,L)}</p><h1 class="names reveal d2">${esc(n1)}<span class="amp">&amp;</span>${esc(n2)}</h1><p class="caps reveal d3" style="font-size:11px">${esc(fmtDate(o.date,o.lang))}</p></section>`},
-  cover(o,th,L,guest,tag,attr){return `<div class="cover cv-kaligrafi linen">${kframe(th.c.gold)}${guest?`<p class="to-line" style="position:relative;z-index:2">${L.dear}<b>${esc(guest)}</b></p>`:''}<${tag} class="khatam ${th.foil?'foil':''}" ${attr} style="${th.foil?'':'background:var(--gold)'}"><span class="callig">${esc(o.jawi||'بارك الله')}</span><small>${L.openDoors}</small></${tag}></div>`}},
+  cover(o,th,L,guest,tag,attr){return `<div class="cover cv-kaligrafi linen">${kframe(th.c.gold)}${guest?`<p class="to-line" style="position:relative;z-index:2">${L.dear}<b>${esc(guest)}</b></p>`:''}<${tag} class="khatam ${th.foil?'foil':''}" ${attr} style="${th.foil?'':'background:var(--gold)'}"><span class="callig">${monoImg(o)||esc(o.jawi||'بارك الله')}</span><small>${L.openDoors}</small></${tag}></div>`}},
 });
 
 /* ---------- the 36 designs of the new families ---------- */
@@ -1036,7 +1056,7 @@ Object.assign(FAM2.pawagam,{ms:1500,cover(o,th,L,guest,tag,attr){const en=o.lang
 Object.assign(FAM2.label,{cover(o,th,L,guest,tag,attr){const c=th.c,[n1,n2]=coverNames(o);const sprig=c.ink;return `<div class="cover cv-label linen">
   <svg class="twine" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 0 C46 20 54 34 50 58" stroke="#c9ad7a" stroke-width="1.6" fill="none"/><path d="M50 0 C55 18 45 36 50 58" stroke="#b39463" stroke-width="1.2" fill="none"/></svg>
   <${tag} class="hangtag2" ${attr}>${tagSvg(c.sheet,c.accent)}<i class="grommet"></i>${ENG(th.eng||'jasmine','width:46%;left:-8%;top:8%;transform:rotate(-24deg);background:var(--accent);opacity:.85')}
-   <span class="in"><span class="mono-c">${esc((n1||'A')[0])}&amp;${esc((n2||'A')[0])}</span><span class="small">${guest?`${L.dear}`:ev(o,L)}</span>${guest?`<b>${esc(guest)}</b>`:''}<span class="caps" style="font-size:10px">${L.openVellum}</span></span></${tag}></div>`}});
+   <span class="in"><span class="mono-c">${monoImg(o)||`${esc((n1||'A')[0])}&amp;${esc((n2||'A')[0])}`}</span><span class="small">${guest?`${L.dear}`:ev(o,L)}</span>${guest?`<b>${esc(guest)}</b>`:''}<span class="caps" style="font-size:10px">${L.openVellum}</span></span></${tag}></div>`}});
 THEMES.filter(t=>t.fam==='label').forEach(t=>{t.eng=t.eng||({gading:'white-roses',nila:'iris',marun:'red-rose',zamrud:'jasmine',jambu:'blush-rose',sage:'white-roses',hitam:'cabbage-rose',terakota:'wild-rose'}[t.id.split('-')[1]]||'jasmine')});
 Object.assign(FAM2.anyaman,{cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o);return `<div class="cover cv-anyaman2" style="--weave:${weaveUri('#d9c08a','#c9ab70')};--weave2:${weaveUri(th.c.accent,th.c.dye2)};--dia:${DIA}"><div class="weave-band" style="top:10%"></div><div class="weave-band" style="bottom:10%"></div>
   <div class="wcard tex"><p class="kicker">${ev(o,L)}</p><p class="names" style="font-size:40px">${esc(n1)}<span class="amp">&amp;</span>${esc(n2)}</p>${guest?`<p class="to-line">${L.dear}<b>${esc(guest)}</b></p>`:''}<${tag} class="open-btn" ${attr}>${L.openVellum}</${tag}></div></div>`}});
@@ -1074,7 +1094,7 @@ Object.assign(FAM2.kaligrafi,{ms:1500,cover(o,th,L,guest,tag,attr){const [n1,n2]
   <div class="lamp"><i class="chain"></i><svg viewBox="0 0 40 64"><path d="M20 0v8M12 8h16l-3 6H15zM9 14h22c0 10-4 18-11 24C13 32 9 24 9 14zM15 38h10l-2 6h-6zM20 44v6" fill="${th.c.gold}" fill-opacity=".9" stroke="${th.c.gold}"/><circle cx="20" cy="24" r="4" fill="#fff3c4"/></svg><i class="halo"></i></div>
   <div class="kal-txt"><p class="kal-ev">${ev(o,L)}</p><p class="callig ${f}" style="color:var(--gold)">${CALLIG}</p><p class="kal-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>
    ${guest?`<p class="kal-to"><span>${L.dear}</span><b>${esc(guest)}</b></p>`:''}</div>
-  <${tag} class="star8" ${attr} aria-label="${L.open}"><i class="ring"></i><i class="st ${th.foil?'foil':''}"></i><span class="callig">${esc(o.jawi||'بارك')}</span><small>${en?'Open':'Buka'}</small></${tag}></div>`}});
+  <${tag} class="star8" ${attr} aria-label="${L.open}"><i class="ring"></i><i class="st ${th.foil?'foil':''}"></i><span class="callig">${monoImg(o)||esc(o.jawi||'بارك')}</span><small>${en?'Open':'Buka'}</small></${tag}></div>`}});
 
 
 /* gerbang, take three: a fine-line wrought-iron leaf in gold foil on paper. Quiet motion: the leaves part a little and the cover fades. */
@@ -1285,7 +1305,7 @@ function FEATURES(el,o,th,L,mode,opts){
   if(o.ownDesign){const pg=$('.scroller > .page',el);if(pg)pg.outerHTML=`<section class="page pg-own"><img src="${esc(o.ownDesign)}" alt="${esc(coverNames(o).join(' & '))}"></section>`}
   // Jawi initials on every design: designs that already show them are left alone; the rest get a small seal in the invitation text
   const jw=String(o.jawi||'').trim();
-  if(jw&&!(el.textContent||'').includes(jw)){const intro=sec('intro');if(intro)intro.insertAdjacentHTML('afterbegin',`<div class="jawi-seal" aria-label="Jawi initials"><span>${esc(jw)}</span></div>`)}
+  if(jw&&!monoImg(o)&&!(el.textContent||'').includes(jw)){const intro=sec('intro');if(intro)intro.insertAdjacentHTML('afterbegin',`<div class="jawi-seal" aria-label="Jawi initials"><span>${esc(jw)}</span></div>`)}
   // calendar: add the .ics button next to Google
   const ib=$('[data-s="when"] .ibtns',el);if(ib)ib.insertAdjacentHTML('beforeend',`<button type="button" class="ibtn" data-ics>${ICON.cal}${L.appleCal}</button>`);
   // livestream
@@ -1501,7 +1521,7 @@ const akDateBlock=(o,big)=>{const d=new Date(o.date+'T00:00:00'),en=o.lang==='en
   return ok?`<div class="akd-db${big?' big':''}">${akRule}<p class="akd-wd">${wd}</p><p class="akd-day">${day}</p><p class="akd-my">${mon} ${d.getFullYear()}</p>${akRule}</div>`:`<p class="akd-my">${esc(fmtDate(o.date,o.lang))}</p>`};
 const akBis=o=>o.bismillah?'<p class="akd-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':akRound();
 const akNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="akd-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</${tag}>`};
-const akSeal=(o,c)=>{const j=String(o.jawi||'').trim(),[a,b]=K.initials(o);return `<span class="akd-sealimg" style="background-image:url(${A}seal-${c.seal}.webp)"></span><span class="akd-mono">${j?`<em>${esc(j)}</em>`:`${esc(a)}<i>&amp;</i>${esc(b)}`}</span>`};
+const akSeal=(o,c)=>{const j=monoJ(o),[a,b]=K.initials(o);return `<span class="akd-sealimg" style="background-image:url(${A}seal-${c.seal}.webp)"></span><span class="akd-mono">${j?`<em>${monoJH(o,j)}</em>`:`${esc(a)}<i>&amp;</i>${esc(b)}`}</span>`};
 FAMILY({key:'akad',name:'Akad',meaning:'Nikah card',
   blurb:'A tall cotton card with a gilt edge and an embossed star lattice, its lower half in a vellum jacket held by a gold wax seal, lying beside seed pearls and jasmine. Guests break the seal to open it.',
   fonts:{d:"'Bodoni Moda', serif",s:"'Pinyon Script', cursive",b:"'Bodoni Moda', serif"},ms:1400,
@@ -1872,7 +1892,7 @@ const AG_WREATH=(()=>{let g='';const n=11;
         g+=`<ellipse cx="${X(lx).toFixed(2)}" cy="${ly.toFixed(2)}" rx="1.7" ry="4.4" transform="rotate(${(sd>0?al+o*32-90+180:-(al+o*32-90+180)).toFixed(1)} ${X(lx).toFixed(2)} ${ly.toFixed(2)})"/>`})}}
     g+=`<path d="${d}" fill="none" stroke="#fff" stroke-width=".9"/>`});
   return svgUriSq(`<svg ${NS} viewBox="0 0 100 100"><g fill="#fff">${g}<path d="M43 93l7-3.2 7 3.2-7 2.6z"/><circle cx="50" cy="7.6" r="1.5"/></g></svg>`)})();
-const agMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="agr-ini jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `<span class="agr-ini">${esc(a)}<i>&amp;</i>${esc(b)}</span>`};
+const agMono=o=>{const j=monoJ(o);if(j)return `<span class="agr-ini jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `<span class="agr-ini">${esc(a)}<i>&amp;</i>${esc(b)}</span>`};
 const agCrest=(o,cls='')=>`<div class="agr-crest ${cls}"><i class="agr-wreath" style="-webkit-mask-image:${AG_WREATH};mask-image:${AG_WREATH}"></i>${agMono(o)}</div>`;
 const agNames=(o,tag='p')=>{const [n1,n2]=coverNames(o);return `<${tag} class="agr-names"><span>${esc(n1)}</span><em>&amp;</em><span>${esc(n2)}</span></${tag}>`};
 const agVars=c=>`--vel:${c.vel};--satin:${c.satin};--rib:${c.rib}`;
@@ -4616,7 +4636,7 @@ needFont('Mrs+Saint+Delafield');
 const kkParts=o=>{const m=String(o.date||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?[m[3],m[2],m[1]]:['00','00','0000']};
 const kkNames=(o,tag='p')=>{const [n1,n2]=coverNames(o);return `<${tag} class="klk-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</${tag}>`};
 const kkNum=o=>{const [d,m,y]=kkParts(o);return `<p class="klk-num klk-gold">${d}<i></i>${m}<i></i>${y}</p>`};
-const kkMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="klk-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const kkMono=o=>{const j=monoJ(o);if(j)return `<span class="klk-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 // the fold lines of the vellum envelope: side flaps and a bottom flap, drawn as faint creases (0-100 box)
 const kkFolds=()=>`<svg class="klk-folds" ${NS} viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100L50 56L100 100" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.95)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 0L44 58M100 0L56 58" stroke="rgba(255,255,255,.7)" stroke-width=".8" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 100L50 56L100 100" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5" transform="translate(0 .4)" vector-effect="non-scaling-stroke"/></svg>`;
 FAMILY({key:'kalkir',name:'Kalkir',meaning:'Vellum envelope',
@@ -4825,7 +4845,7 @@ const ksNames=(o,tag,st='')=>{const [n1,n2]=coverNames(o);return `<${tag} class=
 const ksMonth=o=>fmtDate(o.date,o.lang,false).replace(/^\d+\s*/,'').replace(/\s*\d{4}$/,'');
 const ksYear=o=>(o.date||'').slice(0,4);
 const ksDay=o=>String(+(o.date||'').slice(8,10)||'');
-const ksMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="kst-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i>&amp;</i><b>${esc(b)}</b>`};
+const ksMono=o=>{const j=monoJ(o);if(j)return `<b class="kst-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i>&amp;</i><b>${esc(b)}</b>`};
 const ksVars=c=>`--cord:${c.cord}`;
 FAMILY({key:'kastil',name:'Kunci Istana',meaning:'Engraved card and gilt key',
   blurb:'A tall letterpress card with a deep plate-mark and engraved rosettes, tied with a silk cord to an antique gilt key and a name tag, lying on velvet.',
@@ -5155,7 +5175,7 @@ const kpFib=(seed,col,n=70)=>{const r=rng(seed);let d='';
 // one sheet: the torn edge shows a paler fibrous core around the coloured paper
 const kpSheet=(cls,col,seed,style='')=>`<div class="kt2-sh ${cls}" style="--c:${col};${style}"><i class="kt2-core" style="clip-path:${kpTorn(seed+7,2.2)}"></i><i class="kt2-pap" style="--fib:${kpFib(seed,'rgba(255,255,255,.85)')};clip-path:${kpTorn(seed,1.6)}"></i></div>`;
 const kpThread=()=>`<svg class="kt2-thread" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M-4 9C60 12 110 7 150 10S240 13 304 8" fill="none" stroke="#f3ece0" stroke-width="1.6"/><path d="M-4 11C70 9 120 13 150 11S230 8 304 12" fill="none" stroke="#e9dfcf" stroke-width="1.3"/><path d="M-4 9C60 12 110 7 150 10S240 13 304 8" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".5" stroke-dasharray="1.2 1.6"/></svg>`;
-const kpMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="kt2-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const kpMono=o=>{const j=monoJ(o);if(j)return `<span class="kt2-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 const kpStack=(th,big)=>{const [a,b,c]=th.layers;return kpSheet('kt2-l3',c,big?31:11,'')+kpSheet('kt2-l2',b,big?32:12,'')+kpSheet('kt2-l1',a,big?33:13,'')};
 FAMILY({key:'kertas',name:'Kertas',meaning:'Torn paper',
   blurb:'Three hand-torn handmade papers stacked under a cream card, tied with cotton thread and a wax seal. Touch the seal and the papers slide apart.',
@@ -5223,7 +5243,7 @@ function kiRing(){let s='';const cx=100,cy=100;
 const kiRule=()=>`<svg ${NS} viewBox="0 0 120 10"><path d="M0 5H50M70 5H120" stroke="#fff" stroke-width=".8"/><path d="M60 1L64 5L60 9L56 5Z" fill="#fff"/><circle cx="53" cy="5" r=".9" fill="#fff"/><circle cx="67" cy="5" r=".9" fill="#fff"/></svg>`;
 // an engraved border for the card: a fine double rule with small fleurons in the corners
 const kiCorner=()=>`<svg ${NS} viewBox="0 0 40 40"><path d="M2 38V14C2 7 7 2 14 2H38" fill="none" stroke="#fff" stroke-width="1"/><path d="M8 38V18C8 12 12 8 18 8H38" fill="none" stroke="#fff" stroke-width=".5"/><path d="M12 12L17 7L17 12L12 17Z" fill="#fff"/><circle cx="24" cy="5" r="1.2" fill="#fff"/><circle cx="5" cy="24" r="1.2" fill="#fff"/><path d="M30 2Q34 5 38 2M2 30Q5 34 2 38" fill="none" stroke="#fff" stroke-width=".6"/></svg>`;
-const kiMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="kil-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i>&amp;</i><b>${esc(b)}</b>`};
+const kiMono=o=>{const j=monoJ(o);if(j)return `<b class="kil-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i>&amp;</i><b>${esc(b)}</b>`};
 const kiNames=(o,tag='p')=>{const [n1,n2]=coverNames(o);return `<${tag} class="kil-names kil-foil">${esc(n1)}<span>&amp;</span>${esc(n2)}</${tag}>`};
 const kiParts=o=>{const m=String(o.date||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?[m[3],m[2],m[1].slice(2)]:['00','00','00']};
 const kiNum=o=>{const [d,m,y]=kiParts(o);return `<p class="kil-num kil-foil">${d}<i>·</i>${m}<i>·</i>${y}</p>`};
@@ -5508,7 +5528,7 @@ const rkGlaze=(h,ry,low)=>{const cx=50,i=4.2,rx=50-i,iy=ry-i*0.9,top=ry,P=(a,r1,
 const rkDP=o=>{const d=new Date((o.date||'')+'T00:00:00');if(isNaN(d))return null;return {d:String(d.getDate()).padStart(2,'0'),m:String(d.getMonth()+1).padStart(2,'0'),y:d.getFullYear(),mon:MONTHS[o.lang][d.getMonth()],day:DAYS[o.lang][d.getDay()]}};
 const rkNames=(o,cls='')=>{const [n1,n2]=coverNames(o),m=Math.max(String(n1).length,String(n2).length),fit=m>=10?' xl':m>=8?' lg':'';return `<h1 class="rkc-names names ${cls}${fit}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>`};
 const rkDate=o=>{const p=rkDP(o);return p?`<p class="rkc-date"><b>${p.d}</b><i></i><b>${p.m}</b><i></i><b>${String(p.y).slice(2)}</b></p><p class="rkc-day">${esc(p.day)} · ${esc(p.mon)} ${p.y}</p>`:''};
-const rkMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="rkc-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const rkMono=o=>{const j=monoJ(o);if(j)return `<span class="rkc-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 const rkVars=c=>`--art:url(${A}${c.art});--ap:${c.ap};--edge:${c.edge}`;
 FAMILY({key:'konservatori',name:'Rumah Kaca',meaning:'Glasshouse vellum',
   blurb:'A garden painting on an arched card, wrapped in vellum printed with the glazing of a Victorian glasshouse and closed with a wax seal. The seal lifts and the vellum folds back.',
@@ -6346,7 +6366,7 @@ const llPieces=c=>['tl','tr','bl','br'].map((k,i)=>{const p=c.art[i];
     :`<i class="ll-fl ll-oil ${k}" style="${llCrop(p[0],p[1],p[2],p[3],k[0]==='t'?.8:.9)}"></i>`}).join('')+'<i class="ll-calm"></i>';
 // the monogram: initials (or the couple's Jawi) inside a double foil hairline ring with a small lily-bud finial top and bottom
 const LL_RING=`<svg class="ll-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46.5"/><circle cx="50" cy="50" r="43" stroke-width=".45"/><path d="M50 1.5c1.6 2 1.6 3.6 0 5.4c-1.6-1.8-1.6-3.4 0-5.4zM50 98.5c1.6-2 1.6-3.6 0-5.4c-1.6 1.8-1.6 3.4 0 5.4z" class="f"/><circle cx="3.5" cy="50" r=".9" class="f"/><circle cx="96.5" cy="50" r=".9" class="f"/></svg>`;
-const llMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="ll-mono">${LL_RING}<span class="ll-ini jw">${esc(j)}</span></span>`;const [a,b]=K.initials(o);return `<span class="ll-mono">${LL_RING}<span class="ll-ini"><b>${esc(a)}</b><i></i><b>${esc(b)}</b></span></span>`};
+const llMono=o=>{const j=monoJ(o);if(j)return `<span class="ll-mono">${LL_RING}<span class="ll-ini jw">${monoJH(o,j)}</span></span>`;const [a,b]=K.initials(o);return `<span class="ll-mono">${LL_RING}<span class="ll-ini"><b>${esc(a)}</b><i></i><b>${esc(b)}</b></span></span>`};
 const llNames=o=>{const [n1,n2]=coverNames(o);return `<h1 class="ll-names"><span>${esc(n1)}</span><em>${o.lang==='en'?'and':'dan'}</em><span>${esc(n2)}</span></h1>`};
 const S2=[['pd-still-2.jpg',.42,.17,2.1],['pd-still-1.jpg',.6,.36,2.6],['pd-still-3.jpg',.3,.6,2.6],['pd-still-4.jpg',.55,.47,1.9]];
 FAMILY({key:'lili',name:'Lili Malam',meaning:'Night lilies',
@@ -6395,7 +6415,7 @@ try{(()=>{
    Page: the card out on the cloth, the open envelope behind it, the broken seal beside it, the tag holding the links.
    Skin: deckled cotton cards in the candlelight, copperplate headings under a drop of wax. */
 const lnNames=(o,tag='p')=>{const [n1,n2]=coverNames(o);return `<${tag} class="lln-names"><span>${esc(n1)}</span><em>${o.lang==='en'?'and':'dan'}</em><span>${esc(n2)}</span></${tag}>`};
-const lnMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `<span>${esc(a)}<i>&amp;</i>${esc(b)}</span>`};
+const lnMono=o=>{const j=monoJ(o);if(j)return `<span class="jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `<span>${esc(a)}<i>&amp;</i>${esc(b)}</span>`};
 // a wax seal; split=true gives two halves along a jagged crack, so it can break
 const LN_CRACK=[[0,0],[52,0],[47,17],[55,33],[46,52],[54,70],[48,86],[51,100],[0,100]];
 const lnClip=side=>`polygon(${(side?LN_CRACK.map(([x,y])=>[x===0?100:x,y]):LN_CRACK).map(([x,y])=>`${x}% ${y}%`).join(',')})`;
@@ -7669,7 +7689,7 @@ const okVars=c=>`--door:${c.door};--env:${c.env||c.sheet};--okart:${OK_ART};--ok
 const okFitP=o=>{const [a,b]=coverNames(o);const n=Math.max(String(a).length,String(b).length,1);return `font-size:${Math.min(10.6,120/n).toFixed(2)}cqi`};
 const okFit=o=>{const [a,b]=coverNames(o);const n=Math.max(String(a).length,String(b).length,1);return `font-size:${Math.min(9.8,82/n).toFixed(2)}cqi`};
 const okNames=(o,tag,st='')=>{const [n1,n2]=coverNames(o);return `<${tag} class="ok-names"${st?` style="${st}"`:''}><span>${esc(n1)}</span><em>${o.lang==='en'?'and':'dan'}</em><span>${esc(n2)}</span></${tag}>`};
-const okMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="ok-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><b>${esc(b)}</b>`};
+const okMono=o=>{const j=monoJ(o);if(j)return `<b class="ok-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><b>${esc(b)}</b>`};
 const okDate=o=>{const [d,m,y]=fmtShort(o.date).split('.');return `<span>${esc(d)}</span><i></i><span>${esc(m)}</span><i></i><span>${esc(y)}</span>`};
 FAMILY({key:'orkid',name:'Orkid',meaning:'Nouveau gatefold',
   blurb:'An art-nouveau gatefold in coloured cotton, foil-stamped with orchid sprays, an arch window cut through the doors to show the names, held shut by a vellum band and a gold seal.',
@@ -8229,7 +8249,7 @@ const pglLattice=(()=>{let l='';for(let k=-24;k<=24;k++){const x=50+k*8.5;l+=`M$
 // a fine engraved line just inside the window, printed on the board (not cut)
 const PGL_LINE=`<svg class="pgl-eng" viewBox="0 0 100 176" preserveAspectRatio="none" aria-hidden="true"><path d="M9 154V58C9 27 29 10 50 10C71 10 91 27 91 58V154Z"/><path class="t" d="M5 5H95V171H5Z"/></svg>`;
 const pglDP=o=>{const d=new Date((o.date||'')+'T00:00:00');if(isNaN(d))return null;const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];return {d:d.getDate(),r:R[d.getMonth()],y:d.getFullYear(),mon:MONTHS[o.lang][d.getMonth()],day:DAYS[o.lang][d.getDay()]}};
-const pglMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="pgl-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i></i><b>${esc(b)}</b>`};
+const pglMono=o=>{const j=monoJ(o);if(j)return `<b class="pgl-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i></i><b>${esc(b)}</b>`};
 const pglRose=(f,st)=>`<img class="pgl-rose" src="${A}flower-${f}.webp" alt="" style="${st}">`;
 const pglVars=c=>`--art:url(${A}${c.art});--ap:${c.ap};--az:${c.az||'cover'};--edge:${c.edge};--lat:${pglLattice}`;
 FAMILY({key:'pergola',name:'Pergola',meaning:'Trellis gatefold',
@@ -8711,7 +8731,7 @@ function qdSleeve(W,H,cartY,cartH,footY){const u=++qdN;
     <path d="${cart}" fill="none" stroke="url(#qdg${u})" stroke-width="1.1"/><path d="${cart}" fill="none" stroke="url(#qdg${u})" stroke-width=".5" transform="translate(${cx} ${(cy0+cy1)/2}) scale(.94 .955) translate(${-cx} ${-(cy0+cy1)/2})"/>
     <rect x="${B-5}" y="${footY}" width="${W-2*B+10}" height=".8" fill="url(#qdg${u})"/></svg>`}
 const qdNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="qdl-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</${tag}>`};
-const qdMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="qdl-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>·</i>${esc(b)}`};
+const qdMono=o=>{const j=monoJ(o);if(j)return `<span class="qdl-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>·</i>${esc(b)}`};
 const qdVars=c=>`--slv:${c.slv};--glow:${c.glow}`;
 const QD_STARS=K.uri(`<svg ${NS} viewBox="0 0 40 40"><path d="${qdTile}" fill="#fff"/></svg>`);
 FAMILY({key:'qandil',name:'Qandil',meaning:'Lantern light',
@@ -9085,7 +9105,7 @@ function rjTassel(){const u=++rjN;let s='';for(let i=0;i<34;i++){const x=21+i*.5
     <path d="M30 0C24 10 36 16 30 26" stroke="color-mix(in srgb,var(--tassel) 60%,#000)" stroke-width="2.2" fill="none"/><path d="M30 0C24 10 36 16 30 26" stroke="var(--tassel)" stroke-width="1.2" stroke-dasharray="1.4 1" fill="none"/>
     <ellipse cx="30" cy="28" rx="4.2" ry="3.6" fill="url(#rjtc${u})"/>${s}
     <path d="M21.5 33Q30 30 38.5 33L39 44Q30 47 21 44Z" fill="url(#rjtc${u})"/><path d="M21.5 37Q30 39.5 38.6 37M21.3 40.5Q30 43 38.8 40.5" stroke="rgba(0,0,0,.3)" stroke-width=".5" fill="none"/></svg>`}
-const rjMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="rj-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const rjMono=o=>{const j=monoJ(o);if(j)return `<span class="rj-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 const rjEnv=(cls='')=>`<div class="rj-env ${cls}"><div class="rj-flap"><i></i></div><div class="rj-body"></div></div>`;
 const RJ_COVER=rjLace(200,290,72),RJ_PAGE=rjLace(220,270,70);
 const rjCard=(lace,inner,cls='')=>`<div class="rj-card ${cls}" style="aspect-ratio:${lace.ar}"><div class="rj-paper" style="-webkit-mask:${lace.mask} center/100% 100% no-repeat;mask:${lace.mask} center/100% 100% no-repeat"></div>${lace.line}<div class="rj-in">${inner}</div></div>`;
@@ -9772,7 +9792,7 @@ function satinThrow(c){const u=++stN,el=c.elev||52,kd=(1/Math.sin(el*Math.PI/180
   <g clip-path="url(#stc${u})"><g transform="rotate(-24 200 190)"><rect x="-300" y="-300" width="1000" height="1000" fill="${c.satin}" filter="url(#stt${u})"/></g>
     <path d="${hem}" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="22" filter="url(#stb${u})" transform="translate(0 26)"/>
     <path d="${hem}" fill="none" stroke="${c.sheen}" stroke-opacity="${c.hemlite||.75}" stroke-width="7" filter="url(#stb${u})" transform="translate(0 9)"/></g></svg>`}
-const stMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="sa-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const stMono=o=>{const j=monoJ(o);if(j)return `<span class="sa-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 const stSeal=(o,c)=>`<i class="sa-seal" style="background-image:url(${A}seal-${c.seal}.webp)"><span>${stMono(o)}</span></i>`;
 FAMILY({key:'satin',name:'Satin',meaning:'Card on silk satin',
   blurb:'A heavy cotton card with letterpress type and a wax seal, resting on softly draped silk satin. A fold of satin is drawn aside to open it.',
@@ -10130,8 +10150,8 @@ const srRoller=()=>{const u=++srN,g=`url(#srg${u})`;
     <filter id="srw${u}" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".012 .55" numOctaves="3" seed="${u}"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 .9"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
     <rect x="30" y="8.5" width="260" height="23" fill="${g}"/>${end(-1)}${end(1)}
     <rect x="30" y="8.5" width="260" height="23" fill="#2a1a0e" filter="url(#srw${u})" opacity=".35"/></svg>`};
-const srSeal=(o,c)=>{const j=String(o.jawi||'').trim(),[a,b]=K.initials(o);
-  return `<span class="sr-seal" style="--seal:url(${A}seal-${c.seal}.webp)">${j?`<b class="sr-jw">${esc(j)}</b>`:`<b>${esc(a)}<i>&amp;</i>${esc(b)}</b>`}</span>`};
+const srSeal=(o,c)=>{const j=monoJ(o),[a,b]=K.initials(o);
+  return `<span class="sr-seal" style="--seal:url(${A}seal-${c.seal}.webp)">${j?`<b class="sr-jw">${monoJH(o,j)}</b>`:`<b>${esc(a)}<i>&amp;</i>${esc(b)}</b>`}</span>`};
 const srText=(o,L,big)=>{const [n1,n2]=coverNames(o),en=o.lang==='en';
   return `${o.bismillah?`<p class="sr-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>`:''}
     <p class="sr-k kicker">${ev(o,L)}</p>
@@ -11085,7 +11105,7 @@ function tbSprig(c){const sh=c.shade.replace('#','').match(/../g).map(h=>parseIn
     <feColorMatrix in="d" result="a" values="0 0 0 0 ${sh[0].toFixed(3)}  0 0 0 0 ${sh[1].toFixed(3)}  0 0 0 0 ${sh[2].toFixed(3)}  -1.0 0 0 0 .5"/><feColorMatrix in="d" result="b" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 0 0 0 -.75"/>
     <feMerge><feMergeNode in="a"/><feMergeNode in="b"/></feMerge></filter></defs><g filter="url(#s)">${art}</g></svg>`}
 let tbN=0;
-const tbMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="tb-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const tbMono=o=>{const j=monoJ(o);if(j)return `<span class="tb-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 FAMILY({key:'timbul',name:'Timbul',meaning:'Blind embossed',
   blurb:'A thick cotton card blind-embossed white on white: a raised floral border and an oval cameo that show only in the light, the names letterpressed in one ink. The card tilts in the light and lifts.',
   fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1450,
@@ -11457,7 +11477,7 @@ function tlBand(uid,loose){const W=200,H=96,cy=48,pin=loose?20:10;
     <g fill="none">${folds.join('')}</g><rect width="${W}" height="${H}" fill="url(#tlh${uid})"/><ellipse cx="100" cy="${cy}" rx="30" ry="${pin+10}" fill="url(#tlp${uid})"/></g>
     <path d="${top}" fill="none" stroke="#fff" stroke-width=".9" opacity=".85"/><path d="${bot.replace(/^L/,'M').replace(/Z$/,'')}" fill="none" stroke="#fff" stroke-width=".9" opacity=".8"/></svg>`}
 let tlN=0;
-const tlMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="tu-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const tlMono=o=>{const j=monoJ(o);if(j)return `<span class="tu-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 const tlSeal=(o,c,tag,attr,L)=>`<${tag} class="tu-seal" ${attr||''} ${L?`aria-label="${L.open}"`:''} style="--seal:url(${A}seal-${c.seal}.webp)"><span>${tlMono(o)}</span></${tag}>`;
 const tlBabyC=c=>({stem:c.stem||'#8d8a6c',flo:'#fffdf7',floEdge:'rgba(120,108,90,.55)',bud:'#efe6d2'});
 FAMILY({key:'tulle',name:'Tulle',meaning:'Sheer tulle wrap',
@@ -11585,7 +11605,7 @@ try{(()=>{
    Skin: liner-notes cards with track numbers before each heading and a fine double rule. */
 const vyVars=c=>`--board:${c.board};--label:${c.label};--foil:${c.foil};--art:url(${A}${c.art});--artpos:${c.artpos||'50% 40%'}`;
 const vyDate=o=>esc(fmtShort(o.date)).replace(/\./g,' · ');
-const vyMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="vy-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}<i>&amp;</i>${esc(b)}</b>`};
+const vyMono=o=>{const j=monoJ(o);if(j)return `<b class="vy-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}<i>&amp;</i>${esc(b)}</b>`};
 // the record: grooves, sheen and a printed paper label
 const vyDisc=(o,L,cls='')=>{const en=o.lang==='en';return `<div class="vy-disc ${cls}"><i class="vy-sheen"></i><div class="vy-label">
   <svg class="vy-ring" viewBox="0 0 100 100"><defs><path id="vyc${cls}" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1 -76 0"/></defs>
@@ -11654,7 +11674,7 @@ function warkahLace(c){const n=11,pts=[];
     ${pts.map(([x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".55" fill="${c.lace}"/>`).join('')}
     <path d="M1.6 1L50 59.2L98.4 1" fill="none" stroke="${c.accent}" stroke-width=".35" stroke-dasharray=".9 .9" opacity=".8"/></svg>`}
 const wkFl=(n,style)=>`<img class="wk-fl" src="${A}flower-${n}.webp" alt="" style="${style}">`;
-const wkMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="wk-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const wkMono=o=>{const j=monoJ(o);if(j)return `<span class="wk-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 FAMILY({key:'warkah',name:'Mohor Emas',meaning:'Sealed love letter',
   blurb:'A linen envelope with a lace-edged flap and a gold wax seal, resting on satin with painted roses. Touch the seal and the letter slides out.',
   fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1650,

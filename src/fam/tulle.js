@@ -43,7 +43,7 @@ function tlBand(uid,loose){const W=200,H=96,cy=48,pin=loose?20:10;
     <g fill="none">${folds.join('')}</g><rect width="${W}" height="${H}" fill="url(#tlh${uid})"/><ellipse cx="100" cy="${cy}" rx="30" ry="${pin+10}" fill="url(#tlp${uid})"/></g>
     <path d="${top}" fill="none" stroke="#fff" stroke-width=".9" opacity=".85"/><path d="${bot.replace(/^L/,'M').replace(/Z$/,'')}" fill="none" stroke="#fff" stroke-width=".9" opacity=".8"/></svg>`}
 let tlN=0;
-const tlMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="tu-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const tlMono=o=>{const j=monoJ(o);if(j)return `<span class="tu-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 const tlSeal=(o,c,tag,attr,L)=>`<${tag} class="tu-seal" ${attr||''} ${L?`aria-label="${L.open}"`:''} style="--seal:url(${A}seal-${c.seal}.webp)"><span>${tlMono(o)}</span></${tag}>`;
 const tlBabyC=c=>({stem:c.stem||'#8d8a6c',flo:'#fffdf7',floEdge:'rgba(120,108,90,.55)',bud:'#efe6d2'});
 FAMILY({key:'tulle',name:'Tulle',meaning:'Sheer tulle wrap',

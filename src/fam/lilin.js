@@ -6,7 +6,7 @@
    Page: the card out on the cloth, the open envelope behind it, the broken seal beside it, the tag holding the links.
    Skin: deckled cotton cards in the candlelight, copperplate headings under a drop of wax. */
 const lnNames=(o,tag='p')=>{const [n1,n2]=coverNames(o);return `<${tag} class="lln-names"><span>${esc(n1)}</span><em>${o.lang==='en'?'and':'dan'}</em><span>${esc(n2)}</span></${tag}>`};
-const lnMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `<span>${esc(a)}<i>&amp;</i>${esc(b)}</span>`};
+const lnMono=o=>{const j=monoJ(o);if(j)return `<span class="jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `<span>${esc(a)}<i>&amp;</i>${esc(b)}</span>`};
 // a wax seal; split=true gives two halves along a jagged crack, so it can break
 const LN_CRACK=[[0,0],[52,0],[47,17],[55,33],[46,52],[54,70],[48,86],[51,100],[0,100]];
 const lnClip=side=>`polygon(${(side?LN_CRACK.map(([x,y])=>[x===0?100:x,y]):LN_CRACK).map(([x,y])=>`${x}% ${y}%`).join(',')})`;

@@ -11,7 +11,7 @@ import { supabaseBrowser } from '@/lib/supabase/client';
 import { blankEvent, MAX_EXTRA_EVENTS, type EventItem } from '@/lib/events';
 
 type Props = { orderId: string; userId: string; initial: Card; status: 'draft' | 'live'; paidPkg: PackageId | null; addonPaid: boolean; slug: string | null };
-type Media = 'photo' | 'qr' | 'own' | 'og' | 'couple';
+type Media = 'photo' | 'qr' | 'own' | 'og' | 'couple' | 'mono';
 const MAX_PHOTOS = 6;
 const TABS = ['Design', 'Couple', 'Majlis', 'Content', 'Extras', 'Review'];
 const sampleGuest = (c: Card) => (c.lang === 'en' ? 'Mr Ahmad & family' : 'Encik Ahmad & keluarga');
@@ -30,6 +30,40 @@ function shrink(file: File, max: number, type: string, q?: number): Promise<Blob
       URL.revokeObjectURL(img.src);
     };
     img.onerror = () => rej(new Error('That file is not an image we can read.'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+/** A monogram image as a transparent PNG: drawn on a clear canvas and trimmed. An image with no transparency
+ *  (a scan, a JPG, black on white) has its ink turned into the shape, so the card can colour it like its own text. */
+function monoPng(file: File, max = 900): Promise<Blob> {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      // an SVG has no real pixel size, so draw it at full size; other images are only ever shrunk
+      const fit = max / Math.max(img.width || max, img.height || max), k = /svg/.test(file.type) ? fit : Math.min(1, fit);
+      const w = Math.max(1, Math.round((img.width || max) * k)), h = Math.max(1, Math.round((img.height || max) * k));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d', { willReadFrequently: true })!;
+      g.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(img.src);
+      const d = g.getImageData(0, 0, w, h), p = d.data;
+      let clear = 0; for (let i = 3; i < p.length; i += 4) if (p[i] < 250) clear++;
+      if (clear < p.length / 4 * 0.02) { // no real transparency: dark ink becomes the shape, the light ground goes
+        for (let i = 0; i < p.length; i += 4) { const lum = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]; p[i] = p[i + 1] = p[i + 2] = 0; p[i + 3] = Math.max(0, Math.min(255, (255 - lum) * 1.15)); }
+      }
+      // trim the empty margin so the monogram fills its spot
+      let x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (p[(y * w + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 < 0) { rej(new Error('That image looks empty. Use your monogram on a plain or clear background.')); return; }
+      const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.03);
+      x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+      g.putImageData(d, 0, 0);
+      const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+      o.getContext('2d')!.drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+      o.toBlob((b) => (b ? res(b) : rej(new Error('Could not process that image.'))), 'image/png');
+    };
+    img.onerror = () => rej(new Error('That file is not an image we can read. Use a PNG, JPG or SVG.'));
     img.src = URL.createObjectURL(file);
   });
 }
@@ -115,14 +149,14 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
   async function upload(file: File, kind: Media) {
     setUploading(kind);
     try {
-      const blob = kind === 'qr' ? await shrink(file, 480, 'image/png') : kind === 'own' ? await shrink(file, 1600, 'image/jpeg', 0.8) : kind === 'og' ? await crop(file, 1200, 630) : kind === 'couple' ? await shrink(file, 1200, 'image/jpeg', 0.8) : await shrink(file, 1080, 'image/jpeg', 0.75);
-      const path = `${userId}/${orderId}/${kind}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${kind === 'qr' ? 'png' : 'jpg'}`;
+      const blob = kind === 'mono' ? await monoPng(file) : kind === 'qr' ? await shrink(file, 480, 'image/png') : kind === 'own' ? await shrink(file, 1600, 'image/jpeg', 0.8) : kind === 'og' ? await crop(file, 1200, 630) : kind === 'couple' ? await shrink(file, 1200, 'image/jpeg', 0.8) : await shrink(file, 1080, 'image/jpeg', 0.75);
+      const path = `${userId}/${orderId}/${kind}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${kind === 'qr' || kind === 'mono' ? 'png' : 'jpg'}`;
       const sb = supabaseBrowser();
       const { error } = await sb.storage.from('card-media').upload(path, blob, { contentType: blob.type, cacheControl: '31536000' });
       if (error) throw error;
       const url = sb.storage.from('card-media').getPublicUrl(path).data.publicUrl;
       dirty.current = true;
-      setC((o) => (kind === 'qr' ? { ...o, qr: url } : kind === 'own' ? { ...o, ownDesign: url } : kind === 'og' ? { ...o, ogImage: url } : kind === 'couple' ? { ...o, couplePhoto: url, photoChosen: true } : { ...o, photos: [...o.photos, url].slice(0, MAX_PHOTOS), x_gallery: true }));
+      setC((o) => (kind === 'mono' ? { ...o, monoImg: url } : kind === 'qr' ? { ...o, qr: url } : kind === 'own' ? { ...o, ownDesign: url } : kind === 'og' ? { ...o, ogImage: url } : kind === 'couple' ? { ...o, couplePhoto: url, photoChosen: true } : { ...o, photos: [...o.photos, url].slice(0, MAX_PHOTOS), x_gallery: true }));
     } catch (e) { flash((e as Error).message || 'Upload failed.'); } finally { setUploading(null); }
   }
   /** Several gallery photos picked at once: uploads them one after another, up to the free slots. */
@@ -133,7 +167,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
   }
   async function removeMedia(url: string, kind: Media) {
     dirty.current = true;
-    setC((o) => (kind === 'qr' ? { ...o, qr: '' } : kind === 'own' ? { ...o, ownDesign: '' } : kind === 'og' ? { ...o, ogImage: '' } : kind === 'couple' ? { ...o, couplePhoto: '', photoChosen: true } : { ...o, photos: o.photos.filter((p) => p !== url) }));
+    setC((o) => (kind === 'mono' ? { ...o, monoImg: '' } : kind === 'qr' ? { ...o, qr: '' } : kind === 'own' ? { ...o, ownDesign: '' } : kind === 'og' ? { ...o, ogImage: '' } : kind === 'couple' ? { ...o, couplePhoto: '', photoChosen: true } : { ...o, photos: o.photos.filter((p) => p !== url) }));
     const m = url.match(/\/card-media\/(.+)$/);
     if (m) supabaseBrowser().storage.from('card-media').remove([decodeURIComponent(m[1])]).catch(() => {});
   }
@@ -187,6 +221,13 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                 <div className="field"><label htmlFor="f-lang">Card language</label><select id="f-lang" value={c.lang} onChange={(e) => set('lang', e.target.value as Card['lang'])}><option value="ms">Bahasa Melayu</option><option value="en">English</option></select>
                   <label className="check" style={{ marginTop: 8 }}><input type="checkbox" checked={c.x_lang} onChange={(e) => set('x_lang', e.target.checked)} /> Let guests switch between BM and English</label><span className="hint">Your own wording stays as you wrote it.</span></div>
                 <JawiField value={c.jawi} onChange={(v) => set('jawi', v)} names={coverNames(c)} flash={flash} />
+                <div className="field"><label>Your own monogram</label>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                    {c.monoImg && <span aria-hidden="true" style={{ width: 56, height: 56, flex: 'none', background: 'var(--ink, #2a2420)', WebkitMask: `url(${c.monoImg}) center/contain no-repeat`, mask: `url(${c.monoImg}) center/contain no-repeat` }} />}
+                    <label className="btn btn-ghost btn-sm">{uploading === 'mono' ? 'Uploading…' : c.monoImg ? 'Change monogram' : 'Upload monogram'}<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'mono'); }} /></label>
+                    {c.monoImg && <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeMedia(c.monoImg, 'mono')}>Remove</button>}
+                  </div>
+                  <span className="hint">Have a monogram from your designer? Upload it as a PNG or SVG. It replaces your initials everywhere the design shows a monogram and takes the design&apos;s colour.</span></div>
               </div>
               <p className="muted" style={{ fontSize: 13, margin: '-4px 0 14px' }}>Tap a design to see its colours. The phone on the right shows it exactly as guests will, so open it there to try the opening.</p>
               <div className="fam-scroll"><div className="fam-pick">
@@ -224,7 +265,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
               <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Effect</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>A light layer that drifts over the card. Kept slow and sparse so it never fights the design.</p>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{Object.entries(EFFECTS).map(([k, f]) => <button key={k} type="button" className="chip" aria-pressed={(c.effect || 'none') === k} onClick={() => set('effect', k)}>{f.label}</button>)}</div></div></div>
               {(() => { const cf = themeOf(c.template).fam, ok = (k: 'font' | 'mono' | 'mid') => coverOk(cf, k); if (!ok('font') && !ok('mono') && !ok('mid')) return null; return (
-              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Cover</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>Change the font of your names, put your monogram on the opening, or move the wording to the middle. The monogram uses the initials from the Couple step.</p>
+              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Cover</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>Change the font of your names, put your monogram on the opening, or move the wording to the middle. The monogram uses your initials, or the monogram image you uploaded in the Design step.</p>
                 <div className="fieldset">
                   {ok('font') && <div className="field"><label htmlFor="f-nf">Font for your names</label><select id="f-nf" value={c.nameFont} onChange={(e) => set('nameFont', e.target.value)}><option value="">The design&apos;s own</option><optgroup label="Script">{Object.entries(NAME_FONTS).filter(([, f]) => f[2] === 's').map(([k, [l, css]]) => <option key={k} value={k} style={{ fontFamily: css }}>{l}</option>)}</optgroup><optgroup label="Classic">{Object.entries(NAME_FONTS).filter(([, f]) => f[2] === 'r').map(([k, [l, css]]) => <option key={k} value={k} style={{ fontFamily: css }}>{l}</option>)}</optgroup></select></div>}
                   {ok('mono') && <div className="field"><label htmlFor="f-cs">On the cover</label><select id="f-cs" value={c.coverShow} onChange={(e) => set('coverShow', e.target.value as Card['coverShow'])}><option value="">Your names</option><option value="both">Monogram and names</option><option value="mono">Monogram only</option></select></div>}

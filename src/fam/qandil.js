@@ -28,7 +28,7 @@ function qdSleeve(W,H,cartY,cartH,footY){const u=++qdN;
     <path d="${cart}" fill="none" stroke="url(#qdg${u})" stroke-width="1.1"/><path d="${cart}" fill="none" stroke="url(#qdg${u})" stroke-width=".5" transform="translate(${cx} ${(cy0+cy1)/2}) scale(.94 .955) translate(${-cx} ${-(cy0+cy1)/2})"/>
     <rect x="${B-5}" y="${footY}" width="${W-2*B+10}" height=".8" fill="url(#qdg${u})"/></svg>`}
 const qdNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="qdl-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</${tag}>`};
-const qdMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="qdl-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>·</i>${esc(b)}`};
+const qdMono=o=>{const j=monoJ(o);if(j)return `<span class="qdl-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>·</i>${esc(b)}`};
 const qdVars=c=>`--slv:${c.slv};--glow:${c.glow}`;
 const QD_STARS=K.uri(`<svg ${NS} viewBox="0 0 40 40"><path d="${qdTile}" fill="#fff"/></svg>`);
 FAMILY({key:'qandil',name:'Qandil',meaning:'Lantern light',

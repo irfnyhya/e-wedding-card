@@ -46,7 +46,7 @@ function rjTassel(){const u=++rjN;let s='';for(let i=0;i<34;i++){const x=21+i*.5
     <path d="M30 0C24 10 36 16 30 26" stroke="color-mix(in srgb,var(--tassel) 60%,#000)" stroke-width="2.2" fill="none"/><path d="M30 0C24 10 36 16 30 26" stroke="var(--tassel)" stroke-width="1.2" stroke-dasharray="1.4 1" fill="none"/>
     <ellipse cx="30" cy="28" rx="4.2" ry="3.6" fill="url(#rjtc${u})"/>${s}
     <path d="M21.5 33Q30 30 38.5 33L39 44Q30 47 21 44Z" fill="url(#rjtc${u})"/><path d="M21.5 37Q30 39.5 38.6 37M21.3 40.5Q30 43 38.8 40.5" stroke="rgba(0,0,0,.3)" stroke-width=".5" fill="none"/></svg>`}
-const rjMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="rj-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const rjMono=o=>{const j=monoJ(o);if(j)return `<span class="rj-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 const rjEnv=(cls='')=>`<div class="rj-env ${cls}"><div class="rj-flap"><i></i></div><div class="rj-body"></div></div>`;
 const RJ_COVER=rjLace(200,290,72),RJ_PAGE=rjLace(220,270,70);
 const rjCard=(lace,inner,cls='')=>`<div class="rj-card ${cls}" style="aspect-ratio:${lace.ar}"><div class="rj-paper" style="-webkit-mask:${lace.mask} center/100% 100% no-repeat;mask:${lace.mask} center/100% 100% no-repeat"></div>${lace.line}<div class="rj-in">${inner}</div></div>`;

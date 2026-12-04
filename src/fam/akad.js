@@ -27,7 +27,7 @@ const akDateBlock=(o,big)=>{const d=new Date(o.date+'T00:00:00'),en=o.lang==='en
   return ok?`<div class="akd-db${big?' big':''}">${akRule}<p class="akd-wd">${wd}</p><p class="akd-day">${day}</p><p class="akd-my">${mon} ${d.getFullYear()}</p>${akRule}</div>`:`<p class="akd-my">${esc(fmtDate(o.date,o.lang))}</p>`};
 const akBis=o=>o.bismillah?'<p class="akd-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':akRound();
 const akNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="akd-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</${tag}>`};
-const akSeal=(o,c)=>{const j=String(o.jawi||'').trim(),[a,b]=K.initials(o);return `<span class="akd-sealimg" style="background-image:url(${A}seal-${c.seal}.webp)"></span><span class="akd-mono">${j?`<em>${esc(j)}</em>`:`${esc(a)}<i>&amp;</i>${esc(b)}`}</span>`};
+const akSeal=(o,c)=>{const j=monoJ(o),[a,b]=K.initials(o);return `<span class="akd-sealimg" style="background-image:url(${A}seal-${c.seal}.webp)"></span><span class="akd-mono">${j?`<em>${monoJH(o,j)}</em>`:`${esc(a)}<i>&amp;</i>${esc(b)}`}</span>`};
 FAMILY({key:'akad',name:'Akad',meaning:'Nikah card',
   blurb:'A tall cotton card with a gilt edge and an embossed star lattice, its lower half in a vellum jacket held by a gold wax seal, lying beside seed pearls and jasmine. Guests break the seal to open it.',
   fonts:{d:"'Bodoni Moda', serif",s:"'Pinyon Script', cursive",b:"'Bodoni Moda', serif"},ms:1400,

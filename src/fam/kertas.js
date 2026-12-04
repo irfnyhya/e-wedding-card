@@ -23,7 +23,7 @@ const kpFib=(seed,col,n=70)=>{const r=rng(seed);let d='';
 // one sheet: the torn edge shows a paler fibrous core around the coloured paper
 const kpSheet=(cls,col,seed,style='')=>`<div class="kt2-sh ${cls}" style="--c:${col};${style}"><i class="kt2-core" style="clip-path:${kpTorn(seed+7,2.2)}"></i><i class="kt2-pap" style="--fib:${kpFib(seed,'rgba(255,255,255,.85)')};clip-path:${kpTorn(seed,1.6)}"></i></div>`;
 const kpThread=()=>`<svg class="kt2-thread" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M-4 9C60 12 110 7 150 10S240 13 304 8" fill="none" stroke="#f3ece0" stroke-width="1.6"/><path d="M-4 11C70 9 120 13 150 11S230 8 304 12" fill="none" stroke="#e9dfcf" stroke-width="1.3"/><path d="M-4 9C60 12 110 7 150 10S240 13 304 8" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".5" stroke-dasharray="1.2 1.6"/></svg>`;
-const kpMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="kt2-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const kpMono=o=>{const j=monoJ(o);if(j)return `<span class="kt2-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 const kpStack=(th,big)=>{const [a,b,c]=th.layers;return kpSheet('kt2-l3',c,big?31:11,'')+kpSheet('kt2-l2',b,big?32:12,'')+kpSheet('kt2-l1',a,big?33:13,'')};
 FAMILY({key:'kertas',name:'Kertas',meaning:'Torn paper',
   blurb:'Three hand-torn handmade papers stacked under a cream card, tied with cotton thread and a wax seal. Touch the seal and the papers slide apart.',

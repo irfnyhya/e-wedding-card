@@ -20,7 +20,7 @@ const ksNames=(o,tag,st='')=>{const [n1,n2]=coverNames(o);return `<${tag} class=
 const ksMonth=o=>fmtDate(o.date,o.lang,false).replace(/^\d+\s*/,'').replace(/\s*\d{4}$/,'');
 const ksYear=o=>(o.date||'').slice(0,4);
 const ksDay=o=>String(+(o.date||'').slice(8,10)||'');
-const ksMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="kst-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i>&amp;</i><b>${esc(b)}</b>`};
+const ksMono=o=>{const j=monoJ(o);if(j)return `<b class="kst-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i>&amp;</i><b>${esc(b)}</b>`};
 const ksVars=c=>`--cord:${c.cord}`;
 FAMILY({key:'kastil',name:'Kunci Istana',meaning:'Engraved card and gilt key',
   blurb:'A tall letterpress card with a deep plate-mark and engraved rosettes, tied with a silk cord to an antique gilt key and a name tag, lying on velvet.',

@@ -12,8 +12,8 @@ const srRoller=()=>{const u=++srN,g=`url(#srg${u})`;
     <filter id="srw${u}" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".012 .55" numOctaves="3" seed="${u}"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 .9"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
     <rect x="30" y="8.5" width="260" height="23" fill="${g}"/>${end(-1)}${end(1)}
     <rect x="30" y="8.5" width="260" height="23" fill="#2a1a0e" filter="url(#srw${u})" opacity=".35"/></svg>`};
-const srSeal=(o,c)=>{const j=String(o.jawi||'').trim(),[a,b]=K.initials(o);
-  return `<span class="sr-seal" style="--seal:url(${A}seal-${c.seal}.webp)">${j?`<b class="sr-jw">${esc(j)}</b>`:`<b>${esc(a)}<i>&amp;</i>${esc(b)}</b>`}</span>`};
+const srSeal=(o,c)=>{const j=monoJ(o),[a,b]=K.initials(o);
+  return `<span class="sr-seal" style="--seal:url(${A}seal-${c.seal}.webp)">${j?`<b class="sr-jw">${monoJH(o,j)}</b>`:`<b>${esc(a)}<i>&amp;</i>${esc(b)}</b>`}</span>`};
 const srText=(o,L,big)=>{const [n1,n2]=coverNames(o),en=o.lang==='en';
   return `${o.bismillah?`<p class="sr-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>`:''}
     <p class="sr-k kicker">${ev(o,L)}</p>

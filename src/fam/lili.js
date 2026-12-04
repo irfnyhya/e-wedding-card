@@ -15,7 +15,7 @@ const llPieces=c=>['tl','tr','bl','br'].map((k,i)=>{const p=c.art[i];
     :`<i class="ll-fl ll-oil ${k}" style="${llCrop(p[0],p[1],p[2],p[3],k[0]==='t'?.8:.9)}"></i>`}).join('')+'<i class="ll-calm"></i>';
 // the monogram: initials (or the couple's Jawi) inside a double foil hairline ring with a small lily-bud finial top and bottom
 const LL_RING=`<svg class="ll-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46.5"/><circle cx="50" cy="50" r="43" stroke-width=".45"/><path d="M50 1.5c1.6 2 1.6 3.6 0 5.4c-1.6-1.8-1.6-3.4 0-5.4zM50 98.5c1.6-2 1.6-3.6 0-5.4c-1.6 1.8-1.6 3.4 0 5.4z" class="f"/><circle cx="3.5" cy="50" r=".9" class="f"/><circle cx="96.5" cy="50" r=".9" class="f"/></svg>`;
-const llMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="ll-mono">${LL_RING}<span class="ll-ini jw">${esc(j)}</span></span>`;const [a,b]=K.initials(o);return `<span class="ll-mono">${LL_RING}<span class="ll-ini"><b>${esc(a)}</b><i></i><b>${esc(b)}</b></span></span>`};
+const llMono=o=>{const j=monoJ(o);if(j)return `<span class="ll-mono">${LL_RING}<span class="ll-ini jw">${monoJH(o,j)}</span></span>`;const [a,b]=K.initials(o);return `<span class="ll-mono">${LL_RING}<span class="ll-ini"><b>${esc(a)}</b><i></i><b>${esc(b)}</b></span></span>`};
 const llNames=o=>{const [n1,n2]=coverNames(o);return `<h1 class="ll-names"><span>${esc(n1)}</span><em>${o.lang==='en'?'and':'dan'}</em><span>${esc(n2)}</span></h1>`};
 const S2=[['pd-still-2.jpg',.42,.17,2.1],['pd-still-1.jpg',.6,.36,2.6],['pd-still-3.jpg',.3,.6,2.6],['pd-still-4.jpg',.55,.47,1.9]];
 FAMILY({key:'lili',name:'Lili Malam',meaning:'Night lilies',

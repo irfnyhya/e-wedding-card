@@ -49,7 +49,7 @@ Object.assign(FAM2,{
  kaligrafi:{ms:1300,
   page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';return `<section class="page pg-kaligrafi linen">${kframe(th.c.gold)}<p class="callig ${th.foil?'foil-text':''} reveal" style="color:var(--gold)">${CALLIG}</p><p class="small it reveal d1">${en?'May Allah bless you both':'Semoga Allah memberkati kalian berdua'}</p>
    <div class="rule reveal d1"><i></i></div><p class="kicker reveal d2" style="color:var(--pagefg)">${ev(o,L)}</p><h1 class="names reveal d2">${esc(n1)}<span class="amp">&amp;</span>${esc(n2)}</h1><p class="caps reveal d3" style="font-size:11px">${esc(fmtDate(o.date,o.lang))}</p></section>`},
-  cover(o,th,L,guest,tag,attr){return `<div class="cover cv-kaligrafi linen">${kframe(th.c.gold)}${guest?`<p class="to-line" style="position:relative;z-index:2">${L.dear}<b>${esc(guest)}</b></p>`:''}<${tag} class="khatam ${th.foil?'foil':''}" ${attr} style="${th.foil?'':'background:var(--gold)'}"><span class="callig">${esc(o.jawi||'بارك الله')}</span><small>${L.openDoors}</small></${tag}></div>`}},
+  cover(o,th,L,guest,tag,attr){return `<div class="cover cv-kaligrafi linen">${kframe(th.c.gold)}${guest?`<p class="to-line" style="position:relative;z-index:2">${L.dear}<b>${esc(guest)}</b></p>`:''}<${tag} class="khatam ${th.foil?'foil':''}" ${attr} style="${th.foil?'':'background:var(--gold)'}"><span class="callig">${monoImg(o)||esc(o.jawi||'بارك الله')}</span><small>${L.openDoors}</small></${tag}></div>`}},
 });
 
 /* ---------- the 36 designs of the new families ---------- */

@@ -8,7 +8,7 @@ needFont('Mrs+Saint+Delafield');
 const kkParts=o=>{const m=String(o.date||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?[m[3],m[2],m[1]]:['00','00','0000']};
 const kkNames=(o,tag='p')=>{const [n1,n2]=coverNames(o);return `<${tag} class="klk-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</${tag}>`};
 const kkNum=o=>{const [d,m,y]=kkParts(o);return `<p class="klk-num klk-gold">${d}<i></i>${m}<i></i>${y}</p>`};
-const kkMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="klk-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const kkMono=o=>{const j=monoJ(o);if(j)return `<span class="klk-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 // the fold lines of the vellum envelope: side flaps and a bottom flap, drawn as faint creases (0-100 box)
 const kkFolds=()=>`<svg class="klk-folds" ${NS} viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100L50 56L100 100" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.95)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 0L44 58M100 0L56 58" stroke="rgba(255,255,255,.7)" stroke-width=".8" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 100L50 56L100 100" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5" transform="translate(0 .4)" vector-effect="non-scaling-stroke"/></svg>`;
 FAMILY({key:'kalkir',name:'Kalkir',meaning:'Vellum envelope',

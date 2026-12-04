@@ -14,7 +14,7 @@ const pglLattice=(()=>{let l='';for(let k=-24;k<=24;k++){const x=50+k*8.5;l+=`M$
 // a fine engraved line just inside the window, printed on the board (not cut)
 const PGL_LINE=`<svg class="pgl-eng" viewBox="0 0 100 176" preserveAspectRatio="none" aria-hidden="true"><path d="M9 154V58C9 27 29 10 50 10C71 10 91 27 91 58V154Z"/><path class="t" d="M5 5H95V171H5Z"/></svg>`;
 const pglDP=o=>{const d=new Date((o.date||'')+'T00:00:00');if(isNaN(d))return null;const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];return {d:d.getDate(),r:R[d.getMonth()],y:d.getFullYear(),mon:MONTHS[o.lang][d.getMonth()],day:DAYS[o.lang][d.getDay()]}};
-const pglMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="pgl-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i></i><b>${esc(b)}</b>`};
+const pglMono=o=>{const j=monoJ(o);if(j)return `<b class="pgl-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><i></i><b>${esc(b)}</b>`};
 const pglRose=(f,st)=>`<img class="pgl-rose" src="${A}flower-${f}.webp" alt="" style="${st}">`;
 const pglVars=c=>`--art:url(${A}${c.art});--ap:${c.ap};--az:${c.az||'cover'};--edge:${c.edge};--lat:${pglLattice}`;
 FAMILY({key:'pergola',name:'Pergola',meaning:'Trellis gatefold',

@@ -60,11 +60,11 @@ const FAM2={
  songket:{ms:1150,
   page(o,th,L){const [n1,n2]=coverNames(o),c=th.c;const band=`<div class="band foil fmask l" style="--m:${SONGKET_BAND};--ms:100% auto;--mr:repeat-y"></div><div class="band foil fmask r" style="--m:${SONGKET_BAND};--ms:100% auto;--mr:repeat-y"></div>`;
    return `<section class="page pg-songket silk">${band}<div class="tabur foil fmask" style="--m:${TABUR};--ms:120px;opacity:.4"></div><div class="mid">
-    ${o.jawi?`<p class="mono foil-text reveal">${esc(o.jawi)}</p>`:''}<p class="kicker reveal" style="color:var(--gold)">${esc(L.ev[o.eventTitle]||L.ev.walimah)}</p>
+    ${monoJ(o)?`<p class="mono foil-text reveal">${monoJH(o,monoJ(o))}</p>`:''}<p class="kicker reveal" style="color:var(--gold)">${esc(L.ev[o.eventTitle]||L.ev.walimah)}</p>
     <h1 class="names foil-text reveal d1">${esc(n1)}<span class="amp">&amp;</span>${esc(n2)}</h1><p class="caps reveal d2">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="small it reveal d2">${esc(o.hijri)}</p>`:''}<p class="small reveal d3">${esc(o.venue)}</p></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o);const cl=s=>`<div class="cloth ${s} silk"><div class="band foil fmask" style="--m:${SONGKET_BAND};--ms:100% auto;--mr:repeat-y"></div><div class="foil fmask" style="position:absolute;inset:0;--m:${TABUR};--ms:96px;opacity:.6"></div></div>`;
    return `<div class="cover cv-songket">${cl('l')}${cl('r')}${guest?`<div class="to"><span class="caps" style="font-size:10px;color:var(--gold)">${L.dear}</span><b class="foil-text" style="display:block;font-family:var(--s);font-size:26px;font-weight:400;margin-top:4px">${esc(guest)}</b></div>`:''}
-    <${tag} class="clasp" ${attr} style="--seal:url(${A}seal-${th.seal}.webp)" aria-label="${L.open}"><span>${esc(o.jawi||((n1||'A')[0]+(n2||'A')[0]))}</span></${tag}><p class="hint">${L.tapSeal.replace(/mohor|seal/,o.lang==='en'?'clasp':'kancing')}</p></div>`}},
+    <${tag} class="clasp" ${attr} style="--seal:url(${A}seal-${th.seal}.webp)" aria-label="${L.open}"><span>${monoImg(o)||esc(o.jawi||((n1||'A')[0]+(n2||'A')[0]))}</span></${tag}><p class="hint">${L.tapSeal.replace(/mohor|seal/,o.lang==='en'?'clasp':'kancing')}</p></div>`}},
  tiket:{ms:1300,
   page(o,th,L){const [n1,n2]=coverNames(o);const code=s=>esc((s||'XXX').normalize('NFD').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase());const en=o.lang==='en';
    return `<section class="page pg-tiket linen"><div class="ticket reveal"><div class="hd"><span>${en?'Boarding pass':'Pas masuk'}</span><span>SND ${esc(fmtShort(o.date).slice(0,5).replace('.',''))}</span></div>

@@ -15,7 +15,7 @@ const AG_WREATH=(()=>{let g='';const n=11;
         g+=`<ellipse cx="${X(lx).toFixed(2)}" cy="${ly.toFixed(2)}" rx="1.7" ry="4.4" transform="rotate(${(sd>0?al+o*32-90+180:-(al+o*32-90+180)).toFixed(1)} ${X(lx).toFixed(2)} ${ly.toFixed(2)})"/>`})}}
     g+=`<path d="${d}" fill="none" stroke="#fff" stroke-width=".9"/>`});
   return svgUriSq(`<svg ${NS} viewBox="0 0 100 100"><g fill="#fff">${g}<path d="M43 93l7-3.2 7 3.2-7 2.6z"/><circle cx="50" cy="7.6" r="1.5"/></g></svg>`)})();
-const agMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="agr-ini jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `<span class="agr-ini">${esc(a)}<i>&amp;</i>${esc(b)}</span>`};
+const agMono=o=>{const j=monoJ(o);if(j)return `<span class="agr-ini jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `<span class="agr-ini">${esc(a)}<i>&amp;</i>${esc(b)}</span>`};
 const agCrest=(o,cls='')=>`<div class="agr-crest ${cls}"><i class="agr-wreath" style="-webkit-mask-image:${AG_WREATH};mask-image:${AG_WREATH}"></i>${agMono(o)}</div>`;
 const agNames=(o,tag='p')=>{const [n1,n2]=coverNames(o);return `<${tag} class="agr-names"><span>${esc(n1)}</span><em>&amp;</em><span>${esc(n2)}</span></${tag}>`};
 const agVars=c=>`--vel:${c.vel};--satin:${c.satin};--rib:${c.rib}`;

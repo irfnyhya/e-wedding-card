@@ -27,7 +27,7 @@ function frontPage(o,th,L){
     <span class="keystone">${star8svg(c.gold)}</span>
     <div class="arch"><div class="arch-fill tex">${FL(a,`width:64%;left:-16%;bottom:-3%`)}${FL(b,`width:60%;right:-16%;bottom:-4%;transform:scaleX(-1)`)}
       ${o.bismillah?`<p class="bismillah reveal">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>`:''}<p class="kicker reveal d1">${ev}</p>${names('reveal d1')}<div class="reveal d2">${dateLine}</div></div>${archOutline(c.gold)}</div></section>`}
-  if(th.fam==='ukiran'){const [a,b]=th.eng;const mono=o.jawi?`<span class="jawi">${esc(o.jawi)}</span>`:`<span class="lat">${esc((n1||'A')[0])}&thinsp;&amp;&thinsp;${esc((n2||'A')[0])}</span>`;
+  if(th.fam==='ukiran'){const [a,b]=th.eng;const mono=monoImg(o)?`<span class="jawi">${monoImg(o)}</span>`:o.jawi?`<span class="jawi">${esc(o.jawi)}</span>`:`<span class="lat">${esc((n1||'A')[0])}&thinsp;&amp;&thinsp;${esc((n2||'A')[0])}</span>`;
     return `<section class="page pg-ukiran tex">${ENG(a,`width:70%;right:-15%;top:-7%;transform:rotate(180deg)`)}${ENG(b,`width:64%;left:-16%;bottom:-6%`)}<div class="border2"></div>
     <div class="oval reveal">${mono}</div><p class="kicker reveal d1" style="color:var(--ink)">${ev}</p>${names('reveal d1')}<div class="reveal d2">${dateLine}</div></section>`}
   const [a,b]=th.fl;
@@ -47,11 +47,11 @@ function coverHTML(o,th,L,guest,mode){
       <div class="env-pocket"><div class="fold"></div><div class="emb" style="--m:url(${A}eng-${th.emb}.webp);left:-14%;bottom:-6%;aspect-ratio:${ASP[th.emb]}"><i class="hi"></i><i class="lo"></i></div><div class="emb" style="--m:url(${A}eng-${th.emb}.webp);right:-16%;bottom:-10%;aspect-ratio:${ASP[th.emb]};transform:scaleX(-1);width:54%"><i class="hi"></i><i class="lo"></i></div></div>
       <div class="env-flap"><div class="face"></div></div>
       ${guest?`<div class="env-to"><span class="caps">${L.dear}</span><b>${esc(guest)}</b></div>`:''}
-      <${btnTag} class="seal" ${mode==='thumb'?'':'type="button" data-open'} style="--seal:url(${A}seal-${th.seal}.webp)" aria-label="${L.open}">${o.jawi&&String(o.jawi).trim()?`<span class="jw">${esc(String(o.jawi).trim())}</span>`:`<span>${esc((n1||'A')[0])}${esc((n2||'A')[0])}</span>`}</${btnTag}>
+      <${btnTag} class="seal" ${mode==='thumb'?'':'type="button" data-open'} style="--seal:url(${A}seal-${th.seal}.webp)" aria-label="${L.open}">${monoJ(o)?`<span class="jw">${monoJH(o,monoJ(o))}</span>`:`<span>${esc((n1||'A')[0])}${esc((n2||'A')[0])}</span>`}</${btnTag}>
       <div class="env-meta"><span class="caps" style="font-size:13px">${esc(n1)} &amp; ${esc(n2)}</span><span class="hint">${L.tapSeal}</span></div>
     </div></div>`}
   if(th.fam==='mihrab'){
-    const mono=o.jawi?`<span class="mono jawi">${esc(o.jawi)}</span>`:`<span class="mono">${esc((n1||'A')[0])}&amp;${esc((n2||'A')[0])}</span>`;
+    const mono=monoImg(o)?`<span class="mono jawi">${monoImg(o)}</span>`:o.jawi?`<span class="mono jawi">${esc(o.jawi)}</span>`:`<span class="mono">${esc((n1||'A')[0])}&amp;${esc((n2||'A')[0])}</span>`;
     const door=side=>`<div class="door ${side} linen"><div class="frame"></div><div class="jali"></div></div>`;
     return `<div class="cover cv-mihrab" style="--lattice:${latticeUri(c.gold,.9)}">${door('l')}${door('r')}
       ${guest?`<div class="door-to"><span class="caps" style="font-size:10px">${L.dear}</span><b>${esc(guest)}</b></div>`:''}
@@ -115,6 +115,17 @@ function applyCoverOpts(el,o,fam,key){const cu=fam.custom||{},cover=$('.cover',e
       t.style.top='50%';t.style.bottom='auto';t.style.translate='0 -50%';
       const btn=$('[data-open]',cover)||$('.open,[class*="open"]',cover),a=t.getBoundingClientRect(),b=btn?.getBoundingClientRect();
       if(b&&b.height&&!(t.contains(btn))&&a.bottom>b.top-6&&a.top<b.bottom)t.setAttribute('style',before)}}}
+
+/* an uploaded monogram is a mask filled with currentColor; where the design paints its text with a clipped
+   background (foil) the colour is transparent, so the image takes that background instead */
+function fixMonoImg(el,o){
+  // a design that shows no monogram (or a skin that replaced it, e.g. with the couple photo) gets a small seal in the invitation text
+  if(monoImg(o)&&!$('.mono-img',el)){const intro=$('[data-s="intro"]',el);if(intro)intro.insertAdjacentHTML('afterbegin',`<div class="jawi-seal mi-seal">${monoImg(o)}</div>`)}
+  $$('.mono-img',el).forEach(m=>{const cs=getComputedStyle(m),c=cs.webkitTextFillColor||cs.color;
+  if(!/rgba\([^)]*,\s*0\)|transparent/.test(c))return;
+  for(let p=m.parentElement;p&&p!==el;p=p.parentElement){const s=getComputedStyle(p);
+    if(/text/.test(s.webkitBackgroundClip||s.backgroundClip||'')){m.style.backgroundImage=s.backgroundImage;m.style.backgroundSize=s.backgroundSize;m.style.backgroundBlendMode=s.backgroundBlendMode;m.style.backgroundColor=s.backgroundColor;return}}
+  m.style.background='var(--gold,var(--ink))'})}
 
 /* ================= invitation renderer =================
    mode: 'thumb' (front only, static) | 'preview' (editor/gallery, nothing saved) | 'live' (guests, saves RSVP + wishes) */
@@ -185,6 +196,7 @@ function renderInvite(host,o,opts={}){
   el.__order=o;try{typeof FEATURES!=='undefined'&&FEATURES(el,o,th,L,mode,opts)}catch(e){console.warn('features',e)}
   el.classList.add('skin');try{typeof SKINS!=='undefined'&&SKINS[th.fam]&&SKINS[th.fam](el,o,th,L,mode)}catch(e){console.warn('skin',th.fam,e)}
   try{applyCoverOpts(el,o,fam,th.fam)}catch(e){console.warn('cover options',th.fam,e)}
+  try{fixMonoImg(el,o)}catch(e){}
   try{typeof IMMERSIVE!=='undefined'&&IMMERSIVE(el,o,th,mode)}catch(e){console.warn('immersive',e)}
   const musicBtn=$('[data-music]',el);
   const yt=o.x_music&&mode!=='thumb'?Tube.attach(el,ytIdOf(o.ytMusic),ytStartOf(o.ytStart)):null;

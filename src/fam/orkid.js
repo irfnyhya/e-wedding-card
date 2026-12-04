@@ -58,7 +58,7 @@ const okVars=c=>`--door:${c.door};--env:${c.env||c.sheet};--okart:${OK_ART};--ok
 const okFitP=o=>{const [a,b]=coverNames(o);const n=Math.max(String(a).length,String(b).length,1);return `font-size:${Math.min(10.6,120/n).toFixed(2)}cqi`};
 const okFit=o=>{const [a,b]=coverNames(o);const n=Math.max(String(a).length,String(b).length,1);return `font-size:${Math.min(9.8,82/n).toFixed(2)}cqi`};
 const okNames=(o,tag,st='')=>{const [n1,n2]=coverNames(o);return `<${tag} class="ok-names"${st?` style="${st}"`:''}><span>${esc(n1)}</span><em>${o.lang==='en'?'and':'dan'}</em><span>${esc(n2)}</span></${tag}>`};
-const okMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<b class="ok-jw">${esc(j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><b>${esc(b)}</b>`};
+const okMono=o=>{const j=monoJ(o);if(j)return `<b class="ok-jw">${monoJH(o,j)}</b>`;const [a,b]=K.initials(o);return `<b>${esc(a)}</b><b>${esc(b)}</b>`};
 const okDate=o=>{const [d,m,y]=fmtShort(o.date).split('.');return `<span>${esc(d)}</span><i></i><span>${esc(m)}</span><i></i><span>${esc(y)}</span>`};
 FAMILY({key:'orkid',name:'Orkid',meaning:'Nouveau gatefold',
   blurb:'An art-nouveau gatefold in coloured cotton, foil-stamped with orchid sprays, an arch window cut through the doors to show the names, held shut by a vellum band and a gold seal.',

@@ -35,7 +35,7 @@ Object.assign(FAM2.pawagam,{ms:1500,cover(o,th,L,guest,tag,attr){const en=o.lang
 Object.assign(FAM2.label,{cover(o,th,L,guest,tag,attr){const c=th.c,[n1,n2]=coverNames(o);const sprig=c.ink;return `<div class="cover cv-label linen">
   <svg class="twine" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 0 C46 20 54 34 50 58" stroke="#c9ad7a" stroke-width="1.6" fill="none"/><path d="M50 0 C55 18 45 36 50 58" stroke="#b39463" stroke-width="1.2" fill="none"/></svg>
   <${tag} class="hangtag2" ${attr}>${tagSvg(c.sheet,c.accent)}<i class="grommet"></i>${ENG(th.eng||'jasmine','width:46%;left:-8%;top:8%;transform:rotate(-24deg);background:var(--accent);opacity:.85')}
-   <span class="in"><span class="mono-c">${esc((n1||'A')[0])}&amp;${esc((n2||'A')[0])}</span><span class="small">${guest?`${L.dear}`:ev(o,L)}</span>${guest?`<b>${esc(guest)}</b>`:''}<span class="caps" style="font-size:10px">${L.openVellum}</span></span></${tag}></div>`}});
+   <span class="in"><span class="mono-c">${monoImg(o)||`${esc((n1||'A')[0])}&amp;${esc((n2||'A')[0])}`}</span><span class="small">${guest?`${L.dear}`:ev(o,L)}</span>${guest?`<b>${esc(guest)}</b>`:''}<span class="caps" style="font-size:10px">${L.openVellum}</span></span></${tag}></div>`}});
 THEMES.filter(t=>t.fam==='label').forEach(t=>{t.eng=t.eng||({gading:'white-roses',nila:'iris',marun:'red-rose',zamrud:'jasmine',jambu:'blush-rose',sage:'white-roses',hitam:'cabbage-rose',terakota:'wild-rose'}[t.id.split('-')[1]]||'jasmine')});
 Object.assign(FAM2.anyaman,{cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o);return `<div class="cover cv-anyaman2" style="--weave:${weaveUri('#d9c08a','#c9ab70')};--weave2:${weaveUri(th.c.accent,th.c.dye2)};--dia:${DIA}"><div class="weave-band" style="top:10%"></div><div class="weave-band" style="bottom:10%"></div>
   <div class="wcard tex"><p class="kicker">${ev(o,L)}</p><p class="names" style="font-size:40px">${esc(n1)}<span class="amp">&amp;</span>${esc(n2)}</p>${guest?`<p class="to-line">${L.dear}<b>${esc(guest)}</b></p>`:''}<${tag} class="open-btn" ${attr}>${L.openVellum}</${tag}></div></div>`}});
@@ -73,7 +73,7 @@ Object.assign(FAM2.kaligrafi,{ms:1500,cover(o,th,L,guest,tag,attr){const [n1,n2]
   <div class="lamp"><i class="chain"></i><svg viewBox="0 0 40 64"><path d="M20 0v8M12 8h16l-3 6H15zM9 14h22c0 10-4 18-11 24C13 32 9 24 9 14zM15 38h10l-2 6h-6zM20 44v6" fill="${th.c.gold}" fill-opacity=".9" stroke="${th.c.gold}"/><circle cx="20" cy="24" r="4" fill="#fff3c4"/></svg><i class="halo"></i></div>
   <div class="kal-txt"><p class="kal-ev">${ev(o,L)}</p><p class="callig ${f}" style="color:var(--gold)">${CALLIG}</p><p class="kal-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>
    ${guest?`<p class="kal-to"><span>${L.dear}</span><b>${esc(guest)}</b></p>`:''}</div>
-  <${tag} class="star8" ${attr} aria-label="${L.open}"><i class="ring"></i><i class="st ${th.foil?'foil':''}"></i><span class="callig">${esc(o.jawi||'بارك')}</span><small>${en?'Open':'Buka'}</small></${tag}></div>`}});
+  <${tag} class="star8" ${attr} aria-label="${L.open}"><i class="ring"></i><i class="st ${th.foil?'foil':''}"></i><span class="callig">${monoImg(o)||esc(o.jawi||'بارك')}</span><small>${en?'Open':'Buka'}</small></${tag}></div>`}});
 
 
 /* gerbang, take three: a fine-line wrought-iron leaf in gold foil on paper. Quiet motion: the leaves part a little and the cover fades. */

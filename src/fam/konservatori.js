@@ -23,7 +23,7 @@ const rkGlaze=(h,ry,low)=>{const cx=50,i=4.2,rx=50-i,iy=ry-i*0.9,top=ry,P=(a,r1,
 const rkDP=o=>{const d=new Date((o.date||'')+'T00:00:00');if(isNaN(d))return null;return {d:String(d.getDate()).padStart(2,'0'),m:String(d.getMonth()+1).padStart(2,'0'),y:d.getFullYear(),mon:MONTHS[o.lang][d.getMonth()],day:DAYS[o.lang][d.getDay()]}};
 const rkNames=(o,cls='')=>{const [n1,n2]=coverNames(o),m=Math.max(String(n1).length,String(n2).length),fit=m>=10?' xl':m>=8?' lg':'';return `<h1 class="rkc-names names ${cls}${fit}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>`};
 const rkDate=o=>{const p=rkDP(o);return p?`<p class="rkc-date"><b>${p.d}</b><i></i><b>${p.m}</b><i></i><b>${String(p.y).slice(2)}</b></p><p class="rkc-day">${esc(p.day)} · ${esc(p.mon)} ${p.y}</p>`:''};
-const rkMono=o=>{const j=String(o.jawi||'').trim();if(j)return `<span class="rkc-jw">${esc(j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
+const rkMono=o=>{const j=monoJ(o);if(j)return `<span class="rkc-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
 const rkVars=c=>`--art:url(${A}${c.art});--ap:${c.ap};--edge:${c.edge}`;
 FAMILY({key:'konservatori',name:'Rumah Kaca',meaning:'Glasshouse vellum',
   blurb:'A garden painting on an arched card, wrapped in vellum printed with the glazing of a Victorian glasshouse and closed with a wax seal. The seal lifts and the vellum folds back.',
