@@ -37,9 +37,28 @@ function shrink(file: File, max: number, type: string, q?: number): Promise<Blob
 /** A monogram image as a transparent PNG: drawn on a clear canvas and trimmed. An image with no transparency
  *  (a scan, a JPG, black on white) has its ink turned into the shape, so the card can colour it like its own text. */
 const MONO_MAX_MB = 10, MONO_MIN_PX = 500;
+const isPdf = (f: File) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+/** The first page of a PDF as a PNG picture, sharp enough for a monogram. pdf.js is loaded only when a PDF is picked,
+ *  and runs on the page itself (its worker module registers globalThis.pdfjsWorker), so no worker file is needed. */
+async function pdfFirstPage(file: File): Promise<File> {
+  // @ts-expect-error the worker module ships without types; it only registers itself on globalThis
+  const [pdfjs] = await Promise.all([import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs')]);
+  const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+  const doc = await task.promise;
+  try {
+    const page = await doc.getPage(1), v1 = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: Math.min(8, 1800 / Math.max(v1.width, v1.height)) });
+    const canvas = document.createElement('canvas'); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
+    await page.render({ canvas, canvasContext: canvas.getContext('2d')!, viewport }).promise;
+    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
+    if (!blob) throw new Error('Could not read that PDF.');
+    return new File([blob], 'monogram.png', { type: 'image/png' });
+  } finally { task.destroy(); }
+}
 function monoPng(file: File, onSmall?: () => void, max = 900): Promise<Blob> {
   return new Promise((res, rej) => {
-    if (file.size > MONO_MAX_MB * 1024 * 1024) { rej(new Error(`That file is over ${MONO_MAX_MB} MB. Export your monogram as a PNG or SVG under ${MONO_MAX_MB} MB.`)); return; }
+    if (file.size > MONO_MAX_MB * 1024 * 1024) { rej(new Error(`That file is over ${MONO_MAX_MB} MB. Export your monogram as a PNG, SVG or PDF under ${MONO_MAX_MB} MB.`)); return; }
+    if (isPdf(file)) { pdfFirstPage(file).then((png) => monoPng(png, onSmall, max)).then(res, (e) => rej(new Error((e as Error)?.message?.startsWith('Could') ? (e as Error).message : 'Could not read that PDF. Try exporting the monogram as a PNG or SVG.'))); return; }
     const img = new Image();
     img.onload = () => {
       if (!/svg/.test(file.type) && Math.max(img.width, img.height) < MONO_MIN_PX) onSmall?.();
@@ -229,10 +248,10 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                 <div className="field"><label>Your own monogram</label>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
                     {c.monoImg && <span aria-hidden="true" style={{ width: 56, height: 56, flex: 'none', background: 'var(--ink, #2a2420)', WebkitMask: `url(${c.monoImg}) center/contain no-repeat`, mask: `url(${c.monoImg}) center/contain no-repeat` }} />}
-                    <label className="btn btn-ghost btn-sm">{uploading === 'mono' ? 'Uploading…' : c.monoImg ? 'Change monogram' : 'Upload monogram'}<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'mono'); }} /></label>
+                    <label className="btn btn-ghost btn-sm">{uploading === 'mono' ? 'Uploading…' : c.monoImg ? 'Change monogram' : 'Upload monogram'}<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp,application/pdf,.pdf" hidden disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'mono'); }} /></label>
                     {c.monoImg && <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeMedia(c.monoImg, 'mono')}>Remove</button>}
                   </div>
-                  <span className="hint">Have a monogram from your designer? Upload it as a PNG or SVG, at least {MONO_MIN_PX} px and up to {MONO_MAX_MB} MB. It replaces your initials everywhere the design shows a monogram, in one colour: the design&apos;s own.</span></div>
+                  <span className="hint">Have a monogram from your designer? Upload it as a PNG, SVG or PDF, at least {MONO_MIN_PX} px and up to {MONO_MAX_MB} MB. It replaces your initials everywhere the design shows a monogram, in one colour: the design&apos;s own.</span></div>
               </div>
               <p className="muted" style={{ fontSize: 13, margin: '-4px 0 14px' }}>Tap a design to see its colours. The phone on the right shows it exactly as guests will, so open it there to try the opening.</p>
               <div className="fam-scroll"><div className="fam-pick">
