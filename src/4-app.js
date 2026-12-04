@@ -214,7 +214,7 @@ function renderMonoUpload(){const n=$('#mono-upload .mono-up');if(!n)return;cons
     <label class="btn btn-ghost btn-sm">${u?'Change monogram':'Upload monogram'}<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp,application/pdf,.pdf" hidden></label>${u?'<button type="button" class="btn btn-ghost btn-sm" data-rmmono>Remove</button>':''}</div>`;
   $('[data-rmmono]',n)?.addEventListener('click',()=>{draft.monoImg='';renderMonoUpload();changed()});
   $('input[type=file]',n).addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-    try{const m=await monoPng(f);draft.monoImg=m.url;renderMonoUpload();changed();if(m.small)toast('Your monogram is small and may look blurry on the card. A PNG or SVG at least 500 px wide works best.')}catch(err){toast(err.message)}})}
+    try{const m=await monoPng(f);draft.monoImg=m.url;if(!draft.coverShow&&coverOk(themeOf(draft.template).fam,'mono'))draft.coverShow='both';renderMonoUpload();renderCoverOpts();changed();if(m.small)toast('Your monogram is small and may look blurry on the card. A PNG or SVG at least 500 px wide works best.')}catch(err){toast(err.message)}})}
 /* photo designs are built on the couple photo, so offer the upload right in the design step */
 function renderFotoNote(){const n=$('#foto-note');if(!n)return;const on=typeof PHOTO_DESIGNS!=='undefined'&&PHOTO_DESIGNS.has(themeOf(draft.template).fam);n.hidden=!on;if(!on)return;
   const demo=!draft.couplePhoto||/couple-demo\.jpg$/.test(draft.couplePhoto);const key=(draft.couplePhoto||'')+demo;if(n.dataset.k===key)return;n.dataset.k=key;

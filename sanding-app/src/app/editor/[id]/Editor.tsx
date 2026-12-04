@@ -180,7 +180,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
       const url = sb.storage.from('card-media').getPublicUrl(path).data.publicUrl;
       dirty.current = true;
       if (small) flash(`Your monogram is small and may look blurry on the card. A PNG or SVG at least ${MONO_MIN_PX} px wide works best.`);
-      setC((o) => (kind === 'mono' ? { ...o, monoImg: url } : kind === 'qr' ? { ...o, qr: url } : kind === 'own' ? { ...o, ownDesign: url } : kind === 'og' ? { ...o, ogImage: url } : kind === 'couple' ? { ...o, couplePhoto: url, photoChosen: true } : { ...o, photos: [...o.photos, url].slice(0, MAX_PHOTOS), x_gallery: true }));
+      setC((o) => (kind === 'mono' ? { ...o, monoImg: url, coverShow: o.coverShow || (coverOk(themeOf(o.template).fam, 'mono') ? 'both' : '') } : kind === 'qr' ? { ...o, qr: url } : kind === 'own' ? { ...o, ownDesign: url } : kind === 'og' ? { ...o, ogImage: url } : kind === 'couple' ? { ...o, couplePhoto: url, photoChosen: true } : { ...o, photos: [...o.photos, url].slice(0, MAX_PHOTOS), x_gallery: true }));
     } catch (e) { flash((e as Error).message || 'Upload failed.'); } finally { setUploading(null); }
   }
   /** Several gallery photos picked at once: uploads them one after another, up to the free slots. */
