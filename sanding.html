@@ -521,7 +521,7 @@ tr:last-child td{border-bottom:0}
                 <div class="field" data-cu="font"><label for="f-nameFont">Font for your names</label><select id="f-nameFont" name="nameFont"></select></div>
                 <div class="field" data-cu="mono"><label for="f-coverShow">On the cover</label><select id="f-coverShow" name="coverShow"><option value="">Your names</option><option value="both">Monogram and names</option><option value="mono">Monogram only</option></select></div>
                 <div class="field" data-mono-opt><label for="f-monoFont">Monogram font</label><select id="f-monoFont" name="monoFont"></select></div>
-                <div class="field" data-mono-opt><label for="f-monoSize">Monogram size</label><select id="f-monoSize" name="monoSize"><option value="s">Small</option><option value="">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select></div>
+                <div class="field" data-mono-opt><label for="f-monoSize">Monogram size</label><select id="f-monoSize" name="monoSize"><option value="xs">Extra small</option><option value="s">Small</option><option value="">Medium</option><option value="l">Large</option><option value="xl">Extra large</option><option value="xxl">Huge</option><option value="max">Largest</option></select></div>
                 <div class="field" data-mono-opt><label for="f-monoRing">Ring around the monogram</label><select id="f-monoRing" name="monoRing"><option value="">Double ring</option><option value="thin">Thin ring</option><option value="bold">Bold ring</option><option value="none">No ring</option></select></div>
                 <div class="field" data-cu="mid"><label for="f-coverPos">Wording position</label><select id="f-coverPos" name="coverPos"><option value="">As designed</option><option value="mid">Centre</option></select></div>
               </div></div></div>
@@ -2128,6 +2128,12 @@ tr:last-child td{border-bottom:0}
 .inv .mono-img{display:inline-block;width:1.3em;height:1.3em;vertical-align:middle;background:currentColor;-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat;-webkit-text-fill-color:currentColor}
 .inv .cv-mono .mono-img{width:.95em;height:.95em}
 .inv .cv-mono.solo .mono-img{width:1.05em;height:1.05em}
+/* an uploaded monogram is sized from its ring, not the letters: most of the ring, or all of it when the ring is off.
+   Monogram size scales the ring, so it scales the picture too */
+.inv .cv-mono{--mw:clamp(78px,24cqi,104px)}.inv .cv-mono.solo{--mw:clamp(110px,34cqi,150px)}
+.inv .ls-mono{--mw:clamp(96px,30cqi,120px)}.inv .ls-txt.mono-only .ls-mono{--mw:clamp(140px,44cqi,176px)}
+.inv .cv-mono .mono-img,.inv .ls-mono .mono-img{--mk:.74;width:calc(var(--mw)*var(--ms,1)*var(--mk));height:calc(var(--mw)*var(--ms,1)*var(--mk))}
+.inv.mono-noring .cv-mono .mono-img,.inv.mono-noring .ls-mono .mono-img{--mk:1}
 .inv .jawi-seal.mi-seal{width:84px;height:84px;font-size:52px}
 .inv .jawi-seal span.mono-img{padding:0;max-width:none;overflow:visible}
 .inv .jawi-seal span{font-family:"Aref Ruqaa","Amiri","Noto Serif TC",var(--s),serif;font-size:24px;line-height:1;unicode-bidi:plaintext;padding-top:4px;white-space:nowrap;max-width:56px;overflow:hidden}
@@ -7368,7 +7374,7 @@ tr:last-child td{border-bottom:0}
 .fam-lanskap .foot{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 /* per-card options: its own monogram and centring (the name font is generic) */
 .inv .ls-mono{width:calc(clamp(96px,30cqi,120px)*var(--ms,1));aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 0 18px;
-  font-family:var(--nf,"Italianno"),cursive;font-size:calc(clamp(46px,14cqi,56px)*var(--ms,1)*var(--mfz,1));line-height:1;color:#fffdf8;
+  font-family:var(--nf,"Italianno"),cursive;font-size:calc(clamp(40px,12cqi,48px)*var(--ms,1)*var(--mfz,1));line-height:1;color:#fffdf8;
   border:1px solid rgba(255,253,248,.85);box-shadow:0 0 0 5px rgba(255,253,248,0),0 0 0 6px rgba(255,253,248,.5),0 4px 22px rgba(20,15,10,.25);background:rgba(20,15,10,.08)}
 .inv .ls-mono i{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.42em;margin:0 .12em;align-self:center}
 .inv .ls-mono .mono-own{font-family:"Amiri","Aref Ruqaa",var(--nf,"Italianno"),serif;font-size:.62em;white-space:nowrap}
@@ -14418,7 +14424,7 @@ function renderInvite(host,o,opts={}){
   if(nfo){el.classList.add('nf','nf-'+nfo[2]);el.style.setProperty('--nf',nfo[1])}
   const mfo=NAME_FONTS[o.monoFont];if(mfo){el.classList.add('mf','mf-'+mfo[2]);el.style.setProperty('--mf',mfo[1]);el.style.setProperty('--mf1',mfo[1].split(',')[0])}
   if(cu.mid&&o.coverPos==='mid')el.classList.add('cv-mid');
-  el.style.setProperty('--ms',({s:.75,l:1.3,xl:1.6})[o.monoSize]||1);if(o.monoRing==='none')el.classList.add('mono-noring');else if(o.monoRing==='thin'||o.monoRing==='bold')el.classList.add('mono-'+o.monoRing);
+  el.style.setProperty('--ms',({xs:.6,s:.75,l:1.3,xl:1.6,xxl:1.9,max:2.2})[o.monoSize]||1);if(o.monoRing==='none')el.classList.add('mono-noring');else if(o.monoRing==='thin'||o.monoRing==='bold')el.classList.add('mono-'+o.monoRing);
   const guest=opts.guest||(mode!=='live'&&o.x_guestlinks?(o.lang==='en'?'Mr Ahmad & family':'Encik Ahmad & keluarga'):'');
   if(mode==='thumb'){const face=opts.face||(th.fam==='sampul'?'cover':'page');el.innerHTML=face==='cover'?coverHTML(o,th,L,'', 'thumb'):`<div class="scroller" style="overflow:hidden">${frontPage(o,th,L)}</div>`;host.replaceChildren(el);return el}
 

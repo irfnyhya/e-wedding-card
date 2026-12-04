@@ -1806,6 +1806,12 @@ tr:last-child td{border-bottom:0}
 .inv .mono-img{display:inline-block;width:1.3em;height:1.3em;vertical-align:middle;background:currentColor;-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat;-webkit-text-fill-color:currentColor}
 .inv .cv-mono .mono-img{width:.95em;height:.95em}
 .inv .cv-mono.solo .mono-img{width:1.05em;height:1.05em}
+/* an uploaded monogram is sized from its ring, not the letters: most of the ring, or all of it when the ring is off.
+   Monogram size scales the ring, so it scales the picture too */
+.inv .cv-mono{--mw:clamp(78px,24cqi,104px)}.inv .cv-mono.solo{--mw:clamp(110px,34cqi,150px)}
+.inv .ls-mono{--mw:clamp(96px,30cqi,120px)}.inv .ls-txt.mono-only .ls-mono{--mw:clamp(140px,44cqi,176px)}
+.inv .cv-mono .mono-img,.inv .ls-mono .mono-img{--mk:.74;width:calc(var(--mw)*var(--ms,1)*var(--mk));height:calc(var(--mw)*var(--ms,1)*var(--mk))}
+.inv.mono-noring .cv-mono .mono-img,.inv.mono-noring .ls-mono .mono-img{--mk:1}
 .inv .jawi-seal.mi-seal{width:84px;height:84px;font-size:52px}
 .inv .jawi-seal span.mono-img{padding:0;max-width:none;overflow:visible}
 .inv .jawi-seal span{font-family:"Aref Ruqaa","Amiri","Noto Serif TC",var(--s),serif;font-size:24px;line-height:1;unicode-bidi:plaintext;padding-top:4px;white-space:nowrap;max-width:56px;overflow:hidden}
@@ -7103,7 +7109,7 @@ tr:last-child td{border-bottom:0}
 .fam-lanskap .foot{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 /* per-card options: its own monogram and centring (the name font is generic) */
 .inv .ls-mono{width:calc(clamp(96px,30cqi,120px)*var(--ms,1));aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 0 18px;
-  font-family:var(--nf,"Italianno"),cursive;font-size:calc(clamp(46px,14cqi,56px)*var(--ms,1)*var(--mfz,1));line-height:1;color:#fffdf8;
+  font-family:var(--nf,"Italianno"),cursive;font-size:calc(clamp(40px,12cqi,48px)*var(--ms,1)*var(--mfz,1));line-height:1;color:#fffdf8;
   border:1px solid rgba(255,253,248,.85);box-shadow:0 0 0 5px rgba(255,253,248,0),0 0 0 6px rgba(255,253,248,.5),0 4px 22px rgba(20,15,10,.25);background:rgba(20,15,10,.08)}
 .inv .ls-mono i{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.42em;margin:0 .12em;align-self:center}
 .inv .ls-mono .mono-own{font-family:"Amiri","Aref Ruqaa",var(--nf,"Italianno"),serif;font-size:.62em;white-space:nowrap}

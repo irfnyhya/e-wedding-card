@@ -20,7 +20,7 @@ export type Card = {
   /** Cover options for designs that support them: name font key, monogram on the cover, wording centred. */
   nameFont: string; coverShow: '' | 'both' | 'mono'; coverPos: '' | 'mid';
   /** Monogram size ('' = medium) and whether it sits in a ring ('' = with ring). */
-  monoSize: '' | 's' | 'l' | 'xl'; monoRing: '' | 'thin' | 'bold' | 'none'; monoFont: string;
+  monoSize: '' | 'xs' | 's' | 'l' | 'xl' | 'xxl' | 'max'; monoRing: '' | 'thin' | 'bold' | 'none'; monoFont: string;
   date: string; hijri: string; start: string; end: string; venue: string; address: string; dress: string; livestream: string;
   /** More sessions after the main one, each with its own date, time and venue (Maps/Waze). */
   events: EventItem[];
@@ -158,7 +158,7 @@ export function sanitizeCard(input: unknown): Card {
     nameFont: oneOf(o.nameFont, ['', ...Object.keys(NAME_FONTS)], ''),
     coverShow: oneOf(o.coverShow, ['', 'both', 'mono'] as const, ''),
     coverPos: oneOf(o.coverPos, ['', 'mid'] as const, ''),
-    monoSize: oneOf(o.monoSize, ['', 's', 'l', 'xl'] as const, ''),
+    monoSize: oneOf(o.monoSize, ['', 'xs', 's', 'l', 'xl', 'xxl', 'max'] as const, ''),
     monoRing: oneOf(o.monoRing, ['', 'thin', 'bold', 'none'] as const, ''),
     monoFont: oneOf(o.monoFont, ['', ...Object.keys(NAME_FONTS)], ''),
     eventTitle: oneOf(o.eventTitle, EVENT_TITLES, 'walimah'),
