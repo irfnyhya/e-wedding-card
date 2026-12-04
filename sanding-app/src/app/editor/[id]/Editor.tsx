@@ -55,13 +55,27 @@ async function pdfFirstPage(file: File): Promise<File> {
     return new File([blob], 'monogram.png', { type: 'image/png' });
   } finally { task.destroy(); }
 }
-function monoPng(file: File, onSmall?: () => void, max = 900): Promise<Blob> {
+/** Share of rays from the centre that meet solid ink near the edge of the monogram's box, along an oval or along
+ *  a rectangle. A monogram drawn inside its own frame scores near 1; letters alone stay around half. */
+function frameScore(p: Uint8ClampedArray, w: number, x0: number, y0: number, x1: number, y1: number): number {
+  // measured on solid ink only, so a faint edge (paper, a screenshot's border) can't widen the box
+  let a0 = x1, b0 = y1, a1 = x0, b1 = y0;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (p[(y * w + x) * 4 + 3] > 100) { if (x < a0) a0 = x; if (x > a1) a1 = x; if (y < b0) b0 = y; if (y > b1) b1 = y; }
+  x0 = a0; y0 = b0; x1 = a1; y1 = b1;
+  const rx = (x1 - x0) / 2, ry = (y1 - y0) / 2; if (rx < 8 || ry < 8) return 0;
+  const cx = x0 + rx, cy = y0 + ry;
+  const ink = (x: number, y: number) => { x = Math.min(x1, Math.max(x0, Math.round(x))); y = Math.min(y1, Math.max(y0, Math.round(y))); return p[(y * w + x) * 4 + 3] > 100; };
+  const hit = (f: (c: number, s: number, t: number) => boolean) => { let n = 0; for (let i = 0; i < 96; i++) { const a = i / 96 * 2 * Math.PI; for (let t = 0.86; t <= 1.001; t += 0.01) if (f(Math.cos(a), Math.sin(a), t)) { n++; break; } } return n / 96; };
+  return Math.max(hit((c, s, t) => ink(cx + c * rx * t, cy + s * ry * t)), hit((c, s, t) => { const m = Math.max(Math.abs(c) / rx, Math.abs(s) / ry); return ink(cx + c / m * t, cy + s / m * t); }));
+}
+type MonoInfo = { small?: boolean; framed?: boolean };
+function monoPng(file: File, info: MonoInfo = {}, max = 900): Promise<Blob> {
   return new Promise((res, rej) => {
     if (file.size > MONO_MAX_MB * 1024 * 1024) { rej(new Error(`That file is over ${MONO_MAX_MB} MB. Export your monogram as a PNG, SVG or PDF under ${MONO_MAX_MB} MB.`)); return; }
-    if (isPdf(file)) { pdfFirstPage(file).then((png) => monoPng(png, onSmall, max)).then(res, (e) => rej(new Error((e as Error)?.message?.startsWith('Could') ? (e as Error).message : 'Could not read that PDF. Try exporting the monogram as a PNG or SVG.'))); return; }
+    if (isPdf(file)) { pdfFirstPage(file).then((png) => monoPng(png, info, max)).then(res, (e) => rej(new Error((e as Error)?.message?.startsWith('Could') ? (e as Error).message : 'Could not read that PDF. Try exporting the monogram as a PNG or SVG.'))); return; }
     const img = new Image();
     img.onload = () => {
-      if (!/svg/.test(file.type) && Math.max(img.width, img.height) < MONO_MIN_PX) onSmall?.();
+      if (!/svg/.test(file.type) && Math.max(img.width, img.height) < MONO_MIN_PX) info.small = true;
       // an SVG has no real pixel size, so draw it at full size; other images are only ever shrunk
       const fit = max / Math.max(img.width || max, img.height || max), k = /svg/.test(file.type) ? fit : Math.min(1, fit);
       const w = Math.max(1, Math.round((img.width || max) * k)), h = Math.max(1, Math.round((img.height || max) * k));
@@ -72,12 +86,13 @@ function monoPng(file: File, onSmall?: () => void, max = 900): Promise<Blob> {
       const d = g.getImageData(0, 0, w, h), p = d.data;
       let clear = 0; for (let i = 3; i < p.length; i += 4) if (p[i] < 250) clear++;
       if (clear < p.length / 4 * 0.02) { // no real transparency: dark ink becomes the shape, the light ground goes
-        for (let i = 0; i < p.length; i += 4) { const lum = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]; p[i] = p[i + 1] = p[i + 2] = 0; p[i + 3] = Math.max(0, Math.min(255, (255 - lum) * 1.15)); }
+        for (let i = 0; i < p.length; i += 4) { const lum = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]; p[i] = p[i + 1] = p[i + 2] = 0; const a = (255 - lum) * 1.15; p[i + 3] = a < 40 ? 0 : Math.min(255, a); } // faint specks (paper, a screenshot's edge) go
       }
       // trim the empty margin so the monogram fills its spot
       let x0 = w, y0 = h, x1 = -1, y1 = -1;
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (p[(y * w + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
       if (x1 < 0) { rej(new Error('That image looks empty. Use your monogram on a plain or clear background.')); return; }
+      info.framed = frameScore(p, w, x0, y0, x1, y1) >= 0.85;
       const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.03);
       x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
       g.putImageData(d, 0, 0);
@@ -171,16 +186,16 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
   async function upload(file: File, kind: Media) {
     setUploading(kind);
     try {
-      let small = false;
-      const blob = kind === 'mono' ? await monoPng(file, () => { small = true; }) : kind === 'qr' ? await shrink(file, 480, 'image/png') : kind === 'own' ? await shrink(file, 1600, 'image/jpeg', 0.8) : kind === 'og' ? await crop(file, 1200, 630) : kind === 'couple' ? await shrink(file, 1200, 'image/jpeg', 0.8) : await shrink(file, 1080, 'image/jpeg', 0.75);
+      const info: MonoInfo = {};
+      const blob = kind === 'mono' ? await monoPng(file, info) : kind === 'qr' ? await shrink(file, 480, 'image/png') : kind === 'own' ? await shrink(file, 1600, 'image/jpeg', 0.8) : kind === 'og' ? await crop(file, 1200, 630) : kind === 'couple' ? await shrink(file, 1200, 'image/jpeg', 0.8) : await shrink(file, 1080, 'image/jpeg', 0.75);
       const path = `${userId}/${orderId}/${kind}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${kind === 'qr' || kind === 'mono' ? 'png' : 'jpg'}`;
       const sb = supabaseBrowser();
       const { error } = await sb.storage.from('card-media').upload(path, blob, { contentType: blob.type, cacheControl: '31536000' });
       if (error) throw error;
       const url = sb.storage.from('card-media').getPublicUrl(path).data.publicUrl;
       dirty.current = true;
-      if (small) flash(`Your monogram is small and may look blurry on the card. A PNG or SVG at least ${MONO_MIN_PX} px wide works best.`);
-      setC((o) => (kind === 'mono' ? { ...o, monoImg: url, coverShow: o.coverShow || (coverOk(themeOf(o.template).fam, 'mono') ? 'both' : '') } : kind === 'qr' ? { ...o, qr: url } : kind === 'own' ? { ...o, ownDesign: url } : kind === 'og' ? { ...o, ogImage: url } : kind === 'couple' ? { ...o, couplePhoto: url, photoChosen: true } : { ...o, photos: [...o.photos, url].slice(0, MAX_PHOTOS), x_gallery: true }));
+      if (info.small) flash(`Your monogram is small and may look blurry on the card. A PNG or SVG at least ${MONO_MIN_PX} px wide works best.`);
+      setC((o) => (kind === 'mono' ? { ...o, monoImg: url, coverShow: o.coverShow || (coverOk(themeOf(o.template).fam, 'mono') ? 'both' : ''), monoRing: info.framed ? 'none' : o.monoRing } : kind === 'qr' ? { ...o, qr: url } : kind === 'own' ? { ...o, ownDesign: url } : kind === 'og' ? { ...o, ogImage: url } : kind === 'couple' ? { ...o, couplePhoto: url, photoChosen: true } : { ...o, photos: [...o.photos, url].slice(0, MAX_PHOTOS), x_gallery: true }));
     } catch (e) { flash((e as Error).message || 'Upload failed.'); } finally { setUploading(null); }
   }
   /** Several gallery photos picked at once: uploads them one after another, up to the free slots. */
