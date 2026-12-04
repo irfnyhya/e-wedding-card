@@ -603,6 +603,7 @@ tr:last-child td{border-bottom:0}
               <div class="field full" style="margin-top:12px"><span class="lbl">DuitNow QR (optional)</span><div class="uploads" id="qr-upload"></div></div></div></div>
             <div class="toggle-row"><label class="switch"><input type="checkbox" id="x-wishlist" name="x_wishlist"><span></span></label><div class="body"><div class="top"><b>Gift wishlist</b><span class="tag">Permata</span><button type="button" class="btn btn-ghost btn-sm" id="add-wl" style="margin-left:auto">Add item</button></div>
               <p class="muted" style="font-size:13px">Guests reserve an item so nobody brings the same gift. You see who reserved what in the dashboard.</p><div class="rows" id="wl-rows"></div></div></div>
+            <div class="toggle-row"><label class="switch"><input type="checkbox" id="x-giftSheet" name="giftSheet"><span></span></label><div class="body"><div class="top"><b>Gifts in a pop up</b></div><p class="muted" style="font-size:13px">Salam kaut and the wishlist stay off the page. Guests tap Gift at the bottom of the card to open them.</p></div></div>
             <div class="toggle-row"><label class="switch"><input type="checkbox" id="x-contacts" name="x_contacts" checked><span></span></label><div class="body"><div class="top"><b>Contacts for guests</b><span class="tag">Permata</span><button type="button" class="btn btn-ghost btn-sm" id="add-contact" style="margin-left:auto">Add contact</button></div>
               <div class="rows" id="contact-rows"></div></div></div>
             <div class="toggle-row"><label class="switch"><input type="checkbox" id="x-guestlinks" name="x_guestlinks"><span></span></label><div class="body"><div class="top"><b>Personal guest links</b><span class="tag">Permata</span></div><p class="muted" style="font-size:13px">Put each guest's name on the cover of their own link.</p></div></div>
@@ -2235,6 +2236,23 @@ tr:last-child td{border-bottom:0}
 .inv .more-ev{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);width:100%;display:flex;flex-direction:column;align-items:center}
 .inv .more-lb{font-size:11px;letter-spacing:.18em;margin:0 0 10px;color:var(--accent)}
 .inv .sheet-pop .loc-item+.loc-item{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.inv .gsheet-bg[hidden]{display:none}
+.inv .gsheet{align-items:stretch;text-align:left;max-height:86%;padding-top:14px;border-radius:18px 18px 0 0;gap:10px;animation:gs-up .28s ease-out}
+@keyframes gs-up{from{transform:translateY(24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.inv .gsheet{animation:none}}
+.inv .gsheet .gs-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.inv .gsheet .gs-head h3{text-align:left}
+.inv .gsheet .gs-x{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;margin:-8px -10px -8px 0;color:var(--ink);border-radius:50%}
+.inv .gsheet .gs-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.inv .gsheet .gs-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line)}
+.inv .gsheet .gs-tabs button{all:unset;cursor:pointer;text-align:center;padding:10px 6px 9px;font-family:var(--d);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);opacity:.6;border-bottom:2px solid transparent;margin-bottom:-1px}
+.inv .gsheet .gs-tabs button[aria-selected="true"]{opacity:1;color:var(--accent);border-bottom-color:currentColor}
+.inv .gsheet .gs-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.inv .gsheet .gs-body{overflow:auto;overscroll-behavior:contain;margin:0 -22px;padding:0 22px}
+.inv .gsheet .gs-pane>.sec{all:revert;display:block;margin:0;padding:6px 0 4px;background:none;border:0;box-shadow:none;color:var(--ink);text-align:center;opacity:1;transform:none;min-height:0;width:auto;max-width:none}
+.inv .gsheet .gs-pane>.sec>h2{display:none}
+.inv .gsheet .gs-pane .wl,.inv .gsheet .gs-pane .gifts{margin-left:auto;margin-right:auto}
+.inv .gsheet .gs-pane>.sec::before,.inv .gsheet .gs-pane>.sec::after{display:none}
 /* immersive reading (live cards only) */
 .inv.immersive.live:not(.opened) .scroller > .page .reveal{animation-play-state:paused}
 .inv.immersive .scroller > .page{transform:translate3d(0,var(--drift,0),0);opacity:var(--fade,1);will-change:transform,opacity}
@@ -14433,7 +14451,7 @@ function renderInvite(host,o,opts={}){
   const rsvpClosed=o.deadline&&new Date(o.deadline+'T23:59:59+08:00')<new Date();
   const photos=(o.photos||[]).filter(Boolean);
   const contacts=(o.contacts||[]).filter(x=>x.name||x.phone);
-  const dock=[['cal',ICON.cal,L.dock[0]],['loc',ICON.pin,L.dock[1]],o.x_rsvp&&['rsvp',ICON.rsvp,L.dock[2]],o.x_gift&&['gift',ICON.gift,L.dock[3]],o.x_contacts&&contacts.length&&['contact',ICON.phone,L.dock[4]],!o.x_rsvp&&o.x_wishes&&['wishes',ICON.wish,L.wishes]].filter(Boolean);
+  const dock=[['cal',ICON.cal,L.dock[0]],['loc',ICON.pin,L.dock[1]],o.x_rsvp&&['rsvp',ICON.rsvp,L.dock[2]],(o.x_gift||o.giftSheet&&o.x_wishlist)&&['gift',ICON.gift,L.dock[3]],o.x_contacts&&contacts.length&&['contact',ICON.phone,L.dock[4]],!o.x_rsvp&&o.x_wishes&&['wishes',ICON.wish,L.wishes]].filter(Boolean);
   const maxPax=Math.max(1,Math.min(20,+o.maxPax||1));
   const uid=(renderInvite.n=(renderInvite.n||0)+1);
   const orn=th.fam==='ukiran'?'<span class="orn" style="color:var(--ink)">❦</span>':th.fam==='mihrab'?`<span class="orn" style="width:22px">${star8svg()}</span>`:'<div class="rule"><i></i></div>';
@@ -14480,6 +14498,7 @@ function renderInvite(host,o,opts={}){
   el.classList.add('skin');try{typeof SKINS!=='undefined'&&SKINS[th.fam]&&SKINS[th.fam](el,o,th,L,mode)}catch(e){console.warn('skin',th.fam,e)}
   try{applyCoverOpts(el,o,fam,th.fam)}catch(e){console.warn('cover options',th.fam,e)}
   try{fixMonoImg(el,o)}catch(e){}
+  try{typeof GIFTSHEET!=='undefined'&&GIFTSHEET(el,o,L,mode)}catch(e){console.warn('gift sheet',e)}
   try{typeof IMMERSIVE!=='undefined'&&IMMERSIVE(el,o,th,mode)}catch(e){console.warn('immersive',e)}
   const musicBtn=$('[data-music]',el);
   const yt=o.x_music&&mode!=='thumb'?Tube.attach(el,ytIdOf(o.ytMusic),ytStartOf(o.ytStart)):null;
@@ -14510,6 +14529,7 @@ function renderInvite(host,o,opts={}){
   $$('[data-dock]',el).forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.dock;
     if(k==='cal')sheet(L.dock[0],`<p class="small">${esc(fmtDate(o.date,o.lang))} · ${esc(fmtTime(o.start,o.lang))} – ${esc(fmtTime(o.end,o.lang))}</p><a class="ibtn solid" href="${calUrl(o)}" target="_blank" rel="noopener">${ICON.cal}${L.addCal}</a>`);
     else if(k==='loc'){const ev=moreEvents(o).filter(e=>e.venue||e.address);sheet(L.loc,locItem(o,L,ev.length?L.ev[o.eventTitle]:'')+ev.map(e=>locItem(e,L,e.label)).join(''))}
+    else if(k==='gift'&&el.__giftOpen)el.__giftOpen();
     else{const s=$(`[data-s="${k}"]`,el);if(s)scroller.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:REDUCED?'auto':'smooth'})}}));
   // RSVP
   const rsvpBox=$('[data-rsvp]',el);
@@ -15406,6 +15426,28 @@ function FEATURES(el,o,th,L,mode,opts){
   // effects sit above the card but below the cover
   if(mode!=='thumb'&&o.effect&&o.effect!=='none')requestAnimationFrame(()=>runEffect(el,o.effect,o.effect==='kelopak'?(th.c.accent||'#b5475d'):th.c.gold));
   if(mode!=='thumb')contrastGuard(el);
+}
+
+/* ================= gifts in a sheet (per card: giftSheet) =================
+   The salam kaut and wishlist sections leave the page and open from the dock's Gift button, in a bottom sheet with a tab each.
+   Runs after the design's skin, so every design draws the sections its own way first; the nodes are moved, so copy and reserve keep working */
+function GIFTSHEET(el,o,L,mode){
+  if(!o.giftSheet)return;
+  const parts=[['gift',L.gift],['wishlist',L.wl]].map(([k,t])=>[$(`.sheet [data-s="${k}"]`,el),t]).filter(([s])=>s);
+  if(!parts.length||!$('.dock [data-dock="gift"]',el))return;
+  const en=o.lang==='en',title=parts.length>1?(en?'Money Gift & Wishlist':'Salam Kaut & Hadiah Kahwin'):parts[0][1];
+  const bg=document.createElement('div');bg.className='sheet-bg gsheet-bg';bg.hidden=true;
+  bg.innerHTML=`<div class="sheet-pop gsheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="gs-head"><h3>${esc(title)}</h3><button type="button" class="gs-x" aria-label="${en?'Close':'Tutup'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    ${parts.length>1?`<div class="gs-tabs" role="tablist">${parts.map(([,t],i)=>`<button type="button" role="tab" aria-selected="${!i}" data-gt="${i}">${esc(t)}</button>`).join('')}</div>`:''}<div class="gs-body"></div></div>`;
+  const body=$('.gs-body',bg);
+  parts.forEach(([s],i)=>{const p=document.createElement('div');p.className='gs-pane';p.setAttribute('role','tabpanel');p.hidden=i>0;p.dataset.gp=i;s.classList.add('in');p.append(s);body.append(p)});
+  const tab=i=>{$$('[data-gt]',bg).forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.gt===i)));$$('.gs-pane',bg).forEach(p=>p.hidden=+p.dataset.gp!==i);body.scrollTop=0};
+  $$('[data-gt]',bg).forEach(b=>b.addEventListener('click',()=>tab(+b.dataset.gt)));
+  const close=()=>{bg.hidden=true};
+  bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('.gs-x'))close()});
+  bg.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  el.appendChild(bg);
+  el.__giftOpen=()=>{bg.hidden=false;$('.gs-x',bg).focus({preventScroll:true})};
 }
 
 /* ================= contrast guard =================
@@ -26030,7 +26072,7 @@ function initDesigns(){
 
 /* ================= editor ================= */
 let draft=null,editingId=null,tab=0,previewOpened=false;
-const blankExtras={couplePhoto:'',hideSecs:[],secTitles:{},customSecs:[],tradition:'general',monoScript:'',txtSalam:'',txtIntro:'',txtDoaT:'',txtDoa:'',ytMusic:'',ytStart:'',photos:[],qr:'',contacts:[],schedule:[],wishlist:[],gifts:null,effect:'none',ownDesign:'',x_lang:false,nameOrder:'',nameFont:'',coverShow:'',coverPos:'',monoSize:'',monoRing:'',monoFont:'',monoImg:''};
+const blankExtras={couplePhoto:'',hideSecs:[],secTitles:{},customSecs:[],tradition:'general',monoScript:'',txtSalam:'',txtIntro:'',txtDoaT:'',txtDoa:'',ytMusic:'',ytStart:'',photos:[],qr:'',contacts:[],schedule:[],wishlist:[],gifts:null,effect:'none',ownDesign:'',x_lang:false,nameOrder:'',nameFont:'',coverShow:'',coverPos:'',monoSize:'',monoRing:'',monoFont:'',monoImg:'',giftSheet:false};
 function startNew(tpl){editingId=null;draft=ls.get('sanding-draft',null)||{...clone(SAMPLE),id:null,slug:''};if(tpl)draft.template=tpl;tab=0;go('create')}
 function initEditor(){
   if(!draft){draft=ls.get('sanding-draft',null)||{...clone(SAMPLE),id:null,slug:''};editingId=null}

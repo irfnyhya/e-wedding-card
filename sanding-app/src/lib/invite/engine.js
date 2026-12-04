@@ -394,7 +394,7 @@ function renderInvite(host,o,opts={}){
   const rsvpClosed=o.deadline&&new Date(o.deadline+'T23:59:59+08:00')<new Date();
   const photos=(o.photos||[]).filter(Boolean);
   const contacts=(o.contacts||[]).filter(x=>x.name||x.phone);
-  const dock=[['cal',ICON.cal,L.dock[0]],['loc',ICON.pin,L.dock[1]],o.x_rsvp&&['rsvp',ICON.rsvp,L.dock[2]],o.x_gift&&['gift',ICON.gift,L.dock[3]],o.x_contacts&&contacts.length&&['contact',ICON.phone,L.dock[4]],!o.x_rsvp&&o.x_wishes&&['wishes',ICON.wish,L.wishes]].filter(Boolean);
+  const dock=[['cal',ICON.cal,L.dock[0]],['loc',ICON.pin,L.dock[1]],o.x_rsvp&&['rsvp',ICON.rsvp,L.dock[2]],(o.x_gift||o.giftSheet&&o.x_wishlist)&&['gift',ICON.gift,L.dock[3]],o.x_contacts&&contacts.length&&['contact',ICON.phone,L.dock[4]],!o.x_rsvp&&o.x_wishes&&['wishes',ICON.wish,L.wishes]].filter(Boolean);
   const maxPax=Math.max(1,Math.min(20,+o.maxPax||1));
   const uid=(renderInvite.n=(renderInvite.n||0)+1);
   const orn=th.fam==='ukiran'?'<span class="orn" style="color:var(--ink)">❦</span>':th.fam==='mihrab'?`<span class="orn" style="width:22px">${star8svg()}</span>`:'<div class="rule"><i></i></div>';
@@ -441,6 +441,7 @@ function renderInvite(host,o,opts={}){
   el.classList.add('skin');try{typeof SKINS!=='undefined'&&SKINS[th.fam]&&SKINS[th.fam](el,o,th,L,mode)}catch(e){console.warn('skin',th.fam,e)}
   try{applyCoverOpts(el,o,fam,th.fam)}catch(e){console.warn('cover options',th.fam,e)}
   try{fixMonoImg(el,o)}catch(e){}
+  try{typeof GIFTSHEET!=='undefined'&&GIFTSHEET(el,o,L,mode)}catch(e){console.warn('gift sheet',e)}
   try{typeof IMMERSIVE!=='undefined'&&IMMERSIVE(el,o,th,mode)}catch(e){console.warn('immersive',e)}
   const musicBtn=$('[data-music]',el);
   const yt=o.x_music&&mode!=='thumb'?Tube.attach(el,ytIdOf(o.ytMusic),ytStartOf(o.ytStart)):null;
@@ -471,6 +472,7 @@ function renderInvite(host,o,opts={}){
   $$('[data-dock]',el).forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.dock;
     if(k==='cal')sheet(L.dock[0],`<p class="small">${esc(fmtDate(o.date,o.lang))} · ${esc(fmtTime(o.start,o.lang))} – ${esc(fmtTime(o.end,o.lang))}</p><a class="ibtn solid" href="${calUrl(o)}" target="_blank" rel="noopener">${ICON.cal}${L.addCal}</a>`);
     else if(k==='loc'){const ev=moreEvents(o).filter(e=>e.venue||e.address);sheet(L.loc,locItem(o,L,ev.length?L.ev[o.eventTitle]:'')+ev.map(e=>locItem(e,L,e.label)).join(''))}
+    else if(k==='gift'&&el.__giftOpen)el.__giftOpen();
     else{const s=$(`[data-s="${k}"]`,el);if(s)scroller.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:REDUCED?'auto':'smooth'})}}));
   // RSVP
   const rsvpBox=$('[data-rsvp]',el);
@@ -1363,6 +1365,28 @@ function FEATURES(el,o,th,L,mode,opts){
   // effects sit above the card but below the cover
   if(mode!=='thumb'&&o.effect&&o.effect!=='none')requestAnimationFrame(()=>runEffect(el,o.effect,o.effect==='kelopak'?(th.c.accent||'#b5475d'):th.c.gold));
   if(mode!=='thumb')contrastGuard(el);
+}
+
+/* ================= gifts in a sheet (per card: giftSheet) =================
+   The salam kaut and wishlist sections leave the page and open from the dock's Gift button, in a bottom sheet with a tab each.
+   Runs after the design's skin, so every design draws the sections its own way first; the nodes are moved, so copy and reserve keep working */
+function GIFTSHEET(el,o,L,mode){
+  if(!o.giftSheet)return;
+  const parts=[['gift',L.gift],['wishlist',L.wl]].map(([k,t])=>[$(`.sheet [data-s="${k}"]`,el),t]).filter(([s])=>s);
+  if(!parts.length||!$('.dock [data-dock="gift"]',el))return;
+  const en=o.lang==='en',title=parts.length>1?(en?'Money Gift & Wishlist':'Salam Kaut & Hadiah Kahwin'):parts[0][1];
+  const bg=document.createElement('div');bg.className='sheet-bg gsheet-bg';bg.hidden=true;
+  bg.innerHTML=`<div class="sheet-pop gsheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="gs-head"><h3>${esc(title)}</h3><button type="button" class="gs-x" aria-label="${en?'Close':'Tutup'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    ${parts.length>1?`<div class="gs-tabs" role="tablist">${parts.map(([,t],i)=>`<button type="button" role="tab" aria-selected="${!i}" data-gt="${i}">${esc(t)}</button>`).join('')}</div>`:''}<div class="gs-body"></div></div>`;
+  const body=$('.gs-body',bg);
+  parts.forEach(([s],i)=>{const p=document.createElement('div');p.className='gs-pane';p.setAttribute('role','tabpanel');p.hidden=i>0;p.dataset.gp=i;s.classList.add('in');p.append(s);body.append(p)});
+  const tab=i=>{$$('[data-gt]',bg).forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.gt===i)));$$('.gs-pane',bg).forEach(p=>p.hidden=+p.dataset.gp!==i);body.scrollTop=0};
+  $$('[data-gt]',bg).forEach(b=>b.addEventListener('click',()=>tab(+b.dataset.gt)));
+  const close=()=>{bg.hidden=true};
+  bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('.gs-x'))close()});
+  bg.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  el.appendChild(bg);
+  el.__giftOpen=()=>{bg.hidden=false;$('.gs-x',bg).focus({preventScroll:true})};
 }
 
 /* ================= contrast guard =================

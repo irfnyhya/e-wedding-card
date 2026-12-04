@@ -480,6 +480,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                     </div>
                   ))}
                 </div></div></div>
+              <div className="toggle-row"><Toggle label="Gifts in a pop up" checked={c.giftSheet} onChange={(v) => set('giftSheet', v)} /><div className="body"><div className="top"><b>Gifts in a pop up</b></div><p className="muted" style={{ fontSize: 13 }}>Salam kaut and the wishlist stay off the page. Guests tap Gift at the bottom of the card to open them.</p></div></div>
               <div className="toggle-row"><Toggle label="Contacts" checked={c.x_contacts} onChange={(v) => set('x_contacts', v)} /><div className="body"><div className="top"><b>Contacts for guests</b>{tag('Permata')}<button type="button" className="btn btn-ghost btn-sm" style={{ marginLeft: 'auto' }} disabled={c.contacts.length >= 3} onClick={() => set('contacts', [...c.contacts, { name: '', role: '', phone: '' }])}>Add contact</button></div>
                 <div className="rows" style={dim(c.x_contacts)}>
                   {c.contacts.map((ct, i) => (

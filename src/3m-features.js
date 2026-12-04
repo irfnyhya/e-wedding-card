@@ -172,6 +172,28 @@ function FEATURES(el,o,th,L,mode,opts){
   if(mode!=='thumb')contrastGuard(el);
 }
 
+/* ================= gifts in a sheet (per card: giftSheet) =================
+   The salam kaut and wishlist sections leave the page and open from the dock's Gift button, in a bottom sheet with a tab each.
+   Runs after the design's skin, so every design draws the sections its own way first; the nodes are moved, so copy and reserve keep working */
+function GIFTSHEET(el,o,L,mode){
+  if(!o.giftSheet)return;
+  const parts=[['gift',L.gift],['wishlist',L.wl]].map(([k,t])=>[$(`.sheet [data-s="${k}"]`,el),t]).filter(([s])=>s);
+  if(!parts.length||!$('.dock [data-dock="gift"]',el))return;
+  const en=o.lang==='en',title=parts.length>1?(en?'Money Gift & Wishlist':'Salam Kaut & Hadiah Kahwin'):parts[0][1];
+  const bg=document.createElement('div');bg.className='sheet-bg gsheet-bg';bg.hidden=true;
+  bg.innerHTML=`<div class="sheet-pop gsheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="gs-head"><h3>${esc(title)}</h3><button type="button" class="gs-x" aria-label="${en?'Close':'Tutup'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    ${parts.length>1?`<div class="gs-tabs" role="tablist">${parts.map(([,t],i)=>`<button type="button" role="tab" aria-selected="${!i}" data-gt="${i}">${esc(t)}</button>`).join('')}</div>`:''}<div class="gs-body"></div></div>`;
+  const body=$('.gs-body',bg);
+  parts.forEach(([s],i)=>{const p=document.createElement('div');p.className='gs-pane';p.setAttribute('role','tabpanel');p.hidden=i>0;p.dataset.gp=i;s.classList.add('in');p.append(s);body.append(p)});
+  const tab=i=>{$$('[data-gt]',bg).forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.gt===i)));$$('.gs-pane',bg).forEach(p=>p.hidden=+p.dataset.gp!==i);body.scrollTop=0};
+  $$('[data-gt]',bg).forEach(b=>b.addEventListener('click',()=>tab(+b.dataset.gt)));
+  const close=()=>{bg.hidden=true};
+  bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('.gs-x'))close()});
+  bg.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  el.appendChild(bg);
+  el.__giftOpen=()=>{bg.hidden=false;$('.gs-x',bg).focus({preventScroll:true})};
+}
+
 /* ================= contrast guard =================
    The shared parts (footer, wishlist, form labels, second event label, solid buttons) take each design's colours,
    and on some colourways they came out too faint to read (UI/UX audit, Nov 2026). Once the card is on the page,
