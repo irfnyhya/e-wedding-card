@@ -1,97 +1,86 @@
-/* ===== embun: dew on a leaf ===== */
-.inv .cv-embun{overflow:hidden;background:var(--ground);transition:opacity .5s .95s;perspective:900px}
-.inv .emb-leaf{position:absolute;inset:0;transform-origin:50% 100%}
-.inv .emb-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-
-/* a dew drop: clear glass with a bright window, a soft caustic below and its shadow on the leaf */
-.inv .emb-drop{position:absolute;display:block;border-radius:50%;pointer-events:none;translate:-50% -50%;
-  background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,0) 20%),radial-gradient(circle at 62% 74%,rgba(255,255,255,.6),rgba(255,255,255,0) 34%),
-    radial-gradient(circle at 50% 46%,rgba(255,255,255,.08) 52%,rgba(0,0,0,.3) 100%);
-  box-shadow:4px 6px 6px -3px rgba(0,0,0,.4),inset -2px -3px 4px rgba(255,255,255,.22),inset 2px 2px 3px rgba(0,0,0,.22);
-  -webkit-backdrop-filter:brightness(1.18) saturate(1.35);backdrop-filter:brightness(1.18) saturate(1.35)}
-.inv .emb-drop.roll{z-index:4;transition:translate 1.15s cubic-bezier(.5,0,.6,1),opacity .4s .9s}
-
-/* type on the blade */
-.inv .emb-text{position:absolute;left:12%;right:12%;top:44%;translate:0 -50%;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--accent);
-  text-shadow:0 1px 2px rgba(0,0,0,.35),0 0 18px color-mix(in srgb,var(--ground) 55%,transparent)}
-.inv .emb-lt .emb-names i{text-shadow:0 0 6px rgba(255,255,255,.8)}
-.inv .emb-lt .emb-text,.inv .emb-lt .emb-foot{text-shadow:0 0 10px rgba(255,255,255,.7),0 0 22px rgba(255,255,255,.5)}
-.inv .emb-k{font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:var(--ink);margin:0}
-.inv .emb-names{font-family:"Gilda Display",serif;font-weight:400;font-size:clamp(42px,13cqi,52px);line-height:1;letter-spacing:.01em;color:var(--accent);margin:12px 0 8px;display:flex;flex-direction:column;align-items:center}
-/* the big drop that magnifies the ampersand */
-.inv .emb-names i{position:relative;display:grid;place-items:center;width:1.32em;height:1.32em;margin:6px 0;border-radius:50%;font-style:normal;font-size:1em;line-height:1;color:var(--accent);text-shadow:0 1px 3px rgba(0,0,0,.45);
-  background:radial-gradient(circle at 33% 27%,rgba(255,255,255,.9) 0 7%,rgba(255,255,255,0) 17%),radial-gradient(circle at 60% 76%,rgba(255,255,255,.45),rgba(255,255,255,0) 32%),radial-gradient(circle at 50% 45%,rgba(255,255,255,.1) 50%,rgba(0,0,0,.32) 100%);
-  box-shadow:6px 9px 9px -4px rgba(0,0,0,.42),inset -3px -4px 6px rgba(255,255,255,.22),inset 3px 3px 5px rgba(0,0,0,.25);
-  -webkit-backdrop-filter:brightness(1.2) saturate(1.4);backdrop-filter:brightness(1.2) saturate(1.4)}
-.inv .emb-date{font-family:"Jost",sans-serif;font-size:14px;font-weight:500;letter-spacing:.26em;color:var(--ink);margin:0}
-.inv .emb-hj{font-family:"Jost",sans-serif;font-size:13px;color:var(--ink);opacity:.85;margin:4px 0 0}
-.inv .emb-bis{font-family:"Amiri",serif;font-size:18px;color:var(--accent);margin:0 0 10px}
-.inv .cv-embun:has(.cv-mono) .emb-names{font-size:clamp(34px,10.5cqi,42px)}
-.inv .cv-embun .cv-mono{margin:12px auto 10px}
-
-/* guest and a glass button */
-.inv .emb-foot{position:absolute;left:0;right:0;bottom:7%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:13px;transition:opacity .4s;text-shadow:0 1px 2px rgba(0,0,0,.4),0 0 16px color-mix(in srgb,var(--ground) 60%,transparent)}
-.inv .emb-to{margin:0;text-align:center;color:var(--ink)}
-.inv .emb-to small{display:block;font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
-.inv .emb-to b{display:block;font-family:"Gilda Display",serif;font-weight:400;font-size:24px;line-height:1.25;color:var(--accent)}
-.inv .emb-open{border:0;cursor:pointer;padding:13px 34px;border-radius:999px;white-space:nowrap;color:var(--accent);text-shadow:inherit;
-  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.18));-webkit-backdrop-filter:blur(6px) brightness(.9);backdrop-filter:blur(6px) brightness(.9);
-  font-family:"Jost",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.35),0 10px 18px -8px rgba(0,0,0,.5)}
-.inv .emb-lt .emb-open{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45) 55%,rgba(255,255,255,.6));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-
-/* opening: one drop rolls down the blade, then the leaf tilts back and away */
-.inv .emb-leaf{transition:transform 1.1s .25s cubic-bezier(.55,0,.3,1),opacity .8s .5s}
-.inv.opening .emb-drop.roll{translate:calc(-50% - 150px) calc(-50% + 560px)}
-.inv.opening .emb-leaf{transform:rotateX(62deg) translateY(-8%);opacity:0}
-.inv.opening .emb-text,.inv.opening .emb-foot{opacity:0;transition:opacity .35s}
+/* ===== embun: a botanical plate, keladi leaf with dew ===== */
+.inv .cv-embun{background:url(assets/linen.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light;overflow:hidden;perspective:1500px;transition:opacity .35s 1.05s}
+.inv .emb-turn{position:absolute;inset:0;transform-origin:0 50%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.42)) drop-shadow(0 2px 3px rgba(0,0,0,.22));
+  transition:transform 1.25s cubic-bezier(.55,0,.3,1)}
+.inv .emb-sheet{color:var(--embk);background:var(--sheet);isolation:isolate}
+.inv .emb-sheet::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(assets/paper.jpg) center/560px;mix-blend-mode:multiply;opacity:.3}
+.inv .emb-dk .emb-sheet::before{mix-blend-mode:overlay;opacity:.22}
+.fam-embun.emb-dark.cardsecs .sec{background-blend-mode:normal,overlay}
+.inv .cv-embun .emb-sheet{position:absolute;left:4.5%;right:4.5%;top:3.2%;bottom:3.2%;container-type:inline-size;
+  -webkit-mask:url(assets/deckle.png) center/100% 100% no-repeat;mask:url(assets/deckle.png) center/100% 100% no-repeat}
+/* the plate mark: the bevel of the copper plate pressed into the cotton */
+.inv .emb-pm{position:absolute;left:7%;right:7%;top:4.2%;height:47%;background:color-mix(in srgb,var(--embk) 3%,transparent);
+  box-shadow:inset 1.5px 1.5px 0 rgba(0,0,0,.13),inset -1.5px -1.5px 0 rgba(255,255,255,.7),inset 3px 3px 5px -2px rgba(0,0,0,.1),0 0 0 1px color-mix(in srgb,var(--embk) 9%,transparent)}
+.inv .emb-dk .emb-pm{box-shadow:inset 1.5px 1.5px 0 rgba(0,0,0,.5),inset -1.5px -1.5px 0 rgba(255,255,255,.12),inset 3px 3px 6px -2px rgba(0,0,0,.4)}
+.inv .emb-plate{position:absolute;left:50%;top:50%;height:86%;width:auto;translate:-50% -50%;display:block}
+.inv .emb-pl{position:absolute;top:9px;right:12px;font-family:"Libre Caslon Text",serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.inv .emb-sp{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:"Libre Caslon Text",serif;font-style:italic;font-size:12.5px}
+/* the caption: the names under the plate */
+.inv .emb-txt{position:absolute;left:7%;right:7%;top:53.5%;text-align:center;color:var(--embk)}
+.inv .emb-k{font-family:"Libre Caslon Text",serif;font-size:12px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;margin:0 0 10px}
+.inv .emb-n,.inv .emb-names{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:13.2cqi;line-height:1.04;letter-spacing:.005em;margin:0;overflow-wrap:anywhere}
+.inv .emb-n span:first-child,.inv .emb-names span:first-child{display:block}
+.inv .emb-n i,.inv .emb-names i{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:.6em;margin-right:.2em}
+.inv .emb-date{font-family:"Libre Caslon Text",serif;font-size:15px;letter-spacing:.22em;margin:12px 0 0}
+.inv .cv-embun .cv-mono{color:var(--embk);margin:0 auto 10px}
+.inv .cv-embun .emb-sheet:has(.cv-mono) .emb-pm{height:34%}
+.inv .cv-embun .emb-sheet:has(.cv-mono) .emb-txt{top:38.5%}
+.inv .cv-embun .emb-sheet:has(.cv-mono) .emb-n span:first-child{display:inline;margin-right:.2em}
+/* wording centred by the couple's option: the plate gives up the room */
+.inv .cv-embun .emb-sheet:has(.emb-txt[style*="50%"]) .emb-pm{height:33%}
+.inv .cv-embun .emb-sheet:has(.cv-mono) .emb-n{font-size:11cqi}
+/* the margin: the guest pencilled in, the open control printed solid */
+.inv .emb-foot{position:absolute;left:8%;right:8%;bottom:4.2%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.inv .emb-to{margin:0;color:var(--embk)}
+.inv .emb-to small{display:block;font-family:"Libre Caslon Text",serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.inv .emb-to b{display:block;font-family:"Homemade Apple",cursive;font-weight:400;font-size:17px;line-height:1.55;margin-top:5px;color:var(--embpc);overflow-wrap:anywhere}
+.inv .emb-open,.inv .emb-go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 28px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap;
+  background:var(--embk);color:var(--sheet);box-shadow:inset 0 0 0 3px var(--embk),inset 0 0 0 4px var(--sheet);
+  font-family:"Libre Caslon Text",serif;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase}
+/* opening: the sheet turns like a leaf of a portfolio */
+.inv.opening .emb-turn{transform:rotateY(-100deg)}
 .inv.opening .cv-embun{opacity:0}
 
-/* page: the leaf softened behind a pane of dewy glass */
-.inv .pg-embun{padding:0 0 96px;justify-content:flex-start;background:var(--ground)}
-.inv .emb-bg{position:absolute;inset:0;overflow:hidden}
-.inv .emb-bg .emb-svg{height:100%;min-height:760px}
-.inv .emb-pane{position:relative;z-index:2;width:calc(100% - 40px);margin:60px 20px 20px;box-sizing:border-box;padding:38px 24px 32px;border-radius:22px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);
-  background:linear-gradient(160deg,color-mix(in srgb,var(--sheet) 62%,transparent),color-mix(in srgb,var(--sheet) 80%,transparent));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.18),0 24px 40px -20px rgba(0,0,0,.6)}
-.inv .emb-pane .emb-drop{translate:-50% -50%}
-.inv .pg-embun .emb-names{font-size:clamp(46px,14cqi,56px)}
-.inv .emb-ph{margin:0 auto 18px;border-radius:50%;aspect-ratio:1;width:min(44%,160px);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 6px color-mix(in srgb,var(--sheet) 40%,transparent),0 14px 22px -10px rgba(0,0,0,.5)}
-.inv .emb-beads{display:flex;justify-content:center;gap:10px;margin:14px auto 4px}
-.inv .emb-beads b{display:block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 33% 28%,#fff 0 18%,transparent 34%),radial-gradient(circle,color-mix(in srgb,var(--gold) 40%,transparent) 40%,color-mix(in srgb,var(--gold) 90%,#000) 100%);box-shadow:1px 2px 2px rgba(0,0,0,.3)}
-.inv .emb-beads b:nth-child(2){width:12px;height:12px;margin-top:-1.5px}
-.inv .emb-row{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;margin:18px 0 4px;border-top:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
-.inv .emb-row a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 3px;color:var(--ink);text-decoration:none;min-width:0}
-.inv .emb-row a + a{border-left:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
-.inv .emb-row small{font-family:"Jost",sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.inv .emb-row b{font-family:"Jost",sans-serif;font-weight:400;font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.inv .emb-pill{margin-top:22px;padding:12px 30px;border-radius:999px;white-space:nowrap;text-decoration:none;color:var(--sheet);background:var(--ink);font-family:"Jost",sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 10px 18px -8px rgba(0,0,0,.5)}
+/* page: the plate with a legend */
+.inv .pg-embun{background:url(assets/linen.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light;padding:24px 14px 110px;justify-content:flex-start}
+.inv .pg-embun .emb-sheet{position:relative;box-sizing:border-box;width:100%;max-width:400px;margin:0 auto;padding:22px 22px 30px;text-align:center;
+  box-shadow:0 22px 34px -20px rgba(0,0,0,.55),0 2px 4px -2px rgba(0,0,0,.25)}
+.inv .pg-embun .emb-pm{position:relative;left:auto;right:auto;top:auto;height:270px;margin:0 0 22px}
+.inv .pg-embun .emb-sheet:has(.couple-ph) .emb-pm{height:210px}
+.inv .pg-embun .couple-ph.front{width:min(38%,140px);aspect-ratio:4/5;border-radius:0;margin:0 auto 20px;
+  box-shadow:0 0 0 6px var(--sheet),0 0 0 7px color-mix(in srgb,var(--embk) 22%,transparent),0 12px 20px -10px rgba(0,0,0,.4)}
+.inv .pg-embun .emb-names{font-size:clamp(42px,12.4cqi,54px)}
+.inv .emb-leg{margin:22px 0 0;padding:0}
+.inv .emb-leg > div{padding:12px 0 0}
+.inv .emb-leg > div::before{content:"";display:block;width:36px;height:1px;margin:0 auto 12px;background:currentColor;opacity:.5}
+.inv .emb-leg dt{font-family:"Libre Caslon Text",serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase}
+.inv .emb-leg dd{margin:4px 0 0;font-family:"Libre Caslon Text",serif;font-size:16px;line-height:1.45}
+.inv .emb-leg small{display:block;font-style:italic;font-size:14px}
+.inv .emb-go{margin-top:24px}
 
-/* skin: frosted glass cards over the leaf */
-.fam-embun .scroller{background:var(--ground)}
-.fam-embun .scroller::before{content:"";position:fixed;inset:0;pointer-events:none;background:var(--embleaf) 50% 50%/cover no-repeat;filter:blur(2px);opacity:.9}
-.fam-embun.cardsecs .sec{position:relative;border-radius:20px;color:var(--ink);
-  background:linear-gradient(160deg,color-mix(in srgb,var(--sheet) 66%,transparent),color-mix(in srgb,var(--sheet) 84%,transparent));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14),0 20px 34px -20px rgba(0,0,0,.6)}
-.fam-embun .sec h2{font-family:"Gilda Display",serif;font-weight:400;text-transform:none;letter-spacing:.02em;font-size:30px;color:var(--accent);display:flex;flex-direction:column;align-items:center}
-.fam-embun.emb-light .sec h2{color:var(--accent)}
+/* skin: cotton sheets with a plate mark; Caslon headings under an engraved sprig */
+.fam-embun .scroller{background:url(assets/linen.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light}
+.fam-embun.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;background:linear-gradient(color-mix(in srgb,var(--sheet) 50%,transparent),color-mix(in srgb,var(--sheet) 50%,transparent)),url(assets/paper.jpg) center/640px,var(--sheet);background-blend-mode:normal,multiply;
+  box-shadow:0 20px 32px -22px rgba(0,0,0,.55),0 2px 4px -2px rgba(0,0,0,.22)}
+.fam-embun.cardsecs .sec::before{content:"";position:absolute;inset:9px;pointer-events:none;
+  box-shadow:inset 1px 1px 0 rgba(0,0,0,.12),inset -1px -1px 0 rgba(255,255,255,.6),0 0 0 1px color-mix(in srgb,var(--embk) 10%,transparent)}
+.fam-embun.emb-dark.cardsecs .sec::before{box-shadow:inset 1px 1px 0 rgba(0,0,0,.5),inset -1px -1px 0 rgba(255,255,255,.1)}
+.fam-embun .sec h2{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:31px;letter-spacing:.01em;text-transform:none;color:var(--accent)}
+.fam-embun .sec h2::before{content:"";display:block;width:60px;height:24px;margin:0 auto 8px;background:var(--embk);-webkit-mask:var(--embsprig) center/contain no-repeat;mask:var(--embsprig) center/contain no-repeat;opacity:.85}
 .fam-embun .sec,.fam-embun .sec p,.fam-embun .info b{color:var(--ink)}
 .fam-embun .info,.fam-embun .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-embun .info > div{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)!important;padding:13px 6px!important}
+.fam-embun .info > div{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)!important;padding:13px 6px!important}
 .fam-embun .info > div:last-child{border-bottom:0!important}
-.fam-embun .info span{color:var(--gold);letter-spacing:.2em}
-.fam-embun .ibtn{border-radius:999px;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent);background:color-mix(in srgb,var(--sheet) 40%,transparent)}
-.fam-embun input,.fam-embun select,.fam-embun textarea{color:var(--ink);background:color-mix(in srgb,var(--sheet) 55%,transparent);border-color:color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px}
+.fam-embun .info span{font-family:"Libre Caslon Text",serif;color:var(--accent);letter-spacing:.2em;opacity:1!important;font-size:12px!important}
+.fam-embun .sec small,.fam-embun .sec .small,.fam-embun .count span,.fam-embun .att span{opacity:1!important}
+.fam-embun .count b{font-family:"Libre Caslon Display",serif;font-weight:400;color:var(--accent)}
+.fam-embun .ibtn{border-radius:0;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent);background:transparent}
+.fam-embun input,.fam-embun select,.fam-embun textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,var(--sheet))!important;border:1px solid color-mix(in srgb,var(--ink) 32%,transparent)!important;border-radius:0}
 .fam-embun input::placeholder,.fam-embun textarea::placeholder{color:color-mix(in srgb,var(--ink) 62%,transparent)}
 .fam-embun select option{color:#222;background:#fff}
-.fam-embun .seg button{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
-.fam-embun .seg button[aria-pressed="true"],.fam-embun button.submit{font-weight:600;background:var(--ink)!important;color:var(--sheet)!important;border-color:var(--ink)!important}
-.fam-embun button.submit{border-radius:999px}
-.fam-embun .dock{background:color-mix(in srgb,var(--sheet) 88%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fam-embun .seg button{color:var(--ink);border-radius:0;border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.fam-embun .seg button[aria-pressed="true"],.fam-embun button.submit{background:var(--embk)!important;color:var(--sheet)!important;border-color:var(--embk)!important}
+.fam-embun button.submit{border-radius:0;letter-spacing:.2em}
+.fam-embun .dock{background:var(--sheet);color:var(--ink)}
 .fam-embun .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .emb-leaf,.inv .emb-drop.roll{transition:none}.inv .cv-embun{transition:opacity .3s}}
-
-.fam-embun .info span{opacity:1!important;font-size:12px!important}
-.fam-embun .info span,.fam-embun .sec .small,.fam-embun .sec small{opacity:1!important}
-.inv .emb-pill{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
-.fam-embun .count span,.fam-embun .att span{font-size:12px!important;opacity:1!important}
+@media (prefers-reduced-motion: reduce){.inv .emb-turn{transition:none}.inv.opening .emb-turn{transform:none}.inv .cv-embun{transition:opacity .35s}}

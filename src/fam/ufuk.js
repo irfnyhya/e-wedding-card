@@ -1,52 +1,74 @@
-/* ufuk: a modern print of the horizon. A grainy two-tone sky over the Straits, a sun disc sitting low on a hairline horizon,
-   its light broken into a column of glints on the water. The names are set top left like a gallery caption in a fine
-   serif, the date runs down the right edge in spaced capitals, the guest's name and the button sit on the dark water.
-   Cover: tap "Buka Jemputan" and the sun sets below the horizon, then the sky lifts away.
-   Page: the same sea after sunset, the caption in full with the venue and a link to the details.
-   Skin: pale cards with a horizon rule and a half-sun over each heading. */
-needFont('Instrument+Serif:ital@0;1');
-needFont('Jost:wght@300;400;500');
-const U_GRAIN=K.uri(`<svg ${NS} width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="180" height="180" filter="url(#n)"/></svg>`);
-// the glints: short horizontal strokes, wider near the horizon, thinning out towards the viewer
-const uGlints=()=>{const r=rng(19);let s='';for(let i=0;i<46;i++){const t=i/45,y=4+t*t*300+i*1.2,w=(34-t*22)*(.4+r()*.9),x=(r()-.5)*(26+t*60);
-  s+=`<rect x="${(x-w/2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(1+t*2.2).toFixed(1)}" rx="1" opacity="${(.9-t*.55).toFixed(2)}"/>`}
-  return `<svg class="ufk-glint" viewBox="-80 0 160 360" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><g>${s}</g></svg>`};
-const uWaves=()=>{const r=rng(7);let s='';for(let i=0;i<22;i++){const y=(i*i*.55+i*3).toFixed(1),x=(r()*300).toFixed(0),w=(40+r()*140).toFixed(0);s+=`<rect x="${x}" y="${y}" width="${w}" height=".8" opacity="${(.12+r()*.18).toFixed(2)}"/>`}
-  return `<svg class="ufk-waves" viewBox="0 0 390 320" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`};
-let uG=null,uW=null;
-const uV=c=>`--s1:${c.s1};--s2:${c.s2};--sun:${c.sun};--w1:${c.w1};--w2:${c.w2};--hi:${c.hi};--lo:${c.lo};--grain:${U_GRAIN}`;
+/* ufuk (round 11b rework): the horizon over the Straits as a screen-printed travel poster. Four flat, opaque inks on
+   cream poster stock: a sky ink, a sun ink (also pulled as a halftone dot screen that thickens towards the horizon and
+   as the broken bars of the sun's path on the water), a deep sea ink (also the kelong on the horizon and the type) and
+   a mid ink for the low islands. The inks butt with a hair of paper showing at the horizon where the screens did not
+   quite trap, the paper's grain breaks through every ink, and the sea is cut with paper-coloured lines like a stencil.
+   The names are set huge in a condensed grotesk, the details in a sturdy serif; the guest's name and the button sit
+   on the poster's paper foot like its caption. Cover: tap "Buka Jemputan"; the sun sets and the poster lifts away.
+   Page: the same view after sunset, the caption in full. Skin: poster-paper cards with grain, condensed caps headings
+   under a small printed sun-on-the-sea mark, and a three-bar sea rule. */
+needFont('Archivo:wdth,wght@62..125,400..900');
+needFont('Young+Serif');
+let uN=0;
+const uf=v=>(+v).toFixed(1);
+// paper speckle that breaks through the inks (used as a mask, so it takes the paper colour)
+const U_SPECK=K.uri(`<svg ${NS} width="220" height="220"><filter id="s" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1.6 0 -.62"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 0 0 .7 1 1"/></feComponentTransfer></filter><rect width="220" height="220" filter="url(#s)"/></svg>`);
+const U_MARK=K.uri(`<svg ${NS} viewBox="0 0 64 30"><path d="M14 20a18 18 0 0 1 36 0Z"/></svg>`);
+const U_BARS=K.uri(`<svg ${NS} viewBox="0 0 64 30"><rect x="0" y="21" width="64" height="2.4"/><rect x="8" y="25.2" width="21" height="2"/><rect x="33" y="25.2" width="23" height="2"/><rect x="16" y="28.6" width="11" height="1.4"/><rect x="36" y="28.6" width="13" height="1.4"/></svg>`);
+const U_RULE=K.uri(`<svg ${NS} viewBox="0 0 120 10" preserveAspectRatio="none"><rect y="0" width="120" height="2.6"/><rect x="6" y="4.6" width="50" height="1.8"/><rect x="62" y="4.6" width="52" height="1.8"/><rect x="18" y="8.2" width="30" height="1.2"/><rect x="70" y="8.2" width="34" height="1.2"/></svg>`);
+/* the print, drawn at 390 wide. hz = horizon, sx/sr = sun, foot = where the paper foot starts (the image stops there) */
+const uScene=(cls,H,hz,sx,sr)=>{const id='uf'+(++uN),r=rng(23);let dots='',bars='',cuts='';
+  // halftone: rows of dots in the sun ink, largest at the horizon, a 45-degree screen (alternate rows offset)
+  for(let j=0;j<16;j++){const rad=3.1*(1-j/16)**1.25,y=hz-4-j*7;if(rad<.35)break;
+    dots+=`<pattern id="${id}d${j}" patternUnits="userSpaceOnUse" x="${j%2?3.5:0}" y="${uf(y-3.5)}" width="7" height="7"><circle cx="3.5" cy="3.5" r="${uf(rad)}" style="fill:var(--dt)"/></pattern><rect x="0" y="${uf(y-3.5)}" width="390" height="7" fill="url(#${id}d${j})"/>`}
+  // the sun's path: broken bars, wide near the horizon, thinning towards the viewer
+  for(let i=0;i<18;i++){const y=hz+5+i*4.2+i*i*.42,t=i/17,w=(sr*1.3-t*sr*.7)*(.55+r()*.6),h=2+t*3.2;let x=sx-w/2+(r()-.5)*t*30;
+    const n=1+Math.floor(r()*2.6);const seg=w/n;for(let k=0;k<n;k++){const sw=seg*(.6+r()*.35);bars+=`<rect x="${uf(x+k*seg)}" y="${uf(y)}" width="${uf(sw)}" height="${uf(h)}"/>`}}
+  // stencil cuts in the sea, paper showing through
+  for(let i=0;i<16;i++){const y=hz+12+i*8+i*i*.35,x=r()*330-20,w=22+r()*110;if(Math.abs(x+w/2-sx)<sr*.8)continue;cuts+=`<rect x="${uf(x)}" y="${uf(y)}" width="${uf(w)}" height="${uf(.9+i*.08)}"/>`}
+  // a kelong on the horizon: stilts, a walkway, the platform, a hut with a pitched roof and its lift-net frame
+  const kx=64,ky=hz;let stilts='';for(let i=0;i<9;i++)stilts+=`<rect x="${uf(kx-30+i*7.5)}" y="${uf(ky-9)}" width="1.4" height="${uf(16+(i%3))}"/>`;
+  const kelong=`<g style="fill:var(--kel,var(--sea))">${stilts}<rect x="${kx-34}" y="${ky-10}" width="64" height="2.2"/><rect x="${kx-100}" y="${ky-4.6}" width="68" height="1.2"/>
+    ${Array.from({length:8},(_,i)=>`<rect x="${uf(kx-98+i*8.5)}" y="${uf(ky-4.6)}" width="1" height="7"/>`).join('')}
+    <path d="M${kx-14} ${ky-10}V${ky-22}H${kx+10}V${ky-10}Z M${kx-19} ${ky-21}L${kx-2} ${ky-33}L${kx+15} ${ky-21}Z"/>
+    <path d="M${kx+16} ${ky-10}L${kx+29} ${ky-38}L${kx+30.4} ${ky-37.4}L${kx+18} ${ky-10}Z M${kx+29} ${ky-38}L${kx+44} ${ky-14}L${kx+43} ${ky-13.4}L${kx+28.6} ${ky-36}Z"/></g>`;
+  return `<svg class="ufk-print ${cls}" viewBox="0 0 390 ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>${''}</defs>
+    <rect class="ufk-sky" width="390" height="${hz}"/>
+    <g class="ufk-dots">${dots}</g>
+    <g class="ufk-sunm"><circle class="ufk-sun" cx="${sx}" cy="${hz}" r="${sr}"/></g>
+    <path class="ufk-isl" d="M150 ${hz}c14-9 30-12 46-9s22 6 34 9Z M316 ${hz}c10-5 24-8 40-6s26 4 34 6Z"/>
+    ${kelong}
+    <rect class="ufk-seab" y="${hz+1.4}" width="390" height="${H-hz}"/>
+    <g class="ufk-bars">${bars}</g><g class="ufk-cuts">${cuts}</g></svg>`};
+const uV=c=>`--sk:${c.sk};--dt:${c.dt};--sn:${c.sn};--sea:${c.sea};--isl:${c.isl};--tx:${c.tx};--pp:${c.pp};${c.kel?`--kel:${c.kel};`:''}--speck:${U_SPECK};--umark:${U_MARK};--ubars:${U_BARS};--urule:${U_RULE}`;
 const uRoman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-const uDate=o=>{if(!o.date)return'';const d=new Date(o.date+'T00:00:00');return isNaN(d)?'':`${d.getDate()} · ${uRoman[d.getMonth()]} · ${d.getFullYear()}`};
-const uScene=(cls)=>`<div class="ufk-scene ${cls}"><i class="ufk-sky"></i><div class="ufk-sunclip"><i class="ufk-sun"></i></div><i class="ufk-sea"></i>${uW||(uW=uWaves())}${uG||(uG=uGlints())}<i class="ufk-hz"></i><i class="ufk-grain"></i></div>`;
+const uDate=o=>{if(!o.date)return'';const d=new Date(o.date+'T00:00:00');return isNaN(d)?'':`${d.getDate()} ${uRoman[d.getMonth()]} ${d.getFullYear()}`};
 FAMILY({key:'ufuk',name:'Ufuk',meaning:'The horizon',
-  blurb:'A modern print of a low sun over the sea on a grainy two-tone sky, a hairline horizon and the names set like a gallery caption. The sun sets and the sky lifts away to open.',
-  fonts:{d:"'Jost', sans-serif",s:"'Instrument Serif', serif",b:"'Jost', sans-serif"},ms:1450,
+  blurb:'A screen-printed travel poster of the Straits at sundown: a sun in flat ink half under the horizon, a halftone sky, a kelong on the skyline and the sun\'s path broken on the sea, the names in tall condensed capitals. The sun sets and the poster lifts away.',
+  fonts:{d:"'Archivo', sans-serif",s:"'Archivo', sans-serif",b:"'Young Serif', serif"},ms:1450,
   page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
-    return `<section class="page pg-ufuk" style="${uV(th.c)}">${uScene('pg')}
+    return `<section class="page pg-ufuk" style="${uV(th.c)}"><div class="ufk-img">${uScene('pg',760,640,286,58)}<i class="ufk-grain"></i></div>
       <div class="ufk-cap reveal">
         ${o.bismillah?'<p class="ufk-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
         <p class="ufk-k kicker">${ev(o,L)}</p>
         <h1 class="ufk-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>
-        <i class="ufk-rule"></i>
         <p class="ufk-date">${esc(fmtDate(o.date,o.lang))}</p>${t?`<p class="ufk-meta">${esc(t)}</p>`:''}${o.hijri?`<p class="ufk-meta">${esc(o.hijri)}</p>`:''}
-        ${o.venue?`<p class="ufk-ven">${esc(o.venue)}</p>`:''}</div>
-      <a class="ufk-link reveal d2" data-go="when" href="#">${en?'Event details':'Maklumat majlis'}<i></i></a></section>`},
+        ${o.venue?`<p class="ufk-ven">${esc(o.venue)}</p>`:''}
+        <a class="ufk-link" data-go="when" href="#">${en?'Event details':'Maklumat majlis'}<i></i></a></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-ufuk" style="${uV(th.c)}">${uScene('cv')}
-      <p class="ufk-side">${esc(uDate(o))}</p>
+    return `<div class="cover cv-ufuk" style="${uV(th.c)}"><div class="ufk-img"><div class="ufk-low">${uScene('cv',760,452,272,64)}</div><i class="ufk-grain"></i></div>
       <div class="ufk-txt"><p class="ufk-k">${ev(o,L)}</p><p class="ufk-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></p>
-        <p class="ufk-date">${esc(fmtShort(o.date))}${o.venue?` <b>—</b> ${esc(o.venue)}`:''}</p></div>
-      <div class="ufk-foot">${guest?`<p class="ufk-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="ufk-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
-  skin(el,o,th,L){K.cards(el);const c=th.c;['s1','s2','sun','w1','w2','hi','lo'].forEach(k=>el.style.setProperty('--'+k,c[k]));el.style.setProperty('--grain',U_GRAIN);
-    const sc=$('.scroller',el);
+        <p class="ufk-date">${esc(uDate(o))}${o.venue?`<b>${esc(o.venue)}</b>`:''}</p></div>
+      <div class="ufk-foot">${guest?`<p class="ufk-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="ufk-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}<i></i></${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+uV(th.c);const sc=$('.scroller',el);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
-    {k:'karang',n:'Karang Senja',desc:'Coral dusk over a plum sea',c:{ground:'#5a3448',sheet:'#fcf6f1',ink:'#3b2230',accent:'#a5473f',gold:'#d98d6e',pagefg:'#fbebe2',s1:'#f6d2bd',s2:'#ea8a70',sun:'#fff3e2',w1:'#c96f68',w2:'#4f2f44',hi:'#3b1f2d',lo:'#fbebe2'}},
-    {k:'pic',n:'Pic Subuh',desc:'Peach dawn over a lilac sea',c:{ground:'#5f5278',sheet:'#fdf8f4',ink:'#43302b',accent:'#94503b',gold:'#e0a487',pagefg:'#fff4ec',s1:'#fdebdc',s2:'#f5bc9c',sun:'#fffaf2',w1:'#8e6a74',w2:'#4c4066',hi:'#4a2c24',lo:'#fff4ec'}},
-    {k:'ungu',n:'Ungu Malam',desc:'Violet night, a pale sun',c:{ground:'#17122c',sheet:'#f7f3f8',ink:'#2c2340',accent:'#6a4a8c',gold:'#d6a7a0',pagefg:'#f3e9f2',s1:'#231d48',s2:'#6e4676',sun:'#f8d8c2',w1:'#4d3669',w2:'#120e24',hi:'#f6ecf3',lo:'#f3e9f2'}},
-    {k:'oker',n:'Oker',desc:'Ochre afternoon, umber water',c:{ground:'#4e3219',sheet:'#fdf7ec',ink:'#3a2a18',accent:'#9a5a1c',gold:'#d9a14f',pagefg:'#fbf0de',s1:'#f6e2b8',s2:'#e3a453',sun:'#fff6e0',w1:'#c3853f',w2:'#4a2f17',hi:'#3a2410',lo:'#fbf0de'}},
-    {k:'kaca',n:'Kaca Laut',desc:'Sea glass, a white sun',c:{ground:'#2a5658',sheet:'#f6faf8',ink:'#203433',accent:'#2f6a68',gold:'#8fbcb4',pagefg:'#effaf6',s1:'#eaf2ec',s2:'#b2d3ca',sun:'#fffdf5',w1:'#88b8af',w2:'#24504f',hi:'#1d3634',lo:'#effaf6'}},
-    {k:'mawar',n:'Emas Mawar',desc:'Rose gold dusk',c:{ground:'#523334',sheet:'#fdf7f4',ink:'#43292a',accent:'#9a5a52',gold:'#d4a091',pagefg:'#fcefe9',s1:'#f8e6de',s2:'#e2ab9a',sun:'#fff5ec',w1:'#c48f82',w2:'#4f3132',hi:'#432325',lo:'#fcefe9'}},
-    {k:'ribut',n:'Kelabu Ribut',desc:'Storm grey, a silver sun',c:{ground:'#2b3236',sheet:'#f7f8f8',ink:'#262c30',accent:'#4a5660',gold:'#a3adb4',pagefg:'#f1f3f4',s1:'#dde1e3',s2:'#98a2aa',sun:'#f7f5ef',w1:'#76828b',w2:'#262d31',hi:'#1f262a',lo:'#f1f3f4'}},
-    {k:'tengah',n:'Tengah Malam',desc:'Midnight blue, a gold sun',c:{ground:'#05070f',sheet:'#f6f4ee',ink:'#1b2134',accent:'#2b3d66',gold:'#e0b46c',pagefg:'#ece6d6',s1:'#0a0f22',s2:'#2e4268',sun:'#f2c987',w1:'#1f2c4c',w2:'#04060d',hi:'#efe7d3',lo:'#ece6d6'}},
+    {k:'karang',n:'Karang Senja',desc:'Coral sun, plum sea, peach sky',c:{ground:'#4b2a45',sheet:'#f6ecdf',ink:'#3b2230',accent:'#9c3f37',gold:'#e2674b',pagefg:'#fbebe2',pp:'#f4ead9',sk:'#f3c9a8',dt:'#e2674b',sn:'#e2674b',sea:'#4b2a45',isl:'#a2505a',tx:'#3b1f2d'}},
+    {k:'pic',n:'Pic Subuh',desc:'Orange sun, lilac sea, peach dawn',c:{ground:'#4f416c',sheet:'#fbf3ea',ink:'#43302b',accent:'#94503b',gold:'#ec8a55',pagefg:'#fff4ec',pp:'#f8efe4',sk:'#f8dcc2',dt:'#ec8a55',sn:'#ec8a55',sea:'#4f416c',isl:'#9a7184',tx:'#3a2a40'}},
+    {k:'ungu',n:'Ungu Malam',desc:'Violet night, a pale sun',c:{ground:'#120e26',sheet:'#f4eef2',ink:'#2c2340',accent:'#6a4a8c',gold:'#f2c3a2',pagefg:'#f3e9f2',pp:'#f1e9ee',sk:'#251d4b',dt:'#7d4c80',sn:'#f2c3a2',sea:'#120e26',isl:'#4a3670',tx:'#f6ecf3',kel:'#5a4380'}},
+    {k:'oker',n:'Oker',desc:'Ochre sun, umber sea',c:{ground:'#45301c',sheet:'#fbf3e4',ink:'#3a2a18',accent:'#8e5219',gold:'#d9822b',pagefg:'#fbf0de',pp:'#f6ecd8',sk:'#f2d8a2',dt:'#d9822b',sn:'#d9822b',sea:'#45301c',isl:'#a8682a',tx:'#33210e'}},
+    {k:'kaca',n:'Kaca Laut',desc:'Sea glass, a pale sun',c:{ground:'#22504f',sheet:'#f4f6f0',ink:'#203433',accent:'#2c6462',gold:'#e8ae62',pagefg:'#effaf6',pp:'#f1f2ea',sk:'#b6d6cb',dt:'#6fa89b',sn:'#f6efd9',sea:'#22504f',isl:'#4a8a82',tx:'#183634'}},
+    {k:'mawar',n:'Emas Mawar',desc:'Rose sun, cocoa sea',c:{ground:'#4f3132',sheet:'#faf1ec',ink:'#43292a',accent:'#854840',gold:'#c9745f',pagefg:'#fcefe9',pp:'#f6ece6',sk:'#f2d4c8',dt:'#c9745f',sn:'#c9745f',sea:'#4f3132',isl:'#a0665c',tx:'#3e2627'}},
+    {k:'ribut',n:'Kelabu Ribut',desc:'Storm grey, a silver sun',c:{ground:'#262d31',sheet:'#f4f4f1',ink:'#262c30',accent:'#46525b',gold:'#a3adb4',pagefg:'#f1f3f4',pp:'#efefea',sk:'#bcc4c8',dt:'#8a959c',sn:'#f2efe6',sea:'#262d31',isl:'#5d6a72',tx:'#1d2428'}},
+    {k:'tengah',n:'Tengah Malam',desc:'Midnight blue, a gold sun',c:{ground:'#05070f',sheet:'#f3efe4',ink:'#1b2134',accent:'#2b3d66',gold:'#e0b05e',pagefg:'#ece6d6',pp:'#efe8d8',sk:'#0e1532',dt:'#2f456e',sn:'#e3ae5c',sea:'#05070f',isl:'#22315a',tx:'#efe7d3',kel:'#34477a'}},
   ]});

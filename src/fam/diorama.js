@@ -1,72 +1,96 @@
-/* diorama: a deep shadowbox of layered pastel cut paper behind glass. On the back wall a paper sky with a cut sun and
-   two clouds; then far and near hills, each scored with fine contour lines; flowering bushes on both sides; a garden arch
-   cut from white card and dressed with leaves and five-petal flowers; and a bed of grass and tall flowers at the front.
-   Every layer stands a little proud of the one behind and casts its own shadow. The guest's name is on a brass plaque on
-   the plinth. Cover: tap "Buka Jemputan" and the layers part in depth, sliding out of the frame. Page: the back wall
-   with a cut-paper card standing in the hills. Skin: little shadowbox cards with a cut-paper hill along the foot. */
-needFont('Italiana');needFont('Parisienne');
+/* diorama: a tunnel-book shadowbox of hand-cut paper behind glass. Five sheets of one colour family stand one behind the
+   other, palest at the back: the back wall carries the printed wording; then far deckled hills with two cut kelapa palms; an
+   arched frame whose edge is torn soft; fern fronds (pakis) and veined leaves rising from both sides; a sprig of cut melur
+   in cream card; and the deepest-coloured front frame with a grass bed. Light falls from the top left, so every sheet throws
+   its shadow down and right on the next, and the upward-facing cut edges catch a pale line of paper core.
+   Cover: tap "Buka Jemputan" and the sheets lift towards you one after another, front first, until only the wall is left.
+   Page: a shallower box, the wall with the wording, framed by the front sheet. Skin: cards with a two-sheet deckled hill
+   and a fern sprig along the foot; headings in spaced caps under a cut leaf. */
+needFont('Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600');
 const dF=n=>(+n).toFixed(1);
-const dLeaf=(x,y,a,s=1,col='--leaf')=>`<path d="M0 0C${dF(4*s)} ${dF(-6*s)} ${dF(12*s)} ${dF(-6*s)} ${dF(16*s)} 0C${dF(12*s)} ${dF(6*s)} ${dF(4*s)} ${dF(6*s)} 0 0Z" transform="translate(${dF(x)} ${dF(y)}) rotate(${dF(a)})" style="fill:var(${col})"/>`;
-const dFlower=(x,y,r,col='--f1',rot=0)=>`<g transform="translate(${dF(x)} ${dF(y)}) rotate(${rot})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="${dF(-r*.55)}" rx="${dF(r*.42)}" ry="${dF(r*.55)}" transform="rotate(${a})" style="fill:var(${col})"/>`).join('')}<circle r="${dF(r*.28)}" style="fill:var(--f2)"/><circle r="${dF(r*.28)}" fill="none" stroke="#000" stroke-opacity=".15" stroke-width=".4"/></g>`;
-const dCloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" style="fill:var(--cloud)"><circle cx="0" cy="0" r="14"/><circle cx="18" cy="-8" r="19"/><circle cx="40" cy="-2" r="15"/><circle cx="56" cy="4" r="10"/><rect x="-10" y="0" width="72" height="14" rx="7"/></g>`;
-const dBush=(cx,cy,s,seed)=>{const R=rng(seed);let c='',f='';for(let i=0;i<9;i++){const a=i/9*Math.PI*2,rr=22*s+R()*6*s;c+=`<circle cx="${dF(cx+Math.cos(a)*24*s)}" cy="${dF(cy+Math.sin(a)*16*s)}" r="${dF(rr)}"/>`}
-  for(let i=0;i<7;i++)f+=dFlower(cx+(R()-.5)*70*s,cy+(R()-.5)*44*s,5+R()*3,i%2?'--f1':'--cloud',R()*60);
-  return `<g style="fill:var(--bush)">${c}<circle cx="${cx}" cy="${cy}" r="${dF(30*s)}"/></g>${f}`};
-// the layers, back to front, each its own svg in a 360x590 box
-const dSvg=(cls,inner)=>`<svg class="drm-l ${cls}" viewBox="0 0 360 590" preserveAspectRatio="xMidYMax slice" ${NS} aria-hidden="true">${inner}</svg>`;
-const dScore=(d,n,dy)=>Array.from({length:n},(_,i)=>`<path d="${d}" transform="translate(0 ${(i+1)*dy})" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width=".6"/>`).join('');
-const D_FAR='M0 372C50 334 110 346 160 326C220 302 290 336 360 314V590H0Z',D_FARL='M0 372C50 334 110 346 160 326C220 302 290 336 360 314';
-const D_NEAR='M0 440C70 402 140 430 200 410C260 392 310 418 360 402V590H0Z',D_NEARL='M0 440C70 402 140 430 200 410C260 392 310 418 360 402';
-function dArch(){let h='';for(let i=0;i<=30;i++){const a=Math.PI+i/30*Math.PI;h+=`<circle cx="${dF(180+Math.cos(a)*120)}" cy="${dF(214+Math.sin(a)*120)}" r="${i%2?11:9.5}"/>`}
-  for(let y=222;y<=506;y+=13){h+=`<circle cx="60" cy="${y}" r="${y%2?10:8.5}"/><circle cx="300" cy="${y+6}" r="${y%2?8.5:10}"/>`}
-  let s=`<g style="fill:var(--bush)">${h}</g><g style="fill:#000" opacity=".1">${h.replace(/r="(\d+(\.\d+)?)"/g,(m,r)=>`r="${(r*.45).toFixed(1)}"`)}</g><path d="M64 506V214A116 116 0 0 1 296 214V506H276V214A96 96 0 0 0 84 214V506Z" style="fill:var(--arch)"/>
-    <path d="M70 506V214A110 110 0 0 1 290 214V506M270 506V214A90 90 0 0 0 90 214V506" fill="none" stroke="#000" stroke-opacity=".12" stroke-width=".6" stroke-dasharray="2 2.4"/>`;
-  // a vine of leaves round the arch and down both legs
-  for(let i=0;i<=22;i++){const a=Math.PI+i/22*Math.PI,x=180+Math.cos(a)*106,y=214+Math.sin(a)*106,d=a*180/Math.PI;s+=dLeaf(x,y,d+(i%2?60:-60)+90,.8)}
-  for(let y=236;y<500;y+=22){s+=dLeaf(74,y,(y/22)%2?-30:200,.8)+dLeaf(286,y+11,(y/22)%2?-150:20,.8)}
-  // flowers: clusters at the shoulders and the crown, a few down the legs
-  [[200,4.8],[222,4],[238,5.4],[270,6.2],[302,5.4],[318,4],[340,4.8]].forEach(([deg,r],i)=>{const a=deg*Math.PI/180;s+=dFlower(180+Math.cos(a)*106,214+Math.sin(a)*106,r*1.6,i%2?'--f2':'--f1',deg)});
-  [[74,300,7],[286,340,7],[74,410,6],[286,450,6],[74,486,8],[286,492,8]].forEach(([x,y,r],i)=>{s+=dFlower(x,y,r,i%2?'--f1':'--cloud',i*20)});
+// deckle: a soft hand-torn edge, sampled along a function
+const dEdge=(fx,x0,x1,step,amp,seed)=>{const R=rng(seed);let d='';for(let x=x0;x<=x1+.01;x+=step){const y=fx(x)+(R()-.5)*amp;d+=`${d?'L':'M'}${dF(x)} ${dF(y)}`}return d};
+// a lanceolate leaf with its midrib and side veins cut out (each leaf is its own element so the cuts stay holes)
+function dLeaf(x,y,a,L,W,seed=1){const v=[];v.push(`M-.55 ${dF(-L*.1)}L0 ${dF(-L*.86)}L.55 ${dF(-L*.1)}Z`);
+  for(let k=0;k<4;k++){const t=.22+k*.16,yy=-t*L,dx=W*.5*(1-k*.16),dy=L*.13;
+    v.push(`M.9 ${dF(yy)}L${dF(dx)} ${dF(yy-dy)}L${dF(dx-.2)} ${dF(yy-dy+.9)}Z`,`M-.9 ${dF(yy)}L${dF(-dx)} ${dF(yy-dy)}L${dF(-dx+.2)} ${dF(yy-dy+.9)}Z`)}
+  return `<path fill-rule="evenodd" fill="#fff" transform="translate(${dF(x)} ${dF(y)}) rotate(${dF(a)})" d="M0 0C${dF(W)} ${dF(-L*.18)} ${dF(W*.82)} ${dF(-L*.72)} 0 ${dF(-L)}C${dF(-W*.82)} ${dF(-L*.72)} ${dF(-W)} ${dF(-L*.18)} 0 0Z${v.join('')}"/>`}
+// a fern frond: a curved rachis with paired pinnae that shrink towards a curled tip
+function dFern(x,y,a,len,bend,side=1){const P=[[0,0],[bend*len*.45*side,-len*.55],[bend*len*.2*side,-len]];
+  const at=t=>{const u=1-t;return[u*u*P[0][0]+2*u*t*P[1][0]+t*t*P[2][0],u*u*P[0][1]+2*u*t*P[1][1]+t*t*P[2][1]]};
+  const tg=t=>{const u=1-t;return Math.atan2(2*u*(P[1][1]-P[0][1])+2*t*(P[2][1]-P[1][1]),2*u*(P[1][0]-P[0][0])+2*t*(P[2][0]-P[1][0]))*180/Math.PI};
+  let s=`<path d="M0 0Q${dF(P[1][0])} ${dF(P[1][1])} ${dF(P[2][0])} ${dF(P[2][1])}" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`;
+  const n=15;for(let i=1;i<n;i++){const t=i/n,[px,py]=at(t),g=tg(t),l=len*.17*(1-t*.8)+2,w=l*.26;
+    [-62,62].forEach(o=>{s+=`<path fill="#fff" transform="translate(${dF(px)} ${dF(py)}) rotate(${dF(g+90+o)})" d="M0 0C${dF(w)} ${dF(-l*.3)} ${dF(w*.7)} ${dF(-l*.8)} 0 ${dF(-l)}C${dF(-w*.7)} ${dF(-l*.8)} ${dF(-w)} ${dF(-l*.3)} 0 0Z"/>`})}
+  const [tx,ty]=at(1);s+=`<circle cx="${dF(tx)}" cy="${dF(ty)}" r="1.8" fill="#fff"/>`;
+  return `<g transform="translate(${dF(x)} ${dF(y)}) rotate(${dF(a)})">${s}</g>`}
+// grass blades: tapered, leaning
+const dBlades=(x0,x1,base,h,seed)=>{const R=rng(seed);let s='';for(let x=x0;x<x1;x+=4+R()*4){const hh=h*(.45+R()*.65),lean=(R()-.5)*hh*.5,w=1.3+R()*1.3;
+  s+=`<path fill="#fff" d="M${dF(x-w)} ${base}Q${dF(x+lean*.3)} ${dF(base-hh*.6)} ${dF(x+lean)} ${dF(base-hh)}Q${dF(x+lean*.3+w*.6)} ${dF(base-hh*.55)} ${dF(x+w)} ${base}Z"/>`}return s};
+// a small kelapa palm: leaning trunk with ring scars, a crown of combed fronds
+function dPalm(x,y,h,lean,seed){const R=rng(seed),tx=x+lean,ty=y-h;let s=`<path fill="#fff" d="M${dF(x-2.4)} ${y}Q${dF(x+lean*.3)} ${dF(y-h*.5)} ${dF(tx-1)} ${dF(ty)}L${dF(tx+1)} ${dF(ty)}Q${dF(x+lean*.3+2)} ${dF(y-h*.5)} ${dF(x+2.4)} ${y}Z"/>`;
+  [-160,-128,-100,-74,-46,-18,12].forEach((g,i)=>{const L=h*(.42+R()*.12),r=g*Math.PI/180,ex=tx+Math.cos(r)*L,ey=ty+Math.sin(r)*L+L*.35,cx=tx+Math.cos(r)*L*.5,cy=ty+Math.sin(r)*L*.5-L*.12;
+    s+=`<path d="M${dF(tx)} ${dF(ty)}Q${dF(cx)} ${dF(cy)} ${dF(ex)} ${dF(ey)}" fill="none" stroke="#fff" stroke-width="1.1"/>`;
+    for(let k=1;k<9;k++){const t=k/9,u=1-t,px=u*u*tx+2*u*t*cx+t*t*ex,py=u*u*ty+2*u*t*cy+t*t*ey,ll=L*.2*(1-t*.6);s+=`<path d="M${dF(px)} ${dF(py)}l${dF(-ll*.3)} ${dF(ll)}M${dF(px)} ${dF(py)}l${dF(ll*.35)} ${dF(ll*.9)}" stroke="#fff" stroke-width=".8"/>`}});
   return s}
-function dFront(){let s=`<path d="M0 590V548${Array.from({length:36},(_,i)=>`L${i*10+5} ${i%2?538:552}`).join('')}L360 548V590Z" style="fill:var(--h2)"/>`;
-  const stems=[[14,470,'--f1'],[34,496,'--f2'],[52,478,'--cloud'],[72,512,'--f1'],[288,510,'--f1'],[306,476,'--cloud'],[326,494,'--f2'],[346,468,'--f1']];
-  stems.forEach(([x,y,c],i)=>{s+=`<path d="M${x} 590C${x+(i%2?4:-4)} 560 ${x} 530 ${x} ${y}" fill="none" style="stroke:var(--leaf)" stroke-width="1.6"/>`+dLeaf(x,y+44,i%2?-40:220,.9)+dLeaf(x,y+70,i%2?200:-30,.8)+dFlower(x,y,9,c,i*13)});
-  for(let x=4;x<360;x+=9)s+=`<path d="M${x} 590Q${x+2} 566 ${x+(x%2?6:-4)} ${548+((x*7)%14)}" fill="none" style="stroke:var(--leaf)" stroke-width="1.2" opacity=".9"/>`;
-  return s}
-const dTrees=()=>[[30,360,.8],[52,352,1],[128,338,.9],[232,318,1.05],[256,322,.8],[330,320,.9]].map(([x,y,k])=>`<g transform="translate(${x} ${y+4}) scale(${k})"><path d="M0 6V-6" stroke="#000" stroke-opacity=".3" stroke-width="1.4"/><path d="M0 -4C-9 -14 -9 -34 0 -50C9 -34 9 -14 0 -4Z" style="fill:var(--bush)"/><path d="M0 -6V-44" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/></g>`).join('');
-const dLayers=()=>dSvg('l1',`<circle cx="270" cy="104" r="34" style="fill:var(--sun)"/><circle cx="270" cy="104" r="42" fill="none" style="stroke:var(--sun)" stroke-width=".8" opacity=".7"/>`)
-  +dSvg('l2',dCloud(44,120,.9)+dCloud(232,176,.7))
-  +dSvg('l3',`${dTrees()}<path d="${D_FAR}" style="fill:var(--h1)"/>${dScore(D_FARL,3,10)}`)
-  +dSvg('l4',`<path d="${D_NEAR}" style="fill:var(--h2)"/>${dScore(D_NEARL,4,9)}`)
-  +dSvg('l5 bl',dBush(10,372,1.15,3))+dSvg('l5 br',dBush(350,362,1.1,7))
-  +dSvg('l6',dArch())+dSvg('l7',dFront());
-const dVars=c=>`--sky:${c.sky};--sky2:${c.sky2};--sun:${c.sun};--cloud:${c.cloud};--h1:${c.h1};--h2:${c.h2};--bush:${c.bush};--arch:${c.arch};--leaf:${c.leaf};--f1:${c.f1};--f2:${c.f2};--frame:${c.frame};--txt:${c.txt};--txk:${c.txk}`;
-const D_HILL=K.uri(`<svg ${NS} viewBox="0 0 120 20"><path d="M0 20V12C20 4 40 6 60 10S100 16 120 8V20Z"/></svg>`);
-const D_FLW=K.uri(`<svg ${NS} viewBox="-10 -10 20 20">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-5" rx="3.8" ry="5" transform="rotate(${a})"/>`).join('')}</svg>`);
+// melur: a cut jasmine bloom (eight narrow petals, the centre punched out) and a closed bud
+const dMelur=(x,y,r,a=0)=>`<path fill-rule="evenodd" fill="#fff" transform="translate(${dF(x)} ${dF(y)}) rotate(${a})" d="${Array.from({length:8},(_,i)=>{const g=i*45*Math.PI/180,c=Math.cos(g),s=Math.sin(g),px=-s,py=c;return`M${dF(c*r*.22+px*r*.16)} ${dF(s*r*.22+py*r*.16)}Q${dF(c*r*.8+px*r*.34)} ${dF(s*r*.8+py*r*.34)} ${dF(c*r)} ${dF(s*r)}Q${dF(c*r*.8-px*r*.34)} ${dF(s*r*.8-py*r*.34)} ${dF(c*r*.22-px*r*.16)} ${dF(s*r*.22-py*r*.16)}Z`}).join('')}M0 ${dF(-r*.3)}A${dF(r*.3)} ${dF(r*.3)} 0 1 1 0 ${dF(r*.3)}A${dF(r*.3)} ${dF(r*.3)} 0 1 1 0 ${dF(-r*.3)}ZM0 ${dF(-r*.12)}A${dF(r*.12)} ${dF(r*.12)} 0 1 0 0 ${dF(r*.12)}A${dF(r*.12)} ${dF(r*.12)} 0 1 0 0 ${dF(-r*.12)}Z"/>`;
+const dBud=(x,y,r,a)=>`<path fill="#fff" transform="translate(${dF(x)} ${dF(y)}) rotate(${a})" d="M0 0C${dF(r*.5)} ${dF(-r*.6)} ${dF(r*.35)} ${dF(-r*1.6)} 0 ${dF(-r*2)}C${dF(-r*.35)} ${dF(-r*1.6)} ${dF(-r*.5)} ${dF(-r*.6)} 0 0Z"/>`;
+const dStem=(d)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>`;
+// the sheets, back to front, as masks in a 360x590 box
+const dM=inner=>K.uri(`<svg ${NS} viewBox="0 0 360 590" preserveAspectRatio="xMidYMax slice">${inner}</svg>`);
+const D_ARCH=(x0,x1,top,shoulder,seed,amp)=>{const cx=(x0+x1)/2,rx=(x1-x0)/2,R=rng(seed);let d=`M0 0H360V590H${x1}`;
+  for(let y=590;y>shoulder;y-=6)d+=`L${dF(x1+(R()-.5)*amp)} ${y}`;
+  for(let i=0;i<=40;i++){const g=i/40*Math.PI,x=cx+Math.cos(g)*rx,y=shoulder-Math.sin(g)*(shoulder-top);d+=`L${dF(x+(R()-.5)*amp)} ${dF(y+(R()-.5)*amp)}`}
+  for(let y=shoulder;y<=590;y+=6)d+=`L${dF(x0+(R()-.5)*amp)} ${y}`;return `<path fill="#fff" d="${d}L0 590Z"/>`};
+const hillA=x=>458+Math.sin(x/52)*9+Math.sin(x/21+1)*4-(x>200?(x-200)*.06:0);
+const hillB=x=>520+Math.sin(x/70+2)*12+Math.sin(x/17)*3;
+const D_L1=dM(`<path fill="#fff" d="${dEdge(hillA,-4,364,5,2.2,11)}L364 590L-4 590Z"/>${dPalm(54,458,74,-9,3)}${dPalm(76,462,56,7,5)}${dPalm(300,450,66,8,9)}`);
+const D_L2=dM(D_ARCH(38,322,50,270,21,2.4)+`<path fill="#fff" d="${dEdge(hillB,-4,364,5,2.4,23)}L364 590L-4 590Z"/>`
+  +dLeaf(57,168,64,40,11)+dLeaf(303,162,-62,42,11)+dLeaf(35,262,74,34,10)+dLeaf(325,274,-72,34,10));
+const D_L3=dM(dFern(18,560,6,250,.5,1)+dFern(44,590,18,190,.6,1)+dFern(342,566,-6,240,.5,-1)+dFern(318,590,-20,180,.55,-1)
+  +dLeaf(84,590,-8,96,22)+dLeaf(270,590,10,104,23)+dLeaf(104,592,22,70,17)+dLeaf(250,592,-24,74,17));
+const D_LF=dM(dStem('M62 590C64 556 76 532 92 512')+dStem('M76 548C66 540 60 528 58 516')+dStem('M296 590C296 560 286 538 270 522')+dStem('M292 552C302 544 306 532 306 522')
+  +dMelur(92,508,10,8)+dMelur(57,510,8,-12)+dMelur(80,530,6.5,20)+dBud(100,520,4,40)+dBud(46,522,3.4,-40)
+  +dMelur(268,516,10,-6)+dMelur(307,515,8,14)+dMelur(284,534,6.5,-20)+dBud(258,528,4,-38)+dBud(318,526,3.4,36));
+const D_L4=dM(D_ARCH(16,344,22,150,31,1.8)+`<path fill="#fff" d="${dEdge(x=>556+Math.sin(x/40)*5,-4,364,5,2,33)}L364 590L-4 590Z"/>`+dBlades(0,360,560,40,41));
+// the front page keeps its foliage low, in the corners, so the wording has the wall to itself
+const D_PF=dM(dFern(14,590,10,150,.5,1)+dFern(40,592,26,110,.6,1)+dFern(346,590,-10,146,.5,-1)+dFern(320,592,-26,104,.55,-1)
+  +dLeaf(70,592,-14,62,16)+dLeaf(292,592,14,66,16)+`<path fill="#fff" d="${dEdge(x=>574+Math.sin(x/40)*4,-4,364,5,2,37)}L364 590L-4 590Z"/>`+dBlades(0,360,578,24,43));
+const D_P1=dM(`<path fill="#fff" d="${dEdge(x=>540+Math.sin(x/52)*7+Math.sin(x/21+1)*3,-4,364,5,2.2,13)}L364 590L-4 590Z"/>${dPalm(30,542,52,-6,3)}${dPalm(46,546,38,6,5)}${dPalm(330,536,48,6,9)}`);
+const D_PA=dM(D_ARCH(10,350,8,110,51,2));
+const D_PM=dM(dStem('M64 590C66 572 74 560 84 552')+dStem('M296 590C296 572 288 562 278 556')+dMelur(84,549,8,8)+dMelur(62,560,6,-12)+dBud(92,560,3.4,40)+dMelur(277,552,8,-6)+dMelur(299,562,6,14)+dBud(268,562,3.4,-38));
+const dLayer=(cls,m)=>`<div class="drm-ly ${cls}" style="--m:${m}"><i class="lt"></i><i class="pp"></i></div>`;
+const dBox=()=>dLayer('d1',D_L1)+dLayer('d2',D_L2)+dLayer('d3',D_L3)+dLayer('df',D_LF)+dLayer('d4',D_L4);
+const D_LEAF=K.uri(`<svg ${NS} viewBox="-12 -50 24 52">${dLeaf(0,0,0,48,11)}</svg>`.replace(/#fff/g,'#000'));
+const D_HILL=K.uri(`<svg ${NS} viewBox="0 0 180 30" preserveAspectRatio="none"><path d="${dEdge(x=>14+Math.sin(x/28*Math.PI)*6,0,180,4,2,7)}L180 30L0 30Z"/></svg>`);
+const D_FERN=K.uri(`<svg ${NS} viewBox="-40 -120 80 124">${dFern(0,0,62,118,.35,1).replace(/#fff/g,'#000')}</svg>`);
+const dVars=c=>`--wall:${c.wall};--t1:${c.t1};--t2:${c.t2};--t3:${c.t3};--t4:${c.t4};--fl:${c.fl};--frame:${c.frame};--txt:${c.txt};--txk:${c.txk};--dleaf:${D_LEAF};--dhill:${D_HILL};--dfern:${D_FERN}`;
 FAMILY({key:'diorama',name:'Diorama',meaning:'Paper shadowbox',
-  blurb:'A deep shadowbox of layered pastel cut paper: hills, flowering bushes, a garden arch and tall flowers, each layer casting its own shadow. The layers part in depth and slide out of the frame.',
-  fonts:{d:"'Italiana', serif",s:"'Parisienne', cursive",b:"'Cormorant Garamond', serif"},ms:1450,
+  blurb:'A tunnel book of hand-cut paper behind glass: deckled hills and kelapa palms, fern fronds and veined leaves, a sprig of cut melur, each sheet one shade deeper and casting its shadow on the next. The sheets lift towards you one by one.',
+  fonts:{d:"'Jost', sans-serif",s:"'Bodoni Moda', serif",b:"'Jost', sans-serif"},ms:1400,
   page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<section class="page pg-diorama" style="${dVars(th.c)};--dhill:${D_HILL};--dflw:${D_FLW}"><div class="drm-pbox"><div class="drm-in">
-        ${dSvg('l1',`<circle cx="270" cy="104" r="34" style="fill:var(--sun)"/>`)+dSvg('l2',dCloud(30,90,.8)+dCloud(250,150,.6))+dSvg('l3',`<path d="${D_FAR}" style="fill:var(--h1)"/>${dScore(D_FARL,3,10)}`)}
-        <div class="drm-pcard reveal"><p class="drm-k kicker">${ev(o,L)}</p><h1 class="drm-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1><i class="drm-rule"></i>
-          <p class="drm-date">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="drm-hj">${esc(o.hijri)}</p>`:''}${o.venue?`<p class="drm-ven">${esc(o.venue)}</p>`:''}</div>
-        ${dSvg('l4 pf',`<path d="M0 520C70 492 140 512 200 500C260 488 310 506 360 496V590H0Z" style="fill:var(--h2)"/>`)+dSvg('l7',dFront())}<i class="drm-depth"></i></div></div>
-      <a class="drm-pill reveal d2" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></section>`},
+    return `<section class="page pg-diorama" style="${dVars(th.c)}"><div class="drm-pbox"><div class="drm-in">
+        ${dLayer('d1',D_P1)}<div class="drm-pt"><p class="drm-k kicker reveal">${ev(o,L)}</p><h1 class="drm-names reveal d1">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
+          <p class="drm-date reveal d2">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="drm-hj reveal d2">${esc(o.hijri)}</p>`:''}${o.venue?`<p class="drm-ven reveal d3">${esc(o.venue)}</p>`:''}
+          <a class="drm-pill reveal d3" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div>
+        ${dLayer('d2 pf',D_PA)+dLayer('d3 pf',D_PF)+dLayer('df pf',D_PM)}<i class="drm-depth"></i></div></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
     return `<div class="cover cv-diorama" style="${dVars(th.c)}"><i class="drm-frame"></i>
-      <div class="drm-in">${dLayers()}<i class="drm-depth"></i></div>
-      <div class="drm-txt"><p class="drm-k">${ev(o,L)}</p><p class="drm-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p><p class="drm-d">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div>
+      <div class="drm-in"><i class="drm-wall"></i>
+        <div class="drm-txt"><p class="drm-k">${ev(o,L)}</p><p class="drm-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p><p class="drm-d">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div>
+        ${dBox()}<i class="drm-depth"></i></div>
       <div class="drm-foot">${guest?`<p class="drm-plaque"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="drm-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+dVars(th.c)+`;--dhill:${D_HILL};--dflw:${D_FLW}`;const sc=$('.scroller',el);
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+dVars(th.c);const sc=$('.scroller',el);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // each colourway is one family of papers, palest at the back (wall) to deepest at the front (t4); fl is the cream card of the melur
   themes:[
-    {k:'taman',n:'Taman',desc:'Pastel garden: green hills, pink and butter flowers',c:{ground:'#e7dfd0',sheet:'#fffaf2',ink:'#2f3b33',accent:'#456e52',gold:'#c4a465',pagefg:'#2f3b33',sky:'#dcebf0',sky2:'#f4f0e4',sun:'#fbe0a0',cloud:'#ffffff',h1:'#c3dcb6',h2:'#9fc89c',bush:'#82b58c',arch:'#fffaf2',leaf:'#6aa276',f1:'#f2a2b3',f2:'#f8d67a',frame:'#efe6d6',txt:'#2a362e',txk:'#456e52'}},
-    {k:'pudina',n:'Pudina',desc:'Mint hills and white flowers',c:{ground:'#d4e8e0',sheet:'#fbfdfb',ink:'#1f3a32',accent:'#2a6e58',gold:'#a9c4b4',pagefg:'#1f3a32',sky:'#e1f3ee',sky2:'#f6fbf8',sun:'#fff4d6',cloud:'#ffffff',h1:'#c0e6d6',h2:'#94d0ba',bush:'#6cb89c',arch:'#ffffff',leaf:'#4e9e80',f1:'#ffffff',f2:'#f5c3a2',frame:'#d9ede5',txt:'#1c3a31',txk:'#2a6e58'}},
-    {k:'pic',n:'Pic',desc:'Peach dunes with coral flowers',c:{ground:'#f0dccb',sheet:'#fffaf5',ink:'#4a2e24',accent:'#a5502f',gold:'#d6a676',pagefg:'#4a2e24',sky:'#fde6d6',sky2:'#fff6ee',sun:'#fff3e2',cloud:'#fffaf6',h1:'#f8cbb0',h2:'#f1ad8b',bush:'#9bbd8a',arch:'#fffaf5',leaf:'#82aa74',f1:'#f39b7c',f2:'#fde0a6',frame:'#f3e0d0',txt:'#45291f',txk:'#a5502f'}},
-    {k:'lavender',n:'Lavender',desc:'Lavender hills with violet flowers',c:{ground:'#e2dbee',sheet:'#fdfbff',ink:'#2e2840',accent:'#5f4f95',gold:'#b7a9d6',pagefg:'#2e2840',sky:'#ebe5f6',sky2:'#f8f5fc',sun:'#fdf0d8',cloud:'#ffffff',h1:'#d6ccee',h2:'#bcaee0',bush:'#a0b897',arch:'#fdfbff',leaf:'#86a582',f1:'#b298e0',f2:'#f6cfe4',frame:'#e5dfef',txt:'#2a2440',txk:'#5f4f95'}},
-    {k:'langit',n:'Langit',desc:'Sky blue with green hills and blue flowers',c:{ground:'#d8e5f0',sheet:'#fbfdff',ink:'#1f2d40',accent:'#2e5d8a',gold:'#9fbad4',pagefg:'#1f2d40',sky:'#d6eafb',sky2:'#f2f8fd',sun:'#fff3c4',cloud:'#ffffff',h1:'#b9d8ee',h2:'#a5cea4',bush:'#84b888',arch:'#ffffff',leaf:'#66a374',f1:'#8db9e8',f2:'#fff0a0',frame:'#dce8f2',txt:'#1c2a3d',txk:'#2e5d8a'}},
-    {k:'mentega',n:'Mentega',desc:'Butter yellow with sunflower-gold blooms',c:{ground:'#eee5c8',sheet:'#fffef8',ink:'#3a3420',accent:'#7d6818',gold:'#d4bb6a',pagefg:'#3a3420',sky:'#fcf5d6',sky2:'#fffbea',sun:'#fffbea',cloud:'#ffffff',h1:'#f1e29c',h2:'#d6d58b',bush:'#a6c27b',arch:'#fffef8',leaf:'#8aab64',f1:'#f5cf55',f2:'#ffffff',frame:'#f1e9cd',txt:'#36301c',txk:'#7d6818'}},
-    {k:'blush',n:'Blush',desc:'Blush hills with rose flowers',c:{ground:'#f0dde1',sheet:'#fffafa',ink:'#3f2a30',accent:'#9c4963',gold:'#d9a9b5',pagefg:'#3f2a30',sky:'#fbe5ea',sky2:'#fff6f8',sun:'#fff2e4',cloud:'#ffffff',h1:'#f4cad3',h2:'#e8acba',bush:'#a6c09d',arch:'#fffafa',leaf:'#8aab86',f1:'#e7869e',f2:'#fde0e6',frame:'#f3e1e5',txt:'#3b262c',txk:'#9c4963'}},
-    {k:'senja',n:'Senja',desc:'Dusk: indigo hills, a pale moon, lit flowers',c:{ground:'#1d1e34',sheet:'#fbf6ee',ink:'#2a2838',accent:'#4a3f7a',gold:'#c7a96a',pagefg:'#f1eadf',sky:'#2c2f58',sky2:'#5a4a78',sun:'#f3dcaa',cloud:'#575a8a',h1:'#46477a',h2:'#363866',bush:'#2c5852',arch:'#efe6ef',leaf:'#3c7868',f1:'#f0a4b8',f2:'#f5d48c',frame:'#22233c',txt:'#f8f1e6',txk:'#f3cf9c'}},
+    {k:'taman',n:'Taman',desc:'Sage greens from pale wall to deep front, cream melur',c:{ground:'#e6e0d2',sheet:'#fbf8f0',ink:'#26332a',accent:'#3d6448',gold:'#b49a62',pagefg:'#26332a',wall:'#f1efe4',t1:'#cad8bc',t2:'#b3c8a8',t3:'#86a882',t4:'#557d5e',fl:'#fbf6e8',frame:'#e9e2d2',txt:'#26332a',txk:'#3d6448'}},
+    {k:'pudina',n:'Pudina',desc:'Mint and sea-glass papers',c:{ground:'#dbe9e3',sheet:'#fbfdfb',ink:'#1d3830',accent:'#256652',gold:'#9fbcae',pagefg:'#1d3830',wall:'#eef6f2',t1:'#cfe6dc',t2:'#a7d2c1',t3:'#76b49d',t4:'#3f8a72',fl:'#fdfbf3',frame:'#dcebe4',txt:'#1d3830',txk:'#256652'}},
+    {k:'pic',n:'Pic',desc:'Peach and apricot papers with cream melur',c:{ground:'#f0dfd0',sheet:'#fffaf5',ink:'#45291f',accent:'#9b4a2b',gold:'#d2a074',pagefg:'#45291f',wall:'#fcf1e7',t1:'#f8dcc6',t2:'#f1c0a0',t3:'#e29c77',t4:'#bf6e4a',fl:'#fffaf0',frame:'#f2e3d6',txt:'#45291f',txk:'#9b4a2b'}},
+    {k:'lavender',n:'Lavender',desc:'Lilac to violet papers',c:{ground:'#e3ddee',sheet:'#fdfbff',ink:'#2a2440',accent:'#56478a',gold:'#b3a6d2',pagefg:'#2a2440',wall:'#f4f1fa',t1:'#e0d9ef',t2:'#c8bce4',t3:'#a594cf',t4:'#7564a8',fl:'#fdfaf2',frame:'#e6e0f0',txt:'#2a2440',txk:'#56478a'}},
+    {k:'langit',n:'Langit',desc:'Sky blue to deep cornflower papers',c:{ground:'#dae5ef',sheet:'#fbfdff',ink:'#1c2a3d',accent:'#2c5a86',gold:'#9fb8d2',pagefg:'#1c2a3d',wall:'#f0f5fa',t1:'#d5e4f1',t2:'#b2cde6',t3:'#86acd3',t4:'#4f7db0',fl:'#fdfbf3',frame:'#dde8f1',txt:'#1c2a3d',txk:'#2c5a86'}},
+    {k:'mentega',n:'Mentega',desc:'Butter to ochre papers',c:{ground:'#eee6cc',sheet:'#fffef8',ink:'#36301c',accent:'#6a5714',gold:'#cdb46a',pagefg:'#36301c',wall:'#fbf7e6',t1:'#f3e9bf',t2:'#e8d690',t3:'#d1b862',t4:'#a88a35',fl:'#fffdf4',frame:'#f1eacf',txt:'#36301c',txk:'#665312'}},
+    {k:'blush',n:'Blush',desc:'Blush to rose papers with cream melur',c:{ground:'#f1e0e3',sheet:'#fffafa',ink:'#3b262c',accent:'#93445c',gold:'#d5a6b2',pagefg:'#3b262c',wall:'#fcf2f3',t1:'#f6dce1',t2:'#eebfc9',t3:'#dc98a9',t4:'#b86880',fl:'#fffaf2',frame:'#f3e3e6',txt:'#3b262c',txk:'#93445c'}},
+    {k:'senja',n:'Senja',desc:'Dusk: indigo papers, the wall palest, cream melur',c:{ground:'#1c1d33',sheet:'#fbf6ee',ink:'#2a2838',accent:'#4a3f7a',gold:'#c7a96a',pagefg:'#f1eadf',wall:'#4a4d84',t1:'#3a3d6f',t2:'#2d2f5c',t3:'#232449',t4:'#171830',fl:'#efe3cf',frame:'#232440',txt:'#f8f2e6',txk:'#fbe2b8'}},
   ]});

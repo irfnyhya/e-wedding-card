@@ -1,71 +1,99 @@
-/* manggar: bunga manggar, the tall sprays of gold tinsel on bamboo poles that walk ahead of the bride and groom
-   in a bersanding procession. Two poles wrapped in gold ribbon stand either side of a thick cream card with a bevelled
-   gold-foil edge and filigree corners; the tinsel bursts over the top corners, each strand hung with tiny foil spangles.
-   Cover: tap the foil tab on the card and the sprays bow outward while the card steps forward.
-   Page: the card front-on with the spray heads leaning in from the top corners.
-   Skin: cream cards with a gold-foil edge and filigree corners, each heading under a small tinsel burst. */
+/* manggar (round 11b): a full-bleed card in coloured stock, foil-stamped with one bunga manggar as a stationer would draw
+   it from the real thing: a ribbon-wrapped bamboo pole, a paper ruff where the lidi stems are pushed into the head, and the
+   stems themselves rising and then weeping down like a coconut blossom (mayang), each one dressed with small paper buds
+   that alternate along it and end in a hanging drop. Gold and silver stems alternate, as the paper ones do.
+   Type: Bodoni Moda (a Didone, upright) for the names and the date numerals, Jost in spaced capitals for everything small.
+   Cover: the manggar stands at the left, the wording sits flush-left in the column beside the pole, and the guest's name
+   is set at the foot like an addressed card, above a foil-stamped label that opens it. Opening: the manggar is carried on
+   out of the frame, as it walks ahead of the couple. Page: two manggar flank the names, the procession arrived.
+   Skin: paper cards with a foil double rule, each heading under a small weeping sprig. */
 const mF=v=>(+v).toFixed(1);
-// one spray of tinsel: strands fan up from (0,0) and droop at the ends; spangles along the outer half of each strand
-function mSpray(n,seed,scale=1,inward=0){const r=rng(seed);let dark='',lite='',sp1='',sp2='',tips='';
-  const strand=(th,L,u0,du,sz,i)=>{const c=Math.cos(th),s=Math.sin(th),droop=L*(.04+.78*c*c);
-    const ex=c*L*.92,ey=s*L*.7+droop,qx=c*L*.6,qy=s*L*1.12-14*scale;
-    const d=`M0 0Q${mF(qx)} ${mF(qy)} ${mF(ex)} ${mF(ey)}`;dark+=d;if(i%2)lite+=d;
-    for(let u=u0;u<=1.001;u+=du){const bx=2*u*(1-u)*qx+u*u*ex,by=2*u*(1-u)*qy+u*u*ey,tx=2*(1-u)*qx+2*u*(ex-qx),ty=2*(1-u)*qy+2*u*(ey-qy),a=Math.atan2(ty,tx)*180/Math.PI,k=Math.round(u/du);
-      const e=`<ellipse cx="${mF(bx)}" cy="${mF(by)}" rx="${mF(3*sz)}" ry="${mF(1.15*sz)}" transform="rotate(${mF(a+(k%2?38:-38))} ${mF(bx)} ${mF(by)})"/>`;(k+i)%3?sp1+=e:sp2+=e}
-    tips+=`<circle cx="${mF(ex)}" cy="${mF(ey)}" r="${mF(1.7*sz)}"/>`};
-  // the long outer strands
-  for(let i=0;i<n;i++){const t=i/(n-1),th=(-178+t*176+(r()-.5)*6)*Math.PI/180,c=Math.cos(th);
-    strand(th,(120+r()*90)*scale*(inward&&c*inward>0?1-.55*c*inward:1),.38,.085,scale,i)}
-  // a dense core of short strands round the knot
-  for(let i=0;i<Math.round(n*.55);i++){const th=(-185+r()*190)*Math.PI/180,c=Math.cos(th);strand(th,(34+r()*40)*scale*(inward&&c*inward>0?.7:1),.25,.16,scale*.85,i)}
-  return `<path d="${dark}" class="mgr-s0"/><path d="${dark}" class="mgr-s1"/><path d="${lite}" class="mgr-s2"/><g class="mgr-p1">${sp1}${tips}</g><g class="mgr-p2">${sp2}</g>
-    <circle r="${mF(6*scale)}" class="mgr-knot"/><circle r="${mF(2.8*scale)}" class="mgr-knot2"/>`}
-let mS=null;const mSprays=()=>mS||(mS={l:mSpray(84,7,1,1),r:mSpray(84,19,1,-1),sl:mSpray(42,31,.8,1),sr:mSpray(42,43,.8,-1)});
-const mSvg=(body,cls)=>`<svg class="${cls}" viewBox="-230 -220 460 440" aria-hidden="true">${body}</svg>`;
-// filigree corner: a C-scroll pair with a leaf and a bead, drawn in fine gold
-const M_CORNER=K.uri(`<svg ${NS} viewBox="0 0 60 60"><g fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round">
-  <path d="M4 56V18Q4 4 18 4H56"/><path d="M10 50V22Q10 10 22 10H50" stroke-width=".7"/>
-  <path d="M16 40c0-14 8-22 22-22c-8 2-12 6-12 12s5 8 8 5"/><path d="M22 46c2-6 6-9 12-9" stroke-width=".8"/><path d="M46 22c-6 2-9 6-9 12" stroke-width=".8"/></g>
-  <g><circle cx="16" cy="16" r="3"/><circle cx="56" cy="4" r="2"/><circle cx="4" cy="56" r="2"/><path d="M30 30q6-10 14-8q-4 8-14 8z"/></g></svg>`);
-const M_BURST=K.uri(`<svg ${NS} viewBox="-60 -50 120 70"><g fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round">${Array.from({length:13},(_,i)=>{const a=(-170+i*13.3)*Math.PI/180,L=36+(i%3)*8,c=Math.cos(a),s=Math.sin(a);return `<path d="M0 12Q${mF(c*L*.55)} ${mF(s*L*.9)} ${mF(c*L)} ${mF(s*L*.8+L*(.2+.5*Math.abs(c))+12)}"/>`}).join('')}</g><circle cx="0" cy="12" r="4"/></svg>`);
-const mPole=(side,cls='')=>`<div class="mgr-pole ${side} ${cls}"><i class="mgr-stick"></i>${mSvg(side==='l'?mSprays().l:mSprays().r,'mgr-spray')}</div>`;
-const mDate=(o)=>{const d=new Date(o.date+'T00:00:00');return isNaN(d)?esc(fmtShort(o.date)):`${String(d.getDate()).padStart(2,'0')}<i>·</i>${String(d.getMonth()+1).padStart(2,'0')}<i>·</i>${d.getFullYear()}`};
-FAMILY({key:'manggar',name:'Bunga Manggar',meaning:'Gold palm-blossom sprays',
-  blurb:'Two tall sprays of gold tinsel on ribboned bamboo poles flank a thick cream card with a gilt edge, as at a bersanding procession. The sprays bow outward and the card steps forward.',
-  fonts:{d:"'Cinzel', serif",s:"'Bodoni Moda', serif",b:"'Bodoni Moda', serif"},ms:1300,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',S=mSprays();
-    return `<section class="page pg-manggar" style="--mcor:${M_CORNER}"><i class="mgr-room"></i>
-      ${mSvg(S.sl,'mgr-head l')}${mSvg(S.sr,'mgr-head r')}
-      <div class="mgr-card mgr-pcard reveal"><div class="mgr-in"><i class="mgr-c tl"></i><i class="mgr-c tr"></i><i class="mgr-c bl"></i><i class="mgr-c br"></i>
+// a point and its tangent on a cubic
+const mCub=(p,u)=>{const v=1-u,a=v*v*v,b=3*v*v*u,c=3*v*u*u,d=u*u*u;
+  return [a*p[0]+b*p[2]+c*p[4]+d*p[6],a*p[1]+b*p[3]+c*p[5]+d*p[7],
+    3*v*v*(p[2]-p[0])+6*v*u*(p[4]-p[2])+3*u*u*(p[6]-p[4]),3*v*v*(p[3]-p[1])+6*v*u*(p[5]-p[3])+3*u*u*(p[7]-p[5])]};
+/* one manggar head. Stems leave the ruff at (0,0), rise, arc over and fall almost straight down (the weeping habit of a
+   coconut blossom). reachL / reachR: how far the outermost stems travel left / right; fall: how far the longest drop.
+   Returns two mask layers, A (gold stems) and B (silver stems), plus the ruff, all in black for use as masks. */
+function mHead(seed,reachL,reachR,fall,n,sc){const r=rng(seed);let A='',B='',bA='',bB='';
+  for(let i=0;i<n;i++){const t=-1+2*i/(n-1),side=t<0?reachL:reachR,a=Math.abs(t),j=(r()-.5)*.08;
+    const ex=Math.sign(t)*side*Math.pow(a,.8)*(.9+r()*.1)+j*30,top=-(26+34*(1-a*.55))*(.85+r()*.3);
+    // outer stems fall furthest; the centre ones are short and hang in front
+    const ey=fall*(.32+.62*Math.pow(a,.9))*(.85+r()*.2);
+    const P=[0,0, ex*.22,top*1.15, ex*(.9+r()*.12),top*.7, ex*(.97+r()*.1),ey];
+    const d=`M0 0C${mF(P[2])} ${mF(P[3])} ${mF(P[4])} ${mF(P[5])} ${mF(P[6])} ${mF(P[7])}`;
+    // buds: small pointed ovals, alternate sides, at an angle to the stem, smaller towards the tip
+    let bud='';const steps=11;
+    for(let k=0;k<steps;k++){const u=.3+.66*k/(steps-1),[x,y,tx,ty]=mCub(P,u),ang=Math.atan2(ty,tx)*180/Math.PI,s=(1.7-.75*u)*(sc||1),sd=k%2?1:-1;
+      if(k%4===3){ // every fourth node a cut-paper rosette of five petals
+        let ro='';for(let q=0;q<5;q++)ro+=`<ellipse cx="0" cy="-2.3" rx="1.3" ry="2.5" transform="rotate(${q*72})"/>`;
+        bud+=`<g transform="translate(${mF(x)} ${mF(y)}) scale(${mF(s*1.25)})">${ro}</g>`}
+      else bud+=`<path d="M0 0Q2.4-1.9 6.6 0Q2.4 1.9 0 0Z" transform="translate(${mF(x)} ${mF(y)}) rotate(${mF(ang+sd*52)}) scale(${mF(s)})"/>`}
+    // the hanging drop at the end of each stem
+    bud+=`<path d="M0 0C1.8 2.2 2.4 4.4 0 7C-2.4 4.4-1.8 2.2 0 0Z" transform="translate(${mF(P[6])} ${mF(P[7])})"/>`;
+    const st=`<path d="${d}" fill="none" stroke="#000" stroke-width="${i%3?.9:1.15}" stroke-linecap="round"/>`;
+    if(i%2){B+=st;bB+=bud}else{A+=st;bA+=bud}}
+  // a front layer: short stems that hang straight from the ruff, the fringe that hides the head
+  const m=Math.round(n*.3);for(let i=0;i<m;i++){const t=-1+2*i/(m-1),ex=t*Math.min(reachL,reachR)*.42,ey=fall*(.26+.12*(1-Math.abs(t)))*(.9+r()*.2);
+    const P=[0,0, ex*.5,-8, ex,ey*.3, ex*1.05,ey],d=`M0 0C${mF(P[2])} ${mF(P[3])} ${mF(P[4])} ${mF(P[5])} ${mF(P[6])} ${mF(P[7])}`;let bud='';
+    for(let k=0;k<6;k++){const u=.3+.65*k/5,[x,y,tx,ty]=mCub(P,u),ang=Math.atan2(ty,tx)*180/Math.PI;bud+=`<path d="M0 0Q2.4-1.9 6.6 0Q2.4 1.9 0 0Z" transform="translate(${mF(x)} ${mF(y)}) rotate(${mF(ang+(k%2?52:-52))}) scale(${mF(1.3*(sc||1))})"/>`}
+    bud+=`<path d="M0 0C1.8 2.2 2.4 4.4 0 7C-2.4 4.4-1.8 2.2 0 0Z" transform="translate(${mF(P[6])} ${mF(P[7])})"/>`;
+    const st=`<path d="${d}" fill="none" stroke="#000" stroke-width=".9"/>`;if(i%2){A+=st;bA+=bud}else{B+=st;bB+=bud}}
+  return {A:A+bA,B:B+bB}}
+// the paper ruff the stems are pushed into: two scalloped rings and a domed cap
+const mRuff=s=>{let pet='';for(let q=0;q<12;q++)pet+=`<ellipse cx="0" cy="${mF(-6.6*s)}" rx="${mF(1.5*s)}" ry="${mF(2.6*s)}" transform="rotate(${q*30})"/>`;
+  return `<path d="${K.scallop(16,9.6*s,2.6*s,0,0)}" fill="none" stroke="#000" stroke-width="${mF(.8*s)}"/>${pet}<circle r="${mF(3.4*s)}"/>`};
+const mMask=(vb,body)=>K.uri(`<svg ${NS} viewBox="${vb}">${body}</svg>`);
+let mC=null;
+const mArt=()=>mC||(mC=(()=>{
+  // cover: one head, short reach to the left (the card edge), long to the right over the wording column
+  const c=mHead(11,62,182,122,31),cVB='-90 -82 300 250';
+  // page: a smaller head on each side, the long reach towards the middle
+  const p=mHead(23,40,128,116,23),pVB='-60 -70 210 200';
+  // skin: a small sprig for each heading
+  const k=mHead(5,58,58,40,13),kVB='-66 -46 132 96';
+  // a ribbon-wrapped pole, as a repeating mask unit: a diagonal wrap with a bamboo node every few turns
+  return {cA:mMask(cVB,c.A),cB:mMask(cVB,c.B),cR:mMask(cVB,mRuff(1.9)),
+    pA:mMask(pVB,p.A),pB:mMask(pVB,p.B),pR:mMask(pVB,mRuff(1.5)),
+    kA:mMask(kVB,k.A+mRuff(.8)),kB:mMask(kVB,k.B)}})());
+const mDate=(o)=>{const d=new Date(o.date+'T00:00:00');return isNaN(d)?`<b>${esc(fmtShort(o.date))}</b>`:`<b>${String(d.getDate()).padStart(2,'0')}</b><i></i><b>${String(d.getMonth()+1).padStart(2,'0')}</b><i></i><b>${d.getFullYear()}</b>`};
+const mVars=th=>{const a=mArt();return `--fo:${th.c.fo};--m2:${th.c.m2};--mgA:${a.cA};--mgB:${a.cB};--mgR:${a.cR};--mpA:${a.pA};--mpB:${a.pB};--mpR:${a.pR};--mkA:${a.kA};--mkB:${a.kB}`};
+// one manggar: pole (ribbon wrap) + ruff + gold stems + silver stems, each a foil layer through its own mask
+const mTree=(cls,pfx)=>`<div class="mgr-tree ${cls}"><i class="mgr-pole"></i><i class="mgr-f mgr-fb" style="--m:var(--${pfx}B)"></i><i class="mgr-f mgr-fa" style="--m:var(--${pfx}A)"></i><i class="mgr-f mgr-fa" style="--m:var(--${pfx}R)"></i></div>`;
+FAMILY({key:'manggar',name:'Bunga Manggar',meaning:'Palm-blossom procession',
+  blurb:'A coloured card foil-stamped with a bunga manggar on its ribboned pole, the gold and silver stems weeping like a coconut blossom; it is carried on out of the frame to open the card.',
+  fonts:{d:"'Jost', sans-serif",s:"'Bodoni Moda', serif",b:"'Bodoni Moda', serif"},ms:1300,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';
+    return `<section class="page pg-manggar" style="${mVars(th)}"><i class="mgr-stock"></i><i class="mgr-frame"></i>
+      ${mTree('l','mp')}${mTree('r','mp')}
+      <div class="mgr-pbody reveal">
         <p class="mgr-k kicker">${ev(o,L)}</p>
         <h1 class="mgr-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
-        <i class="mgr-rule"></i>
         <p class="mgr-date">${mDate(o)}</p><p class="mgr-day">${esc(fmtDate(o.date,o.lang))}</p>
         ${o.hijri?`<p class="mgr-ven">${esc(o.hijri)}</p>`:''}${o.venue?`<p class="mgr-ven">${esc(o.venue)}</p>`:''}
-        <a class="mgr-tab" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></div></section>`},
+        <a class="mgr-tab" data-go="when" href="#">${en?'Event details':'Maklumat majlis'}</a></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-manggar" style="--mcor:${M_CORNER}"><i class="mgr-room"></i>
-      ${guest?`<p class="mgr-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}
-      <div class="mgr-card mgr-ccard"><div class="mgr-in"><i class="mgr-c tl"></i><i class="mgr-c tr"></i><i class="mgr-c bl"></i><i class="mgr-c br"></i>
-</div>
-        <${tag} class="mgr-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
+    return `<div class="cover cv-manggar" style="${mVars(th)}"><i class="mgr-stock"></i><i class="mgr-frame"></i>
+      ${mTree('c','mg')}
       <div class="mgr-txt">
         <p class="mgr-k">${ev(o,L)}</p>
         <p class="mgr-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>
-        <i class="mgr-rule"></i>
         <p class="mgr-date">${mDate(o)}</p>
         ${o.venue?`<p class="mgr-ven">${esc(o.venue)}</p>`:''}
       </div>
-      ${mPole('l')}${mPole('r')}</div>`},
-  skin(el,o,th,L){K.cards(el);el.style.setProperty('--mcor',M_CORNER);el.style.setProperty('--mburst',M_BURST);const sc=$('.scroller',el);
+      <div class="mgr-foot">${guest?`<p class="mgr-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}
+        <${tag} class="mgr-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+mVars(th);const sc=$('.scroller',el);
+    $$('.sec h2',el).forEach(h=>{if(!h.querySelector('.mgr-sprig'))h.insertAdjacentHTML('beforebegin','<i class="mgr-sprig" aria-hidden="true"><i class="mgr-f mgr-fb" style="--m:var(--mkB)"></i><i class="mgr-f mgr-fa" style="--m:var(--mkA)"></i></i>')});
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  /* fo: the foil colour the wording is stamped in on the ground (must read on ground); m2: the second metal of the stems */
   themes:[
-    {k:'marun',n:'Marun',desc:'Gold sprays on deep maroon',c:{ground:'#55121e',sheet:'#fbf5e6',ink:'#2e1d18',accent:'#6d1a26',gold:'#d2a84e',pagefg:'#f7ead0'}},
-    {k:'nila',n:'Nila',desc:'Silver sprays on navy',c:{ground:'#131f3b',sheet:'#f7f7f4',ink:'#1d2433',accent:'#22335c',gold:'#c4c8d0',pagefg:'#eef0f6'}},
-    {k:'zamrud',n:'Zamrud',desc:'Gold sprays on emerald',c:{ground:'#0e392d',sheet:'#faf6e9',ink:'#1d2a22',accent:'#145040',gold:'#d4ab52',pagefg:'#f2ecd6'}},
-    {k:'jambu',n:'Jambu',desc:'Rose-gold sprays on blush',c:{ground:'#e8cbc5',sheet:'#fffaf6',ink:'#3e2a2a',accent:'#8e4a50',gold:'#bf8a74',pagefg:'#4a2c2e'}},
-    {k:'krim',n:'Krim',desc:'Gold sprays on warm cream',c:{ground:'#ece1ca',sheet:'#fffdf7',ink:'#3a2e1e',accent:'#6f511e',gold:'#bf9845',pagefg:'#3a2e1e'}},
-    {k:'ungu',n:'Ungu',desc:'Silver sprays on plum',c:{ground:'#381a38',sheet:'#f9f4f5',ink:'#2f2130',accent:'#57284f',gold:'#cbcbd2',pagefg:'#f3e8ef'}},
-    {k:'hitam',n:'Hitam',desc:'Gold sprays on black',c:{ground:'#121110',sheet:'#f8f2e4',ink:'#221d16',accent:'#2a231a',gold:'#d0aa55',pagefg:'#efe3c8'}},
-    {k:'laut',n:'Laut',desc:'Copper sprays on deep teal',c:{ground:'#10434a',sheet:'#f8f3ea',ink:'#1c2c2e',accent:'#135257',gold:'#c97f4f',pagefg:'#f1ebe0'}},
+    {k:'marun',n:'Marun',desc:'Gold and silver foil on maroon stock',c:{ground:'#5a1420',sheet:'#fbf5e6',ink:'#2e1d18',accent:'#6d1a26',gold:'#d6ae58',pagefg:'#f7ead0',fo:'#e6c47a',m2:'#e4e0d6'}},
+    {k:'nila',n:'Nila',desc:'Silver and gold foil on navy stock',c:{ground:'#15213d',sheet:'#f7f7f4',ink:'#1d2433',accent:'#22335c',gold:'#cfd3da',pagefg:'#eef0f6',fo:'#dfe3ea',m2:'#d8b665'}},
+    {k:'zamrud',n:'Zamrud',desc:'Gold and silver foil on emerald stock',c:{ground:'#0f3b2f',sheet:'#faf6e9',ink:'#1d2a22',accent:'#145040',gold:'#d8b15a',pagefg:'#f2ecd6',fo:'#e5c77f',m2:'#e2e0d6'}},
+    {k:'jambu',n:'Jambu',desc:'Rose-gold foil on blush stock',c:{ground:'#efd6cf',sheet:'#fffaf6',ink:'#3e2a2a',accent:'#7e3a42',gold:'#b27a62',pagefg:'#4a2c2e',fo:'#7e3a42',m2:'#9c8f8a'}},
+    {k:'krim',n:'Krim',desc:'Gold foil on warm cream stock',c:{ground:'#f0e6d0',sheet:'#fffdf7',ink:'#3a2e1e',accent:'#5e4216',gold:'#b38c3c',pagefg:'#3a2e1e',fo:'#5e4216',m2:'#8f8a80'}},
+    {k:'ungu',n:'Ungu',desc:'Silver and gold foil on plum stock',c:{ground:'#3a1b3a',sheet:'#f9f4f5',ink:'#2f2130',accent:'#57284f',gold:'#d2d2d9',pagefg:'#f3e8ef',fo:'#e2dbe3',m2:'#d6b468'}},
+    {k:'hitam',n:'Hitam',desc:'Gold and silver foil on black stock',c:{ground:'#141311',sheet:'#f8f2e4',ink:'#221d16',accent:'#2a231a',gold:'#d4ae5a',pagefg:'#efe3c8',fo:'#e2c27c',m2:'#dcd9d2'}},
+    {k:'laut',n:'Laut',desc:'Copper and silver foil on deep teal stock',c:{ground:'#11454c',sheet:'#f8f3ea',ink:'#1c2c2e',accent:'#135257',gold:'#d08a58',pagefg:'#f1ebe0',fo:'#eab48a',m2:'#dfe2df'}},
   ]});

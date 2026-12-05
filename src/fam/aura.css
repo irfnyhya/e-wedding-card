@@ -1,75 +1,107 @@
-/* ===== aura: frosted glass over soft orbs of light ===== */
-.inv .aur-orbs{position:absolute;inset:-10%;overflow:hidden;background:var(--ground);filter:blur(28px) saturate(1.15)}
-.inv .aur-orbs b{position:absolute;border-radius:50%;display:block}
-.inv .aur-orbs .a{width:92%;aspect-ratio:1;left:-22%;top:4%;background:radial-gradient(circle,var(--o1) 0 32%,color-mix(in srgb,var(--o1) 70%,transparent) 50%,transparent 70%)}
-.inv .aur-orbs .b{width:96%;aspect-ratio:1;right:-30%;top:30%;background:radial-gradient(circle,var(--o2) 0 30%,color-mix(in srgb,var(--o2) 65%,transparent) 50%,transparent 70%)}
-.inv .aur-orbs .c{width:84%;aspect-ratio:1;left:-6%;bottom:-8%;background:radial-gradient(circle,var(--o1) 0 20%,var(--o3) 40%,transparent 70%);opacity:.9}
-.inv .aur-orbs .d{width:56%;aspect-ratio:1;right:-2%;top:-4%;background:radial-gradient(circle,var(--o2) 0 25%,transparent 68%)}
-.inv .aur-grain{position:absolute;inset:0;background:var(--augrain) 0 0/160px;mix-blend-mode:overlay;opacity:.55;pointer-events:none}
-.inv .aur-pane{position:relative;color:var(--gt);text-align:center;display:flex;flex-direction:column;align-items:center;border-radius:6px;
-  background:linear-gradient(155deg,color-mix(in srgb,#fff 26%,var(--gl)),var(--gl) 45%,color-mix(in srgb,#fff 6%,var(--gl))),var(--augrain) 0 0/160px;background-blend-mode:normal,soft-light;
-  -webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 1px 0 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.28),0 30px 60px -24px rgba(20,16,40,.35),0 6px 16px -8px rgba(20,16,40,.2)}
-.inv .aur-etch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--gk);border-radius:inherit}
-.inv .aur-meta{align-self:stretch;display:flex;justify-content:space-between;font-family:"Jost",sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gk);padding:0 8px}
-.inv .aur-k{font-family:"Jost",sans-serif;font-weight:400;font-size:12.5px;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;margin-top:28px;color:var(--gk)}
-.inv .aur-n,.inv .aur-names{font-family:"Bodoni Moda",serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;display:flex;flex-direction:column;align-items:center;color:var(--gt);overflow-wrap:anywhere}
-.inv .aur-n span,.inv .aur-names span{font-style:italic;font-size:.5em;line-height:1.35;color:var(--gk)}
-.inv .aur-big{font-family:"Jost",sans-serif;font-weight:200;font-size:clamp(50px,15cqi,62px);line-height:1;letter-spacing:.02em;margin-top:16px;
-  background:linear-gradient(120deg,var(--gt),var(--gk));-webkit-background-clip:text;background-clip:text;color:transparent}
-.inv .aur-big i{font-style:normal;opacity:.5;margin:0 .04em}
+/* ===== aura: a split-fountain letterpress card ===== */
+/* the ink: printed content is drawn in --auk (black on cotton, white on black stock); this layer turns it into the
+   roller's blend, left to right, with faint roller streaks and the speckled salt of a solid letterpress fill */
+.inv .aur-ink{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:var(--aubl);
+  background:var(--augrain) 0 0/180px,
+    repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.07) 6px 7px,transparent 7px 13px),
+    repeating-linear-gradient(90deg,transparent 0 23px,rgba(0,0,0,.06) 23px 25px,transparent 25px 41px),
+    linear-gradient(90deg,var(--i1) 6%,var(--i2) 50%,var(--i3) 94%)}
+.inv .aur-dk .aur-ink,.fam-aura.aur-dark .aur-ink{background:var(--augrain) 0 0/180px,
+    linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 46%,rgba(255,255,255,0) 60%),
+    url(assets/foil.jpg) 0 0/260px,linear-gradient(90deg,var(--i1) 6%,var(--i2) 50%,var(--i3) 94%);
+  background-blend-mode:normal,normal,soft-light,normal}
+.inv .aur-tooth{position:absolute;inset:0;z-index:6;pointer-events:none;background:url(assets/paper.jpg) center/420px;mix-blend-mode:var(--autb);opacity:var(--auto)}
 
-/* cover */
-.inv .cv-aura{background:var(--ground);overflow:hidden;transition:opacity .45s 1s}
-.inv .cv-aura .aur-orbs{animation:aurDrift 22s ease-in-out infinite alternate}
-@keyframes aurDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-3%,2%) scale(1.06)}}
-.inv .aur-glass{position:absolute;left:8%;right:8%;top:50%;translate:0 -50%;z-index:2;padding:26px 22px 28px;
-  transition:transform 1.2s cubic-bezier(.55,0,.3,1),opacity .7s .45s,backdrop-filter 1s,-webkit-backdrop-filter 1s,background 1s}
-.inv .aur-n{font-size:clamp(40px,12.4cqi,50px);margin:16px 0 0}
-.inv .aur-v{font-family:"Jost",sans-serif;font-weight:300;font-size:15px;letter-spacing:.06em;margin-top:8px;color:var(--gt)}
-.inv .cv-aura .cv-mono{color:var(--gt);margin-top:16px}
-.inv .aur-foot{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--gk) 35%,transparent)}
-.inv .aur-to small{display:block;font-family:"Jost",sans-serif;font-weight:400;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gk)}
-.inv .aur-to b{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:21px;line-height:1.35}
-.inv .aur-open,.inv .aur-pill{cursor:pointer;border:0;padding:14px 34px;border-radius:999px;color:var(--ground);background:var(--gt);
-  font-family:"Jost",sans-serif;font-weight:400;font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;box-shadow:0 10px 24px -10px rgba(20,16,40,.5),inset 0 1px 0 rgba(255,255,255,.25)}
-/* opening: the glass clears and slides up */
-.inv.opening .aur-glass{transform:translateY(-36%);opacity:0;-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1);background:transparent}
+/* cover: a board, the flood-printed reply card, the invitation, the place card */
+.inv .cv-aura{background:url(assets/linen.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light;overflow:hidden;transition:opacity .4s .9s}
+.inv .aur-back{position:absolute;left:15%;right:3%;top:2.6%;height:60%;display:block;background:var(--aupp);overflow:hidden;rotate:5deg;
+  box-shadow:0 18px 30px -16px rgba(0,0,0,.45),0 2px 5px -1px rgba(0,0,0,.2);transition:transform 1.15s .06s cubic-bezier(.6,0,.3,1)}
+.inv .aur-back .aur-ink{mix-blend-mode:normal}
+.inv .aur-stock{position:absolute;left:6.5%;right:6.5%;top:5.4%;bottom:19.5%;rotate:-1.2deg;z-index:2;transition:transform 1.15s cubic-bezier(.6,0,.3,1)}
+/* the painted edge of a thick card, in the same blend */
+.inv .aur-edge{position:absolute;inset:0;translate:1px 3px;background:linear-gradient(90deg,var(--i1),var(--i2),var(--i3));
+  box-shadow:0 26px 40px -20px rgba(0,0,0,.5),0 5px 12px -5px rgba(0,0,0,.28)}
+.inv .aur-card{position:absolute;inset:0;background:var(--aupp);color:var(--auk);isolation:isolate;overflow:hidden;container-type:inline-size}
+/* the solid: date knocked out to the paper */
+.inv .aur-block{position:absolute;left:4.4cqi;right:4.4cqi;top:4.4cqi;height:32%;background:var(--auk);color:var(--aupp);display:flex;flex-direction:column;justify-content:space-between;padding:4cqi 4.4cqi 3.6cqi;box-sizing:border-box}
+.inv .aur-block span{display:flex;justify-content:flex-end;gap:1.2em;font-family:"Archivo",sans-serif;font-weight:500;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.inv .aur-block em{font-style:normal}
+.inv .aur-block b,.inv .aur-pblock b{font-family:"Gloock",serif;font-weight:400;font-size:33cqi;line-height:.74;letter-spacing:-.02em;white-space:nowrap}
+.inv .aur-block b i,.inv .aur-pblock b i{font-style:normal;margin:0 .02em}
+/* impression: the sheet's light catches the lower lip of every bitten letter */
+.inv .aur-card .aur-block,.inv .aur-txt,.inv .aur-sheet > :not(.aur-ink):not(.aur-tooth){filter:drop-shadow(0 .8px 0 rgba(255,255,255,.8))}
+.inv .aur-dk .aur-block,.inv .aur-dk .aur-txt,.inv .aur-dk.pg-aura .aur-sheet > :not(.aur-ink):not(.aur-tooth){filter:drop-shadow(0 .8px 0 rgba(0,0,0,.7))}
+.inv .aur-txt{position:absolute;left:8.4%;right:8.4%;top:42.5%;text-align:left;color:var(--auk)}
+.inv .aur-k{font-family:"Archivo",sans-serif;font-weight:500;font-size:12px;letter-spacing:.32em;text-transform:uppercase;margin:0 0 12px}
+.inv .aur-n,.inv .aur-names{font-family:"Gloock",serif;font-weight:400;font-size:14.4cqi;line-height:.98;letter-spacing:-.01em;margin:0;overflow-wrap:anywhere}
+.inv .aur-n span,.inv .aur-names span{display:block}
+.inv .aur-n i,.inv .aur-names i{display:block;font-style:normal;font-size:.5em;line-height:1.15;margin:.08em 0 .02em .06em}
+.inv .aur-date{font-family:"Archivo",sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 0;padding-top:12px;border-top:1px solid currentColor;width:max-content;max-width:100%}
+.inv .aur-v{font-family:"Archivo",sans-serif;font-weight:400;font-size:14.5px;line-height:1.35;margin:5px 0 0}
+.inv .cv-aura .cv-mono{color:var(--auk);margin:0 0 12px;display:block;width:max-content}
+.inv .aur-card:has(.cv-mono) .aur-block{height:23%}
+.inv .aur-card:has(.cv-mono) .aur-block b{font-size:23cqi}
+.inv .aur-card:has(.cv-mono) .aur-txt{top:30%}
+.inv .aur-card:has(.cv-mono) .aur-n{font-size:12cqi}
+/* wording centred by the couple's option: the solid gives up the room */
+.inv .aur-card:has(.aur-txt[style*="50%"]) .aur-block{height:22%}
+.inv .aur-card:has(.aur-txt[style*="50%"]) .aur-block b{font-size:22cqi}
+
+/* the place card with the guest and the open control */
+.inv .aur-tag{position:absolute;left:12%;right:12%;bottom:3.4%;z-index:3;rotate:1.3deg;text-align:center;color:var(--i3);padding:14px 14px 14px;
+  background:url(assets/paper.jpg) center/420px,var(--aupp);background-blend-mode:var(--autb);border-top:3px solid;border-image:linear-gradient(90deg,var(--i1),var(--i2),var(--i3)) 1;
+  box-shadow:0 16px 26px -14px rgba(0,0,0,.5),0 2px 5px -2px rgba(0,0,0,.25);transition:transform 1s .1s cubic-bezier(.6,0,.3,1)}
+.inv .aur-to{margin:0 0 12px}
+.inv .aur-to small{display:block;font-family:"Archivo",sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.inv .aur-to b{display:block;font-family:"Gloock",serif;font-weight:400;font-size:22px;line-height:1.2;margin-top:4px;color:var(--ink);overflow-wrap:anywhere}
+.inv .aur-open{display:block;width:100%;min-height:46px;border:0;cursor:pointer;background:var(--i3);color:var(--aupp);
+  font-family:"Archivo",sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;padding:0 8px}
+/* opening: the card and the reply card slide up off the board, the place card drops away */
+.inv.opening .aur-stock{transform:translateY(-122%) rotate(-5deg)}
+.inv.opening .aur-back{transform:translateY(-130%) rotate(7deg)}
+.inv.opening .aur-tag{transform:translateY(180%) rotate(5deg)}
 .inv.opening .cv-aura{opacity:0}
 
-/* page: a second pane over the same light */
-.inv .pg-aura{background:var(--ground);color:var(--gt);padding:40px 20px 110px;overflow:hidden}
-.inv .pg-aura > *{position:relative;z-index:1}
-.inv .pg-aura > .aur-orbs,.inv .pg-aura > .aur-grain{position:absolute;z-index:0}
-.inv .aur-ppane{width:86%;max-width:350px;padding:26px 22px 34px}
-.inv .aur-names{font-size:clamp(42px,13cqi,52px);margin:16px 0 0}
-.inv .aur-date{font-family:"Jost",sans-serif;font-weight:400;font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin-top:12px;color:var(--gk)}
-.inv .aur-hj,.inv .aur-ven{font-family:"Jost",sans-serif;font-weight:300;font-size:15.5px;margin-top:6px;line-height:1.4}
-.inv .aur-pill{align-self:center;flex:0 0 auto;width:auto!important;margin-top:26px;text-decoration:none}
+/* page: the card laid flat */
+.inv .pg-aura{background:url(assets/linen.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light;color:var(--pagefg);padding:34px 16px 110px;justify-content:flex-start}
+.inv .aur-sheet{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;max-width:390px;margin:0 auto;padding:30px 24px 28px;background:var(--aupp);color:var(--auk);text-align:left;
+  box-shadow:0 3px 0 var(--i2),0 26px 40px -22px rgba(0,0,0,.5)}
+.inv .pg-aura .aur-names{font-size:clamp(44px,13.4cqi,56px)}
+.inv .aur-pblock{display:flex;justify-content:space-between;align-items:flex-end;margin:24px -12px 0;padding:16px 14px 14px;background:var(--auk);color:var(--aupp)}
+.inv .aur-pblock b{font-size:clamp(64px,22cqi,92px)}
+.inv .aur-pblock span{font-family:"Archivo",sans-serif;font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;text-align:right;line-height:1.7}
+.inv .aur-list{margin:20px 0 0;padding:0}
+.inv .aur-list > div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:11px 0;border-top:1px solid currentColor}
+.inv .aur-list > div:last-child{border-bottom:1px solid currentColor}
+.inv .aur-list dt{font-family:"Archivo",sans-serif;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding-top:3px}
+.inv .aur-list dd{margin:0;font-family:"Archivo",sans-serif;font-size:15.5px;line-height:1.4}
+.inv .aur-list small{display:block;font-size:13.5px;margin-top:2px}
+.inv .aur-go{display:inline-flex;align-items:center;min-height:46px;margin-top:22px;padding:0 24px;background:var(--auk);color:var(--aupp);text-decoration:none;
+  font-family:"Archivo",sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase}
 
-/* skin: frosted panes with a hairline edge, spaced sans headings over a gradient rule */
-.fam-aura .scroller{background:var(--ground)}
-.fam-aura .scroller::before{content:"";position:fixed;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 10% 20%,color-mix(in srgb,var(--o1) 70%,transparent),transparent 45%),radial-gradient(circle at 90% 55%,color-mix(in srgb,var(--o2) 65%,transparent),transparent 45%),radial-gradient(circle at 20% 95%,color-mix(in srgb,var(--o3) 70%,transparent),transparent 45%)}
-.fam-aura.cardsecs .sec{position:relative;color:var(--gt);border-radius:6px;
-  background:linear-gradient(155deg,color-mix(in srgb,var(--sheet) 82%,transparent),color-mix(in srgb,var(--sheet) 66%,transparent));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 1px rgba(255,255,255,.3),0 20px 40px -24px rgba(20,16,40,.35)}
-.fam-aura .sec h2{font-family:"Jost",sans-serif;font-weight:400;font-size:14px;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase;color:var(--gt)}
-.fam-aura .sec h2::after{content:"";display:block;width:54px;height:2px;margin:12px auto 0;border-radius:2px;background:linear-gradient(90deg,var(--o1),var(--o2))}
-.fam-aura .sec,.fam-aura .sec p,.fam-aura .info b{color:var(--gt)}
+.inv .aur-sheet .couple-ph.front{z-index:7;width:min(44%,168px);aspect-ratio:4/5;margin:0 0 20px;border-radius:0;filter:none;
+  box-shadow:0 0 0 6px var(--aupp),0 0 0 7px color-mix(in srgb,var(--auk) 18%,transparent),0 12px 20px -10px rgba(0,0,0,.45)}
+
+/* skin: cotton cards with a painted top edge, Gloock headings over a printed hairline */
+.fam-aura .scroller{background:url(assets/linen.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light}
+.fam-aura.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;background:linear-gradient(color-mix(in srgb,var(--sheet) 50%,transparent),color-mix(in srgb,var(--sheet) 50%,transparent)),url(assets/paper.jpg) center/640px,var(--sheet);background-blend-mode:normal,var(--autb);
+  border-top:4px solid;border-image:linear-gradient(90deg,var(--i1),var(--i2),var(--i3)) 1;box-shadow:0 22px 36px -24px rgba(0,0,0,.5),0 2px 4px -2px rgba(0,0,0,.2)}
+.fam-aura .sec h2{font-family:"Gloock",serif;font-weight:400;font-size:30px;letter-spacing:0;text-transform:none;color:var(--accent)}
+.fam-aura .sec h2::after{content:"";display:block;width:120px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,var(--i1),var(--i2),var(--i3))}
+.fam-aura .sec,.fam-aura .sec p,.fam-aura .info b{color:var(--ink)}
 .fam-aura .info,.fam-aura .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-aura .info > div{border-bottom:1px solid color-mix(in srgb,var(--gk) 25%,transparent)!important;padding:13px 6px!important}
+.fam-aura .info > div{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)!important;padding:13px 4px!important}
 .fam-aura .info > div:last-child{border-bottom:0!important}
-.fam-aura .info span{font-family:"Jost",sans-serif;color:var(--gk);letter-spacing:.22em}
-.fam-aura .ibtn{color:var(--gt);border-color:color-mix(in srgb,var(--gk) 40%,transparent);border-radius:999px;background:rgba(255,255,255,.12)}
-.fam-aura form input,.fam-aura form select,.fam-aura form textarea{color:var(--gt);background:rgba(255,255,255,.18);border-color:color-mix(in srgb,var(--gk) 40%,transparent)}
-.fam-aura .seg button{color:var(--gt)}
-.fam-aura .seg button[aria-pressed="true"],.fam-aura button.submit{background:var(--gt)!important;color:var(--ground)!important;border-color:transparent!important}
-.fam-aura button.submit{border-radius:999px}
-.fam-aura .dock{background:color-mix(in srgb,var(--sheet) 80%,transparent);color:var(--gt);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.fam-aura .info span{font-family:"Archivo",sans-serif;font-weight:600;color:var(--accent);letter-spacing:.2em;opacity:1!important;font-size:12px!important}
+.fam-aura .sec small,.fam-aura .sec .small,.fam-aura .count span,.fam-aura .att span{opacity:1!important}
+.fam-aura .count b{font-family:"Gloock",serif;font-weight:400;color:var(--accent)}
+.fam-aura .ibtn{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 40%,transparent);border-radius:0;background:transparent}
+.fam-aura form input,.fam-aura form select,.fam-aura form textarea{color:var(--ink);background:color-mix(in srgb,var(--sheet) 70%,var(--ground));border-color:color-mix(in srgb,var(--ink) 35%,transparent);border-radius:0}
+.fam-aura input::placeholder,.fam-aura textarea::placeholder{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.fam-aura select option{color:#222;background:#fff}
+.fam-aura .seg button{color:var(--ink);border-radius:0}
+.fam-aura .seg button[aria-pressed="true"],.fam-aura button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:transparent!important}
+.fam-aura button.submit{border-radius:0;letter-spacing:.2em}
+.fam-aura .dock{background:var(--sheet);color:var(--ink)}
 .fam-aura .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .cv-aura .aur-orbs{animation:none}.inv .aur-glass{transition:opacity .3s}.inv.opening .aur-glass{transform:none}}
-
-/* cover options: with a monogram the meta line gives up its room */
-.inv .aur-glass:has(.cv-mono) .aur-meta{display:none}
-.inv .aur-glass:has(.cv-mono) .aur-k{margin-top:4px}
+@media (prefers-reduced-motion: reduce){.inv .aur-stock,.inv .aur-back,.inv .aur-tag{transition:none}.inv.opening .aur-stock,.inv.opening .aur-back,.inv.opening .aur-tag{transform:none}.inv .cv-aura{transition:opacity .35s}}
