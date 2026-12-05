@@ -1,0 +1,80 @@
+/* ===== guntingan: gouache paper cut-outs ===== */
+.inv .cv-guntingan,.inv .pg-guntingan{background:linear-gradient(color-mix(in srgb,var(--ground) 72%,transparent),color-mix(in srgb,var(--ground) 72%,transparent)),url(assets/paper.jpg) 0 0/320px,var(--ground);background-blend-mode:normal,multiply,normal}
+.inv .cv-guntingan{overflow:hidden;transition:opacity .45s .9s}
+.inv .gtg-cuts{position:absolute;inset:0;pointer-events:none}
+/* one cut-out: painted paper with a scissor edge, lifted a little off the sheet and held by a pin */
+.inv .gtg-cut{position:absolute;display:block;rotate:var(--r);filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.18)) drop-shadow(3px 7px 8px rgba(0,0,0,.14));pointer-events:none}
+.inv .gtg-cut b{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  background-image:radial-gradient(ellipse 60% 40% at 30% 30%,rgba(255,255,255,.12),transparent 70%),radial-gradient(ellipse 50% 50% at 75% 75%,rgba(0,0,0,.08),transparent 70%),url(assets/silk.jpg),url(assets/paper.jpg);background-size:auto,auto,150px,260px;background-blend-mode:normal,normal,soft-light,multiply}
+.inv .gtg-cut u{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8d4cc 45%,#8a857c);box-shadow:1px 2px 2px rgba(0,0,0,.35);rotate:calc(var(--r) * -1)}
+
+/* type in the clearing */
+.inv .gtg-text{position:absolute;left:12%;right:12%;top:46%;translate:0 -50%;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--accent)}
+.inv .gtg-k{font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--ink);margin:0}
+.inv .gtg-names{font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 144;font-size:clamp(46px,14.5cqi,58px);line-height:.98;letter-spacing:-.01em;color:var(--accent);margin:14px 0 6px;display:flex;flex-direction:column;align-items:center}
+.inv .gtg-names i{font-family:"Fraunces",serif;font-style:normal;font-weight:300;font-size:.5em;color:var(--accent);margin:4px 0}
+.inv .gtg-strip{display:block;width:92px;height:10px;margin:8px auto 10px;background:var(--gold);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 10'%3E%3Cpath d='M0 6C6 1 12 1 18 5S30 9 36 5 48 1 54 5 66 9 72 5 84 1 92 5V10H0Z'/%3E%3C/svg%3E") 0 0/100% 100%;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 10'%3E%3Cpath d='M0 6C6 1 12 1 18 5S30 9 36 5 48 1 54 5 66 9 72 5 84 1 92 5V10H0Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.inv .gtg-date{font-family:"Jost",sans-serif;font-size:14px;font-weight:500;letter-spacing:.22em;color:var(--ink);margin:0}
+.inv .gtg-hj{font-family:"Jost",sans-serif;font-size:13px;color:var(--ink);opacity:.8;margin:4px 0 0}
+.inv .gtg-bis{font-family:"Amiri",serif;font-size:18px;color:var(--accent);margin:0 0 10px}
+.inv .cv-guntingan:has(.cv-mono) .gtg-names{font-size:clamp(38px,12cqi,48px)}
+.inv .cv-guntingan .cv-mono{zoom:calc(1 - (var(--ms,1) - 1)*.15);margin:12px auto 10px}
+
+/* guest and button, above the wave */
+.inv .gtg-foot{position:absolute;left:0;right:0;bottom:12.5%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .35s}
+.inv .gtg-to{margin:0;text-align:center;color:var(--ink)}
+.inv .gtg-to small{display:block;font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.inv .gtg-to b{display:block;font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-size:23px;line-height:1.25;color:var(--accent)}
+.inv .gtg-open{border:0;cursor:pointer;padding:13px 32px;border-radius:999px;white-space:nowrap;color:var(--ground);background:var(--accent);
+  font-family:"Jost",sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;box-shadow:2px 4px 0 color-mix(in srgb,var(--gold) 80%,transparent)}
+
+/* opening: every cut-out slides off its nearest edge */
+.inv .gtg-cut{transition:translate 1.15s cubic-bezier(.55,0,.3,1),opacity .5s .7s}
+.inv.opening .cv-guntingan .gtg-cut{translate:var(--ox) var(--oy)}
+.inv.opening .gtg-text,.inv.opening .gtg-foot{opacity:0;transition:opacity .4s .25s}
+.inv.opening .cv-guntingan{opacity:0}
+
+/* page: the sheet with new cut-outs round the edges */
+.inv .pg-guntingan{padding:0 0 96px;justify-content:flex-start;container-type:inline-size}
+.inv .gtg-sheet{position:relative;z-index:2;width:calc(100% - 64px);margin:96px 32px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
+.inv .pg-guntingan .gtg-names{font-size:clamp(52px,16cqi,64px)}
+.inv .gtg-ph{margin:0 auto 18px;border-radius:999px;aspect-ratio:1;width:min(46%,170px);box-shadow:4px 6px 0 var(--c2)}
+.inv .gtg-row{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;margin:24px 0 4px;gap:8px}
+.inv .gtg-row a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;color:var(--ink);text-decoration:none;min-width:0;background:var(--sheet);border-radius:4px;box-shadow:1px 3px 6px rgba(0,0,0,.12)}
+.inv .gtg-row small{font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.inv .gtg-row b{font-family:"Jost",sans-serif;font-weight:400;font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inv .gtg-pill{margin-top:24px;padding:12px 30px;border-radius:999px;white-space:nowrap;text-decoration:none;color:var(--ground);background:var(--accent);font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;box-shadow:2px 4px 0 color-mix(in srgb,var(--gold) 80%,transparent)}
+
+/* skin: plain paper cards, one cut-out pinned to a corner of each */
+.fam-guntingan .scroller{background:linear-gradient(color-mix(in srgb,var(--ground) 72%,transparent),color-mix(in srgb,var(--ground) 72%,transparent)),url(assets/paper.jpg) 0 0/320px,var(--ground);background-blend-mode:normal,multiply,normal}
+.fam-guntingan.cardsecs .sec{position:relative;overflow:hidden;border-radius:3px;color:var(--ink);container-type:inline-size;
+  background:linear-gradient(color-mix(in srgb,var(--sheet) 60%,transparent),color-mix(in srgb,var(--sheet) 60%,transparent)),url(assets/paper.jpg) 0 0/300px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  box-shadow:1px 2px 2px rgba(0,0,0,.08),4px 12px 22px -10px rgba(0,0,0,.25)}
+.fam-guntingan .sec > .gtg-cut{z-index:0;opacity:.95}
+.fam-guntingan .sec > *:not(.gtg-cut){position:relative;z-index:1}
+.fam-guntingan .sec h2{font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 144;text-transform:none;letter-spacing:-.01em;font-size:34px;line-height:1.1;color:var(--accent)}
+.fam-guntingan .sec h2 + .gtg-strip{margin:4px auto 14px}
+.fam-guntingan .sec,.fam-guntingan .sec p,.fam-guntingan .info b{color:var(--ink)}
+.fam-guntingan .info,.fam-guntingan .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-guntingan .info > div{border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)!important;padding:13px 6px!important}
+.fam-guntingan .info > div:last-child{border-bottom:0!important}
+.fam-guntingan .info span{color:var(--accent);letter-spacing:.2em}
+.fam-guntingan .ibtn{border-radius:999px;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:var(--sheet)}
+.fam-guntingan input,.fam-guntingan select,.fam-guntingan textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.fam-guntingan input::placeholder,.fam-guntingan textarea::placeholder{color:color-mix(in srgb,var(--ink) 60%,transparent)}
+.fam-guntingan select option{color:#222;background:#fff}
+.fam-guntingan .seg button{color:var(--ink)}
+.fam-guntingan .seg button[aria-pressed="true"],.fam-guntingan button.submit{font-weight:600;background:var(--accent)!important;color:var(--ground)!important;border-color:var(--accent)!important}
+.fam-guntingan button.submit{border-radius:999px}
+.fam-guntingan .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-guntingan .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .gtg-cut{transition:none}.inv .cv-guntingan{transition:opacity .3s}}
+
+.fam-guntingan .info span{opacity:1!important;font-size:12px!important}
+.fam-guntingan .info span,.fam-guntingan .sec .small,.fam-guntingan .sec small{opacity:1!important}
+.inv .cv-guntingan:has(.cv-mono) .gtg-text:not([style*="top: 50%"]){top:calc(46% - (var(--ms,1) - 1)*4.5%)}
+.inv .cv-guntingan .gtg-k{letter-spacing:.28em}
+.inv .gtg-pill{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.fam-guntingan .count span,.fam-guntingan .att span{font-size:12px!important;opacity:1!important}

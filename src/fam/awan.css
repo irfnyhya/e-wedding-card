@@ -1,0 +1,93 @@
+/* ===== awan: carved awan larat panel ===== */
+.inv .cv-awan{overflow:hidden;background:var(--lacd);transition:opacity .5s 1s}
+.inv .awn-lintel{position:absolute;left:0;right:0;top:0;height:84px;z-index:5;box-shadow:0 8px 14px -4px rgba(0,0,0,.55)}
+.inv .awn-lintel svg{width:100%;height:100%;display:block}
+.inv .awn-slide{position:absolute;left:0;right:0;top:76px;bottom:0;z-index:2}
+.inv .awn-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* type on the medallion */
+.inv .awn-text{position:absolute;left:21%;right:21%;top:40.2%;translate:0 -50%;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--accent)}
+.inv .awn-k{font-family:"Marcellus",serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0;opacity:.92}
+.inv .awn-names{font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:clamp(34px,10.4cqi,42px);line-height:1.04;color:var(--accent);margin:10px 0 2px;display:flex;flex-direction:column;align-items:center;
+  text-shadow:0 1px 0 rgba(0,0,0,.4),0 0 12px color-mix(in srgb,var(--lacd) 60%,transparent)}
+.inv .awn-lt .awn-names{text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.inv .awn-names i{font-family:"Marcellus",serif;font-style:normal;font-size:.46em;color:var(--gold);margin:4px 0}
+.inv .awn-pair{width:110px;height:20px;display:block;margin:4px auto 8px}
+.inv .awn-date{font-family:"Marcellus",serif;font-size:14px;letter-spacing:.24em;color:var(--ink);margin:0}
+.inv .awn-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--ink);opacity:.85;margin:4px 0 0}
+.inv .awn-bis{font-family:"Amiri",serif;font-size:18px;color:var(--accent);margin:0 0 10px}
+
+/* the moulded rail: guest and button */
+.inv .awn-foot{position:absolute;left:0;right:0;bottom:2.2%;height:17.2%;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.inv .awn-to{margin:0;text-align:center;color:var(--ink)}
+.inv .awn-to small{display:block;font-family:"Marcellus",serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.inv .awn-to b{display:block;font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:20px;line-height:1.25;color:var(--accent)}
+.inv .awn-open{border:0;cursor:pointer;padding:12px 32px;border-radius:999px;white-space:nowrap;color:color-mix(in srgb,var(--gd) 50%,#000);
+  background:linear-gradient(100deg,var(--gm),var(--gl) 30%,var(--gm) 55%,var(--gl) 82%,var(--gm));
+  font-family:"Marcellus",serif;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
+  box-shadow:0 0 0 1px var(--gd),0 0 0 4px color-mix(in srgb,var(--lacd) 80%,transparent),0 0 0 5px color-mix(in srgb,var(--gm) 70%,transparent),0 10px 18px -8px #000}
+
+/* room for a monogram on the medallion: it is set a size smaller so it sits inside the carved edge with the names */
+.inv .cv-awan .cv-mono{zoom:calc(.78 - (var(--ms,1) - 1)*.12);margin:12px auto 8px}
+.inv .cv-awan:has(.cv-mono) .awn-text:not([style*="top: 50%"]){top:calc(40.2% + (var(--ms,1) - 1)*1.6%)}
+.inv .cv-awan:has(.cv-mono) .awn-names{font-size:clamp(25px,7.6cqi,30px);margin:6px 0 0}
+.inv .cv-awan:has(.cv-mono) .awn-pair{margin:0 auto 2px}
+/* the medallion is the middle of this cover: wording asked for "in the middle" stays centred on it (46% of the screen) */
+.inv .cv-awan .awn-text[style*="top: 50%"]{top:40.2%!important}
+
+/* opening: the panel slides up into the lintel */
+.inv .awn-slide{transition:transform 1.3s cubic-bezier(.6,0,.25,1)}
+.inv.opening .awn-slide{transform:translateY(-102%)}
+.inv.opening .cv-awan{opacity:0}
+
+/* page: the lintel over a lacquer board with a beaded gilt moulding */
+.inv .pg-awan{padding:0 0 96px;justify-content:flex-start;background:linear-gradient(color-mix(in srgb,var(--ground) 80%,transparent),color-mix(in srgb,var(--ground) 80%,transparent)),url(assets/linen.jpg) 0 0/260px,var(--ground);background-blend-mode:normal,soft-light,normal}
+.inv .pg-awan .awn-lintel{position:relative;width:100%;flex:none}
+.inv .awn-board{position:relative;margin:22px 18px 0;width:calc(100% - 36px);box-sizing:border-box;padding:46px 26px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);
+  background:radial-gradient(ellipse 80% 50% at 35% 20%,color-mix(in srgb,var(--lacl) 55%,transparent),transparent 70%),linear-gradient(160deg,var(--lac),var(--lacd));
+  box-shadow:inset 0 0 0 10px transparent,inset 0 0 0 11px var(--gm),inset 0 0 0 15px color-mix(in srgb,var(--lacd) 70%,transparent),inset 0 0 0 16px color-mix(in srgb,var(--gm) 60%,transparent),0 22px 34px -18px rgba(0,0,0,.7)}
+.inv .awn-board::before{content:"";position:absolute;inset:4px;border:3px dotted var(--gm);border-radius:2px;pointer-events:none;opacity:.85}
+.inv .awn-cn{position:absolute;width:52px;height:52px;pointer-events:none}
+.inv .awn-cn svg{width:100%;height:100%;display:block}
+.inv .awn-cn.tl{left:16px;top:16px}.inv .awn-cn.tr{right:16px;top:16px;transform:scaleX(-1)}.inv .awn-cn.bl{left:16px;bottom:16px;transform:scaleY(-1)}.inv .awn-cn.br{right:16px;bottom:16px;transform:scale(-1)}
+.inv .pg-awan .awn-names{font-size:clamp(40px,12.5cqi,50px)}
+.inv .awn-ph{margin:0 auto 16px;border:2px solid var(--gm);box-shadow:0 0 0 4px var(--lacd),0 0 0 5px color-mix(in srgb,var(--gm) 60%,transparent)}
+.inv .awn-row{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;margin:22px 0 4px;border-top:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-bottom:1px solid color-mix(in srgb,var(--gold) 60%,transparent)}
+.inv .awn-row a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 3px;color:var(--ink);text-decoration:none;min-width:0}
+.inv .awn-row a + a{border-left:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.inv .awn-row small{font-family:"Marcellus",serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.inv .awn-row b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inv .awn-pill{margin-top:22px;padding:12px 30px;border-radius:999px;white-space:nowrap;text-decoration:none;color:color-mix(in srgb,var(--gd) 50%,#000);
+  background:linear-gradient(100deg,var(--gm),var(--gl) 30%,var(--gm) 55%,var(--gl) 82%,var(--gm));font-family:"Marcellus",serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 0 0 1px var(--gd),0 8px 16px -8px #000}
+
+/* skin: lacquer cards with a beaded gilt edge */
+.fam-awan .scroller{background:linear-gradient(color-mix(in srgb,var(--ground) 80%,transparent),color-mix(in srgb,var(--ground) 80%,transparent)),url(assets/linen.jpg) 0 0/260px,var(--ground);background-blend-mode:normal,soft-light,normal}
+.fam-awan.cardsecs .sec{position:relative;border-radius:2px;color:var(--ink);background:radial-gradient(ellipse 90% 40% at 30% 0,color-mix(in srgb,var(--lacl) 45%,transparent),transparent 70%),linear-gradient(170deg,var(--lac),var(--lacd));
+  box-shadow:inset 0 0 0 8px transparent,inset 0 0 0 9px var(--gm),inset 0 0 0 12px color-mix(in srgb,var(--lacd) 60%,transparent),inset 0 0 0 13px color-mix(in srgb,var(--gm) 55%,transparent),0 18px 28px -16px rgba(0,0,0,.65)}
+.fam-awan.cardsecs .sec::before{content:"";position:absolute;inset:3px;border:2.5px dotted color-mix(in srgb,var(--gm) 85%,transparent);pointer-events:none}
+.fam-awan .sec h2{font-family:"Marcellus",serif;font-weight:400;letter-spacing:.26em;font-size:17px;text-transform:uppercase;color:var(--accent);display:flex;flex-direction:column;align-items:center;gap:6px}
+.fam-awan .sec h2 .awn-pair{margin:0}
+.fam-awan .sec,.fam-awan .sec p,.fam-awan .info b{color:var(--ink)}
+.fam-awan .info,.fam-awan .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-awan .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent)!important;padding:13px 6px!important}
+.fam-awan .info > div:last-child{border-bottom:0!important}
+.fam-awan .info span{color:var(--accent);letter-spacing:.2em}
+.fam-awan .ibtn{border-radius:999px;color:var(--accent);border-color:color-mix(in srgb,var(--gold) 60%,transparent);background:transparent}
+.fam-awan input,.fam-awan select,.fam-awan textarea{background:color-mix(in srgb,var(--lacd) 55%,transparent);color:var(--ink);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+.fam-awan input::placeholder,.fam-awan textarea::placeholder{color:color-mix(in srgb,var(--ink) 65%,transparent)}
+.fam-awan select option{color:#222;background:#fff}
+.fam-awan .seg button{color:var(--ink);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+.fam-awan .seg button[aria-pressed="true"],.fam-awan button.submit{font-weight:700;color:color-mix(in srgb,var(--gd) 50%,#000)!important;background:linear-gradient(100deg,var(--gm),var(--gl) 40%,var(--gm))!important;border-color:var(--gm)!important}
+.fam-awan button.submit{border-radius:999px}
+.fam-awan .dock{background:color-mix(in srgb,var(--lacd) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-awan.awn-light .dock{background:color-mix(in srgb,var(--lacl) 94%,transparent)}
+.fam-awan .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .awn-slide{transition:none}.inv .cv-awan{transition:opacity .3s}}
+
+.fam-awan .info span{opacity:1!important;font-size:12px!important}
+.fam-awan .info span,.fam-awan .sec .small,.fam-awan .sec small{opacity:1!important}
+.inv .awn-lt .awn-names i{color:var(--accent)}
+.inv .awn-pill{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.fam-awan .count span,.fam-awan .att span{font-size:12px!important;opacity:1!important}
+.inv .awn-k,.inv .awn-to small,.inv .awn-hj{opacity:1}
+.fam-awan .sec div > span{opacity:1!important}

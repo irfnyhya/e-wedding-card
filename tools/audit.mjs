@@ -14,7 +14,7 @@ mkdirSync(OUT, { recursive: true });
 let jobs = rest;
 if (rest[0] === '--fams') jobs = readFileSync(rest[1], 'utf8').trim().split(/\r?\n/).flatMap((l) => { const [f, id] = l.split(' '); return [`${id}:cover:${f}`, `${id}:open:${f}`]; });
 const prof = join(tmpdir(), 'edge-audit-' + Date.now());
-const edge = spawn(EDGE, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, '--remote-allow-origins=*', '--hide-scrollbars', '--mute-audio', '--no-first-run', '--window-size=390,760', 'about:blank'], { stdio: 'ignore' });
+const edge = spawn(EDGE, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, '--remote-allow-origins=*', '--hide-scrollbars', '--mute-audio', '--no-first-run', '--disk-cache-size=1048576', '--disable-gpu-shader-disk-cache', '--window-size=390,760', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws, id = 0; const pending = new Map();
 async function connect() {
@@ -50,4 +50,9 @@ try {
       console.log('ok', name);
     } catch (e) { console.log('fail', name, e.message); }
   }
-} finally { edge.kill(); await sleep(500); try { rmSync(prof, { recursive: true, force: true }); } catch {} process.exit(0); }
+} finally {
+  // wait for Edge to exit and release its files, then remove the temporary profile (retrying: a left profile is 40-60 MB)
+  const gone = new Promise((r) => edge.once("exit", r)); edge.kill(); await Promise.race([gone, sleep(5000)]);
+  for (let i = 0; i < 10; i++) { try { rmSync(prof, { recursive: true, force: true, maxRetries: 3, retryDelay: 300 }); break; } catch { await sleep(1000); } }
+  process.exit(0);
+}

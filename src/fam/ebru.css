@@ -1,0 +1,63 @@
+/* ===== ebru: a deckled card on Ottoman marbled paper ===== */
+.inv .ebr-sheet{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.28)),url(assets/paper.jpg) 0 0/260px,var(--ebm) center/cover no-repeat,var(--ground);background-blend-mode:normal,multiply,normal,normal}
+.inv .ebr-paper{position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(255,255,255,.45),transparent 40%,rgba(0,0,0,.04)),url(assets/paper.jpg) 0 0/230px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  -webkit-mask:url(assets/deckle.png) center/100% 100% no-repeat;mask:url(assets/deckle.png) center/100% 100% no-repeat}
+.inv .ebr-k{font-family:"IM Fell English SC",serif;font-size:14px;letter-spacing:.2em;padding-left:.2em;color:color-mix(in srgb,var(--accent) 85%,#000)}
+.inv .ebr-rule{display:block;width:150px;height:21px;margin:8px auto 0;color:var(--gold)}
+.inv .ebr-n,.inv .ebr-names{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.02;display:flex;flex-direction:column;align-items:center;color:var(--ink);overflow-wrap:anywhere}
+.inv .ebr-n span,.inv .ebr-names span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.42em;line-height:1.3;color:var(--gold)}
+
+/* cover */
+.inv .cv-ebru{background:var(--ground);overflow:hidden;transition:opacity .4s 1.05s}
+.inv .ebr-card{position:absolute;left:10%;right:10%;top:50%;translate:0 -50%;rotate:-1.6deg;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:38px 26px 30px;color:var(--ink);transform-origin:0 0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)) drop-shadow(0 12px 16px rgba(0,0,0,.35))}
+.inv .ebr-lift{position:absolute;right:-2%;bottom:-1%;width:46%;height:22%;z-index:-2;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.4),transparent);filter:blur(6px);transform:translate(6px,8px)}
+.inv .ebr-n{font-size:clamp(46px,14cqi,58px);margin:10px 0 8px}
+.inv .ebr-d{font-family:"IM Fell English SC",serif;font-size:16px;letter-spacing:.24em;padding-left:.24em;color:color-mix(in srgb,var(--accent) 85%,#000)}
+.inv .ebr-v{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;margin-top:4px}
+.inv .cv-ebru .cv-mono{color:color-mix(in srgb,var(--accent) 85%,#000)}
+.inv .ebr-guest{width:100%;margin-top:18px;padding-top:16px;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative}
+.inv .ebr-guest::before{content:"";position:absolute;left:18%;right:18%;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.inv .ebr-to small{display:block;font-family:"IM Fell English SC",serif;font-size:12.5px;letter-spacing:.14em;color:color-mix(in srgb,var(--accent) 85%,#000)}
+.inv .ebr-to b{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.3}
+.inv .ebr-open,.inv .ebr-pill{cursor:pointer;padding:12px 30px;border-radius:999px;border:5px solid transparent;color:color-mix(in srgb,var(--accent) 88%,#000);
+  background:linear-gradient(var(--sheet),var(--sheet)) padding-box,var(--ebs) center/cover border-box;font-family:"IM Fell English SC",serif;font-size:15px;letter-spacing:.2em;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 30%,transparent),0 8px 14px -6px rgba(0,0,0,.4)}
+/* opening: the card's free corner lifts, then the whole card peels away off the sheet */
+@keyframes ebrPeel{0%{transform:none}38%{transform:perspective(1100px) rotateX(16deg) rotateY(-20deg) rotateZ(2deg)}100%{transform:perspective(1100px) translate(-30%,-125%) rotateX(24deg) rotateY(-30deg) rotateZ(-14deg)}}
+.inv.opening .ebr-card{animation:ebrPeel 1.3s cubic-bezier(.5,0,.3,1) forwards}
+.inv.opening .ebr-lift{opacity:0;transition:opacity .4s}
+.inv.opening .cv-ebru{opacity:0}
+
+/* page: the marbled sheet as an endpaper round a cream bookplate */
+.inv .pg-ebru{background:var(--ground);color:var(--ink);padding:40px 20px 110px;overflow:hidden}
+.inv .pg-ebru > *{position:relative;z-index:1}
+.inv .pg-ebru > .ebr-sheet{position:absolute;z-index:0}
+.inv .ebr-plate{width:86%;max-width:350px;padding:46px 28px 42px;display:flex;flex-direction:column;align-items:center;rotate:.8deg;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3)) drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.inv .ebr-plate::after{content:"";position:absolute;inset:18px;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);box-shadow:inset 0 0 0 3px var(--sheet),inset 0 0 0 3.6px color-mix(in srgb,var(--gold) 45%,transparent);pointer-events:none}
+.inv .ebr-names{font-size:clamp(50px,15cqi,62px);margin:14px 0 8px}
+.inv .ebr-date{font-family:"IM Fell English SC",serif;font-size:15px;letter-spacing:.14em;color:color-mix(in srgb,var(--accent) 85%,#000)}
+.inv .ebr-hj,.inv .ebr-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;margin-top:6px;line-height:1.3}
+.inv .ebr-pill{align-self:center;flex:0 0 auto;width:auto!important;margin-top:28px;text-decoration:none;font-size:14px}
+
+/* skin: cream cards with a marbled fore-edge on the left, script headings over a tulip rule */
+.fam-ebru .scroller{background:linear-gradient(color-mix(in srgb,var(--ground) 80%,transparent),color-mix(in srgb,var(--ground) 80%,transparent)),var(--ebm) center top/100% auto repeat-y,var(--ground)}
+.fam-ebru.cardsecs .sec{position:relative;color:var(--ink);border-radius:1px;padding-left:30px!important;padding-right:22px!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 40%),url(assets/paper.jpg) 0 0/230px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  box-shadow:0 1px 1px rgba(0,0,0,.25),0 14px 22px -12px rgba(0,0,0,.45)}
+.fam-ebru.cardsecs .sec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;background:var(--ebs) center/120px auto;box-shadow:inset -1px 0 0 rgba(0,0,0,.25)}
+.fam-ebru.cardsecs .sec::after{content:"";position:absolute;left:11px;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--gold) 60%,transparent)}
+.fam-ebru .sec h2{font-family:"Pinyon Script",cursive;font-weight:400;font-size:36px;letter-spacing:0;text-transform:none;line-height:1.15;color:color-mix(in srgb,var(--accent) 88%,#000)}
+.fam-ebru .sec h2::after{content:"";display:block;width:130px;height:18px;margin:6px auto 0;background:var(--gold);-webkit-mask:var(--ebrule) center/contain no-repeat;mask:var(--ebrule) center/contain no-repeat}
+.fam-ebru .sec,.fam-ebru .sec p,.fam-ebru .info b{color:var(--ink)}
+.fam-ebru .info,.fam-ebru .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-ebru .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:13px 6px!important}
+.fam-ebru .info > div:last-child{border-bottom:0!important}
+.fam-ebru .info span{font-family:"IM Fell English SC",serif;color:color-mix(in srgb,var(--accent) 85%,#000);letter-spacing:.14em}
+.fam-ebru .ibtn{color:color-mix(in srgb,var(--accent) 88%,#000);border-color:color-mix(in srgb,var(--accent) 40%,transparent);border-radius:999px;background:transparent}
+.fam-ebru form input,.fam-ebru form select,.fam-ebru form textarea{color:var(--ink);background:rgba(255,255,255,.5);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-ebru .seg button[aria-pressed="true"],.fam-ebru button.submit{background:color-mix(in srgb,var(--accent) 88%,#000)!important;color:var(--sheet)!important;border-color:transparent!important}
+.fam-ebru button.submit{border-radius:999px}
+.fam-ebru .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:color-mix(in srgb,var(--accent) 88%,#000);backdrop-filter:blur(6px)}
+.fam-ebru .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv.opening .ebr-card{animation:none}}

@@ -1,0 +1,87 @@
+/* ===== perahu: a painted Terengganu prow on a scalloped sea ===== */
+.inv .prh-sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 45%,rgba(0,0,0,.05)),url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
+.inv .prh-k{font-family:"Marcellus",serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.inv .prh-sea,.inv .prh-psea{position:absolute;left:0;bottom:0;width:100%;display:block;filter:drop-shadow(0 -2px 3px rgba(0,0,0,.18))}
+.inv .prh-sea{height:26cqi;z-index:3}
+
+/* cover */
+.inv .cv-perahu{background:var(--ground);overflow:hidden;transition:opacity .45s 1.1s}
+.inv .prh-sun{position:absolute;width:58cqi;aspect-ratio:1;right:-14cqi;top:calc(100% - 18cqi - 116cqi);border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.35),transparent 60%),url(assets/paper.jpg) 0 0/200px,color-mix(in srgb,var(--gold) 50%,var(--ground));background-blend-mode:normal,multiply,normal;
+  box-shadow:0 0 0 8px color-mix(in srgb,var(--gold) 16%,transparent),0 0 0 18px color-mix(in srgb,var(--gold) 8%,transparent)}
+.inv .prh-head{position:absolute;left:8%;right:22%;top:7%;z-index:2;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--pagefg);transition:opacity .4s}
+.inv .prh-head .prh-k{color:color-mix(in srgb,var(--pagefg) 80%,transparent)}
+.inv .prh-head .prh-k::after{content:"";display:block;width:64px;height:2px;margin-top:12px;background:linear-gradient(90deg,var(--p1) 0 33%,var(--p3) 33% 66%,var(--p2) 66%)}
+.inv .prh-n{font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 144;font-size:clamp(44px,13.6cqi,56px);line-height:.98;margin:16px 0 12px;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere;letter-spacing:-.01em}
+.inv .prh-n span{font-family:"Marcellus",serif;font-style:normal;font-size:.36em;line-height:1.5;color:color-mix(in srgb,var(--accent) 70%,var(--pagefg));padding-left:.3em}
+.inv .prh-d{font-family:"Marcellus",serif;font-size:14px;letter-spacing:.3em}
+.inv .prh-v{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:16px;margin-top:6px;opacity:.85}
+.inv .cv-perahu .cv-mono{margin-left:0;color:var(--pagefg)}
+/* the boat: one svg with the bangau, sitting in the sea; the guest's cartouche is painted on the hull */
+.inv .prh-boat{position:absolute;left:-22cqi;width:122cqi;bottom:18cqi;z-index:2;transition:transform 1.4s cubic-bezier(.55,0,.35,1)}
+.inv .prh-bob{position:relative;animation:prhBob 7s ease-in-out infinite alternate;transform-origin:60% 90%}
+@keyframes prhBob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-3px) rotate(-.5deg)}}
+.inv .prh-boatsvg{display:block;overflow:visible;width:100%;aspect-ratio:410/400;filter:drop-shadow(0 6px 6px rgba(0,0,0,.22))}
+.inv .prh-card{position:absolute;left:30%;width:40%;top:79.4%;padding:6px 6px 7px;text-align:center;color:var(--ink);transform:rotate(-2.4deg);
+  background:url(assets/paper.jpg) 0 0/160px,var(--sheet);background-blend-mode:multiply;border-radius:3px;
+  box-shadow:inset 0 0 0 2px var(--sheet),inset 0 0 0 3px var(--p3),inset 0 0 0 4px var(--sheet),inset 0 0 0 4.6px color-mix(in srgb,var(--p1) 70%,#000)}
+.inv .prh-card small{display:block;font-family:"Marcellus",serif;font-size:12px;letter-spacing:.02em;line-height:1.2;white-space:nowrap;color:color-mix(in srgb,var(--accent) 80%,#000)}
+.inv .prh-card b{display:block;font-family:"Fraunces",serif;font-style:italic;font-weight:500;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv .prh-foot{position:absolute;left:0;right:0;bottom:4%;z-index:4;display:flex;justify-content:center;transition:opacity .35s}
+.inv .prh-open{border:0;cursor:pointer;padding:14px 38px;border-radius:999px;background:url(assets/paper.jpg) 0 0/160px,var(--sheet);background-blend-mode:multiply;color:color-mix(in srgb,var(--accent) 85%,#000);
+  font-family:"Marcellus",serif;font-size:13px;letter-spacing:.28em;text-transform:uppercase;
+  box-shadow:inset 0 0 0 3px var(--sheet),inset 0 0 0 4.5px var(--p3),inset 0 0 0 5.5px color-mix(in srgb,var(--p1) 70%,#000),0 10px 18px -6px rgba(0,0,0,.45)}
+/* opening: the boat glides out to the right */
+.inv.opening .prh-boat{transform:translateX(112%)}
+.inv.opening .prh-head,.inv.opening .prh-foot{opacity:0}
+.inv.opening .cv-perahu{opacity:0}
+
+/* page: a painted panel, the bangau standing beside it, the sea along the foot */
+.inv .pg-perahu{background:var(--ground);color:var(--ink);padding:40px 18px 150px;overflow:hidden}
+.inv .pg-perahu > *{position:relative;z-index:2}
+.inv .pg-perahu > .prh-sky{position:absolute;z-index:0}
+.inv .prh-panel{z-index:3!important;width:80%;max-width:330px;margin-right:12%;padding:30px 20px 30px;display:flex;flex-direction:column;align-items:center;
+  background:radial-gradient(ellipse at 30% 0,rgba(255,255,255,.5),transparent 60%),url(assets/paper.jpg) 0 0/240px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  box-shadow:inset 0 0 0 6px var(--p1),inset 0 0 0 8px var(--p3),inset 0 0 0 9px color-mix(in srgb,var(--p1) 70%,#000),inset 0 0 0 14px var(--sheet),inset 0 0 0 15px color-mix(in srgb,var(--p2) 55%,transparent),0 18px 24px -12px rgba(0,0,0,.45)}
+.inv .prh-rail{display:block;width:70%;height:10px;background:var(--p2);-webkit-mask:var(--prail) 0 0/20px 10px repeat-x;mask:var(--prail) 0 0/20px 10px repeat-x;margin-bottom:14px}
+.inv .prh-rail.b{margin:16px 0 0}
+.inv .prh-panel .prh-k{color:color-mix(in srgb,var(--accent) 80%,#000)}
+.inv .prh-names{font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 144;font-size:clamp(38px,11.4cqi,48px);line-height:1.02;margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;color:var(--ink)}
+.inv .prh-names span{font-family:"Marcellus",serif;font-style:normal;font-size:.36em;line-height:1.7;color:color-mix(in srgb,var(--accent) 80%,#000)}
+.inv .prh-rule{display:block;width:90px;height:3px;margin:12px 0;background:linear-gradient(90deg,var(--p1) 0 33%,var(--p3) 33% 66%,var(--p2) 66%)}
+.inv .prh-date{font-family:"Marcellus",serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--accent) 80%,#000)}
+.inv .prh-hj,.inv .prh-ven{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:16px;margin-top:6px;line-height:1.35}
+.inv .prh-pboard{position:absolute!important;z-index:1!important;right:-1%;top:9%;width:28%;height:auto;aspect-ratio:110/300;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.inv .prh-pill{align-self:center;flex:0 0 auto;width:auto!important;margin:26px 12% 0 0;padding:13px 32px;border-radius:999px;text-decoration:none;color:color-mix(in srgb,var(--accent) 85%,#000);
+  background:url(assets/paper.jpg) 0 0/160px,var(--sheet);background-blend-mode:multiply;font-family:"Marcellus",serif;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;
+  box-shadow:inset 0 0 0 3px var(--sheet),inset 0 0 0 4.5px var(--p3),inset 0 0 0 5.5px color-mix(in srgb,var(--p1) 70%,#000),0 10px 18px -6px rgba(0,0,0,.4)}
+.inv .pg-perahu > .prh-psea{position:absolute;z-index:1;height:28cqi}
+
+/* skin: paper cards with a painted rail at the top and a swell at the foot */
+.fam-perahu .scroller{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:multiply}
+.fam-perahu.cardsecs .sec{position:relative;color:var(--ink);border-radius:2px;padding-top:40px!important;padding-bottom:40px!important;overflow:hidden;
+  background:url(assets/paper.jpg) 0 0/240px,var(--sheet);background-blend-mode:multiply;
+  box-shadow:inset 0 5px 0 var(--p1),inset 0 7px 0 var(--p3),inset 0 0 0 1px color-mix(in srgb,var(--p1) 40%,transparent),0 14px 22px -12px rgba(0,0,0,.4)}
+.fam-perahu.cardsecs .sec::before{content:"";position:absolute;left:0;right:0;top:12px;height:9px;background:var(--p2);opacity:.85;-webkit-mask:var(--prail) center/18px 9px repeat-x;mask:var(--prail) center/18px 9px repeat-x}
+.fam-perahu.cardsecs .sec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(90deg,var(--sea1),var(--sea2),var(--sea1));-webkit-mask:var(--pswell) 0 100%/26px 14px repeat-x;mask:var(--pswell) 0 100%/26px 14px repeat-x}
+.fam-perahu .sec h2{display:flex;align-items:center;justify-content:center;gap:12px;font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-size:27px;letter-spacing:0;text-transform:none;line-height:1.2;color:color-mix(in srgb,var(--accent) 85%,#000)}
+.fam-perahu .sec h2::before,.fam-perahu .sec h2::after{content:"";flex:none;width:24px;height:19px;background:var(--p1);-webkit-mask:var(--pcurl) center/contain no-repeat;mask:var(--pcurl) center/contain no-repeat}
+.fam-perahu .sec h2::after{transform:scaleX(-1)}
+.fam-perahu .sec,.fam-perahu .sec p,.fam-perahu .info b{color:var(--ink)}
+.fam-perahu .info,.fam-perahu .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-perahu .info > div{border-bottom:1px solid color-mix(in srgb,var(--p2) 35%,transparent)!important;padding:13px 6px!important}
+.fam-perahu .info > div:last-child{border-bottom:0!important}
+.fam-perahu .info span{font-family:"Marcellus",serif;color:color-mix(in srgb,var(--accent) 80%,#000);letter-spacing:.2em}
+.fam-perahu .ibtn{color:color-mix(in srgb,var(--accent) 85%,#000);border-color:color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;background:transparent}
+.fam-perahu form input,.fam-perahu form select,.fam-perahu form textarea{color:var(--ink);background:rgba(255,255,255,.5);border-color:color-mix(in srgb,var(--p2) 45%,transparent)}
+.fam-perahu .seg button[aria-pressed="true"],.fam-perahu button.submit{background:color-mix(in srgb,var(--accent) 88%,#000)!important;color:var(--sheet)!important;border-color:transparent!important}
+.fam-perahu button.submit{border-radius:999px}
+.fam-perahu .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:color-mix(in srgb,var(--accent) 85%,#000);backdrop-filter:blur(6px)}
+.fam-perahu .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .prh-bob{animation:none}.inv .prh-boat{transition:none}}
+
+/* cover options: the pennant line steps aside when a monogram or the centred wording needs the sky */
+.inv .cv-perahu:has(.cv-mono) .prh-flags,.inv .cv-perahu:has(.prh-head[style*="50%"]) .prh-flags{display:none}
+/* lead fix: the guest line and name on the boat's tag do not touch */
+.inv .prh-card small{margin-bottom:2px}
+.inv .prh-card b{line-height:1.3}

@@ -1,0 +1,98 @@
+/* ===== kerawang (round 11): Kelantan cutwork voile over a silk lining ===== */
+/* the silk lining: dyed silk with a soft diagonal sheen */
+.inv .krw-silk{position:absolute;inset:0;background:
+  linear-gradient(118deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.2) 30%,rgba(255,255,255,0) 44%,rgba(0,0,0,.16) 62%,rgba(255,255,255,.12) 78%,rgba(0,0,0,.1) 96%),
+  url(assets/silk.jpg) 0 0/220px,var(--ln,var(--accent));background-blend-mode:normal,soft-light,normal;background-size:220% 220%,220px,auto;animation:krwSheen 16s ease-in-out infinite alternate}
+@keyframes krwSheen{from{background-position:0 0,0 0,0 0}to{background-position:100% 60%,0 0,0 0}}
+/* the voile: fine cotton, a touch sheer so the lining tints it */
+.inv .krw-voile{position:absolute;inset:0;-webkit-mask-image:var(--km),var(--kr);mask-image:var(--km),var(--kr);-webkit-mask-composite:source-out;mask-composite:subtract;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:.97;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(0,0,0,.05) 80%),url(assets/linen.jpg) 0 0/150px,var(--sheet);background-blend-mode:normal,soft-light,normal}
+/* raised satin-stitch edges round every hole, embroidered stems and running stitch */
+.inv .krw-st{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.inv .krw-st .krw-edge{fill:none;stroke:color-mix(in srgb,var(--sheet) 70%,#fff);stroke-width:1.15}
+.inv .krw-st .krw-edge-s{fill:none;stroke:rgba(40,25,20,.38);stroke-width:1.5;transform:translate(.5px,.7px)}
+.inv .krw-st .krw-emb{fill:none;stroke:color-mix(in srgb,var(--sheet) 82%,var(--ink));stroke-width:1.3;stroke-linecap:round;filter:drop-shadow(.4px .6px 0 rgba(255,255,255,.9))}
+.inv .krw-st .krw-run{fill:none;stroke:color-mix(in srgb,var(--sheet) 70%,var(--ink));stroke-width:.8;stroke-dasharray:3 2.4;stroke-linecap:round}
+.inv .krw-st .krw-bind{fill:none;stroke:var(--gold);stroke-width:1.1;opacity:.9}
+.inv .krw-k{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12px;letter-spacing:.3em;text-transform:uppercase;padding-left:.3em}
+.inv .krw-names{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.02;color:var(--nm);display:flex;flex-direction:column;align-items:center}
+.inv .krw-names span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.4em;line-height:1.5;color:var(--gold)}
+.inv .krw-date{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
+.inv .krw-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;margin-top:4px}
+.inv .krw-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;opacity:.85}
+
+/* cover */
+.inv .cv-kerawang{background:var(--ln,var(--accent));overflow:hidden;transition:opacity .45s 1.05s}
+.inv .krw-panel{position:absolute;inset:0;filter:drop-shadow(0 1px 1.2px rgba(20,10,10,.3)) drop-shadow(0 8px 10px rgba(20,10,10,.16));
+  transform-origin:50% 0;transition:transform 1.25s cubic-bezier(.55,0,.25,1)}
+.inv .krw-txt{position:absolute;left:19%;right:19%;top:32%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--nm)}
+.inv .krw-txt .krw-k{color:var(--ink);opacity:.85}
+.inv .krw-txt .krw-names{font-size:clamp(50px,15.5cqi,62px);margin:14px 0 12px}
+.inv .krw-txt .krw-date{color:var(--ink);padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold) 60%,transparent)}
+.inv .krw-txt .krw-ven{color:var(--ink)}
+.inv .krw-foot{position:absolute;left:0;right:0;bottom:4.5%;display:flex;flex-direction:column;align-items:center;gap:13px;color:var(--lt);text-align:center;transition:opacity .35s}
+.inv .krw-to small{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12px;letter-spacing:.24em;text-transform:uppercase;}
+.inv .krw-to b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:28px;line-height:1.35}
+/* the open control: a voile-covered tab with running stitch round it */
+.inv .krw-open{border:0;cursor:pointer;padding:14px 38px;border-radius:999px;color:var(--nm);white-space:nowrap;
+  background:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,0) 50%),url(assets/linen.jpg) 0 0/120px,var(--sheet);background-blend-mode:normal,soft-light,normal;
+  font-family:"Cormorant Garamond",serif;font-size:12.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  box-shadow:0 10px 22px -8px rgba(0,0,0,.45),inset 0 0 0 4px var(--sheet),inset 0 0 0 5px color-mix(in srgb,var(--nm) 30%,transparent)}
+/* monogram room: the rosette steps aside and the wording moves up */
+.inv .cv-kerawang .cv-mono{color:var(--nm)}
+.inv .cv-kerawang:has(.cv-mono) .krw-voile{-webkit-mask-image:var(--km);mask-image:var(--km)}
+.inv .cv-kerawang:has(.cv-mono) .krw-ros{display:none}
+.inv .cv-kerawang:has(.cv-mono) .krw-txt{top:9.5%}
+.inv .cv-kerawang:has(.cv-mono) .krw-txt .krw-k{order:-1}
+/* opening: the cutwork lifts up off the lining */
+.inv.opening .krw-panel{transform:translateY(-104%) scale(1.03)}
+.inv.opening .krw-foot{opacity:0}
+.inv.opening .cv-kerawang{opacity:0}
+
+/* page: the lining with a smaller cutwork yoke card */
+.inv .pg-kerawang{background:var(--ln,var(--accent));padding:14px 0 76px;gap:0;overflow:hidden;justify-content:flex-start}
+.inv .pg-kerawang > :not(.krw-silk){position:relative;z-index:2}
+.inv .krw-yoke{position:relative;width:min(88%,350px);aspect-ratio:330/640;filter:drop-shadow(0 2px 2px rgba(20,10,10,.25)) drop-shadow(0 14px 18px rgba(20,10,10,.25))}
+.inv .krw-ytxt{position:absolute;left:16%;right:16%;top:24%;bottom:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
+.inv .krw-ytxt .krw-names{font-size:clamp(46px,14cqi,56px);margin:10px 0 12px}
+.inv .krw-ytxt .krw-date{font-size:12px;letter-spacing:.24em;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--gold) 60%,transparent)}
+.inv .krw-ytxt .krw-ven{font-size:16px}
+.inv .krw-ytxt .couple-ph{width:min(34%,120px);margin-bottom:8px}
+.inv .krw-ytxt:has(.couple-ph){top:21%;bottom:16%}
+.inv .krw-ytxt:has(.couple-ph) .krw-names{font-size:clamp(40px,12cqi,48px);margin:6px 0 8px}
+.inv .krw-pill{position:absolute;left:50%;bottom:-2px;translate:-50% 0;white-space:nowrap;padding:13px 30px;min-height:46px;box-sizing:border-box;border-radius:999px;text-decoration:none;color:var(--nm);
+  background:url(assets/linen.jpg) 0 0/120px,var(--sheet);background-blend-mode:soft-light,normal;
+  font-family:"Cormorant Garamond",serif;font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+  box-shadow:0 8px 18px -6px rgba(0,0,0,.4),inset 0 0 0 4px var(--sheet),inset 0 0 0 5px color-mix(in srgb,var(--nm) 30%,transparent)}
+
+/* skin: voile cards over the silk, a scalloped eyelet hem, headings under a cut clove flower */
+.fam-kerawang .scroller{background:linear-gradient(118deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.14) 40%,rgba(0,0,0,.12) 70%),url(assets/silk.jpg) 0 0/220px,var(--ln,var(--accent));background-blend-mode:normal,soft-light,normal}
+.fam-kerawang.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;padding:40px 26px 50px!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%),url(assets/linen.jpg) 0 0/150px,var(--sheet);background-blend-mode:normal,soft-light,normal;
+  -webkit-mask:radial-gradient(circle 2.2px,transparent 2px,#000 2.4px) 0 calc(100% - 22px)/14px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 30px) no-repeat,linear-gradient(#000,#000) 0 calc(100% - 16px)/100% 1px no-repeat,radial-gradient(circle 10px at 50% 0,#000 9.6px,transparent 10px) 0 100%/20px 22px repeat-x,linear-gradient(#000,#000) 0 calc(100% - 12px)/100% 20px no-repeat;
+  mask:radial-gradient(circle 2.2px,transparent 2px,#000 2.4px) 0 calc(100% - 22px)/14px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 30px) no-repeat,linear-gradient(#000,#000) 0 calc(100% - 16px)/100% 1px no-repeat,radial-gradient(circle 10px at 50% 0,#000 9.6px,transparent 10px) 0 100%/20px 22px repeat-x,linear-gradient(#000,#000) 0 calc(100% - 12px)/100% 20px no-repeat;
+  box-shadow:inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--sheet) 70%,var(--ink))}
+.fam-kerawang.cardsecs .sec::after{content:"";position:absolute;left:14px;right:14px;top:14px;bottom:44px;border:1px dashed color-mix(in srgb,var(--sheet) 62%,var(--ink));pointer-events:none}
+.fam-kerawang .sec h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;letter-spacing:.36em;text-transform:uppercase;color:var(--nm);padding-left:.36em}
+.fam-kerawang .sec h2::before{content:"";display:block;width:30px;height:30px;margin:0 auto 12px;background:var(--accent);-webkit-mask:var(--krwclove) center/contain no-repeat;mask:var(--krwclove) center/contain no-repeat;
+  filter:drop-shadow(.5px .7px 0 rgba(255,255,255,.8))}
+.fam-kerawang .sec,.fam-kerawang .sec p,.fam-kerawang .info b{color:var(--ink)}
+.fam-kerawang .info,.fam-kerawang .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-kerawang .info > div{border-bottom:1px dashed color-mix(in srgb,var(--sheet) 55%,var(--ink))!important;padding:13px 6px!important}
+.fam-kerawang .info > div:last-child{border-bottom:0!important}
+.fam-kerawang .info span{color:var(--nm);font-weight:600;letter-spacing:.2em}
+.fam-kerawang .count b{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--nm)}
+.fam-kerawang .ibtn{border-radius:999px;color:var(--nm);background:transparent;border-color:color-mix(in srgb,var(--nm) 40%,transparent)}
+.fam-kerawang form input,.fam-kerawang form select,.fam-kerawang form textarea{color:var(--ink);background:rgba(255,255,255,.55);border-color:color-mix(in srgb,var(--nm) 35%,transparent)}
+.fam-kerawang .seg button{border-radius:999px!important;color:var(--ink)}
+.fam-kerawang .seg button[aria-pressed="true"],.fam-kerawang button.submit{background:var(--nm)!important;border-color:var(--nm)!important;color:var(--sheet)!important;border-radius:999px}
+.fam-kerawang .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent);backdrop-filter:blur(6px)}
+.fam-kerawang .dock svg{color:var(--nm)}
+.fam-kerawang .foot{color:var(--lt)}
+@media (prefers-reduced-motion: reduce){.inv .krw-silk{animation:none}.inv .krw-panel{transition:none}}
+
+/* detail labels: full strength and 12px for legibility */
+.fam-kerawang .info span{opacity:1;font-size:12px}
+/* lead fix: the front-page kicker and the cover's guest line read on the light colourways */
+.inv .krw-ytxt .krw-k{color:color-mix(in srgb,var(--accent) 45%,var(--ink))!important;opacity:1!important}
+.inv .krw-to small{opacity:1!important}

@@ -1,0 +1,93 @@
+/* ===== astrolab (round 11): a brass astrolabe, every part its own sheet of metal ===== */
+.inv .ast-sky{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 30%,rgba(255,236,200,.13),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.35)),url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,normal,soft-light,normal}
+.inv .ast-sky::after{content:"";position:absolute;inset:0;background:var(--pagefg);opacity:.55;-webkit-mask:var(--asky) 0 0/400px repeat;mask:var(--asky) 0 0/400px repeat}
+.inv .ast-instr{position:absolute;aspect-ratio:400/490}
+.inv .ast-l,.inv .ast-retew{position:absolute;inset:0;display:block}
+.inv .ast-l{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+/* metal: a conic sheen like turned brass, the foil grain, then the metal colour */
+.inv .ast-body,.inv .ast-ringl{background:conic-gradient(from 200deg at 50% 61%,rgba(255,255,255,.4),rgba(0,0,0,.28) 18%,rgba(255,255,255,.18) 33%,rgba(0,0,0,.32) 52%,rgba(255,255,255,.38) 70%,rgba(0,0,0,.22) 86%,rgba(255,255,255,.4)),url(assets/paper.jpg) 0 0/160px,var(--gold);background-blend-mode:normal,multiply,normal}
+.inv .ast-body{-webkit-mask-image:var(--am-body);mask-image:var(--am-body)}
+.inv .ast-ringl{-webkit-mask-image:var(--am-ring);mask-image:var(--am-ring)}
+.inv .ast-instr{filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)) drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.inv .ast-plate{-webkit-mask-image:var(--am-plate);mask-image:var(--am-plate);background:radial-gradient(circle at 42% 52%,rgba(255,255,255,.32),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 61%,transparent 50%,rgba(0,0,0,.4) 66%),url(assets/paper.jpg) 0 0/140px,color-mix(in srgb,var(--gold) 62%,#2a1a06);background-blend-mode:normal,normal,multiply,normal}
+.inv .ast-retew{filter:drop-shadow(1.5px 3px 2px rgba(0,0,0,.6));transform-origin:50% 61.2%}
+.inv .ast-rete{-webkit-mask-image:var(--am-rete);mask-image:var(--am-rete);background:conic-gradient(from 30deg at 50% 61%,rgba(255,255,255,.5),rgba(0,0,0,.15) 25%,rgba(255,255,255,.35) 50%,rgba(0,0,0,.2) 75%,rgba(255,255,255,.5)),url(assets/paper.jpg) 0 0/120px,color-mix(in srgb,var(--gold) 82%,#fff);background-blend-mode:normal,multiply,normal}
+.inv .ast-eng{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .7px 0 rgba(255,255,255,.35))}
+.inv .ast-cut path{fill:none;stroke:color-mix(in srgb,var(--gold) 22%,#140c02);opacity:.85}
+.inv .ast-fill{fill:color-mix(in srgb,var(--gold) 30%,#140c02);opacity:.8}
+.inv .ast-pin{fill:color-mix(in srgb,var(--gold) 50%,#fff);stroke:color-mix(in srgb,var(--gold) 35%,#000);stroke-width:1}
+.inv .ast-k{font-family:"IM Fell English SC",serif;font-size:12px;letter-spacing:.32em;padding-left:.32em}
+.inv .ast-names{font-family:"IM Fell English",serif;font-style:italic;font-weight:400;line-height:1.05}
+.inv .ast-names span{font-size:.62em;margin:0 .3em;color:var(--gold)}
+.inv .ast-date{font-family:"IM Fell English SC",serif;font-size:14px;letter-spacing:.26em;padding-left:.26em}
+.inv .ast-ven{font-family:"IM Fell English",serif;font-style:italic;font-size:16px;margin-top:4px}
+
+/* cover */
+.inv .cv-astrolab{background:var(--ground);overflow:hidden;transition:opacity .45s 1.1s}
+.inv .ast-cinstr{left:5.5%;right:5.5%;top:1%;transform-origin:50% 8%;transition:transform 1.4s cubic-bezier(.5,0,.25,1),opacity .8s .55s}
+.inv .ast-cinstr .ast-retew{animation:astSway 22s ease-in-out infinite alternate}
+@keyframes astSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.inv .ast-txt{position:absolute;left:8%;right:8%;top:60%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--pagefg);transition:opacity .4s}
+.inv .ast-txt .ast-k{opacity:1}
+.inv .ast-txt .ast-names{font-size:clamp(38px,11.4cqi,46px);margin:10px 0 10px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline}
+.inv .ast-txt .ast-date{color:color-mix(in srgb,var(--gold) 55%,var(--pagefg))}
+.inv .ast-foot{position:absolute;left:0;right:0;bottom:5%;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--pagefg);text-align:center;transition:opacity .35s}
+.inv .ast-to small{display:block;font-family:"IM Fell English SC",serif;font-size:12px;letter-spacing:.24em;}
+.inv .ast-to b{font-family:"IM Fell English",serif;font-style:italic;font-weight:400;font-size:22px;line-height:1.4}
+/* the open control: a polished brass plate with an engraved double border */
+.inv .ast-open{border:0;cursor:pointer;padding:14px 36px;border-radius:3px;white-space:nowrap;color:color-mix(in srgb,var(--gold) 20%,#140c02);
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 40%,rgba(0,0,0,.22)),url(assets/foil.jpg) 0 0/140px,var(--gold);background-blend-mode:normal,overlay,normal;
+  font-family:"IM Fell English SC",serif;font-size:13px;letter-spacing:.26em;
+  box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--gold) 80%,#fff),inset 0 0 0 4px color-mix(in srgb,var(--gold) 40%,#000),0 0 0 1px rgba(0,0,0,.25),0 10px 20px -6px rgba(0,0,0,.6)}
+.inv .cv-astrolab .cv-mono{color:var(--gold)}
+.inv .cv-astrolab .cv-mono.solo{margin-bottom:calc(6px + 16px*var(--ms,1))}
+.inv .cv-astrolab:has(.cv-mono) .ast-cinstr,.inv .cv-astrolab:has(.ast-txt[style*="50%"]) .ast-cinstr{transform:scale(.64)}
+.inv .cv-astrolab:has(.cv-mono) .ast-txt{top:40%}
+/* opening: the rete turns a few degrees, then the instrument lifts away */
+.inv.opening .ast-cinstr .ast-retew{animation:none;transform:rotate(14deg);transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.inv.opening .ast-cinstr{transform:translateY(-62%) scale(.9);opacity:0}
+.inv.opening .ast-txt,.inv.opening .ast-foot{opacity:0}
+.inv.opening .cv-astrolab{opacity:0}
+
+/* page: the instrument above an engraved brass cartouche */
+.inv .pg-astrolab{background:var(--ground);padding:0 0 92px;justify-content:flex-start;overflow:hidden}
+.inv .pg-astrolab > :not(.ast-sky){position:relative;z-index:2}
+.inv .ast-pinstr{position:relative!important;width:64%;max-width:260px;margin-top:10px;flex:none}
+.inv .pg-astrolab:has(.couple-ph) .ast-pinstr{width:48%}.inv .pg-astrolab:has(.couple-ph) .ast-pin2{padding-top:18px}
+.inv .ast-plaque{width:min(86%,340px);margin-top:-22px;padding:6px;border-radius:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 30%,rgba(0,0,0,.2)),url(assets/foil.jpg) 0 0/160px,var(--gold);background-blend-mode:normal,overlay,normal;box-shadow:0 2px 2px rgba(0,0,0,.4),0 18px 28px -10px rgba(0,0,0,.6)}
+.inv .ast-pin2{padding:26px 18px 30px;border-radius:2px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);
+  background:url(assets/paper.jpg) 0 0/240px,var(--sheet);background-blend-mode:multiply;box-shadow:inset 0 0 0 6px var(--sheet),inset 0 0 0 7px color-mix(in srgb,var(--gold) 70%,var(--ink))}
+.inv .ast-pin2 .ast-k{font-size:12px;color:var(--accent)}
+.inv .ast-pin2 .ast-names{font-size:clamp(38px,11.5cqi,46px);margin:8px 0 6px;display:flex;flex-direction:column;align-items:center;color:var(--accent)}
+.inv .ast-pin2 .ast-names span{font-size:.5em;line-height:1.3;color:color-mix(in srgb,var(--gold) 60%,var(--ink))}
+.inv .ast-pin2 .ast-date{font-size:12px;letter-spacing:.16em;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--gold) 60%,transparent)}
+.inv .ast-pin2 .couple-ph{width:min(36%,116px);margin-bottom:10px}
+.inv .ast-go{margin-top:14px;padding:14px 24px;min-height:46px;box-sizing:border-box;border-radius:999px;text-decoration:none;color:var(--accent);font-family:"IM Fell English SC",serif;font-size:13px;letter-spacing:.2em;border:1px solid color-mix(in srgb,var(--gold) 70%,var(--ink))}
+
+/* skin: ivory cards edged with a degree scale, headings under an eight-point star */
+.fam-astrolab .scroller{background:radial-gradient(ellipse at 50% 20%,rgba(255,236,200,.1),transparent 70%),url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,soft-light,normal}
+.fam-astrolab .scroller::before{content:"";position:fixed;inset:0;background:var(--pagefg);opacity:.4;-webkit-mask:var(--asky) 0 0/400px repeat;mask:var(--asky) 0 0/400px repeat;pointer-events:none}
+.fam-astrolab.cardsecs .sec{position:relative;color:var(--ink);border-radius:3px;padding-top:62px!important;padding-bottom:40px!important;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--gold) 70%,var(--ink)) 0 1px,transparent 1px 6px) 0 12px/100% 5px no-repeat,repeating-linear-gradient(90deg,color-mix(in srgb,var(--gold) 70%,var(--ink)) 0 1px,transparent 1px 30px) 0 12px/100% 9px no-repeat,
+    repeating-linear-gradient(90deg,color-mix(in srgb,var(--gold) 70%,var(--ink)) 0 1px,transparent 1px 6px) 0 calc(100% - 12px)/100% 5px no-repeat,url(assets/paper.jpg) 0 0/240px,var(--sheet);background-blend-mode:normal,normal,normal,multiply,normal;
+  box-shadow:inset 0 0 0 4px var(--sheet),inset 0 0 0 5px color-mix(in srgb,var(--gold) 70%,var(--ink)),0 0 0 3px color-mix(in srgb,var(--gold) 80%,#000),0 16px 26px -12px rgba(0,0,0,.6);margin:20px 16px!important}
+.fam-astrolab .sec h2{font-family:"IM Fell English SC",serif;font-weight:400;font-size:17px;letter-spacing:.24em;color:var(--accent);padding-left:.24em;position:relative}
+.fam-astrolab .sec h2::before{content:"";position:absolute;left:50%;top:-36px;width:26px;height:26px;translate:-50% 0;background:color-mix(in srgb,var(--gold) 75%,#000);-webkit-mask:var(--astar) center/contain no-repeat;mask:var(--astar) center/contain no-repeat}
+.fam-astrolab .sec,.fam-astrolab .sec p,.fam-astrolab .info b{color:var(--ink)}
+.fam-astrolab .info,.fam-astrolab .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-astrolab .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 45%,transparent)!important;padding:13px 6px!important}
+.fam-astrolab .info > div:last-child{border-bottom:0!important}
+.fam-astrolab .info span{color:var(--accent);font-family:"IM Fell English SC",serif;letter-spacing:.16em}
+.fam-astrolab .count b{font-family:"IM Fell English",serif;font-style:italic;color:var(--accent)}
+.fam-astrolab .ibtn{border-radius:999px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.fam-astrolab form input,.fam-astrolab form select,.fam-astrolab form textarea{color:var(--ink);background:rgba(255,255,255,.5);border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+.fam-astrolab .seg button{border-radius:999px!important;color:var(--ink)}
+.fam-astrolab .seg button[aria-pressed="true"],.fam-astrolab button.submit{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--sheet)!important;border-radius:999px}
+.fam-astrolab .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent);backdrop-filter:blur(6px)}
+.fam-astrolab .dock svg{color:var(--accent)}
+.fam-astrolab .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .ast-cinstr .ast-retew{animation:none}.inv .ast-cinstr,.inv.opening .ast-cinstr .ast-retew{transition:none}}
+
+/* detail labels: full strength and 12px for legibility */
+.fam-astrolab .info span{opacity:1;font-size:12px}

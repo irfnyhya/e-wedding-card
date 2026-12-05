@@ -1,0 +1,98 @@
+/* ===== mozek (round 11): a polished terrazzo floor with brass divider strips ===== */
+.inv .mzk-pour{position:absolute;inset:0;overflow:hidden;background:url(assets/paper.jpg) 0 0/220px,var(--zb);background-blend-mode:multiply}
+.inv .mzk-ch{position:absolute;inset:0;-webkit-mask-repeat:repeat;mask-repeat:repeat}
+.inv .mzk-ch.ka{background:var(--zA);-webkit-mask-image:var(--ta);mask-image:var(--ta);-webkit-mask-size:240px;mask-size:240px}
+.inv .mzk-ch.kb{background:var(--zB);-webkit-mask-image:var(--tb);mask-image:var(--tb);-webkit-mask-size:200px;mask-size:200px;-webkit-mask-position:37px 91px;mask-position:37px 91px}
+.inv .mzk-ch.kc{background:var(--zC);-webkit-mask-image:var(--tc);mask-image:var(--tc);-webkit-mask-size:170px;mask-size:170px;-webkit-mask-position:113px 19px;mask-position:113px 19px}
+.inv .mzk-ch.kf{background:color-mix(in srgb,var(--zB) 70%,var(--zb));opacity:.7;-webkit-mask-image:var(--tf);mask-image:var(--tf);-webkit-mask-size:150px;mask-size:150px}
+.inv .pb .mzk-ch.ka{background:var(--zA);filter:brightness(.7)}
+.inv .pb .mzk-ch.kc{background:var(--zC);opacity:.75}
+/* the polish: a broad soft reflection and the faint veining of the marble chips */
+.inv .mzk-pol{position:absolute;inset:0;background:linear-gradient(128deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.24) 38%,rgba(255,255,255,0) 54%),radial-gradient(ellipse 120% 80% at 30% 10%,rgba(255,255,255,.12),transparent 60%),url(assets/marble.jpg) 0 0/360px;mix-blend-mode:soft-light;opacity:.45}
+/* brass strips: a gold layer peeking out between two pours */
+.inv .mzk-fstrip{position:absolute;inset:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 60%,#fff),var(--gold) 40%,color-mix(in srgb,var(--gold) 70%,#000));box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.inv .mzk-fstrip > .mzk-pour{inset:3px}
+.inv .mzk-strip{--ch:30px;position:absolute;clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 60%,#fff),var(--gold) 40%,color-mix(in srgb,var(--gold) 70%,#000))}
+.inv .mzk-medin{--c2:calc(var(--ch) - 1.2px);position:absolute;inset:3px;clip-path:polygon(var(--c2) 0,calc(100% - var(--c2)) 0,100% var(--c2),100% calc(100% - var(--c2)),calc(100% - var(--c2)) 100%,var(--c2) 100%,0 calc(100% - var(--c2)),0 var(--c2))}
+.inv .mzk-medin::after{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);pointer-events:none;
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+.inv .mzk-star{width:64px;height:64px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.4)) drop-shadow(0 -1px 0 rgba(0,0,0,.25))}
+.inv .mzk-br path,.inv .mzk-br circle{fill:none;stroke:var(--gold);stroke-width:2.6}
+.inv .mzk-br .t{stroke-width:1.4}
+.inv .mzk-hair{fill:none;stroke:var(--gold);stroke-width:.8;opacity:.8}
+.inv .mzk-k{font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+.inv .mzk-names{font-family:"Instrument Serif",serif;font-weight:400;line-height:.98;display:flex;flex-direction:column;align-items:center;color:var(--accent)}
+.inv .mzk-names span{font-style:italic;font-size:.48em;line-height:1.35;color:color-mix(in srgb,var(--gold) 75%,var(--ink))}
+.inv .mzk-dia{display:block;width:120px;height:14px;margin:12px auto 10px;background:var(--gold);-webkit-mask:var(--zdia) center/contain no-repeat;mask:var(--zdia) center/contain no-repeat}
+.inv .mzk-date{font-family:"Jost",sans-serif;font-weight:500;font-size:13px;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase}
+.inv .mzk-ven{font-family:"Instrument Serif",serif;font-style:italic;font-size:18px;margin-top:4px}
+
+/* cover */
+.inv .cv-mozek{background:var(--ground);overflow:hidden;transition:opacity .4s 1s}
+.inv .mzk-slab{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.55,0,.3,1);box-shadow:0 -10px 30px rgba(0,0,0,.4)}
+.inv .cv-mozek .mzk-star{position:absolute;left:50%;top:5.2%;translate:-50% 0}
+.inv .mzk-cmed{left:9%;right:9%;top:15.5%;bottom:14.5%}
+.inv .mzk-hline{position:absolute;left:0;right:0;bottom:104px;height:3px;z-index:1;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 70%,#000),color-mix(in srgb,var(--gold) 60%,#fff) 30%,var(--gold) 60%,color-mix(in srgb,var(--gold) 70%,#000))}
+.inv .mzk-to{position:absolute;left:14%;right:14%;bottom:calc(14.5% + 22px);text-align:center;color:var(--ink)}
+.inv .mzk-txt{position:absolute;left:16%;right:16%;top:43.5%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
+.inv .mzk-txt .mzk-k{opacity:.85}
+.inv .mzk-txt .mzk-names{font-size:clamp(50px,15.5cqi,62px);margin:14px 0 2px}
+.inv .mzk-foot{position:absolute;left:0;right:0;bottom:4%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:var(--ink)}
+.inv .mzk-to small{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.inv .mzk-to b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:25px;line-height:1.35}
+/* the open control: a polished brass plate with two screw heads */
+.inv .mzk-open,.inv .mzk-plate{border:0;cursor:pointer;padding:13px 40px;border-radius:2px;white-space:nowrap;text-decoration:none;color:color-mix(in srgb,var(--gold) 15%,#1a1206);position:relative;
+  background:radial-gradient(circle 3px at 14px 50%,color-mix(in srgb,var(--gold) 40%,#000) 0 1.5px,color-mix(in srgb,var(--gold) 60%,#fff) 2px,transparent 3px),radial-gradient(circle 3px at calc(100% - 14px) 50%,color-mix(in srgb,var(--gold) 40%,#000) 0 1.5px,color-mix(in srgb,var(--gold) 60%,#fff) 2px,transparent 3px),
+    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%,rgba(0,0,0,.2)),url(assets/foil.jpg) 0 0/150px,var(--gold);background-blend-mode:normal,normal,normal,overlay,normal;
+  font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.3em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 8px 16px -6px rgba(0,0,0,.5)}
+.inv .cv-mozek .cv-mono{color:var(--accent);margin-bottom:8px}
+.inv .cv-mozek:has(.cv-mono) .mzk-names{font-size:calc(62px - 12px*var(--ms,1))}
+.inv .cv-mozek:has(.cv-mono) .mzk-txt .mzk-ven{display:none}
+/* opening: the slab slides down out of the frame */
+.inv.opening .mzk-slab{transform:translateY(104%)}
+.inv.opening .cv-mozek{opacity:0}
+
+/* page: the field with the medallion standing in it */
+.inv .pg-mozek{background:var(--ground);padding:0;overflow:hidden}
+.inv .mzk-pmed{position:relative!important;width:min(84%,340px);min-height:calc(100% - 120px);margin:30px 0 80px;z-index:2}
+.inv .mzk-pmed .mzk-medin{position:relative;inset:auto;margin:3px;min-height:calc(100% - 6px)}
+.inv .mzk-ptxt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 22px 34px;color:var(--ink)}
+.inv .mzk-ptxt .mzk-star{width:54px;height:54px;margin-bottom:14px}
+.inv .mzk-ptxt .mzk-names{font-size:clamp(48px,15cqi,60px);margin:12px 0 2px}
+.inv .mzk-ptxt .couple-ph{width:min(50%,150px);margin-bottom:14px}
+.inv .mzk-ptxt .mzk-plate{margin-top:20px;font-size:12px}
+.inv .pg-mozek > .mzk-pour,.inv .pg-mozek > .mzk-fstrip{z-index:0}
+
+/* skin: medallion cards with chamfered brass edges on the border pour */
+.fam-mozek .scroller{background:url(assets/paper.jpg) 0 0/220px,var(--ground);background-blend-mode:multiply}
+.fam-mozek .scroller::before{content:"";position:fixed;inset:0;pointer-events:none;background:var(--zB);opacity:.55;-webkit-mask:var(--tb) 0 0/200px repeat;mask:var(--tb) 0 0/200px repeat}
+.fam-mozek .scroller::after{content:"";position:fixed;inset:0;pointer-events:none;background:var(--zC);opacity:.6;-webkit-mask:var(--tc) 30px 60px/170px repeat;mask:var(--tc) 30px 60px/170px repeat}
+.fam-mozek.cardsecs .sec{position:relative;z-index:6;color:var(--ink);border-radius:0;padding:46px 28px 44px!important;margin:18px 16px!important;
+  --ch:22px;clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));
+  background:linear-gradient(128deg,rgba(255,255,255,0) 25%,rgba(255,255,255,.18) 40%,rgba(255,255,255,0) 55%),url(assets/paper.jpg) 0 0/220px,var(--sheet);background-blend-mode:normal,multiply,normal}
+.fam-mozek.cardsecs .sec::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 60%,#fff),var(--gold) 40%,color-mix(in srgb,var(--gold) 70%,#000));
+  clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch),0 var(--ch),3px calc(var(--ch) + 1px),3px calc(100% - var(--ch) - 1px),calc(var(--ch) + 1px) calc(100% - 3px),calc(100% - var(--ch) - 1px) calc(100% - 3px),calc(100% - 3px) calc(100% - var(--ch) - 1px),calc(100% - 3px) calc(var(--ch) + 1px),calc(100% - var(--ch) - 1px) 3px,calc(var(--ch) + 1px) 3px,3px calc(var(--ch) + 1px),0 var(--ch))}
+.fam-mozek.cardsecs .sec::after{content:"";position:absolute;inset:0;pointer-events:none;background:color-mix(in srgb,var(--zB) 55%,var(--sheet));opacity:.22;-webkit-mask:var(--tf) 0 0/150px repeat;mask:var(--tf) 0 0/150px repeat}
+.fam-mozek .sec > *{position:relative;z-index:1}
+.fam-mozek .sec h2{font-family:"Jost",sans-serif;font-weight:500;font-size:13px;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);padding-left:.4em}
+.fam-mozek .sec h2::after{content:"";display:block;width:110px;height:13px;margin:12px auto 0;background:var(--gold);-webkit-mask:var(--zdia) center/contain no-repeat;mask:var(--zdia) center/contain no-repeat}
+.fam-mozek .sec,.fam-mozek .sec p,.fam-mozek .info b{color:var(--ink)}
+.fam-mozek .info,.fam-mozek .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-mozek .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 45%,transparent)!important;padding:13px 6px!important}
+.fam-mozek .info > div:last-child{border-bottom:0!important}
+.fam-mozek .info span{color:var(--accent);font-family:"Jost",sans-serif;letter-spacing:.2em}
+.fam-mozek .count b{font-family:"Instrument Serif",serif;color:var(--accent)}
+.fam-mozek .ibtn{border-radius:2px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 75%,transparent)}
+.fam-mozek form input,.fam-mozek form select,.fam-mozek form textarea{color:var(--ink);background:color-mix(in srgb,var(--sheet) 70%,transparent);border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+.fam-mozek form input::placeholder,.fam-mozek form textarea::placeholder{color:color-mix(in srgb,var(--ink) 60%,transparent)}
+.fam-mozek .seg button{border-radius:2px!important;color:var(--ink);border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+.fam-mozek .seg button[aria-pressed="true"],.fam-mozek button.submit{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--sheet)!important;border-radius:2px}
+.fam-mozek .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent);backdrop-filter:blur(6px);border-top:2px solid var(--gold)}
+.fam-mozek .dock button{color:var(--ink)}
+.fam-mozek .dock svg{color:var(--accent)}
+.fam-mozek .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .mzk-slab{transition:none}}
+
+/* detail labels: full strength and 12px for legibility */
+.fam-mozek .info span{opacity:1;font-size:12px}

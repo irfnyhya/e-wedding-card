@@ -1,0 +1,104 @@
+/* ===== manggar (round 11): gold tinsel sprays on bamboo poles either side of a gilt-edged card ===== */
+.inv .mgr-room{position:absolute;inset:0;background:radial-gradient(ellipse 85% 55% at 50% 42%,rgba(255,240,210,.16),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.32)),url(assets/velvet.jpg) 0 0/260px,var(--ground);background-blend-mode:normal,normal,soft-light,normal}
+/* tinsel: a dark stroke under a metal stroke and a bright one, then foil spangles */
+.inv .mgr-spray,.inv .mgr-head{overflow:visible}
+.inv .mgr-s0{fill:none;stroke:rgba(30,15,5,.45);stroke-width:1.7;transform:translate(.6px,1.1px)}
+.inv .mgr-s1{fill:none;stroke:color-mix(in srgb,var(--gold) 82%,#000);stroke-width:1.05}
+.inv .mgr-s2{fill:none;stroke:color-mix(in srgb,var(--gold) 45%,#fff);stroke-width:.5}
+.inv .mgr-p1{fill:color-mix(in srgb,var(--gold) 70%,#fff)}
+.inv .mgr-p2{fill:color-mix(in srgb,var(--gold) 75%,#000)}
+.inv .mgr-knot{fill:color-mix(in srgb,var(--gold) 80%,#000);stroke:color-mix(in srgb,var(--gold) 40%,#fff);stroke-width:.8}
+.inv .mgr-knot2{fill:color-mix(in srgb,var(--gold) 40%,#fff)}
+/* the bamboo pole wrapped in gold ribbon */
+.inv .mgr-pole{position:absolute;top:24%;bottom:-12px;width:12px;transform-origin:50% 100%;transition:transform 1.3s cubic-bezier(.5,0,.25,1)}
+.inv .mgr-pole.l{left:calc(13% - 6px)}.inv .mgr-pole.r{right:calc(13% - 6px)}
+.inv .mgr-stick{position:absolute;inset:0;border-radius:6px 6px 0 0;
+  background:repeating-linear-gradient(180deg,transparent 0 86px,rgba(40,25,5,.55) 86px 88px,transparent 88px 90px),
+  repeating-linear-gradient(-58deg,transparent 0 9px,color-mix(in srgb,var(--gold) 85%,#fff) 9px 11px,color-mix(in srgb,var(--gold) 80%,#000) 11px 15px,transparent 15px 22px),
+  linear-gradient(90deg,#6b5530,#c9b07a 35%,#e9d9a8 50%,#a68b55 72%,#5a4522);
+  box-shadow:4px 8px 10px -2px rgba(0,0,0,.4)}
+.inv .mgr-spray{position:absolute;left:50%;top:0;width:440px;translate:-50% -50%;transform-origin:50% 50%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
+.inv .cv-manggar .mgr-pole.l .mgr-spray{animation:mgrSway 9s ease-in-out infinite alternate}
+.inv .cv-manggar .mgr-pole.r .mgr-spray{animation:mgrSway 9s -4.5s ease-in-out infinite alternate}
+@keyframes mgrSway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+/* the card: thick cream stock, bevelled gold foil edge, an inner hairline and filigree corners */
+.inv .mgr-card{padding:5px;border-radius:3px;
+  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 30%,rgba(0,0,0,.25) 52%,rgba(255,255,255,.4) 70%,rgba(0,0,0,.2)),url(assets/foil.jpg) 0 0/180px,var(--gold);background-blend-mode:normal,overlay,normal;
+  box-shadow:0 2px 2px rgba(0,0,0,.35),0 22px 34px -10px rgba(0,0,0,.55)}
+.inv .mgr-in{position:relative;height:100%;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%,rgba(0,0,0,.04)),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--gold) 75%,var(--ink)),inset 0 0 0 13px var(--sheet),inset 0 0 0 13.6px color-mix(in srgb,var(--gold) 60%,transparent)}
+.inv .mgr-c{position:absolute;width:42px;height:42px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 60%,#fff),color-mix(in srgb,var(--gold) 85%,#000));-webkit-mask:var(--mcor) center/contain no-repeat;mask:var(--mcor) center/contain no-repeat}
+.inv .mgr-c.tl{left:16px;top:16px}.inv .mgr-c.tr{right:16px;top:16px;transform:scaleX(-1)}.inv .mgr-c.bl{left:16px;bottom:16px;transform:scaleY(-1)}.inv .mgr-c.br{right:16px;bottom:16px;transform:scale(-1)}
+.inv .mgr-k{font-family:"Cinzel",serif;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding-left:.2em}
+.inv .mgr-names{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;line-height:1.04;display:flex;flex-direction:column;align-items:center;color:var(--accent)}
+.inv .mgr-names span{font-size:.46em;line-height:1.4;color:color-mix(in srgb,var(--gold) 70%,var(--ink))}
+.inv .mgr-rule{display:block;width:96px;height:9px;margin:12px auto 10px;background:linear-gradient(var(--gold),var(--gold)) center/100% 1px no-repeat;position:relative}
+.inv .mgr-rule::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;translate:-50% -50%;rotate:45deg;background:var(--gold);box-shadow:0 0 0 3px var(--sheet)}
+.inv .mgr-date{font-family:"Bodoni Moda",serif;font-size:21px;letter-spacing:.14em;color:var(--ink)}
+.inv .mgr-date i{font-style:normal;color:var(--gold);margin:0 .18em}
+.inv .mgr-day{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:6px;color:var(--ink)}
+.inv .mgr-ven{font-family:"Bodoni Moda",serif;font-style:italic;font-size:15px;margin-top:6px;color:var(--ink)}
+
+/* cover */
+.inv .cv-manggar{background:var(--ground);overflow:hidden;transition:opacity .45s 1.05s}
+.inv .mgr-ccard{position:absolute;left:15.5%;right:15.5%;top:31%;bottom:11.5%;transition:transform 1.3s cubic-bezier(.5,0,.25,1)}
+.inv .mgr-txt{position:absolute;left:21%;right:21%;top:58%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--accent);transition:transform 1.3s cubic-bezier(.5,0,.25,1)}
+.inv .mgr-txt .mgr-k{color:var(--ink);opacity:.85}
+.inv .mgr-txt .mgr-names{font-size:clamp(38px,11.8cqi,46px);margin:10px 0 2px}
+.inv .mgr-to{position:absolute;left:16%;right:16%;top:8.5%;text-align:center;color:var(--pagefg);transition:opacity .3s}
+.inv .mgr-to small{display:block;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase;opacity:.85}
+.inv .mgr-to b{display:block;font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:21px;line-height:1.35;margin-top:4px;color:var(--pagefg)}
+/* the open control: a gold foil tab across the bottom edge of the card */
+.inv .mgr-open{position:absolute;left:50%;bottom:-19px;translate:-50% 0;border:0;cursor:pointer;white-space:nowrap;padding:13px 30px;border-radius:999px;color:color-mix(in srgb,var(--gold) 18%,#1a1208);
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(0,0,0,.18)),url(assets/foil.jpg) 0 0/160px,var(--gold);background-blend-mode:normal,overlay,normal;
+  font-family:"Cinzel",serif;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 0 0 1px rgba(0,0,0,.2),0 10px 18px -6px rgba(0,0,0,.55)}
+.inv .cv-manggar .cv-mono{color:var(--accent);margin-bottom:10px}
+.inv .cv-manggar:has(.cv-mono) .mgr-names{font-size:calc(50px - 9px*var(--ms,1))}
+.inv .cv-manggar:has(.cv-mono) .mgr-txt .mgr-ven{display:none}
+/* opening: the sprays bow outward and the card steps forward */
+.inv.opening .mgr-pole.l{transform:translateX(-30px) rotate(-16deg)}
+.inv.opening .mgr-pole.r{transform:translateX(30px) rotate(16deg)}
+.inv.opening .mgr-ccard,.inv.opening .mgr-txt{transform:scale(1.07)}
+.inv.opening .mgr-open,.inv.opening .mgr-to{opacity:0;transition:opacity .3s}
+.inv.opening .cv-manggar{opacity:0}
+
+/* page: the card front-on, the spray heads leaning in from the corners */
+.inv .pg-manggar{background:var(--ground);padding:46px 0 96px;overflow:hidden}
+.inv .pg-manggar > .mgr-card{position:relative;z-index:2}
+.inv .mgr-head{position:absolute;z-index:3;top:-90px;width:330px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
+.inv .mgr-head.l{left:-150px}.inv .mgr-head.r{right:-150px}
+.inv .mgr-pcard{width:min(80%,320px)}
+.inv .mgr-pcard .mgr-in{padding:58px 26px 64px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
+.inv .mgr-pcard .mgr-names{font-size:clamp(40px,12.4cqi,50px);margin:12px 0 2px}
+.inv .mgr-pcard .couple-ph{width:min(52%,150px);margin-bottom:12px}
+.inv .mgr-tab{position:absolute;left:50%;bottom:-19px;translate:-50% 0;white-space:nowrap;padding:13px 28px;min-height:46px;box-sizing:border-box;border-radius:999px;text-decoration:none;color:color-mix(in srgb,var(--gold) 18%,#1a1208);
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(0,0,0,.18)),url(assets/foil.jpg) 0 0/160px,var(--gold);background-blend-mode:normal,overlay,normal;
+  font-family:"Cinzel",serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 10px 18px -6px rgba(0,0,0,.55)}
+
+/* skin: cream cards with a gold-foil edge and filigree corners on the velvet ground */
+.fam-manggar .scroller{background:radial-gradient(ellipse at 50% 30%,rgba(255,240,210,.1),transparent 70%),url(assets/velvet.jpg) 0 0/260px,var(--ground);background-blend-mode:normal,soft-light,normal}
+.fam-manggar.cardsecs .sec{position:relative;color:var(--ink);border-radius:2px;padding-top:66px!important;padding-bottom:46px!important;
+  background:url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:multiply;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 85%,#fff),0 0 0 5px color-mix(in srgb,var(--gold) 70%,#000),inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--gold) 70%,var(--ink)),0 18px 28px -12px rgba(0,0,0,.55);margin:22px 18px!important}
+.fam-manggar.cardsecs .sec::before,.fam-manggar.cardsecs .sec::after{content:"";position:absolute;top:16px;width:34px;height:34px;background:color-mix(in srgb,var(--gold) 80%,#000);-webkit-mask:var(--mcor) center/contain no-repeat;mask:var(--mcor) center/contain no-repeat}
+.fam-manggar.cardsecs .sec::before{left:16px}.fam-manggar.cardsecs .sec::after{right:16px;transform:scaleX(-1)}
+.fam-manggar .sec h2{font-family:"Cinzel",serif;font-weight:400;font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);padding-left:.3em;position:relative}
+.fam-manggar .sec h2::before{content:"";position:absolute;left:50%;top:-46px;width:64px;height:38px;translate:-50% 0;background:color-mix(in srgb,var(--gold) 82%,#000);-webkit-mask:var(--mburst) center/contain no-repeat;mask:var(--mburst) center/contain no-repeat}
+.fam-manggar .sec,.fam-manggar .sec p,.fam-manggar .info b{color:var(--ink)}
+.fam-manggar .info,.fam-manggar .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-manggar .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:13px 6px!important}
+.fam-manggar .info > div:last-child{border-bottom:0!important}
+.fam-manggar .info span{color:var(--accent);font-family:"Cinzel",serif;letter-spacing:.18em}
+.fam-manggar .count b{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--accent)}
+.fam-manggar .ibtn{border-radius:999px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.fam-manggar form input,.fam-manggar form select,.fam-manggar form textarea{color:var(--ink);background:rgba(255,255,255,.5);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-manggar .seg button{border-radius:999px!important;color:var(--ink)}
+.fam-manggar .seg button[aria-pressed="true"],.fam-manggar button.submit{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--sheet)!important;border-radius:999px}
+.fam-manggar .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent);backdrop-filter:blur(6px)}
+.fam-manggar .dock svg{color:var(--accent)}
+.fam-manggar .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .cv-manggar .mgr-spray{animation:none!important}.inv .mgr-pole,.inv .mgr-ccard,.inv .mgr-txt{transition:none}}
+
+/* detail labels: full strength and 12px for legibility */
+.fam-manggar .info span{opacity:1;font-size:12px}

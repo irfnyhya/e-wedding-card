@@ -1,0 +1,94 @@
+/* ===== fasad: art deco shophouse front ===== */
+.inv .cv-fasad{overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 80%,#fff 20%),var(--ground));transition:opacity .5s 1.05s}
+.inv .fsd-front{position:absolute;inset:0}
+.inv .fsd-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* the moulded name plaque between the windows */
+.inv .fsd-plaque{position:absolute;left:28.4%;right:28.4%;top:50%;translate:0 -50%;z-index:2;box-sizing:border-box;padding:26px 10px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--accent);
+  background:linear-gradient(color-mix(in srgb,var(--sheet) 55%,transparent),color-mix(in srgb,var(--sheet) 55%,transparent)),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,calc(100% - 10px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 10px) calc(100% - 6px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 6px),0 calc(100% - 6px),0 6px,10px 6px);
+  box-shadow:inset 0 0 0 4px var(--trim),inset 0 0 0 5px color-mix(in srgb,var(--walld) 60%,transparent),inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--gold) 80%,transparent)}
+.inv .fsd-k{font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin:0;line-height:1.5}
+.inv .fsd-names{font-family:"Poiret One",sans-serif;font-weight:400;font-size:clamp(30px,9cqi,36px);line-height:1.05;letter-spacing:.04em;color:var(--accent);margin:12px 0 6px;display:flex;flex-direction:column;align-items:center}
+.inv .fsd-names i{font-family:"Poiret One",sans-serif;font-style:normal;font-size:.62em;color:var(--accent);margin:4px 0;-webkit-text-stroke:.4px currentColor}
+.inv .fsd-lines{display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px auto 10px}
+.inv .fsd-lines b{display:block;height:1.5px;width:64px;background:var(--accent2)}
+.inv .fsd-lines b:nth-child(2){width:44px}.inv .fsd-lines b:nth-child(3){width:24px}
+.inv .fsd-date{font-family:"Jost",sans-serif;font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--ink);margin:0}
+.inv .fsd-hj{font-family:"Jost",sans-serif;font-size:13px;color:var(--ink);opacity:.8;margin:4px 0 0}
+.inv .fsd-bis{font-family:"Amiri",serif;font-size:18px;color:var(--accent);margin:0 0 10px}
+.inv .cv-fasad:has(.cv-mono) .fsd-plaque{left:max(10%,calc(50% - var(--ms,1)*58px - 22px));right:max(10%,calc(50% - var(--ms,1)*58px - 22px))}
+.inv .cv-fasad:has(.cv-mono) .fsd-names{font-size:clamp(26px,8cqi,32px)}
+.inv .cv-fasad .cv-mono{margin:12px auto 10px}
+
+/* the signboard over the five-foot way, and the button in the doorway */
+.inv .fsd-sign{position:absolute;left:11%;right:11%;top:80.6%;z-index:2;padding:5px 10px 6px;text-align:center;color:var(--ink);box-sizing:border-box;
+  background:linear-gradient(color-mix(in srgb,var(--sheet) 60%,transparent),color-mix(in srgb,var(--sheet) 60%,transparent)),url(assets/paper.jpg) 0 0/220px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  box-shadow:inset 0 0 0 2px var(--trim),inset 0 0 0 3px color-mix(in srgb,var(--walld) 60%,transparent),0 4px 8px -2px rgba(0,0,0,.45)}
+.inv .fsd-sign small{display:block;font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.inv .fsd-sign b{display:block;font-family:"Poiret One",sans-serif;font-weight:400;font-size:19px;line-height:1.2;color:var(--accent);-webkit-text-stroke:.3px currentColor;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv .fsd-open{position:absolute;left:50%;top:88.6%;translate:-50% 0;z-index:3;border:0;cursor:pointer;padding:12px 26px;white-space:nowrap;color:var(--sheet);background:var(--accent);
+  font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+  box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px color-mix(in srgb,var(--sheet) 70%,transparent)}
+.inv .cv-fasad.fsd-dk .fsd-open{color:#1a1712}
+
+/* opening: the louvres tilt open, then the whole front lifts away */
+.inv .fsd-slats rect{transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.inv.opening .fsd-slats rect{transform:scaleY(.22)}
+.inv .fsd-front{transition:transform 1.05s .4s cubic-bezier(.6,0,.25,1)}
+.inv.opening .fsd-front{transform:translateY(-104%)}
+.inv.opening .cv-fasad{opacity:0}
+
+/* page: the parapet crest over a plaster panel between fluted pilasters, tiles at its foot */
+.inv .pg-fasad{padding:0 0 96px;justify-content:flex-start;background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 80%,#fff 20%),var(--ground))}
+.inv .fsd-top{width:calc(100% - 36px);margin:22px 18px 0;display:flex;justify-content:center;position:relative;z-index:2}
+.inv .fsd-crest{width:130px;height:auto;display:block}
+.inv .fsd-panel{position:relative;width:calc(100% - 36px);margin:0 18px;box-sizing:border-box;padding:40px 46px 34px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);
+  background:repeating-linear-gradient(90deg,transparent 0 5px,color-mix(in srgb,var(--walld) 45%,transparent) 5px 6.5px,color-mix(in srgb,#fff 40%,transparent) 6.5px 7.5px) 0 0/26px 100% no-repeat,
+    repeating-linear-gradient(90deg,transparent 0 5px,color-mix(in srgb,var(--walld) 45%,transparent) 5px 6.5px,color-mix(in srgb,#fff 40%,transparent) 6.5px 7.5px) 100% 0/26px 100% no-repeat,
+    linear-gradient(90deg,var(--wall) 0 26px,transparent 26px calc(100% - 26px),var(--wall) calc(100% - 26px)),
+    linear-gradient(color-mix(in srgb,var(--sheet) 55%,transparent),color-mix(in srgb,var(--sheet) 55%,transparent)),url(assets/paper.jpg) 0 0/280px,var(--sheet);
+  background-blend-mode:normal,normal,normal,normal,multiply,normal;
+  box-shadow:inset 0 6px 0 var(--trim),inset 0 9px 0 var(--accent2),0 18px 30px -18px rgba(0,0,0,.45)}
+.inv .pg-fasad .fsd-names{font-size:clamp(38px,11.5cqi,46px)}
+.inv .pg-fasad .fsd-k{font-size:12px}
+.inv .fsd-ph{margin:0 auto 18px;border-radius:999px 999px 4px 4px/120px 120px 4px 4px;border:4px solid var(--trim);box-shadow:0 0 0 1px var(--walld),0 10px 18px -10px rgba(0,0,0,.5)}
+.inv .fsd-row{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;margin:22px 0 4px;border-top:1.5px solid var(--accent2);border-bottom:1.5px solid var(--accent2)}
+.inv .fsd-row a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px;color:var(--ink);text-decoration:none;min-width:0}
+.inv .fsd-row a + a{border-left:1px solid color-mix(in srgb,var(--gold) 70%,transparent)}
+.inv .fsd-row small{font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.inv .fsd-row b{font-family:"Jost",sans-serif;font-weight:400;font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inv .fsd-pill{margin-top:22px;padding:12px 26px;white-space:nowrap;text-decoration:none;color:var(--sheet);background:var(--accent);font-family:"Jost",sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.inv .fsd-floor{display:block;width:calc(100% - 36px);margin:0 18px;height:28px;background:conic-gradient(from 45deg at 50% 50%,var(--tile1) 25%,var(--tile2) 0 50%,var(--tile1) 0 75%,var(--tile2) 0) 0 0/28px 28px;box-shadow:inset 0 4px 4px -2px rgba(0,0,0,.3)}
+
+/* skin: plaster panels with a stepped top, deco caps over three speed lines */
+.fam-fasad .scroller{background:linear-gradient(180deg,color-mix(in srgb,var(--ground) 80%,#fff 20%),var(--ground) 400px)}
+.fam-fasad.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;padding-top:46px;
+  background:linear-gradient(color-mix(in srgb,var(--sheet) 55%,transparent),color-mix(in srgb,var(--sheet) 55%,transparent)),url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  clip-path:polygon(0 18px,22% 18px,22% 10px,36% 10px,36% 0,64% 0,64% 10px,78% 10px,78% 18px,100% 18px,100% 100%,0 100%);
+  box-shadow:inset 0 -6px 0 var(--accent2)}
+.fam-fasad.cardsecs .sec::before{content:"";position:absolute;left:0;right:0;top:18px;height:6px;background:var(--trim);border-bottom:1px solid color-mix(in srgb,var(--walld) 60%,transparent)}
+.fam-fasad .sec h2{font-family:"Poiret One",sans-serif;font-weight:400;letter-spacing:.14em;font-size:25px;text-transform:uppercase;color:var(--accent);-webkit-text-stroke:.35px currentColor;display:flex;flex-direction:column;align-items:center}
+.fam-fasad .sec h2 .fsd-lines{margin:8px auto 0}
+.fam-fasad .sec,.fam-fasad .sec p,.fam-fasad .info b{color:var(--ink)}
+.fam-fasad .info,.fam-fasad .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-fasad .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 55%,transparent)!important;padding:13px 6px!important}
+.fam-fasad .info > div:last-child{border-bottom:0!important}
+.fam-fasad .info span{color:var(--accent);letter-spacing:.2em}
+.fam-fasad .ibtn{border-radius:0;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:transparent}
+.fam-fasad input,.fam-fasad select,.fam-fasad textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.fam-fasad input::placeholder,.fam-fasad textarea::placeholder{color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.fam-fasad select option{color:#222;background:#fff}
+.fam-fasad .seg button{color:var(--ink)}
+.fam-fasad .seg button[aria-pressed="true"],.fam-fasad button.submit{font-weight:600;background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-fasad .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-fasad .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .fsd-slats rect,.inv .fsd-front{transition:none}.inv .cv-fasad{transition:opacity .3s}}
+
+.fam-fasad .info span{opacity:1!important;font-size:12px!important}
+.fam-fasad .info span,.fam-fasad .sec .small,.fam-fasad .sec small{opacity:1!important}
+.inv .fsd-pill{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.fam-fasad .count span,.fam-fasad .att span{font-size:12px!important;opacity:1!important}
+.inv .fsd-open{min-height:46px;box-sizing:border-box}

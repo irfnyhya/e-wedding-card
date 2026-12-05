@@ -1,0 +1,86 @@
+/* ===== khatam (round 11): a pencil-box lid of khatam-kari star inlay ===== */
+.inv .ktm-lidsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* cover */
+.inv .cv-khatam{background:var(--ground);overflow:hidden;transition:opacity .4s .85s}
+.inv .ktm-table{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 40% 35%,rgba(255,255,255,.16),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.22)),url(assets/linen.jpg) 0 0/240px,var(--ground);background-blend-mode:normal,normal,soft-light,normal}
+.inv .ktm-box{position:absolute;left:6%;right:6%;top:3%;bottom:4.5%;border-radius:4px;background:var(--grain) 0 0/300px,linear-gradient(90deg,rgba(0,0,0,.25),transparent 8%,transparent 92%,rgba(0,0,0,.3)),var(--dark);background-blend-mode:soft-light,normal,normal;
+  box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 28px 34px -16px rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.3)}
+.inv .ktm-inside{position:absolute;inset:2.4%;border-radius:2px;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.12),rgba(0,0,0,.35)),url(assets/velvet.jpg) 0 0/220px,var(--accent);background-blend-mode:normal,soft-light,normal;box-shadow:inset 0 6px 12px rgba(0,0,0,.6)}
+.inv .ktm-lid{position:absolute;inset:1.4%;transition:transform 1.15s cubic-bezier(.6,.02,.3,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.inv .ktm-wood{position:absolute;inset:0;border-radius:3px;background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 30%,transparent 65%,rgba(0,0,0,.25)),var(--grain) 0 0/280px,var(--wood);background-blend-mode:normal,soft-light,normal;
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.3),inset -1px -1px 0 rgba(0,0,0,.4),inset 0 0 0 6px rgba(0,0,0,.06),inset 7px 7px 0 -1px rgba(255,255,255,.08),inset -7px -7px 0 -1px rgba(0,0,0,.16)}
+.inv .ktm-inlay{position:absolute;inset:4.4% 5.6%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.12)}
+.inv .ktm-inlay::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.2),transparent 30%,transparent 60%,rgba(0,0,0,.18)),var(--grain) 0 0/220px;background-blend-mode:normal;mix-blend-mode:soft-light;opacity:.8}
+/* the bone cartouche inlaid in the field, edged with a brass string */
+.inv .ktm-cart{position:absolute;left:18%;right:18%;top:10%;height:55%;filter:drop-shadow(0 0 1px rgba(0,0,0,.6)) drop-shadow(0 1px 0 rgba(255,255,255,.2))}
+.inv .ktm-cart::before,.inv .ktm-cart::after{content:"";position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.inv .ktm-cart::before{-webkit-mask-image:var(--cart);mask-image:var(--cart);background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.35),transparent 60%),url(assets/paper.jpg) 0 0/220px,var(--sheet);background-blend-mode:normal,multiply,normal}
+.inv .ktm-cart::after{-webkit-mask-image:var(--cartl);mask-image:var(--cartl);background:url(assets/foil.jpg) 0 0/160px,var(--gold);background-blend-mode:overlay}
+/* the brass plate with the guest's name and the bone pull */
+.inv .ktm-plate{position:absolute;left:13%;right:13%;bottom:6.5%;padding:14px 12px 16px;text-align:center;color:color-mix(in srgb,var(--dark) 85%,#000);
+  background:linear-gradient(160deg,rgba(255,255,255,.45),transparent 35%,rgba(0,0,0,.12) 70%,rgba(255,255,255,.2)),url(assets/foil.jpg) 0 0/180px,var(--gold);background-blend-mode:normal,overlay,normal;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);transition:opacity .3s}
+.inv .ktm-plate::before{content:"";position:absolute;inset:5px;border:.8px solid rgba(60,40,10,.45);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);pointer-events:none}
+.inv .ktm-to small{display:block;font-family:"Marcellus",serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.inv .ktm-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:22px;line-height:1.25;margin:2px 0 10px;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.inv .ktm-open{position:relative;border:0;cursor:pointer;padding:11px 26px;border-radius:999px;color:var(--ink);background:url(assets/paper.jpg) 0 0/160px,var(--sheet);background-blend-mode:multiply;
+  font-family:"Marcellus",serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 0 0 3px var(--sheet),inset 0 0 0 3.8px color-mix(in srgb,var(--gold) 80%,#000),0 2px 3px rgba(0,0,0,.35)}
+.inv .ktm-open::after{content:"\2192";margin-left:.7em;letter-spacing:0}
+.inv .ktm-zone{position:absolute;left:24%;right:24%;top:15%;height:46%;z-index:3;pointer-events:none}
+.inv .ktm-txt{position:absolute;left:0;right:0;top:13%;text-align:center;color:var(--ink)}
+.inv .ktm-k{font-family:"Marcellus",serif;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;line-height:1.6;color:color-mix(in srgb,var(--wood) 70%,var(--ink))}
+.inv .ktm-n{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(38px,11.5cqi,48px);line-height:1.02;margin:14px 0 14px}
+.inv .ktm-n span{display:block;font-family:"Marcellus",serif;font-style:normal;font-size:.4em;line-height:1.7;color:color-mix(in srgb,var(--gold) 75%,#000)}
+.inv .ktm-d{font-family:"Marcellus",serif;font-size:13px;letter-spacing:.26em;padding-top:12px;background:linear-gradient(color-mix(in srgb,var(--gold) 80%,#000),color-mix(in srgb,var(--gold) 80%,#000)) 50% 0/40px 1px no-repeat}
+.inv .ktm-txt:has(.cv-mono){top:3%}
+.inv .ktm-txt:has(.cv-mono:not(.solo)) .ktm-n{font-size:clamp(32px,9.5cqi,40px);margin:8px 0 8px}
+.inv .ktm-txt .cv-mono{margin-bottom:6px}
+/* monogram alone: centred in the panel instead of hanging at the top of an empty frame */
+.inv .ktm-txt:has(.cv-mono.solo){top:50%;translate:0 -50%}
+.inv.opening .ktm-lid,.inv.opening .ktm-txt{transform:translateX(108cqi)}
+.inv .ktm-txt{transition:transform 1.15s cubic-bezier(.6,.02,.3,1)}
+.inv.opening .cv-khatam{opacity:0}
+
+/* page: the open box: the inlaid rim around the screen, a bone card on the velvet lining */
+.inv .pg-khatam{background:var(--dark);color:var(--ink);padding:56px 26px 120px;overflow:hidden}
+.inv .ktm-lining{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.1),rgba(0,0,0,.4)),url(assets/velvet.jpg) 0 0/220px,var(--accent);background-blend-mode:normal,soft-light,normal}
+.inv .ktm-rim{position:absolute;inset:0;padding:27px;-webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);
+  filter:drop-shadow(0 0 4px rgba(0,0,0,.5))}
+.inv .ktm-rim::before{content:"";position:absolute;inset:0;background:var(--grain) 0 0/280px,var(--wood);background-blend-mode:soft-light}
+.inv .pg-khatam > :not(.ktm-lining):not(.ktm-rim){position:relative;z-index:2}
+.inv .ktm-pcard{width:100%;max-width:330px;margin-top:22px;padding:42px 22px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  background:radial-gradient(ellipse at 40% 20%,rgba(255,255,255,.35),transparent 60%),url(assets/paper.jpg) 0 0/240px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  box-shadow:inset 0 0 0 6px var(--sheet),inset 0 0 0 7px color-mix(in srgb,var(--gold) 70%,transparent),inset 0 0 0 9px var(--sheet),inset 0 0 0 9.6px color-mix(in srgb,var(--gold) 45%,transparent),0 20px 30px -12px rgba(0,0,0,.65)}
+.inv .ktm-medal{position:absolute;left:50%;top:-22px;width:44px;height:44px;transform:translateX(-50%);background:linear-gradient(150deg,rgba(255,255,255,.45),transparent 50%,rgba(0,0,0,.2)),url(assets/foil.jpg) 0 0/120px,var(--gold);background-blend-mode:normal,overlay,normal;
+  -webkit-mask:var(--kstar) center/contain no-repeat;mask:var(--kstar) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.inv .ktm-pcard .ktm-k{font-size:10.5px}
+.inv .ktm-names{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(40px,12cqi,50px);line-height:1.05;margin:12px 0 6px;color:var(--ink)}
+.inv .ktm-names span{display:block;font-family:"Marcellus",serif;font-style:normal;font-size:.38em;line-height:1.7;color:color-mix(in srgb,var(--gold) 70%,#000)}
+.inv .ktm-strip{display:block;width:150px;height:9px;margin:12px 0 14px;background:color-mix(in srgb,var(--gold) 85%,#000);-webkit-mask:var(--kstrip) 0 0/15px 9px repeat-x;mask:var(--kstrip) 0 0/15px 9px repeat-x}
+.inv .ktm-date{font-family:"Marcellus",serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--wood) 60%,var(--ink))}
+.inv .ktm-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;margin-top:3px}
+.inv .ktm-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;margin-top:8px}
+.inv .ktm-pill{margin-top:18px;padding:11px 26px;border-radius:999px;text-decoration:none;font-family:"Marcellus",serif;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sheet);
+  background:color-mix(in srgb,var(--wood) 80%,#000);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 70%,transparent),0 0 0 3px var(--sheet),0 0 0 3.8px color-mix(in srgb,var(--gold) 50%,transparent)}
+
+/* skin: bone cards edged with a strip of star inlay along the top */
+.fam-khatam .scroller{background:var(--grain) 0 0/300px,var(--ground);background-blend-mode:soft-light}
+.fam-khatam.cardsecs .sec{position:relative;color:var(--ink);border-radius:2px;padding-top:54px!important;overflow:hidden;
+  background:radial-gradient(ellipse at 30% 0,rgba(255,255,255,.3),transparent 55%),url(assets/paper.jpg) 0 0/240px,var(--sheet);background-blend-mode:normal,multiply,normal;
+  box-shadow:inset 0 -5px 0 var(--sheet),inset 0 -6px 0 color-mix(in srgb,var(--gold) 70%,transparent),inset 0 -8px 0 var(--sheet),inset 0 -9px 0 color-mix(in srgb,var(--gold) 45%,transparent),0 0 0 1px color-mix(in srgb,var(--wood) 60%,transparent),0 14px 24px -12px rgba(0,0,0,.45)}
+.fam-khatam.cardsecs .sec::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:var(--grain) 0 0/200px,var(--dark);background-blend-mode:soft-light;box-shadow:0 1px 0 color-mix(in srgb,var(--gold) 80%,transparent),0 3px 0 var(--sheet),0 4px 0 color-mix(in srgb,var(--gold) 50%,transparent)}
+.fam-khatam.cardsecs .sec::after{content:"";position:absolute;left:0;right:0;top:2px;height:12px;background:url(assets/foil.jpg) 0 0/120px,var(--gold);background-blend-mode:overlay;-webkit-mask:var(--kstrip) 50% 0/20px 12px repeat-x;mask:var(--kstrip) 50% 0/20px 12px repeat-x}
+.fam-khatam .sec h2{font-family:"Marcellus",serif;font-weight:400;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:color-mix(in srgb,var(--wood) 75%,#000)}
+.fam-khatam .sec h2::before{content:"";display:block;width:22px;height:22px;margin:0 auto 10px;background:color-mix(in srgb,var(--gold) 80%,#000);-webkit-mask:var(--kstar) center/contain no-repeat;mask:var(--kstar) center/contain no-repeat}
+.fam-khatam .sec,.fam-khatam .sec p,.fam-khatam .info b{color:var(--ink)}
+.fam-khatam .info,.fam-khatam .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-khatam .info > div{border-bottom:1px dotted color-mix(in srgb,var(--gold) 70%,transparent)!important;padding:13px 6px!important}
+.fam-khatam .info > div:last-child{border-bottom:0!important}
+.fam-khatam .info span{color:color-mix(in srgb,var(--wood) 75%,#000);font-family:"Marcellus",serif;letter-spacing:.16em}
+.fam-khatam .ibtn{color:color-mix(in srgb,var(--wood) 75%,#000);border-color:color-mix(in srgb,var(--gold) 65%,transparent);border-radius:999px;background:transparent}
+.fam-khatam form input,.fam-khatam form select,.fam-khatam form textarea{color:var(--ink);background:rgba(255,255,255,.4);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-khatam .seg button{border-radius:999px}
+.fam-khatam .seg button[aria-pressed="true"],.fam-khatam button.submit{background:color-mix(in srgb,var(--wood) 78%,#000)!important;color:var(--sheet)!important;border-color:transparent!important}
+.fam-khatam .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:color-mix(in srgb,var(--wood) 75%,#000);backdrop-filter:blur(6px)}
+.fam-khatam .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .ktm-lid,.inv .ktm-txt{transition:none}.inv .cv-khatam{transition:opacity .4s}}

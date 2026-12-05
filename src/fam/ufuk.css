@@ -1,0 +1,91 @@
+/* ===== ufuk ===== */
+.inv .ufk-scene{position:absolute;inset:0;overflow:hidden;--hz:62%}
+.inv .ufk-sky{position:absolute;inset:0;background:linear-gradient(180deg,var(--s1) 0%,color-mix(in srgb,var(--s1) 55%,var(--s2)) 30%,var(--s2) var(--hz),var(--s2) 100%)}
+.inv .ufk-sunclip{position:absolute;left:0;right:0;top:0;height:var(--hz);overflow:hidden}
+.inv .ufk-sun{position:absolute;left:calc(70% - 58px);bottom:-30px;width:116px;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 46% 40%,#fff 0,var(--sun) 48%,color-mix(in srgb,var(--sun) 80%,var(--s2)) 100%);
+  box-shadow:0 0 30px 6px color-mix(in srgb,var(--sun) 45%,transparent),0 0 110px 40px color-mix(in srgb,var(--sun) 22%,transparent)}
+.inv .ufk-sea{position:absolute;left:0;right:0;top:var(--hz);bottom:0;background:linear-gradient(180deg,var(--w1),color-mix(in srgb,var(--w1) 45%,var(--w2)) 30%,var(--w2))}
+.inv .ufk-sea::before{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(180deg,color-mix(in srgb,var(--sun) 35%,transparent),transparent)}
+.inv .ufk-waves{position:absolute;left:0;right:0;top:var(--hz);width:100%;height:calc(100% - var(--hz));fill:var(--sun)}
+.inv .ufk-glint{position:absolute;left:70%;top:calc(var(--hz) + 1px);width:170px;height:calc(100% - var(--hz));translate:-50% 0;fill:var(--sun);mix-blend-mode:screen}
+.inv .ufk-hz{position:absolute;left:0;right:0;top:var(--hz);height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--sun) 40%,transparent),color-mix(in srgb,var(--sun) 95%,transparent) 70%,color-mix(in srgb,var(--sun) 40%,transparent))}
+.inv .ufk-grain{position:absolute;inset:0;background:var(--grain) 0 0/180px;mix-blend-mode:overlay;opacity:.42;pointer-events:none}
+/* type */
+.inv .ufk-k{font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.34em;text-transform:uppercase;margin:0;color:inherit}
+.inv .ufk-names{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(62px,19cqi,78px);line-height:.92;letter-spacing:-.01em;margin:14px 0 14px;color:inherit;text-align:left}
+.inv .ufk-names span{display:block}
+.inv .ufk-names i{float:left;font-style:italic;font-size:.62em;line-height:1.48;margin-right:.22em;opacity:.85}
+.inv .ufk-date{font-family:"Jost",sans-serif;font-weight:400;font-size:13px;letter-spacing:.16em;margin:0;color:inherit}
+.inv .ufk-date b{font-weight:300;opacity:.7;margin:0 .2em}
+/* cover */
+.inv .cv-ufuk{overflow:hidden;background:var(--s2);transition:transform 1s cubic-bezier(.6,0,.25,1) .5s,opacity .4s 1.05s}
+.inv .ufk-txt{position:absolute;left:9%;right:16%;top:11%;z-index:3;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--hi);transition:opacity .4s}
+.inv .ufk-txt::before{content:"";width:34px;height:1px;background:currentColor;margin-bottom:16px;opacity:.7}
+.inv .ufk-side{position:absolute;right:5.5%;top:11%;z-index:3;margin:0;writing-mode:vertical-rl;font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.42em;color:var(--hi);opacity:.85;transition:opacity .4s}
+.inv .ufk-foot{position:absolute;left:9%;right:9%;bottom:6.5%;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:16px;color:var(--lo);transition:opacity .4s}
+.inv .ufk-to{margin:0}
+.inv .ufk-to small{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.9}
+.inv .ufk-to b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:28px;line-height:1.1;margin-top:4px}
+.inv .ufk-open{cursor:pointer;display:inline-flex;align-items:center;gap:14px;padding:14px 22px 14px 24px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--lo) 12%,transparent);color:var(--lo);border:1px solid color-mix(in srgb,var(--lo) 75%,transparent);
+  font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.28em;text-transform:uppercase;backdrop-filter:blur(3px)}
+.inv .ufk-open::after{content:"";width:22px;height:1px;background:currentColor;box-shadow:0 0 0 0 currentColor}
+/* opening: the sun sets below the horizon, then the sky lifts away */
+.inv .cv-ufuk .ufk-sun{transition:transform .95s cubic-bezier(.5,0,.4,1)}
+.inv .cv-ufuk .ufk-glint{transition:opacity .8s}
+.inv.opening .cv-ufuk .ufk-sun{transform:translateY(150px)}
+.inv.opening .cv-ufuk .ufk-glint{opacity:0}
+.inv.opening .cv-ufuk .ufk-txt,.inv.opening .cv-ufuk .ufk-foot,.inv.opening .cv-ufuk .ufk-side{opacity:0}
+.inv.opening .cv-ufuk{transform:translateY(-100%);opacity:0}
+
+/* page: the sea after sunset, the caption in full */
+.inv .pg-ufuk{background:var(--w2);padding:84px 9% 104px;align-items:flex-start;justify-content:space-between;text-align:left;gap:26px}
+.inv .pg-ufuk .ufk-scene{--hz:72%}
+.inv .pg-ufuk .ufk-sun{transform:translateY(74px)}
+.inv .pg-ufuk .ufk-glint{opacity:.45}
+.inv .ufk-cap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;color:var(--hi);max-width:100%}
+.inv .ufk-cap .couple-ph{margin:0 0 22px;border-radius:0;aspect-ratio:4/5;box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 85%,#fff),0 16px 30px -10px rgba(0,0,0,.4)}
+.inv .ufk-cap .ufk-k{color:var(--hi)}
+.inv .ufk-rule{width:34px;height:1px;background:currentColor;opacity:.7;margin:0 0 14px}
+.inv .ufk-cap .ufk-date{font-size:14px;letter-spacing:.1em}
+.inv .ufk-meta{font-family:"Jost",sans-serif;font-weight:400;font-size:13px;letter-spacing:.08em;margin:6px 0 0;opacity:.9}
+.inv .ufk-ven{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;margin:10px 0 0}
+.inv .ufk-bis{font-family:"Amiri",serif;font-size:18px;margin:0 0 12px}
+.inv .ufk-link{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;color:var(--lo);text-decoration:none;font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--lo) 60%,transparent)}
+.inv .ufk-link i{width:26px;height:1px;background:currentColor}
+
+/* skin: pale cards with a horizon rule and a half-sun over each heading */
+.fam-ufuk .scroller{background:var(--grain) 0 0/180px,linear-gradient(180deg,var(--w1),var(--w2) 900px),var(--w2);background-blend-mode:overlay,normal,normal}
+.fam-ufuk.cardsecs .sec{background:linear-gradient(180deg,color-mix(in srgb,var(--sun) 30%,var(--sheet)),var(--sheet) 40%);color:var(--ink);border-radius:2px;box-shadow:0 20px 40px -22px rgba(0,0,0,.6)}
+.fam-ufuk .sec h2{font-family:"Instrument Serif",serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:36px;line-height:1.05;color:var(--ink)}
+.fam-ufuk .sec h2::before{content:"";display:block;width:84px;height:16px;margin:0 auto 12px;
+  background:radial-gradient(circle at 50% 100%,var(--gold) 13px,transparent 13.6px) 50% 0/30px 15px no-repeat,linear-gradient(90deg,transparent,var(--ink) 20%,var(--ink) 80%,transparent) 50% 100%/100% 1px no-repeat}
+.fam-ufuk .info,.fam-ufuk .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-ufuk .info > div{border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)!important;padding:13px 6px!important}
+.fam-ufuk .info > div:last-child{border-bottom:0!important}
+.fam-ufuk .info span{color:var(--accent);font-family:"Jost",sans-serif;font-weight:500;letter-spacing:.22em}
+.fam-ufuk .ibtn{border-radius:999px;color:var(--ink);background:transparent;border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.fam-ufuk .seg button[aria-pressed="true"],.fam-ufuk button.submit{background:var(--ink)!important;color:var(--sheet)!important;border-color:var(--ink)!important}
+.fam-ufuk button.submit{border-radius:999px}
+.fam-ufuk .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--ink);backdrop-filter:blur(6px)}
+.fam-ufuk .foot{color:var(--lo)}
+@media (prefers-reduced-motion: reduce){.inv .cv-ufuk,.inv .cv-ufuk .ufk-sun,.inv .cv-ufuk .ufk-glint{transition:none}}
+/* cover options: the monogram sits on the caption's left edge; centred wording lowers the horizon under it */
+.inv .cv-ufuk .cv-mono{--mw:clamp(64px,19cqi,80px);width:calc(var(--mw)*var(--ms,1));font-size:calc(clamp(28px,8.5cqi,34px)*var(--ms,1)*var(--mfz,1));margin:0 0 14px;font-family:var(--nf,"Instrument Serif"),serif}
+.inv .cv-ufuk .cv-mono.solo{--mw:clamp(96px,28cqi,116px);font-size:calc(clamp(40px,12cqi,50px)*var(--ms,1)*var(--mfz,1));margin:4px 0 16px}
+.inv .cv-ufuk .ufk-txt:has(.cv-mono) .ufk-names{font-size:clamp(50px,15cqi,62px)}
+.inv .cv-ufuk:has(.ufk-txt[style*="top: 50%"]) .ufk-scene{--hz:75%}
+.inv .cv-ufuk:has(.ufk-txt[style*="top: 50%"]) .ufk-sea{background:linear-gradient(180deg,color-mix(in srgb,var(--w1) 50%,var(--w2)),var(--w2) 60%)}
+.fam-ufuk .info span{font-size:12px!important;opacity:1!important}
+/* page fits above the bottom bar: smaller photo and names so the details link stays in view */
+.inv .pg-ufuk{padding-top:70px;gap:16px}
+.inv .ufk-cap .couple-ph{width:104px;margin-bottom:16px}
+.inv .ufk-cap .ufk-names{font-size:clamp(52px,15.5cqi,64px);margin:10px 0 10px}
+.inv .ufk-meta{opacity:1}
+.inv .pg-ufuk .ufk-scene{--hz:80%}
+.fam-ufuk .count span{font-size:12px!important;opacity:1!important}
+.fam-ufuk .sec div>span{font-size:12px!important}
+.inv .ufk-link{background:color-mix(in srgb,var(--w2) 82%,transparent);padding:12px 18px;border-bottom:0;border-radius:2px}
+.fam-ufuk .att span{opacity:.85!important}
+.inv .ufk-link{min-height:44px;box-sizing:border-box}
