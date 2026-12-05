@@ -1,74 +1,86 @@
-/* ===== tanjak (round 11): a songket tanjak on a velvet cushion, on a gilt-edged card ===== */
-.inv .tnj-ground{position:absolute;inset:0;background:radial-gradient(ellipse 90% 50% at 50% 22%,rgba(255,255,255,.14),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.3)),url(assets/velvet.jpg) 0 0/240px,var(--ground);background-blend-mode:normal,normal,soft-light,normal}
+/* ===== tanjak (round 11c): an ivory card framed by songket bands and a gilt rule, a small tanjak as the crest ===== */
 .inv .tnj-svg{display:block;width:100%;height:auto;overflow:visible}
-.inv .tnj-hat,.inv .tnj-phat{filter:drop-shadow(0 14px 12px rgba(0,0,0,.4)) drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-/* the card: thick cream stock, gilt edge, songket corner brackets */
-.inv .tnj-card,.inv .tnj-pcard{background:radial-gradient(ellipse 80% 40% at 50% 0,rgba(255,255,255,.45),transparent 70%),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;
-  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 85%,#000),inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--gold) 70%,transparent),inset 0 0 0 13px var(--sheet),inset 0 0 0 13.6px color-mix(in srgb,var(--gold) 45%,transparent),0 22px 30px -14px rgba(0,0,0,.6),0 3px 5px rgba(0,0,0,.25)}
-.inv .tnj-cn{position:absolute;width:30px;height:30px;background:linear-gradient(135deg,rgba(255,255,255,.4),transparent 60%),url(assets/foil.jpg) 0 0/100px,var(--gold);background-blend-mode:normal,overlay,normal;-webkit-mask:var(--tncorner) center/contain no-repeat;mask:var(--tncorner) center/contain no-repeat}
-.inv .tnj-cn.a{left:18px;top:18px}.inv .tnj-cn.b{right:18px;top:18px;transform:scaleX(-1)}.inv .tnj-cn.c{left:18px;bottom:18px;transform:scaleY(-1)}.inv .tnj-cn.d{right:18px;bottom:18px;transform:scale(-1)}
+/* the frame: songket bands at head and foot, a gilt double rule, pucuk rebung corners */
+.inv .tnj-band{position:absolute;left:0;right:0;height:22px;background:var(--accent);box-shadow:0 0 0 .5px color-mix(in srgb,var(--tnln) 60%,transparent)}
+.inv .tnj-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 40%,rgba(255,255,255,.14) 70%,transparent),url(assets/foil.jpg) 0 0/120px,var(--gold);background-blend-mode:normal,overlay,normal;
+  -webkit-mask:var(--tnband) 0 0/36px 22px repeat-x;mask:var(--tnband) 0 0/36px 22px repeat-x}
+.inv .tnj-band.t{top:0}.inv .tnj-band.b{bottom:0}
+.inv .tnj-fr{position:absolute;left:5.5%;right:5.5%;top:36px;bottom:36px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tnln) 85%,transparent),inset 0 0 0 5px transparent,inset 0 0 0 5.6px color-mix(in srgb,var(--tnln) 55%,transparent)}
+.inv .tnj-cn{position:absolute;width:26px;height:26px;background:var(--tnln);-webkit-mask:var(--tncorner) center/contain no-repeat;mask:var(--tncorner) center/contain no-repeat}
+.inv .tnj-cn.a{left:calc(5.5% + 9px);top:45px}.inv .tnj-cn.b{right:calc(5.5% + 9px);top:45px;transform:scaleX(-1)}
+.inv .tnj-cn.c{left:calc(5.5% + 9px);bottom:45px;transform:scaleY(-1)}.inv .tnj-cn.d{right:calc(5.5% + 9px);bottom:45px;transform:scale(-1)}
+/* the crest: a small tanjak sitting on the top band */
+.inv .tnj-crest{position:absolute;left:50%;top:27px;width:78px;translate:-50% 0;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+/* type */
+.inv .tnj-k{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12.5px;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:var(--tnl);margin:0}
+.inv .tnj-n,.inv .tnj-names{font-family:"Alex Brush",cursive;font-weight:400;font-size:clamp(50px,16cqi,64px);line-height:1.08;margin:18px 0 16px;color:var(--tnk);display:flex;flex-direction:column;align-items:center}
+.inv .tnj-n span,.inv .tnj-names span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.42em;line-height:1.2;color:var(--tnl);margin:2px 0 4px}
+.inv .tnj-when{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--pagefg);font-family:"Cormorant Garamond",serif}
+.inv .tnj-when span{flex:1 1 0;max-width:118px;font-size:15px;font-weight:500;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--tnln) 75%,transparent);border-bottom:1px solid color-mix(in srgb,var(--tnln) 75%,transparent);white-space:nowrap}
+.inv .tnj-when b{font-variant-numeric:lining-nums;font-weight:500;font-size:42px;line-height:1;color:var(--tnk)}
 /* cover */
-.inv .cv-tanjak{background:var(--ground);overflow:hidden;transition:opacity .45s .9s}
-.inv .tnj-card{position:absolute;left:8%;right:8%;top:28%;bottom:4.5%;transition:transform 1s .25s cubic-bezier(.4,0,.2,1)}
-.inv .tnj-hat{position:absolute;left:15%;right:15%;top:3%;z-index:2;transform-origin:50% 80%;transition:transform 1.1s cubic-bezier(.5,0,.25,1),opacity .7s .35s}
-.inv .tnj-foot{position:absolute;left:0;right:0;bottom:6%;text-align:center;color:var(--ink)}
-.inv .tnj-to small{display:block;font-family:"Marcellus",serif;font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.85}
-.inv .tnj-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:23px;line-height:1.3;margin:3px 0 12px}
-.inv .tnj-open{cursor:pointer;border:0;padding:12px 30px;border-radius:999px;color:var(--sheet);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.16)),color-mix(in srgb,var(--tnk) 82%,#000);
-  font-family:"Marcellus",serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 85%,transparent),0 0 0 3px var(--sheet),0 0 0 4px color-mix(in srgb,var(--gold) 55%,transparent),0 6px 12px -4px rgba(0,0,0,.35)}
-.inv .tnj-zone{position:absolute;left:14%;right:14%;top:34%;height:43%;z-index:3;pointer-events:none}
-.inv .tnj-txt{position:absolute;left:0;right:0;top:14%;text-align:center;color:var(--ink);transition:opacity .4s}
-.inv .tnj-k{font-family:"Marcellus",serif;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:color-mix(in srgb,var(--tnk) 70%,var(--ink))}
-.inv .tnj-n{font-family:"Great Vibes",cursive;font-size:clamp(44px,13.5cqi,56px);line-height:1.05;margin:12px 0 10px;color:color-mix(in srgb,var(--tnk) 75%,#000)}
-.inv .tnj-n span{display:block;font-family:"Marcellus",serif;font-size:.32em;line-height:1.5;color:color-mix(in srgb,var(--gold) 75%,#000)}
-.inv .tnj-d{font-family:"Marcellus",serif;font-size:13px;letter-spacing:.3em}
-.inv .tnj-d::before,.inv .tnj-d::after{content:"";display:inline-block;width:24px;height:1px;background:color-mix(in srgb,var(--gold) 80%,#000);vertical-align:middle;margin:0 10px}
-.inv .tnj-txt:has(.cv-mono){top:0}
-.inv .tnj-txt:has(.cv-mono:not(.solo)) .tnj-n{font-size:clamp(34px,10cqi,42px);margin:6px 0 6px}
-.inv .tnj-txt .cv-mono{margin-bottom:6px}
-/* monogram alone: centred in the panel instead of hanging at the top of an empty frame */
-.inv .tnj-txt:has(.cv-mono.solo){top:50%;translate:0 -50%}
-.inv.opening .tnj-hat{transform:translateY(-62%) scale(1.12) rotate(-3deg);opacity:0}
-.inv.opening .tnj-txt{opacity:0}
-.inv.opening .tnj-card{transform:translateY(-3%) scale(1.03)}
+.inv .cv-tanjak{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--pbl,soft-light);overflow:hidden;color:var(--pagefg);transition:opacity .5s .8s}
+.inv .cv-tanjak .tnj-crest{transition:transform 1s cubic-bezier(.5,0,.25,1),opacity .6s .3s}
+.inv .tnj-txt{position:absolute;left:13%;right:13%;top:20%;text-align:center;display:flex;flex-direction:column;align-items:center;transition:opacity .45s}
+.inv .tnj-foot{position:absolute;left:13%;right:13%;bottom:9%;text-align:center;color:var(--pagefg);transition:opacity .45s}
+.inv .tnj-to small{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--tnl)}
+.inv .tnj-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:24px;line-height:1.3;margin:4px 0 16px;color:var(--pagefg)}
+.inv .tnj-open{cursor:pointer;border:0;padding:13px 30px;border-radius:999px;color:var(--ground);background:var(--tnk);
+  font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 0 0 3px var(--ground),0 0 0 4px color-mix(in srgb,var(--tnln) 80%,transparent)}
+.inv .tnj-txt .cv-mono{margin:0 auto 14px;color:var(--tnk)}
+.inv .tnj-txt:has(.cv-mono:not(.solo)) .tnj-n{font-size:clamp(42px,13cqi,52px);margin:12px 0 12px}
+.inv .tnj-txt:has(.cv-mono){top:15%}
+.inv .tnj-txt:has(.cv-mono.solo){top:24%}
+.inv.opening .cv-tanjak .tnj-crest{transform:translateY(-140%) scale(1.15);opacity:0}
+.inv.opening .cv-tanjak .tnj-txt,.inv.opening .cv-tanjak .tnj-foot{opacity:0}
 .inv.opening .cv-tanjak{opacity:0}
 
-/* page: the card with the tanjak resting small at its head */
-.inv .pg-tanjak{background:var(--ground);color:var(--ink);padding:24px 18px 116px;overflow:hidden}
-.inv .pg-tanjak > :not(.tnj-ground){position:relative;z-index:2}
-.inv .tnj-phat{width:52%;max-width:210px;z-index:3!important;margin-bottom:-11%}
-.inv .tnj-pcard{width:92%;max-width:350px;padding:46px 26px 34px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .tnj-pcard .tnj-k{margin-top:4px}
-.inv .tnj-names{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(42px,12.5cqi,52px);line-height:1.05;margin:10px 0 4px;color:color-mix(in srgb,var(--tnk) 75%,#000)}
-.inv .tnj-names span{display:block;font-family:"Marcellus",serif;font-size:.32em;line-height:1.5;color:color-mix(in srgb,var(--gold) 75%,#000)}
-.inv .tnj-rule{display:block;width:140px;height:14px;margin:12px 0;background:color-mix(in srgb,var(--gold) 80%,#000);-webkit-mask:var(--tnrule) center/contain no-repeat;mask:var(--tnrule) center/contain no-repeat}
-.inv .tnj-date{font-family:"Marcellus",serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--tnk) 70%,var(--ink))}
-.inv .tnj-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;margin-top:3px}
-.inv .tnj-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;margin-top:8px}
-.inv .tnj-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-.inv .tnj-links a{padding:10px 16px;border-radius:999px;text-decoration:none;font-family:"Marcellus",serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--tnk) 75%,#000);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 75%,transparent)}
-.inv .tnj-links a:last-child{background:color-mix(in srgb,var(--tnk) 82%,#000);color:var(--sheet);box-shadow:none}
+/* page: the framed first screen, then the photo and details below */
+.inv .pg-tanjak{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--pbl,soft-light);color:var(--pagefg);justify-content:flex-start;padding:0 0 30px}
+.inv .tnj-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 13% 70px}
+.inv .tnj-fold .tnj-band.b{bottom:0}
+.inv .tnj-fold .tnj-fr{bottom:36px}
+.inv .tnj-front{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.inv .tnj-ven{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.4;margin:22px 0 0;color:var(--pagefg)}
+.inv .tnj-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 13% 8px;width:100%}
+.inv .tnj-more .couple-ph{margin:0 auto 26px;width:min(64%,230px);border-radius:999px 999px 4px 4px;box-shadow:0 0 0 5px var(--ground),0 0 0 6px color-mix(in srgb,var(--tnln) 80%,transparent),0 14px 24px -12px rgba(0,0,0,.4)}
+.inv .tnj-bis{font-family:"Amiri",serif;font-size:19px;color:var(--tnk);margin:0 0 14px}
+.inv .tnj-rule{display:block;width:140px;height:14px;margin:0 0 14px;background:var(--tnln);-webkit-mask:var(--tnrule) center/contain no-repeat;mask:var(--tnrule) center/contain no-repeat}
+.inv .tnj-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;margin:0;color:var(--pagefg)}
+.inv .tnj-tm{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin:8px 0 0;color:var(--tnl)}
+.inv .tnj-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.inv .tnj-links a{padding:12px 20px;border-radius:999px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--tnk);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tnln) 85%,transparent)}
+.inv .tnj-links a:last-child{background:var(--tnk);color:var(--ground);box-shadow:none}
 
-/* skin: cream cards headed by a strip of songket */
-.fam-tanjak .scroller{background:url(assets/velvet.jpg) 0 0/240px,var(--ground);background-blend-mode:soft-light}
+/* skin: paper cards headed by a strip of songket */
+.fam-tanjak .scroller{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--pbl,soft-light)}
 .fam-tanjak.cardsecs .sec{position:relative;color:var(--ink);border-radius:2px;padding-top:58px!important;overflow:hidden;
-  background:url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:multiply;box-shadow:inset 0 0 0 7px var(--sheet),inset 0 0 0 8px color-mix(in srgb,var(--gold) 60%,transparent),0 16px 26px -12px rgba(0,0,0,.5)}
-.fam-tanjak.cardsecs .sec::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--accent);box-shadow:0 1.5px 0 color-mix(in srgb,var(--gold) 85%,#000),0 4px 0 var(--sheet),0 5px 0 color-mix(in srgb,var(--gold) 55%,transparent)}
-.fam-tanjak.cardsecs .sec::after{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:url(assets/foil.jpg) 0 0/120px,var(--gold);background-blend-mode:overlay;
-  -webkit-mask:url(assets/pd-textile-2.jpg) 0 -4px/360px auto repeat-x;mask:url(assets/pd-textile-2.jpg) 0 -4px/360px auto repeat-x;-webkit-mask-mode:luminance;mask-mode:luminance;filter:contrast(1.4)}
-.fam-tanjak .sec h2{font-family:"Marcellus",serif;font-weight:400;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:color-mix(in srgb,var(--tnk) 72%,#000)}
-.fam-tanjak .sec h2::after{content:"";display:block;width:120px;height:12px;margin:10px auto 0;background:color-mix(in srgb,var(--gold) 80%,#000);-webkit-mask:var(--tnrule) center/contain no-repeat;mask:var(--tnrule) center/contain no-repeat}
+  background:var(--sheet);box-shadow:inset 0 0 0 7px var(--sheet),inset 0 0 0 8px color-mix(in srgb,var(--tnln) 60%,transparent),0 10px 24px -14px rgba(0,0,0,.35)}
+.fam-tanjak.cardsecs .sec::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:var(--accent)}
+.fam-tanjak.cardsecs .sec::after{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:url(assets/foil.jpg) 0 0/120px,var(--gold);background-blend-mode:overlay;
+  -webkit-mask:var(--tnband) 0 0/36px 22px repeat-x;mask:var(--tnband) 0 0/36px 22px repeat-x}
+.fam-tanjak .sec h2{font-family:"Alex Brush",cursive;font-weight:400;font-size:38px;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--accent) 80%,#000)}
+.fam-tanjak .sec h2::after{content:"";display:block;width:120px;height:12px;margin:8px auto 0;background:#b08a40;-webkit-mask:var(--tnrule) center/contain no-repeat;mask:var(--tnrule) center/contain no-repeat}
 .fam-tanjak .sec,.fam-tanjak .sec p,.fam-tanjak .info b{color:var(--ink)}
 .fam-tanjak .info,.fam-tanjak .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-tanjak .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:13px 6px!important}
+.fam-tanjak .info > div{border-bottom:1px solid color-mix(in srgb,#b08a40 40%,transparent)!important;padding:13px 6px!important}
 .fam-tanjak .info > div:last-child{border-bottom:0!important}
-.fam-tanjak .info span{color:color-mix(in srgb,var(--tnk) 72%,#000);font-family:"Marcellus",serif;letter-spacing:.16em}
-.fam-tanjak .ibtn{color:color-mix(in srgb,var(--tnk) 72%,#000);border-color:color-mix(in srgb,var(--gold) 60%,transparent);border-radius:999px;background:transparent}
-.fam-tanjak form input,.fam-tanjak form select,.fam-tanjak form textarea{color:var(--ink);background:rgba(255,255,255,.5);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-tanjak .info span{color:color-mix(in srgb,var(--accent) 72%,#000);font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.16em;font-size:12px!important;opacity:1!important}
+.fam-tanjak .ibtn{color:color-mix(in srgb,var(--accent) 72%,#000);border-color:color-mix(in srgb,#b08a40 60%,transparent);border-radius:999px;background:transparent}
+.fam-tanjak form input,.fam-tanjak form select,.fam-tanjak form textarea{color:var(--ink);background:rgba(255,255,255,.6);border-color:color-mix(in srgb,#b08a40 55%,transparent)}
 .fam-tanjak .seg button{border-radius:999px}
-.fam-tanjak .seg button[aria-pressed="true"],.fam-tanjak button.submit{background:color-mix(in srgb,var(--tnk) 72%,#000)!important;color:var(--sheet)!important;border-color:transparent!important}
-.fam-tanjak .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:color-mix(in srgb,var(--tnk) 72%,#000);backdrop-filter:blur(6px)}
+.fam-tanjak .seg button[aria-pressed="true"],.fam-tanjak button.submit{background:color-mix(in srgb,var(--accent) 72%,#000)!important;color:var(--sheet)!important;border-color:transparent!important}
+.fam-tanjak .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:color-mix(in srgb,var(--accent) 72%,#000);backdrop-filter:blur(6px)}
 .fam-tanjak .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .tnj-hat,.inv .tnj-card,.inv .tnj-txt{transition:none}}
-/* lead fix: countdown numbers and programme times read on the light colourways (krim's accent is pale gold) */
-.fam-tanjak .count b,.fam-tanjak .timeline li > b{color:color-mix(in srgb,var(--accent) 40%,var(--ink))!important}
+.fam-tanjak .count b,.fam-tanjak .timeline li > b{color:color-mix(in srgb,var(--accent) 60%,var(--ink))!important}
+@media (prefers-reduced-motion: reduce){.inv .cv-tanjak,.inv .cv-tanjak .tnj-crest,.inv .tnj-txt,.inv .tnj-foot{transition:none}}
+/* the photo and details live below the first screen, so only the framed first screen fades as guests read on (the page itself stays put) */
+.inv.fam-tanjak.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-tanjak.immersive .tnj-fold{opacity:var(--fade,1)}
+/* cover monogram: a little smaller than the engine default and capped at 1.45x, with air above it under the kicker */
+.inv .cv-tanjak .cv-mono{--mw:clamp(66px,19cqi,80px);width:calc(var(--mw)*min(var(--ms,1),1.45));font-size:calc(clamp(30px,8.6cqi,36px)*min(var(--ms,1),1.45)*var(--mfz,1));margin:16px auto 12px}
+.inv .cv-tanjak .cv-mono.solo{--mw:clamp(104px,30cqi,124px);font-size:calc(clamp(44px,13cqi,54px)*min(var(--ms,1),1.45)*var(--mfz,1));margin:20px auto 18px}
+/* wording in the middle: lift the block a little so the date row keeps clear of the guest line */
+.inv .cv-tanjak .tnj-txt[style*="top: 50%"]{translate:0 -58% !important}
+.inv .cv-tanjak:has(.tnj-txt[style*="top: 50%"]) .tnj-foot{bottom:8.5%}

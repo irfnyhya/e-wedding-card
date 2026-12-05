@@ -2299,13 +2299,13 @@ FAMILY({key:'aura',name:'Aura',meaning:'Split-fountain print',
 
 /* ===== family: awan ===== */
 try{(()=>{
-/* awan: Awan Larat. A red-lacquered timber panel carved right through with awan larat (scrolling cloud-vines),
-   the carving edged in gold leaf so warm light glows through the piercings, a plain lobed medallion in the middle
-   for the names and a moulded rail below for the guest. It hangs under a carved lintel beam.
-   Opening: the panel slides up into the lintel (1.3 s).
-   Page: the lintel over a lacquer panel with a beaded gilt moulding and a scroll in each corner.
-   Skin: lacquer cards with a beaded gilt edge and headings flanked by two little cloud scrolls. */
-needFont('Playfair+Display:ital,wght@0,400;0,500;1,400;1,500');
+/* awan (round 11c): Awan Larat. Pale paper carved at its four corners with awan larat (scrolling cloud-vines), each
+   vine in lacquer edged with gold leaf, curling round a plain lobed medallion with a pointed crown and foot. The
+   medallion holds the kicker, the names in Parisienne, the date on one line and the venue, all else in Cormorant
+   Garamond; on the cover the guest and the open control sit on the paper below it. Dark lacquer colourways stay as
+   alternates. Opening: the carved panel lifts away upwards (1.3 s).
+   Skin: paper or lacquer cards with a beaded gilt edge, headings in script over two little cloud scrolls. */
+needFont('Parisienne');
 const f1=n=>n.toFixed(1);
 // a scroll: a spiral curling inward from (x,y), dir = 1 clockwise, -1 anti
 const awSpiral=(x,y,R,a0,dir,turns=1.55)=>{let d='',k=.34;for(let i=0;i<=40;i++){const t=i/40*turns*Math.PI*2,r=R*Math.exp(-k*t),a=a0+dir*t;
@@ -2330,99 +2330,91 @@ const awCarve=()=>{let vine='',sp='',lf='';
   return {vine,sp,lf}};
 const AWC=awCarve();
 // the plain medallion: a lobed oval with a pointed crown and foot (in a 390 x 676 box)
-const awMedal=(cx=195,cy=272,rx=134,ry=182)=>{let d='';const n=192;for(let i=0;i<n;i++){const t=i/n*Math.PI*2-Math.PI/2,lob=1+.022*Math.cos(t*18);
+const awMedal=(cx=195,cy=272,rx=134,ry=182)=>{let d='';const n=192;for(let i=0;i<n;i++){const t=i/n*Math.PI*2-Math.PI/2,lob=1+.014*Math.cos(t*18);
     const pinch=Math.pow(Math.abs(Math.sin(t)),8)*.07;const x=cx+Math.cos(t)*rx*lob*(1-pinch),y=cy+Math.sin(t)*ry*lob*(1+pinch);
     d+=(i?'L':'M')+f1(x)+' '+f1(y)}return d+'Z'};
-const awPanel=(c,cls)=>{const u=c.ground.slice(1),M=awMedal(),C=AWC,mir=g=>`<g>${g}</g><g transform="translate(390 0) scale(-1 1)">${g}</g>`;
+/* the carved panel on pale paper: awan larat cut in the four spandrels round a plain lobed medallion, each vine in
+   lacquer edged with gold leaf, a gilt rule and a beaded edge round the card. H: the panel height (390 wide);
+   cy / ry: the medallion's centre and half-height */
+const awPanel=(c,H,cy,ry,rx,cls)=>{const u=c.ground.slice(1)+H,M=awMedal(195,cy,rx,ry),C=AWC,sy=f1(cy/338),
+    // the top-left quarter of the carving, mirrored into all four corners about the medallion's centre
+    mir=g=>[`scale(1 ${sy})`,`translate(390 0) scale(-1 ${sy})`,`translate(0 ${2*cy}) scale(1 -${sy})`,`translate(390 ${2*cy}) scale(-1 -${sy})`].map(t=>`<g transform="${t}"><g clip-path="url(#awQ${u})">${g}</g></g>`).join('');
+  // where the lower carving ends above the card's foot, a gilt rail closes it off
+  const B=Math.min(H-18,Math.round(2*cy-18*cy/338)),rail=B<H-40;
+  const G=c.lt?[c.gd,c.gm,c.gold,c.gm,c.gd]:[c.gd,c.gl,c.gm,c.gl,c.gd];
   const carving=`<path d="${C.vine}" fill="none"/>${C.sp}`;
-  return `<svg class="awn-svg ${cls||''}" ${NS} viewBox="0 0 390 676" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-    <linearGradient id="awG${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.gd}"/><stop offset=".25" stop-color="${c.gl}"/><stop offset=".5" stop-color="${c.gm}"/><stop offset=".75" stop-color="${c.gl}"/><stop offset="1" stop-color="${c.gd}"/></linearGradient>
-    <radialGradient id="awGlow${u}" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="${c.glow}"/><stop offset=".6" stop-color="${c.glowd}"/><stop offset="1" stop-color="${c.lacd}"/></radialGradient>
-    <linearGradient id="awL${u}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${c.lacl}"/><stop offset=".35" stop-color="${c.lac}"/><stop offset="1" stop-color="${c.lacd}"/></linearGradient>
-    <radialGradient id="awMs${u}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>
-    <filter id="awSh${u}" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="1.2" dy="2.4" stdDeviation="1.6" flood-color="#000" flood-opacity=".55"/></filter>
-    <clipPath id="awF${u}"><path d="M28 30H362V516H28Z${M}" clip-rule="evenodd"/></clipPath>
-    <pattern id="awGr${u}" width="390" height="40" patternUnits="userSpaceOnUse"><path d="M0 8C80 4 160 12 260 7S360 10 390 8M0 22C100 26 180 18 270 23S370 20 390 22M0 33C90 30 200 36 390 32" stroke="${c.lacd}" stroke-opacity=".35" stroke-width=".7" fill="none"/></pattern></defs>
-    <rect width="390" height="676" fill="url(#awL${u})"/><rect width="390" height="676" fill="url(#awGr${u})"/>
-    <!-- the pierced field: light behind, the carved vines in lacquer edged with gold -->
-    <g clip-path="url(#awF${u})">
-      <rect x="28" y="30" width="334" height="486" fill="url(#awGlow${u})"/>
-      <g filter="url(#awSh${u})">
-        ${mir(`<g fill="none" stroke="url(#awG${u})" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">${carving}</g><g fill="url(#awG${u})" stroke="url(#awG${u})" stroke-width="4.5">${C.lf}</g>`)}
-        ${mir(`<g fill="none" stroke="${c.lac}" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round">${carving}</g><g fill="${c.lac}" stroke="${c.lac}" stroke-width="1.5">${C.lf}</g>`)}
-        ${mir(`<g fill="none" stroke="${c.lacl}" stroke-opacity=".55" stroke-width="1" stroke-linecap="round" transform="translate(-.8 -1)">${carving}</g>`)}
-      </g>
+  return `<svg class="awn-svg ${cls||''}" ${NS} viewBox="0 0 390 ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+    <linearGradient id="awG${u}" x1="0" y1="0" x2="1" y2="1">${G.map((g,i)=>`<stop offset="${i/4}" stop-color="${g}"/>`).join('')}</linearGradient>
+    <clipPath id="awQ${u}"><rect width="196" height="338"/></clipPath>
+    <filter id="awSh${u}" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx=".6" dy="1.2" stdDeviation=".8" flood-color="#000" flood-opacity="${c.lt?'.22':'.5'}"/></filter>
+    <clipPath id="awF${u}"><path d="M18 18H372V${B}H18Z${M}" clip-rule="evenodd"/></clipPath></defs>
+    <g clip-path="url(#awF${u})" filter="url(#awSh${u})">
+      ${mir(`<g fill="none" stroke="url(#awG${u})" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">${carving}</g><g fill="url(#awG${u})" stroke="url(#awG${u})" stroke-width="2.2">${C.lf}</g>`)}
+      ${mir(`<g fill="none" stroke="${c.lac}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${carving}</g><g fill="${c.lac}">${C.lf}</g>`)}
     </g>
-    <!-- mouldings: gilt fillet, a row of beads, the medallion edge -->
-    <path d="M28 30H362V516H28Z" fill="none" stroke="url(#awG${u})" stroke-width="3"/>
-    <path d="M20 22H370V524H20Z" fill="none" stroke="${c.lacd}" stroke-width="2" stroke-opacity=".7"/>
-    <path d="M14 16H376V530H14Z" fill="none" stroke="url(#awG${u})" stroke-width="1.6" stroke-dasharray=".1 5.2" stroke-linecap="round" style="stroke-width:3.6"/>
-    <path d="${M}" fill="url(#awL${u})"/><path d="${M}" fill="url(#awGr${u})"/><path d="${M}" fill="url(#awMs${u})"/>
-    <path d="${M}" fill="none" stroke="url(#awG${u})" stroke-width="3.2"/>
-    <path d="${awMedal(195,272,124,172)}" fill="none" stroke="url(#awG${u})" stroke-width=".9"/>
-    <path d="M10 540H380" stroke="url(#awG${u})" stroke-width="1.6"/><path d="M10 545H380" stroke="${c.lacd}" stroke-width="1.4" stroke-opacity=".7"/>
-    <path d="M10 668H380" stroke="url(#awG${u})" stroke-width="1.2"/>
+    <path d="M18 18H372V${H-18}H18Z" fill="none" stroke="url(#awG${u})" stroke-width="1.4"/>
+    ${rail?`<path d="M18 ${B}H372" stroke="${c.gm}" stroke-width="1.4"/><path d="M18 ${B+5}H372" stroke="${c.gm}" stroke-dasharray=".1 5" stroke-linecap="round" stroke-width="2.4"/>`:''}
+    <path d="M10 10H380V${H-10}H10Z" fill="none" stroke="url(#awG${u})" stroke-dasharray=".1 5" stroke-linecap="round" stroke-width="2.6"/>
+    <path d="${M}" fill="none" stroke="url(#awG${u})" stroke-width="2.2"/>
+    <path d="${awMedal(195,cy,rx-7,ry-7)}" fill="none" stroke="${c.lac}" stroke-width=".8" stroke-opacity=".75"/>
   </svg>`};
-// the lintel: a dark beam with a carved band of small running scrolls
-const awLintel=c=>{const u=c.ground.slice(1);let w='';for(let i=0;i<16;i++){const x=12+i*24;w+=`<path d="${awSpiral(x+12,42,9,Math.PI,1,1.1)}"/><path d="M${x} 42C${x+6} 30 ${x+18} 30 ${x+24} 42"/>`}
-  return `<svg class="awn-lintel-svg" ${NS} viewBox="0 0 390 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-    <linearGradient id="awB${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.beaml}"/><stop offset=".5" stop-color="${c.beam}"/><stop offset="1" stop-color="${c.beamd}"/></linearGradient>
-    <linearGradient id="awG2${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c.gd}"/><stop offset=".3" stop-color="${c.gl}"/><stop offset=".6" stop-color="${c.gm}"/><stop offset=".85" stop-color="${c.gl}"/><stop offset="1" stop-color="${c.gd}"/></linearGradient></defs>
-    <rect width="390" height="84" fill="url(#awB${u})"/>
-    <path d="M0 18H390M0 66H390" stroke="url(#awG2${u})" stroke-width="1.6"/><path d="M0 22H390M0 62H390" stroke="${c.beamd}" stroke-width="1"/>
-    <g fill="none" stroke="url(#awG2${u})" stroke-width="2" stroke-linecap="round">${w}</g>
-    <path d="M0 80H390" stroke="#000" stroke-opacity=".5" stroke-width="6"/></svg>`};
-const awNames=o=>{const [n1,n2]=coverNames(o);return `<h1 class="awn-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>`};
+const awNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="awn-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`};
 const awPair=c=>`<svg class="awn-pair" viewBox="0 0 110 20" aria-hidden="true"><g fill="none" stroke="${c.gold}" stroke-width="1" stroke-linecap="round"><path d="${awSpiral(40,10,8,0,-1,1.2)}"/><path d="${awSpiral(70,10,8,Math.PI,1,1.2)}"/><path d="M48 10H62M4 10H32M78 10H106"/></g><circle cx="55" cy="10" r="2" fill="${c.gold}"/></svg>`;
-const awV=['lac','lacl','lacd','gl','gm','gd','beam'];
+const awV=['lac','lacd','gl','gm','gd'];
 const awVars=c=>awV.map(k=>`--${k}:${c[k]}`).join(';');
-const awDay=o=>{if(!o.date)return'';const d=new Date(o.date+'T00:00:00');return isNaN(d)?'':DAYS[o.lang][d.getDay()]};
-const awCorner=c=>`<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="${c.gold}" stroke-width="1.6" stroke-linecap="round"><path d="${awSpiral(24,24,16,-2.4,1)}"/><path d="M8 58C8 40 10 30 14 24"/><path d="M58 8C40 8 30 10 24 14"/></g><g fill="${c.gold}"><path d="${awLeaf(30,40,1.1,18,4.5)}"/><path d="${awLeaf(40,30,.45,18,4.5,-1)}"/></g></svg>`;
+// the date on one line between two carved scrolls: Sabtu, 19 Disember 2026
+const awDate=o=>`<div class="awn-date">${esc(fmtDate(o.date,o.lang))}</div>`;
 
 FAMILY({key:'awan',name:'Awan Larat',meaning:'Carved cloud panel',
-  blurb:'A red-lacquered timber panel pierced with gilt awan larat, cloud-vines curling round a plain medallion that holds the names, under a carved lintel. The panel slides up into the lintel.',
-  fonts:{d:"'Marcellus', serif",s:"'Playfair Display', serif",b:"'Cormorant Garamond', serif"},ms:1400,
+  blurb:'Pale paper carved at its corners with gilt awan larat, cloud-vines curling round a plain lobed medallion that holds the names; the carved panel lifts away to open the card.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Parisienne', cursive",b:"'Cormorant Garamond', serif"},ms:1400,
   page(o,th,L){const c=th.c,en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
     return `<section class="page pg-awan${c.lt?' awn-lt':''}" style="${awVars(c)}">
-      <div class="awn-lintel">${awLintel(c)}</div>
-      <div class="awn-board reveal">${['tl','tr','bl','br'].map(k=>`<i class="awn-cn ${k}">${awCorner(c)}</i>`).join('')}
+      <div class="awn-hero">${awPanel(c,720,360,318,158)}
+        <div class="awn-pbody reveal">
+          <p class="awn-k kicker">${ev(o,L)}</p>
+          ${awNames(o,'h1')}
+          ${awPair(c)}
+          ${awDate(o)}
+          ${o.venue?`<p class="awn-ven">${esc(o.venue)}</p>`:''}
+        </div></div>
+      <div class="awn-more">
         ${o.bismillah?`<p class="awn-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>`:''}
-        <p class="awn-k kicker">${ev(o,L)}</p>
-        ${awNames(o)}
-        ${awPair(c)}
-        <p class="awn-date">${esc(fmtDate(o.date,o.lang,false))}</p>${o.hijri?`<p class="awn-hj">${esc(o.hijri)}</p>`:''}
-        <div class="awn-row">
-          <a href="#" data-go="when"><small>${esc(awDay(o))}</small><b>${esc(fmtShort(o.date))}</b></a>
-          <a href="#" data-go="when"><small>${en?'Time':'Masa'}</small><b>${esc(t)}</b></a>
-          <a href="#" data-go="loc"><small>${en?'Venue':'Tempat'}</small><b>${esc(o.venue)}</b></a>
-        </div>
+        ${o.hijri?`<p class="awn-hj">${esc(o.hijri)}</p>`:''}${t?`<p class="awn-tm"><small>${en?'Time':'Masa'}</small>${esc(t)}</p>`:''}
         ${o.x_rsvp?`<a class="awn-pill" data-go="rsvp" href="#">${en?'Kindly reply':'Sahkan Kehadiran'}</a>`:`<a class="awn-pill" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a>`}
       </div>
     </section>`},
   cover(o,th,L,guest,tag,attr){const c=th.c,en=o.lang==='en';
     return `<div class="cover cv-awan${c.lt?' awn-lt':''}" style="${awVars(c)}">
-      <div class="awn-slide">${awPanel(c)}
-        <div class="awn-text"><p class="awn-k">${ev(o,L)}</p>${awNames(o)}${awPair(c)}<p class="awn-date">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div>
+      <div class="awn-slide">${awPanel(c,720,292,244,156)}
+        <div class="awn-text"><p class="awn-k">${ev(o,L)}</p>${awNames(o,'p')}${awPair(c)}${awDate(o)}</div>
         <div class="awn-foot">${guest?`<p class="awn-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="awn-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
       </div>
-      <div class="awn-lintel">${awLintel(c)}</div>
     </div>`},
   skin(el,o,th,L){K.cards(el);awV.forEach(k=>el.style.setProperty('--'+k,th.c[k]));if(th.c.lt)el.classList.add('awn-light');
-    const pg=$('.pg-awan',el),ph=pg&&$('.couple-ph.front',pg);if(ph)ph.classList.add('awn-ph');
+    const pg=$('.pg-awan',el),sc=$('.scroller',el);
+    // the couple photo goes below the first screen, above the Hijri date and the time
+    const ph=pg&&$('.couple-ph.front',pg),more=pg&&$('.awn-more',pg);if(ph&&more){ph.classList.add('awn-ph');more.insertBefore(ph,more.firstElementChild)}
+    // and it sits after the front page, so it stays clear when the front page fades while scrolling
+    if(more)pg.after(more);
+    // the first screen is the visible card above the dock
+    const hero=pg&&$('.awn-hero',pg),dock=$('.dock',el);
+    const fit=()=>{if(hero&&sc&&sc.clientHeight>300)hero.style.minHeight=(sc.clientHeight-(dock?dock.offsetHeight:0))+'px'};fit();requestAnimationFrame(fit);
+    if(typeof ResizeObserver!=='undefined'&&sc)new ResizeObserver(fit).observe(sc);
     $$('.sheet > .sec h2',el).forEach(h=>{if(!h.querySelector('.awn-pair'))h.insertAdjacentHTML('beforeend',awPair(th.c))});
-    const sc=$('.scroller',el);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.go;
       if(k==='loc'){$('[data-dock="loc"]',el)?.click();return}
       const s=$(`[data-s="${k}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  /* lac: the carving's lacquer; gl / gm / gd: the gold leaf that edges it */
   themes:[
-    {k:'merah',n:'Merah Sepuh',desc:'Red lacquer, gold leaf',c:{ground:'#2a0c0a',sheet:'#7a1a17',ink:'#f7e7cf',accent:'#f2d08a',gold:'#d6ab5a',pagefg:'#f7e7cf',lac:'#8c1d18',lacl:'#b8352a',lacd:'#4a0c0a',gl:'#fbe6a4',gm:'#d1a24c',gd:'#6e4512',glow:'#ffcf7a',glowd:'#a5481a',beam:'#3a1d12',beaml:'#5b3420',beamd:'#1e0e08'}},
-    {k:'hitam',n:'Hitam',desc:'Black lacquer, gold leaf',c:{ground:'#0c0b0a',sheet:'#1d1a17',ink:'#f1e7d4',accent:'#ebca82',gold:'#c9a050',pagefg:'#f1e7d4',lac:'#1f1b18',lacl:'#3d3630',lacd:'#080706',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10',glow:'#f3c06a',glowd:'#6b3a14',beam:'#2c1d14',beaml:'#4a3222',beamd:'#120b07'}},
-    {k:'laut',n:'Laut',desc:'Teal lacquer, gold leaf',c:{ground:'#0b2629',sheet:'#1a4a4d',ink:'#eef1e6',accent:'#f6dea0',gold:'#cfa65a',pagefg:'#eef1e6',lac:'#1d5457',lacl:'#2f7a7b',lacd:'#0b2a2c',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10',glow:'#f6d58a',glowd:'#2f6b5a',beam:'#3a2616',beaml:'#5a3d24',beamd:'#1a1009'}},
-    {k:'perang',n:'Perang',desc:'Brown timber, gold leaf',c:{ground:'#22140c',sheet:'#5a3620',ink:'#f5e8d2',accent:'#f0cf8c',gold:'#d2a85a',pagefg:'#f5e8d2',lac:'#6a3f22',lacl:'#8e5a33',lacd:'#2e1a0c',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10',glow:'#ffd58a',glowd:'#8a4f1e',beam:'#2a180c',beaml:'#4a2e18',beamd:'#120a05'}},
-    {k:'marun',n:'Marun',desc:'Maroon lacquer, gold leaf',c:{ground:'#1e070d',sheet:'#52121f',ink:'#f6e6d6',accent:'#efcd88',gold:'#d0a656',pagefg:'#f6e6d6',lac:'#5a1424',lacl:'#7f2236',lacd:'#2a0610',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10',glow:'#ffc77a',glowd:'#8a2a2a',beam:'#2c1512',beaml:'#4a2620',beamd:'#140807'}},
-    {k:'nila',n:'Nila',desc:'Indigo lacquer, gold leaf',c:{ground:'#0b1124',sheet:'#1c2950',ink:'#ecedf3',accent:'#ebcd8a',gold:'#cfa65a',pagefg:'#ecedf3',lac:'#1f2d5a',lacl:'#33458a',lacd:'#0a1028',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10',glow:'#f6d08a',glowd:'#3a3a6a',beam:'#2a1d16',beaml:'#463226',beamd:'#120c08'}},
-    {k:'hijau',n:'Hijau Pucuk',desc:'Celadon lacquer, gold leaf',c:{ground:'#dfe6da',sheet:'#c9d8c6',ink:'#22301f',accent:'#3d2c0a',gold:'#9a7630',pagefg:'#22301f',lt:1,lac:'#b9cdb5',lacl:'#dbe7d6',lacd:'#7f9a7a',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e',glow:'#fff3cf',glowd:'#c5b07a',beam:'#5a4632',beaml:'#7a6248',beamd:'#3a2c1e'}},
-    {k:'krim',n:'Krim Emas',desc:'Cream lacquer, gold leaf',c:{ground:'#efe6d2',sheet:'#e9dcc0',ink:'#3a2c18',accent:'#6e1f1a',gold:'#a8822e',pagefg:'#3a2c18',lt:1,lac:'#e6d6b4',lacl:'#f7eedb',lacd:'#b39a6a',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e',glow:'#fff6dc',glowd:'#c9a86a',beam:'#6a2a1c',beaml:'#8a3e2a',beamd:'#3e160e'}},
+    {k:'krim',n:'Krim Emas',desc:'Red lacquer and gold leaf carved on cream',c:{ground:'#f5eddc',sheet:'#fbf6ea',ink:'#3a2c18',accent:'#7a2318',gold:'#a37c2c',pagefg:'#3a2c18',lt:1,lac:'#9a2a1e',lacd:'#5a140e',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e'}},
+    {k:'merah',n:'Merah Sepuh',desc:'Red lacquer and gold leaf carved on blush',c:{ground:'#f7e7e2',sheet:'#fdf6f3',ink:'#3e1f1a',accent:'#8a1f1c',gold:'#a8793a',pagefg:'#3e1f1a',lt:1,lac:'#a3241f',lacd:'#5c100d',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e'}},
+    {k:'hijau',n:'Hijau Pucuk',desc:'Green lacquer and gold leaf carved on sage',c:{ground:'#e8eee2',sheet:'#f7faf3',ink:'#22301f',accent:'#2c4a2a',gold:'#957330',pagefg:'#22301f',lt:1,lac:'#4f7a52',lacd:'#2a4a2c',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e'}},
+    {k:'nila',n:'Nila',desc:'Indigo lacquer and gold leaf carved on powder blue',c:{ground:'#e7edf5',sheet:'#f6f8fc',ink:'#1d2638',accent:'#25366a',gold:'#977a3a',pagefg:'#1d2638',lt:1,lac:'#2f4a8a',lacd:'#16244a',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e'}},
+    {k:'hitam',n:'Hitam',desc:'Black lacquer, gold leaf',c:{ground:'#141210',sheet:'#1d1a17',ink:'#f1e7d4',accent:'#ebca82',gold:'#c9a050',pagefg:'#f1e7d4',lac:'#3d3630',lacd:'#080706',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10'}},
+    {k:'marun',n:'Marun',desc:'Maroon lacquer, gold leaf',c:{ground:'#3a0d16',sheet:'#52121f',ink:'#f6e6d6',accent:'#efcd88',gold:'#d0a656',pagefg:'#f6e6d6',lac:'#8a2a3e',lacd:'#2a0610',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10'}},
+    {k:'laut',n:'Laut',desc:'Teal lacquer, gold leaf',c:{ground:'#0f2f33',sheet:'#1a4a4d',ink:'#eef1e6',accent:'#f6dea0',gold:'#cfa65a',pagefg:'#eef1e6',lac:'#2f7a7b',lacd:'#0b2a2c',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10'}},
+    {k:'perang',n:'Perang',desc:'Brown timber, gold leaf',c:{ground:'#2a190e',sheet:'#5a3620',ink:'#f5e8d2',accent:'#f0cf8c',gold:'#d2a85a',pagefg:'#f5e8d2',lac:'#8e5a33',lacd:'#2e1a0c',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10'}},
   ]});
 
 })()}catch(e){console.error("family awan failed",e)}
@@ -2764,13 +2756,14 @@ FAMILY({key:'bauhaus',name:'Bauhaus',meaning:'Modernist letterpress card',
 
 /* ===== family: bayang ===== */
 try{(()=>{
-/* bayang: a heavy cotton-rag card, deckle-edged, lying on a table at about five in the afternoon. Late sun comes through a
-   four-pane window and lies across the card in warm slanted panes; the window bars and a coconut frond outside throw soft
-   shadows over it. Nothing is printed but the words: a blind-debossed border and a large debossed day number, the names
-   in a light serif set off-centre, the details in small spaced sans.
+/* bayang (round 11c): a plain cotton card in late afternoon sun, brought to the Malaysian wedding-card convention.
+   The window's light falls on the middle of the card as one bright pane; the edges lie in soft warm shade, and the
+   shadows of coconut fronds rest along the top-right and bottom-left corners the way a printed floral corner would.
+   A blind-debossed double border. Nothing sits behind the words: kicker, names in Rouge Script, the date, the guest.
    Cover: tap "Buka Jemputan"; the shadows slide off as the light moves, then the card lifts away.
-   Page: the same card in full light, a faint frond shadow in one corner. Skin: cotton cards with italic headings and a
-   frond shadow resting over each card's corner. */
+   Page: one screen (kicker, names, date row, venue); the photo, Hijri date, time and button below it.
+   Skin: cotton cards with italic headings and a frond shadow resting over each card's corner. */
+needFont('Rouge+Script');
 const byF=v=>(+v).toFixed(1);
 // a coconut frond: a curved rachis with long narrow leaflets on both sides, shorter towards the tip
 const byFrond=(x0,y0,cx,cy,x1,y1,n,len,seed)=>{const r=rng(seed);let s=`<path d="M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}" fill="none" stroke="#fff" stroke-width="3.2"/>`;
@@ -2781,48 +2774,52 @@ const byFrond=(x0,y0,cx,cy,x1,y1,n,len,seed)=>{const r=rng(seed);let s=`<path d=
       s+=`<path d="M${byF(px)} ${byF(py)}Q${byF(mx+nx)} ${byF(my+ny)} ${byF(ex)} ${byF(ey)}Q${byF(mx-nx*.4)} ${byF(my-ny*.4)} ${byF(px)} ${byF(py)}Z" fill="#fff"/>`})}
   return s};
 const byMask=(inner,blur,W=390,H=760)=>K.uri(`<svg ${NS} viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><filter id="f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${blur}"/></filter></defs><g filter="url(#f)">${inner}</g></svg>`);
-// the lit window: four slanted panes (white = light); everything else is in shade
-const byPanes=()=>{const p=(x,y,w,h,k)=>`<path d="M${x} ${y}h${w}l${k} ${h}h-${w}z" fill="#000"/>`;
-  return `<defs><mask id="w" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="860"><rect x="-50" y="-50" width="500" height="860" fill="#fff"/>
-    ${p(18,40,150,300,70)}${p(186,40,150,300,70)}${p(96,358,150,330,76)}${p(264,358,150,330,76)}</mask></defs><rect x="-50" y="-50" width="500" height="860" fill="#fff" mask="url(#w)"/>`};
-const byLit=()=>{const p=(x,y,w,h,k)=>`<path d="M${x} ${y}h${w}l${k} ${h}h-${w}z" fill="#fff"/>`;return p(18,40,150,300,70)+p(186,40,150,300,70)+p(96,358,150,330,76)+p(264,358,150,330,76)};
+// the light: one bright slanted pane over the middle; everything round it lies in shade (white = shade in the mask)
+const byPane=fill=>`<path d="M40 30h290l26 700h-290z" fill="${fill}"/>`;
+const byShade=()=>`<defs><mask id="w" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="860"><rect x="-50" y="-50" width="500" height="860" fill="#fff"/>${byPane('#000')}</mask></defs><rect x="-50" y="-50" width="500" height="860" fill="#fff" mask="url(#w)"/>`;
 let byCache=null;
-const byVars=()=>byCache||(byCache=`--byshade:${byMask(byPanes(),7)};--bylit:${byMask(byLit(),9)};--byfrond:${byMask(byFrond(420,-30,250,120,120,430,30,120,5)+byFrond(430,250,330,330,250,560,22,90,9),2.2)};--bysmall:${byMask(byFrond(200,-10,130,60,40,220,22,80,3),1.6,200,240)}`);
-const byT=c=>`;--shade:${c.shade};--sun:${c.sun};--so:${c.so||.3};--fo:${c.fo||.3};--lb:${c.lb||'multiply'};--lo:${c.lo||.38}`;
-const byDay=o=>{const d=new Date((o.date||'')+'T00:00:00');return isNaN(d)?'':String(d.getDate())};
+// fronds along the top edge from the right corner and along the foot from the left corner; their leaflets stay in the margins
+const byVars=()=>byCache||(byCache=`--byshade:${byMask(byShade(),16)};--bylit:${byMask(byPane('#fff'),18)};--byfrond:${byMask(byFrond(440,-34,330,46,196,30,26,78,5)+byFrond(424,40,372,190,398,330,18,62,8)+byFrond(-46,812,40,700,196,712,24,74,9)+byFrond(-30,480,26,600,-6,740,16,56,4),2.4)};--bysmall:${byMask(byFrond(200,-10,130,60,40,220,22,80,3),1.6,200,240)}`);
+const byT=c=>`;--shade:${c.shade};--sun:${c.sun};--so:${c.so||.26};--fo:${c.fo||.3};--lb:${c.lb||'multiply'};--lo:${c.lo||.22};--lab:${c.lab}`;
+/* the date row: day | big date | month year */
+const byRow=o=>{const d=new Date((o.date||'')+'T00:00:00'),l=o.lang==='en'?'en':'ms';if(isNaN(d))return '';
+  return `<div class="byg-row"><span>${DAYS[l][d.getDay()]}</span><b>${d.getDate()}</b><span>${MONTHS[l][d.getMonth()]} ${d.getFullYear()}</span></div>`};
+const byLight=()=>`<i class="byg-lit"></i><i class="byg-shade"></i><i class="byg-frond"></i><i class="byg-sun"></i>`;
 FAMILY({key:'bayang',name:'Bayang',meaning:'Window shadows',
-  blurb:'A plain cotton card in late afternoon sun, the shadow of a window and a coconut frond lying across it, the names in a light serif. The shadows slide off and the card lifts to open.',
-  fonts:{d:"'Jost', sans-serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1400,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
+  blurb:'A plain cotton card in late afternoon sun: the window light on the middle, soft shade and coconut-frond shadows over the corners, the names in a flowing script. The shadows slide off and the card lifts to open.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Rouge Script', cursive",b:"'Cormorant Garamond', serif"},ms:1400,
+  page(o,th,L){const [n1,n2]=coverNames(o);
     return `<section class="page pg-bayang" style="${byVars()+byT(th.c)}"><i class="byg-desk"></i>
-      <div class="byg-pcard reveal"><i class="byg-small"></i><i class="byg-deb"></i>
-        <span class="byg-num" aria-hidden="true" data-n="${esc(byDay(o))}"></span>
-        <p class="byg-k kicker">${ev(o,L)}</p>
-        <h1 class="byg-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
-        <ul class="byg-list">
-          <li><a href="#" data-go="when"><small>${en?'Date':'Tarikh'}</small><b>${esc(fmtDate(o.date,o.lang))}</b></a></li>
-          ${t?`<li><a href="#" data-go="when"><small>${en?'Time':'Masa'}</small><b>${esc(t)}</b></a></li>`:''}
-          ${o.venue?`<li><a href="#" data-go="when"><small>${en?'Venue':'Tempat'}</small><b>${esc(o.venue)}</b></a></li>`:''}
-        </ul>
-        ${o.x_rsvp?`<a class="byg-pill" href="#" data-go="rsvp">${en?'Kindly reply':'Sahkan Kehadiran'}</a>`:''}
+      <div class="byg-first">${byLight()}<i class="byg-deb"></i>
+        <div class="byg-top">
+          <p class="byg-k kicker reveal">${ev(o,L)}</p>
+          <h1 class="byg-names reveal d1"><span class="byg-nm">${esc(n1)}</span><span class="byg-amp">&amp;</span><span class="byg-nm">${esc(n2)}</span></h1>
+          <div class="reveal d2">${byRow(o)}</div>
+          ${o.venue?`<p class="byg-ven reveal d2">${esc(o.venue)}</p>`:''}
+        </div>
       </div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-bayang" style="${byVars()+byT(th.c)}"><i class="byg-desk"></i>
-      <div class="byg-card"><i class="byg-deb"></i><span class="byg-num" aria-hidden="true" data-n="${esc(byDay(o))}"></span>
+    return `<div class="cover cv-bayang" style="${byVars()+byT(th.c)}"><div class="byg-card"><i class="byg-desk"></i><i class="byg-deb"></i>
         <div class="byg-foot">${guest?`<p class="byg-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="byg-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>
-      <i class="byg-lit"></i><i class="byg-shade"></i><i class="byg-frond"></i><i class="byg-sun"></i>
-      <div class="byg-zone"><div class="byg-txt"><p class="byg-k">${ev(o,L)}</p><p class="byg-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p><p class="byg-d">${esc(fmtShort(o.date))}</p></div></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+byVars()+byT(th.c);const sc=$('.scroller',el);
+      ${byLight()}
+      <div class="byg-txt"><p class="byg-k">${ev(o,L)}</p><p class="byg-n"><span class="byg-nm">${esc(n1)}</span><span class="byg-amp">&amp;</span><span class="byg-nm">${esc(n2)}</span></p><p class="byg-d">${esc(fmtDate(o.date,o.lang))}</p></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+byVars()+byT(th.c);const sc=$('.scroller',el),pg=$('.pg-bayang',el),sh=$('.sheet',el);
+    // below the first screen, as the first card: the couple's photo, the Hijri date, the time and the button
+    if(pg&&sh){const en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
+      sh.insertAdjacentHTML('afterbegin',`<section class="sec byg-lead" data-s="photo">
+        <i class="byg-rule"></i>${o.hijri?`<p class="byg-hj">${esc(o.hijri)}</p>`:''}${t?`<p class="byg-time"><small>${en?'Time':'Masa'}</small>${esc(t)}</p>`:''}
+        <a class="byg-pill" href="#" data-go="${o.x_rsvp?'rsvp':'when'}">${o.x_rsvp?(en?'Kindly reply':'Sahkan Kehadiran'):(en?'Event details':'Maklumat Majlis')}</a></section>`);
+      const ph=$('.couple-ph.front',pg),ld=$('.byg-lead',sh);if(ph&&ld){ph.classList.add('byg-ph');ld.prepend(ph)}}
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
-    {k:'putih',n:'Putih',desc:'Warm white cotton in late sun',c:{ground:'#d9cfc0',sheet:'#fbf8f2',ink:'#3b3631',accent:'#4a3f36',gold:'#b99a6a',pagefg:'#3b3631',shade:'#5a4a3c',sun:'#ffd9a0'}},
-    {k:'pasir',n:'Pasir',desc:'Sand cotton on a warm oak table',c:{ground:'#b99f80',sheet:'#efe4d2',ink:'#3e3225',accent:'#5b4430',gold:'#b08a58',pagefg:'#2e241a',shade:'#4e3a28',sun:'#ffcf8a'}},
-    {k:'sage',n:'Sage',desc:'Sage cotton with green shadows',c:{ground:'#c9cdbd',sheet:'#e9ecdf',ink:'#2f3a2f',accent:'#3f5342',gold:'#a39a6c',pagefg:'#2f3a2f',shade:'#36443a',sun:'#ffe2a8'}},
-    {k:'jambu',n:'Jambu',desc:'Blush cotton, rosy afternoon light',c:{ground:'#dcc4bc',sheet:'#f6e8e2',ink:'#46302d',accent:'#7a4a48',gold:'#c09270',pagefg:'#46302d',shade:'#6a4440',sun:'#ffc9a6'}},
-    {k:'batu',n:'Batu',desc:'Stone-grey cotton on a limestone sill',c:{ground:'#bfbcb5',sheet:'#e8e6e1',ink:'#33322f',accent:'#45433f',gold:'#a39a88',pagefg:'#262523',shade:'#3e3c38',sun:'#ffdcae'}},
-    {k:'senja',n:'Senja Biru',desc:'Dusk-blue cotton under the last light',c:{ground:'#8c97a8',sheet:'#dde3ea',ink:'#26303e',accent:'#2f3d55',gold:'#b69a78',pagefg:'#1b2230',shade:'#2a3348',sun:'#ffc89c'}},
-    {k:'zaitun',n:'Zaitun',desc:'Olive card, cream type, gold light',c:{ground:'#3d3b2a',sheet:'#5e5c40',ink:'#f1ecd8',accent:'#f6f0da',gold:'#d6bf86',pagefg:'#f1ecd8',shade:'#000',sun:'#ffd28a',so:.5,fo:.45,lb:'soft-light',lo:.6}},
-    {k:'arang',n:'Arang',desc:'Charcoal card, ivory type, a thin band of sun',c:{ground:'#1f1e1d',sheet:'#3a3836',ink:'#efe9de',accent:'#f5efe4',gold:'#cdb48a',pagefg:'#efe9de',shade:'#000',sun:'#ffc88a',so:.55,fo:.5,lb:'soft-light',lo:.55}},
+    {k:'putih',n:'Putih',desc:'Warm ivory cotton in late sun',c:{ground:'#f3eee5',sheet:'#fbf8f2',ink:'#3b3631',accent:'#5b4535',gold:'#b39368',pagefg:'#3b3631',lab:'#6a5f55',shade:'#6a5646',sun:'#ffd9a0'}},
+    {k:'pasir',n:'Pasir',desc:'Sand cotton, honey light',c:{ground:'#efe5d4',sheet:'#f8f1e5',ink:'#3e3225',accent:'#6a4a2c',gold:'#ad8854',pagefg:'#3e3225',lab:'#6d5a45',shade:'#5e4630',sun:'#ffcf8a'}},
+    {k:'sage',n:'Sage',desc:'Sage-tint cotton, green shadows',c:{ground:'#e9ecdf',sheet:'#f4f6ee',ink:'#2f3a2f',accent:'#3d5341',gold:'#a0976a',pagefg:'#2f3a2f',lab:'#556353',shade:'#3e4c40',sun:'#ffe2a8'}},
+    {k:'jambu',n:'Jambu',desc:'Blush cotton, rosy afternoon light',c:{ground:'#f6e9e4',sheet:'#fcf4f1',ink:'#46302d',accent:'#7a4646',gold:'#bf9070',pagefg:'#46302d',lab:'#78585a',shade:'#7a4e48',sun:'#ffc9a6'}},
+    {k:'batu',n:'Batu',desc:'Pale stone cotton on a limestone sill',c:{ground:'#ebe9e4',sheet:'#f6f5f2',ink:'#33322f',accent:'#474440',gold:'#a69c88',pagefg:'#33322f',lab:'#5e5b55',shade:'#4a4640',sun:'#ffdcae'}},
+    {k:'senja',n:'Senja Biru',desc:'Powder-blue cotton under the last light',c:{ground:'#e4e9f0',sheet:'#f2f5f9',ink:'#26303e',accent:'#2f4060',gold:'#ad9576',pagefg:'#26303e',lab:'#4f5b6d',shade:'#33405a',sun:'#ffc89c'}},
+    {k:'zaitun',n:'Zaitun',desc:'Olive card, cream type, gold light',c:{ground:'#434130',sheet:'#57553d',ink:'#f1ecd8',accent:'#f6f0da',gold:'#d6bf86',pagefg:'#f1ecd8',lab:'#fcf8ea',shade:'#000',sun:'#ffd28a',so:.22,fo:.4,lb:'soft-light',lo:.3}},
+    {k:'arang',n:'Arang',desc:'Charcoal card, ivory type, a band of sun',c:{ground:'#2b2a28',sheet:'#363432',ink:'#efe9de',accent:'#f5efe4',gold:'#cdb48a',pagefg:'#efe9de',lab:'#ddd0b6',shade:'#000',sun:'#ffc88a',so:.5,fo:.45,lb:'soft-light',lo:.45}},
   ]});
 
 })()}catch(e){console.error("family bayang failed",e)}
@@ -3024,11 +3021,12 @@ FAMILY({key:'bulan',name:'Bulan',meaning:'Moon phases',
 
 /* ===== family: bungaemas ===== */
 try{(()=>{
-/* bungaemas: Bunga Emas. The royal tribute tree: a tiered tree of beaten-gold leaves and flowers on a central stem,
-   standing in a footed pot on a stepped plinth, lit from above on dark velvet inside a fine gilt-ruled frame.
-   Opening: the leaves catch the light and the tree parts down the stem into two halves (1.4 s).
-   Page: the tree in its spotlight over a gilt-ruled tribute plate holding the names and details.
-   Skin: velvet cards with a double gold rule, a small gold blossom over each spaced-caps heading. */
+/* bungaemas (round 11c): Bunga Emas. Pale silk inside a fine gilt double rule; the royal tribute tree, a tiered tree of
+   beaten-gold leaves and flowers in a footed pot, stands small as the crest, and a spray cut from the same gold fills
+   each corner. The middle is plain silk: the kicker, the names in Pinyon Script, a day | date | month row and the
+   venue, all else in Cormorant Garamond. Dark velvet colourways stay as alternates.
+   Opening: the leaves catch the light and the crest tree parts down the stem into two halves (1.4 s).
+   Skin: silk or velvet cards with a double gold rule, a small gold blossom over each heading. */
 const bgeP=(x,y,a,L,W)=>{const c=Math.cos(a),s=Math.sin(a),px=-s,py=c,f=n=>n.toFixed(1);
   const tx=x+c*L,ty=y+s*L,mx=x+c*L*.5,my=y+s*L*.5;
   return [`M${f(x)} ${f(y)}Q${f(mx+px*W)} ${f(my+py*W)} ${f(tx)} ${f(ty)}Q${f(mx-px*W)} ${f(my-py*W)} ${f(x)} ${f(y)}Z`,`M${f(x)} ${f(y)}L${f(x+c*L*.86)} ${f(y+s*L*.86)}`]};
@@ -3080,31 +3078,50 @@ const bgeTree=(c,cls)=>{const u=c.ground.slice(1),S=BGE;
   </svg>`};
 // the fine gilt frame ruled round the cover and the plate
 const bgeRose=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="${c.gold}">${bgeFl(12,12,9,8).p}</g><circle cx="12" cy="12" r="2.4" fill="${c.ground}"/><circle cx="12" cy="12" r="1.3" fill="${c.gold}"/></svg>`;
-const bgeFrame=c=>`<i class="bge-rule"></i>${['tl','tr','bl','br'].map(k=>`<i class="bge-cn ${k}">${bgeRose(c)}</i>`).join('')}`;
-const bgeNames=o=>{const [n1,n2]=coverNames(o);return `<h1 class="bge-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>`};
+/* a corner spray cut from the same beaten gold: two branches leave the corner, one up the side and one along the edge,
+   leaves alternating along them and a blossom at each tip (in a 150 x 150 box, the corner at bottom left) */
+const BGS=(()=>{const R=rng(7);let leaf='',ribs='',fl='',flc='',st='';
+  const q=(p,t)=>{const u=1-t;return [u*u*p[0]+2*u*t*p[2]+t*t*p[4],u*u*p[1]+2*u*t*p[3]+t*t*p[5],2*u*(p[2]-p[0])+2*t*(p[4]-p[2]),2*u*(p[3]-p[1])+2*t*(p[5]-p[3])]};
+  [[14,136,30,80,16,12,1],[14,136,80,120,142,134,1],[14,136,34,104,60,84,0]].forEach((p,b)=>{st+=`<path d="M${p[0]} ${p[1]}Q${p[2]} ${p[3]} ${p[4]} ${p[5]}"/>`;
+    const n=p[6]?9:4;for(let k=0;k<n;k++){const t=.14+k*(.8/n),[x,y,tx,ty]=q(p,t),a=Math.atan2(ty,tx),sd=k%2?1:-1,L=(p[6]?18:14)-k*1.1;
+      const [pp,rb]=bgeP(x,y,a+sd*(.7+(R()-.5)*.25),L,L*.38);leaf+=`<path d="${pp}"/>`;ribs+=`<path d="${rb}"/>`}
+    const [x,y,tx,ty]=q(p,1),F=bgeFl(x,y,p[6]?8:9,8,R());fl+=F.p;flc+=F.c;
+    if(p[6]){const [mx,my]=q(p,.55),G=bgeFl(mx+(b?3:9),my+(b?-9:3),5.4,6,R());fl+=G.p;flc+=G.c;
+      const [hp,hr]=bgeP(x,y,Math.atan2(ty,tx)+.5,11,4);leaf+=`<path d="${hp}"/>`;ribs+=`<path d="${hr}"/>`}});
+  const C=bgeFl(18,132,11,10,.3);fl+=C.p;flc+=C.c;
+  return {leaf,ribs,fl,flc,st}})();
+const bgeSpray=(c,k)=>{const u=c.ground.slice(1)+k,S=BGS;
+  return `<svg class="bge-spray ${k}" ${NS} viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="bgeSG${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.gm}"/><stop offset=".3" stop-color="${c.gl}"/><stop offset=".55" stop-color="${c.gm}"/><stop offset="1" stop-color="${c.gd}"/></linearGradient></defs>
+    <g fill="none" stroke="url(#bgeSG${u})" stroke-width="1.6" stroke-linecap="round">${S.st}</g>
+    <g fill="url(#bgeSG${u})" stroke="${c.gd}" stroke-width=".4">${S.leaf}${S.fl}</g>
+    <g fill="none" stroke="${c.gd}" stroke-width=".4" stroke-opacity=".8">${S.ribs}</g><g fill="${c.gd}">${S.flc}</g></svg>`};
+// the gilt double rule with a spray in each corner
+const bgeFrame=c=>`<i class="bge-rule"></i>${['tl','tr','bl','br'].map(k=>bgeSpray(c,k)).join('')}`;
+const bgeNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="bge-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`};
 const bgeV=['gl','gm','gd'];
 const bgeVars=c=>bgeV.map(k=>`--${k}:${c[k]}`).join(';');
-const bgeDay=o=>{if(!o.date)return'';const d=new Date(o.date+'T00:00:00');return isNaN(d)?'':DAYS[o.lang][d.getDay()]};
-const bgeSprig=c=>`<svg class="bge-sprig" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 8H46M74 8H116" stroke="${c.gold}" stroke-width=".7"/><g fill="${c.gold}"><path d="${bgeP(50,8,Math.PI-.45,10,3.4)[0]}"/><path d="${bgeP(70,8,.45-Math.PI*0,10,3.4)[0]}"/><path d="${bgeP(50,8,Math.PI+.45,10,3.4)[0]}"/><path d="${bgeP(70,8,-.45,10,3.4)[0]}"/>${bgeFl(60,8,6,8).p}</g><circle cx="60" cy="8" r="1.7" fill="${c.ground}"/></svg>`;
+const bgeMon={ms:['Jan','Feb','Mac','Apr','Mei','Jun','Julai','Ogos','Sep','Okt','Nov','Dis'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+// one date row: day | the date | month and year, divided by gilt hairlines
+const bgeDate=o=>{const d=new Date(o.date+'T00:00:00');if(isNaN(d))return `<p class="bge-dl">${esc(fmtDate(o.date,o.lang))}</p>`;
+  return `<div class="bge-date"><span>${DAYS[o.lang][d.getDay()]}</span><b>${d.getDate()}</b><span>${bgeMon[o.lang][d.getMonth()]} ${d.getFullYear()}</span></div>`};
+const bgeSprig=c=>`<svg class="bge-sprig" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 8H46M74 8H116" stroke="${c.gold}" stroke-width=".7"/><g fill="${c.gold}"><path d="${bgeP(50,8,Math.PI-.45,10,3.4)[0]}"/><path d="${bgeP(70,8,.45,10,3.4)[0]}"/><path d="${bgeP(50,8,Math.PI+.45,10,3.4)[0]}"/><path d="${bgeP(70,8,-.45,10,3.4)[0]}"/>${bgeFl(60,8,6,8).p}</g><circle cx="60" cy="8" r="1.7" fill="${c.ground}"/></svg>`;
 
 FAMILY({key:'bungaemas',name:'Bunga Emas',meaning:'Gold tribute tree',
-  blurb:'The royal bunga emas: a tiered tree of beaten-gold leaves and blossoms in a footed pot, spot-lit on dark velvet inside a fine gilt frame. The leaves catch the light and the tree parts in two.',
-  fonts:{d:"'Cinzel', serif",s:"'Cinzel', serif",b:"'Cormorant Garamond', serif"},ms:1500,
+  blurb:'Pale silk inside a fine gilt frame, a small bunga emas of beaten gold standing as the crest and gold sprays in the corners; the tree catches the light and parts in two to open the card.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1500,
   page(o,th,L){const c=th.c,en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
     return `<section class="page pg-bungaemas${c.lt?' bge-lt':''}" style="${bgeVars(c)}">
-      <div class="bge-spot"></div>
-      <div class="bge-ptree reveal">${bgeTree(c)}</div>
-      <div class="bge-plate reveal d1">${bgeFrame(c)}
+      <div class="bge-hero"><div class="bge-frame">${bgeFrame(c)}</div><div class="bge-spot"></div>
+        <div class="bge-ptree">${bgeTree(c)}</div>
+        <div class="bge-pbody reveal">
+          <p class="bge-k kicker">${ev(o,L)}</p>
+          ${bgeNames(o,'h1')}
+          ${bgeDate(o)}
+          ${o.venue?`<p class="bge-ven">${esc(o.venue)}</p>`:''}
+        </div></div>
+      <div class="bge-more">${bgeSprig(c)}
         ${o.bismillah?`<p class="bge-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>`:''}
-        <p class="bge-k kicker">${ev(o,L)}</p>
-        ${bgeNames(o)}
-        ${bgeSprig(c)}
-        <p class="bge-date">${esc(fmtDate(o.date,o.lang,false))}</p>${o.hijri?`<p class="bge-hj">${esc(o.hijri)}</p>`:''}
-        <div class="bge-row">
-          <a href="#" data-go="when"><small>${esc(bgeDay(o))}</small><b>${esc(fmtShort(o.date))}</b></a>
-          <a href="#" data-go="when"><small>${en?'Time':'Masa'}</small><b>${esc(t)}</b></a>
-          <a href="#" data-go="loc"><small>${en?'Venue':'Tempat'}</small><b>${esc(o.venue)}</b></a>
-        </div>
+        ${o.hijri?`<p class="bge-hj">${esc(o.hijri)}</p>`:''}${t?`<p class="bge-tm"><small>${en?'Time':'Masa'}</small>${esc(t)}</p>`:''}
         ${o.x_rsvp?`<a class="bge-pill" data-go="rsvp" href="#">${en?'Kindly reply':'Sahkan Kehadiran'}</a>`:`<a class="bge-pill" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a>`}
       </div>
     </section>`},
@@ -3113,24 +3130,31 @@ FAMILY({key:'bungaemas',name:'Bunga Emas',meaning:'Gold tribute tree',
       <div class="bge-spot"></div>
       <div class="bge-frame">${bgeFrame(c)}</div>
       <div class="bge-stage"><div class="bge-half l">${bgeTree(c)}</div><div class="bge-half r">${bgeTree(c)}</div></div>
-      <div class="bge-text"><p class="bge-k">${ev(o,L)}</p>${bgeNames(o)}${bgeSprig(c)}<p class="bge-date">${esc(fmtDate(o.date,o.lang,false))}</p></div>
+      <div class="bge-text"><p class="bge-k">${ev(o,L)}</p>${bgeNames(o,'p')}${bgeDate(o)}</div>
       <div class="bge-foot">${guest?`<p class="bge-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="bge-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
     </div>`},
   skin(el,o,th,L){K.cards(el);if(th.c.lt)el.classList.add('bge-light');bgeV.forEach(k=>el.style.setProperty('--'+k,th.c[k]));
-    const pg=$('.pg-bungaemas',el),ph=pg&&$('.couple-ph.front',pg);if(ph)ph.classList.add('bge-ph');
+    const pg=$('.pg-bungaemas',el),sc=$('.scroller',el);
+    // the couple photo goes below the first screen, above the Hijri date and the time
+    const ph=pg&&$('.couple-ph.front',pg),more=pg&&$('.bge-more',pg);if(ph&&more){ph.classList.add('bge-ph');more.insertBefore(ph,more.children[1]||null)}
+    // and it sits after the front page, so it stays clear when the front page fades while scrolling
+    if(more)pg.after(more);
+    // the first screen is the visible card above the dock
+    const hero=pg&&$('.bge-hero',pg),dock=$('.dock',el);
+    const fit=()=>{if(hero&&sc&&sc.clientHeight>300)hero.style.minHeight=(sc.clientHeight-(dock?dock.offsetHeight:0))+'px'};fit();requestAnimationFrame(fit);
+    if(typeof ResizeObserver!=='undefined'&&sc)new ResizeObserver(fit).observe(sc);
     $$('.sheet > .sec h2',el).forEach(h=>{if(!h.querySelector('.bge-hfl'))h.insertAdjacentHTML('afterbegin',`<i class="bge-hfl">${bgeRose(th.c)}</i>`)});
-    const sc=$('.scroller',el);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.go;
       if(k==='loc'){$('[data-dock="loc"]',el)?.click();return}
       const s=$(`[data-s="${k}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
+    {k:'krim',n:'Krim',desc:'Gold tree on cream silk',c:{ground:'#f3ead8',sheet:'#fbf6ea',ink:'#3b3020',accent:'#6b4c16',gold:'#a8823a',pagefg:'#3b3020',lt:1,gl:'#f8e3a2',gm:'#c49a48',gd:'#6b4a14'}},
+    {k:'jambu',n:'Emas Jambu',desc:'Rose-gold tree on blush silk',c:{ground:'#f5e3dd',sheet:'#fbf1ee',ink:'#4a2e2c',accent:'#7a3a30',gold:'#b97c69',pagefg:'#4a2e2c',lt:1,gl:'#fbe0d4',gm:'#cd917d',gd:'#6e3a2e'}},
+    {k:'nila',n:'Nila',desc:'Silver tree on powder-blue silk',c:{ground:'#e5ecf4',sheet:'#f4f7fb',ink:'#1f2a3d',accent:'#2f4370',gold:'#8592a8',pagefg:'#1f2a3d',lt:1,gl:'#ffffff',gm:'#a9b4c5',gd:'#4a5568'}},
+    {k:'ungu',n:'Ungu',desc:'Silver tree on lilac silk',c:{ground:'#ede5f1',sheet:'#f8f3fa',ink:'#33253a',accent:'#5a3768',gold:'#9a8aab',pagefg:'#33253a',lt:1,gl:'#ffffff',gm:'#bcb0c8',gd:'#54465f'}},
     {k:'marun',n:'Marun',desc:'Gold tree on maroon velvet',c:{ground:'#3a0e16',sheet:'#481420',ink:'#f2e4cf',accent:'#ecc97f',gold:'#c9a050',pagefg:'#f2e4cf',gl:'#fbe7a8',gm:'#cfa553',gd:'#6b4512'}},
-    {k:'nila',n:'Nila',desc:'Silver tree on navy velvet',c:{ground:'#101a33',sheet:'#17223f',ink:'#e8ecf3',accent:'#dfe5ee',gold:'#aeb7c6',pagefg:'#e8ecf3',gl:'#ffffff',gm:'#b8c1ce',gd:'#46505f'}},
     {k:'hitam',n:'Hitam',desc:'Gold tree on black velvet',c:{ground:'#121110',sheet:'#1d1b18',ink:'#efe6d3',accent:'#e6c475',gold:'#c49a48',pagefg:'#efe6d3',gl:'#fbe6a6',gm:'#c99f4c',gd:'#5e3f10'}},
     {k:'zamrud',n:'Zamrud',desc:'Gold tree on emerald velvet',c:{ground:'#0e2d23',sheet:'#13392d',ink:'#efe8d4',accent:'#e8c87c',gold:'#c9a050',pagefg:'#efe8d4',gl:'#fbe7a8',gm:'#cfa553',gd:'#614211'}},
-    {k:'jambu',n:'Emas Jambu',desc:'Rose-gold tree on blush silk',c:{ground:'#ead5ce',sheet:'#f6e9e4',ink:'#4a2e2c',accent:'#6a3329',gold:'#b97c69',pagefg:'#4a2e2c',lt:1,gl:'#fbe0d4',gm:'#cd917d',gd:'#6e3a2e'}},
-    {k:'krim',n:'Krim',desc:'Gold tree on cream silk',c:{ground:'#ebe2cd',sheet:'#f8f2e3',ink:'#3b3020',accent:'#5a4314',gold:'#b08a3c',pagefg:'#3b3020',lt:1,gl:'#fbe8ae',gm:'#c99f4c',gd:'#6b4a14'}},
-    {k:'ungu',n:'Ungu',desc:'Silver tree on plum velvet',c:{ground:'#2c1832',sheet:'#38203f',ink:'#f0e8f1',accent:'#e3dbe8',gold:'#b8aec0',pagefg:'#f0e8f1',gl:'#ffffff',gm:'#c0b8c6',gd:'#4c4252'}},
     {k:'laut',n:'Laut',desc:'Gold tree on deep teal velvet',c:{ground:'#0d3034',sheet:'#123e43',ink:'#eef0e6',accent:'#e6c67c',gold:'#c9a050',pagefg:'#eef0e6',gl:'#fbe7a8',gm:'#cfa553',gd:'#5a4012'}},
   ]});
 
@@ -3415,15 +3439,14 @@ FAMILY({key:'buruj',name:'Buruj',meaning:'Star chart',
 
 /* ===== family: cap ===== */
 try{(()=>{
-/* cap: a copper batik block (cap) resting on a length of cotton it has just printed. The cloth is dyed with the block's
-   kawung motif standing out in cream, each impression a little off true the way a hand stamp lands, with the fine crackle of
-   dye through the wax; a plain reserve in the middle, edged with a stamped pucuk rebung border, carries the names. The block
-   itself lies tilted below it: soldered copper strips in the same motif, a turned wooden handle, a long soft shadow.
-   Cover: tap "Buka Jemputan" and the block lifts off the cloth, then the cloth rolls away into the card.
-   Page: the printed cloth with the reserve grown into the card.
-   Skin: cream reserves edged with stamped triangles over the printed cloth, headings in Didone italic. */
-needFont('Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500');
-needFont('Jost:wght@300;400;500');
+/* cap (round 11c): a length of pale cotton stamped with a batik cap only at its head and foot, the way a kain is printed with
+   a kepala band and left plain in the body. The bands carry the kawung motif, each impression a touch off true as a hand
+   stamp lands, closed by a row of pucuk rebung; a double dye line runs down each selvedge. The middle is plain cloth for
+   the names in Rouge Script, everything else in Cormorant Garamond.
+   Cover: tap "Buka Jemputan"; the printed cloth rolls up into the opened page.
+   Page: the same framed first screen (kicker, names, date row, venue); the photo, Hijri date, time and details below.
+   Skin: paper reserves edged with stamped pucuk rebung. */
+needFont('Rouge+Script');
 const cF=v=>(+v).toFixed(1);
 // the motif, 64 units: four kawung petals pointing to the corners, a star at the heart, seeds and dots (isen-isen)
 const C_MOTIF=(()=>{let s='';[[16,16,45],[48,16,-45],[16,48,-45],[48,48,45]].forEach(([x,y,a])=>{
@@ -3433,60 +3456,51 @@ const C_MOTIF=(()=>{let s='';[[16,16,45],[48,16,-45],[16,48,-45],[48,48,45]].for
   [[0,0],[64,0],[0,64],[64,64]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="5"/><circle cx="${x}" cy="${y}" r="1.4" class="f"/>`);
   [[32,6],[32,58],[6,32],[58,32]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="1.2" class="f"/>`);
   return s})();
-const C_TILE=K.uri(`<svg ${NS} viewBox="0 0 64 64"><g fill="none" stroke="#000" stroke-width="1.7">${C_MOTIF.replace(/class="f"/g,'fill="#000" stroke="none"')}</g></svg>`);
-// the pucuk rebung border: a row of triangles with a line under them
-const C_TUMPAL=K.uri(`<svg ${NS} viewBox="0 0 24 18"><path d="M1 16L12 2 23 16Z" fill="none" stroke="#000" stroke-width="1.5"/><path d="M6.5 16L12 9 17.5 16Z"/><path d="M0 17.2H24" stroke="#000" stroke-width="1.2"/></svg>`);
-// hand-stamped impressions: 128-unit blocks of 2x2 motifs, each landing a touch off true
-const cField=(cols,rows,seed)=>{const r=rng(seed);let s='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)
-  s+=`<i style="left:${cF(i*128+(r()-.5)*2.4)}px;top:${cF(j*128+(r()-.5)*2.4)}px;transform:rotate(${cF((r()-.5)*1.1)}deg);opacity:${cF(.82+r()*.18)}"></i>`;return `<div class="cap-field" aria-hidden="true">${s}</div>`};
-let cFC=null,cFP=null;
-// the copper block from above: copper strips in the motif on a dark base, a copper rim, a turned wooden handle
-let cN=0;
-const cBlock=()=>{const u=++cN,m=C_MOTIF.replace(/class="f"/g,'class="cap-dot"');
-  return `<svg class="cap-blk" viewBox="-14 -14 156 156" aria-hidden="true"><defs>
-    <linearGradient id="cu${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c79a"/><stop offset=".3" stop-color="#c77a43"/><stop offset=".6" stop-color="#e5a172"/><stop offset="1" stop-color="#7c3e1c"/></linearGradient>
-    <linearGradient id="cw${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3a22"/><stop offset=".3" stop-color="#b07c4c"/><stop offset=".55" stop-color="#d9a572"/><stop offset=".8" stop-color="#8a5a33"/><stop offset="1" stop-color="#3e2614"/></linearGradient>
-    <radialGradient id="cb${u}" r=".75"><stop offset="0" stop-color="#3a2416"/><stop offset="1" stop-color="#120a05"/></radialGradient></defs>
-    <rect x="-2" y="-2" width="132" height="132" rx="3" fill="url(#cb${u})"/>
-    <g fill="none" stroke-linecap="round"><g stroke="#000" stroke-opacity=".6" stroke-width="2.8" transform="translate(1.2 1.6)">${[0,64].map(y=>[0,64].map(x=>`<g transform="translate(${x} ${y})">${m}</g>`).join('')).join('')}</g>
-      <g stroke="url(#cu${u})" stroke-width="2.1">${[0,64].map(y=>[0,64].map(x=>`<g transform="translate(${x} ${y})">${m}</g>`).join('')).join('')}</g>
-      <g stroke="#fff3df" stroke-opacity=".55" stroke-width=".55" transform="translate(-.5 -.6)">${[0,64].map(y=>[0,64].map(x=>`<g transform="translate(${x} ${y})">${m}</g>`).join('')).join('')}</g></g>
-    <rect x="-3" y="-3" width="134" height="134" rx="3" fill="none" stroke="url(#cu${u})" stroke-width="5"/><rect x="-5.5" y="-5.5" width="139" height="139" rx="4" fill="none" stroke="#4a2410" stroke-opacity=".7" stroke-width="1"/>
-    <g transform="translate(64 64) rotate(-38)"><rect x="-10" y="-60" width="20" height="120" rx="10" fill="#000" opacity=".35" transform="translate(7 9)"/>
-      <path d="M-6-44v88M6-44v88" stroke="url(#cu${u})" stroke-width="3"/><rect x="-11" y="-52" width="22" height="104" rx="11" fill="url(#cw${u})" transform="rotate(90)"/>
-      <rect x="-11" y="-52" width="22" height="104" rx="11" fill="none" stroke="#2e1a0c" stroke-opacity=".5" transform="rotate(90)"/>
-      <path d="M-44-4.5H44M-40 3H40" stroke="#3e2614" stroke-opacity=".28" stroke-width=".7" fill="none"/><rect x="-36" y="-11.5" width="5" height="23" fill="url(#cu${u})" opacity=".9"/><rect x="31" y="-11.5" width="5" height="23" fill="url(#cu${u})" opacity=".9"/></g></svg>`};
-const cV=c=>`--dye:${c.dye};--cloth:${c.cloth};--ctile:${C_TILE};--ctum:${C_TUMPAL}`;
+const C_TILE=K.uri(`<svg ${NS} viewBox="0 0 64 64"><g fill="none" stroke="#000" stroke-width="2">${C_MOTIF.replace(/class="f"/g,'fill="#000" stroke="none"')}</g></svg>`);
+// the pucuk rebung row: a triangle with a smaller solid one inside, and a line under them
+const C_TUMPAL=K.uri(`<svg ${NS} viewBox="0 0 24 18"><path d="M1 16L12 2 23 16Z" fill="none" stroke="#000" stroke-width="1.3"/><path d="M7 16L12 9.6 17 16Z"/><path d="M0 17.3H24" stroke="#000" stroke-width="1.1"/></svg>`);
+// one band of hand-stamped impressions: 44px blocks, each landing a touch off true
+const cBand=(n,seed)=>{const r=rng(seed);let s='';for(let i=0;i<n;i++)
+  s+=`<i style="left:${cF(i*44+(r()-.5)*1.6)}px;top:${cF((r()-.5)*1.6)}px;transform:rotate(${cF((r()-.5)*1.2)}deg);opacity:${cF(.8+r()*.2)}"></i>`;return s};
+let cBT=null,cBB=null;
+const cFrame=()=>`<div class="cap-kp t"><div class="cap-row">${cBT||(cBT=cBand(12,11))}</div><i class="cap-tum"></i></div><div class="cap-kp b"><div class="cap-row">${cBB||(cBB=cBand(12,23))}</div><i class="cap-tum"></i></div><i class="cap-sel l"></i><i class="cap-sel r"></i>`;
+const cV=c=>`--dye:${c.dye};--cloth:${c.ground};--cpk:${c.nm};--cpl:${c.lab};--ctile:${C_TILE};--ctum:${C_TUMPAL}`;
+const cWhen=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';
+  return `<div class="cap-when"><span>${esc(DAYS[o.lang][d.getDay()])}</span><b>${d.getDate()}</b><span>${esc(MONTHS[o.lang][d.getMonth()])} ${d.getFullYear()}</span></div>`};
 FAMILY({key:'cap',name:'Batik Cap',meaning:'Copper batik block',
-  blurb:'A copper batik block resting on the cotton it has just printed: a hand-stamped kawung field with a plain reserve for the names. The block lifts off and the cloth rolls away to open.',
-  fonts:{d:"'Jost', sans-serif",s:"'Bodoni Moda', serif",b:"'Bodoni Moda', serif"},ms:1350,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<section class="page pg-cap" style="${cV(th.c)}">${cFP||(cFP=cField(4,9,23))}<i class="cap-crk"></i>
-      <div class="cap-res reveal"><i class="cap-tum t"></i><i class="cap-tum b"></i>
+  blurb:'Pale cotton stamped with a batik cap only at its head and foot: kawung bands closed by pucuk rebung, plain cloth in the middle for the names in a flowing script. The cloth rolls up to open.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Rouge Script', cursive",b:"'Cormorant Garamond', serif"},ms:1350,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang);
+    return `<section class="page pg-cap" style="${cV(th.c)}">
+      <div class="cap-fold">${cFrame()}
+        <div class="cap-front">
+          <p class="cap-k kicker reveal">${ev(o,L)}</p>
+          <h1 class="cap-names reveal d1">${esc(n1)}<i>&amp;</i>${esc(n2)}</h1>
+          <div class="reveal d2">${cWhen(o)}</div>
+          ${o.venue?`<p class="cap-ven reveal d2">${esc(o.venue)}</p>`:''}
+        </div></div>
+      <div class="cap-more">
         ${o.bismillah?'<p class="cap-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
-        <p class="cap-k kicker">${ev(o,L)}</p>
-        <h1 class="cap-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</h1>
-        <p class="cap-date">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="cap-hj">${esc(o.hijri)}</p>`:''}
-        ${o.venue?`<p class="cap-ven">${esc(o.venue)}</p>`:''}
+        <i class="cap-dia"></i>
+        ${o.hijri?`<p class="cap-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="cap-tm">${tm}</p>`:''}
         <a class="cap-pill" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-cap" style="${cV(th.c)}"><div class="cap-cloth">${cFC||(cFC=cField(4,7,11))}<i class="cap-crk"></i><i class="cap-fold"></i>
-        <div class="cap-cres"><i class="cap-tum t"></i><i class="cap-tum b"></i></div>
-        <div class="cap-txt"><p class="cap-k">${ev(o,L)}</p><p class="cap-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</p><p class="cap-date">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div>
-        <div class="cap-sel">${guest?`<p class="cap-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="cap-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>
-      <div class="cap-blkw">${cBlock()}</div></div>`},
-  skin(el,o,th,L){K.cards(el);const c=th.c;el.style.setProperty('--dye',c.dye);el.style.setProperty('--cloth',c.cloth);el.style.setProperty('--ctile',C_TILE);el.style.setProperty('--ctum',C_TUMPAL);el.style.setProperty('--ctilec',K.uri(`<svg ${NS} viewBox="0 0 64 64"><g fill="none" stroke="${c.cloth}" stroke-opacity=".85" stroke-width="1.7">${C_MOTIF.replace(/class="f"/g,`fill="${c.cloth}" stroke="none"`)}</g></svg>`));
-    const sc=$('.scroller',el);
+    return `<div class="cover cv-cap" style="${cV(th.c)}"><div class="cap-cloth">${cFrame()}
+        <div class="cap-txt"><p class="cap-k">${ev(o,L)}</p><p class="cap-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</p>${cWhen(o)}</div>
+        <div class="cap-foot">${guest?`<p class="cap-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="cap-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+cV(th.c);const sc=$('.scroller',el),pg=$('.pg-cap',el);
+    const ph=$('.couple-ph.front',el),more=$('.cap-more',el);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
-    {k:'nila',n:'Nila',desc:'Indigo dye, cream wax lines',c:{ground:'#1f2d5c',sheet:'#f4ecda',ink:'#1f2440',accent:'#22306a',gold:'#b87a4a',pagefg:'#f4ecda',dye:'#1f2d5c',cloth:'#f1e8d4'}},
-    {k:'soga',n:'Soga',desc:'Soga brown, the old Javanese dye',c:{ground:'#5e3719',sheet:'#f6ecd8',ink:'#3a2412',accent:'#6b3c18',gold:'#b8804a',pagefg:'#f6ecd8',dye:'#5e3719',cloth:'#f2e3c4'}},
-    {k:'marun',n:'Marun',desc:'Maroon dye, ivory lines',c:{ground:'#5b1a24',sheet:'#f8eee2',ink:'#3a1a1e',accent:'#6e1d2a',gold:'#b8804a',pagefg:'#f8eee2',dye:'#5b1a24',cloth:'#f4e6d6'}},
-    {k:'jed',n:'Jed',desc:'Jade green dye, pale celadon',c:{ground:'#1c5446',sheet:'#f1f2e6',ink:'#1d3029',accent:'#1c5446',gold:'#b8804a',pagefg:'#f1f2e6',dye:'#1c5446',cloth:'#ecefe0'}},
-    {k:'kunyit',n:'Kunyit',desc:'Turmeric dye, cream lines',c:{ground:'#7e561a',sheet:'#fcf4de',ink:'#3e2a0e',accent:'#7a5214',gold:'#b8804a',pagefg:'#fcf4de',dye:'#7e561a',cloth:'#fbf1d6'}},
-    {k:'ungu',n:'Ungu',desc:'Plum dye, blush lines',c:{ground:'#47203e',sheet:'#f8eef0',ink:'#341a2e',accent:'#57264b',gold:'#b8804a',pagefg:'#f8eef0',dye:'#47203e',cloth:'#f3e5e8'}},
-    {k:'arang',n:'Arang',desc:'Charcoal dye, bone lines',c:{ground:'#29292c',sheet:'#f1ede4',ink:'#232326',accent:'#2b2b2e',gold:'#b8804a',pagefg:'#f1ede4',dye:'#29292c',cloth:'#ece6da'}},
-    {k:'mawar',n:'Mawar',desc:'Rose dye, shell-pink lines',c:{ground:'#9c4a5e',sheet:'#fcf1f2',ink:'#3e2028',accent:'#8a3a4e',gold:'#b8804a',pagefg:'#fff6f6',dye:'#9c4a5e',cloth:'#fbedef'}},
+    {k:'nila',n:'Nila',desc:'Ivory cotton stamped in indigo',c:{ground:'#f6f1e4',sheet:'#fdfaf2',ink:'#1f2440',accent:'#22306a',gold:'#b87a4a',pagefg:'#262a40',dye:'#2a3a72',nm:'#22306a',lab:'#46507a'}},
+    {k:'mawar',n:'Mawar',desc:'Blush cotton stamped in rose',c:{ground:'#fbf0ef',sheet:'#fffafa',ink:'#3e2028',accent:'#8a3a4e',gold:'#b8804a',pagefg:'#3e2028',dye:'#a65468',nm:'#7c2c42',lab:'#7e4a58'}},
+    {k:'jed',n:'Jed',desc:'Celadon cotton stamped in jade',c:{ground:'#eff2e8',sheet:'#fbfcf6',ink:'#1d3029',accent:'#1c5446',gold:'#b8804a',pagefg:'#1d3029',dye:'#2d6a58',nm:'#1a5244',lab:'#445e54'}},
+    {k:'soga',n:'Soga',desc:'Cream cotton stamped in soga brown',c:{ground:'#f7eedd',sheet:'#fdf8ec',ink:'#3a2412',accent:'#6b3c18',gold:'#b8804a',pagefg:'#3a2412',dye:'#7e4c26',nm:'#683a16',lab:'#765232'}},
+    {k:'kunyit',n:'Kunyit',desc:'Pale cotton stamped in turmeric',c:{ground:'#fbf4df',sheet:'#fffbef',ink:'#3e2a0e',accent:'#7a5214',gold:'#b8804a',pagefg:'#3e2a0e',dye:'#a8771e',nm:'#74500f',lab:'#765824'}},
+    {k:'marun',n:'Marun',desc:'Maroon dye, ivory lines',c:{ground:'#5b1a24',sheet:'#f8eee2',ink:'#3a1a1e',accent:'#6e1d2a',gold:'#b8804a',pagefg:'#f8eee2',dye:'#f0dcc8',nm:'#f7e3c8',lab:'#ecd2b4'}},
+    {k:'ungu',n:'Ungu',desc:'Plum dye, blush lines',c:{ground:'#47203e',sheet:'#f8eef0',ink:'#341a2e',accent:'#57264b',gold:'#b8804a',pagefg:'#f8eef0',dye:'#efd9e2',nm:'#f7e2ec',lab:'#e6cbd8'}},
+    {k:'arang',n:'Arang',desc:'Charcoal dye, bone lines',c:{ground:'#29292c',sheet:'#f1ede4',ink:'#232326',accent:'#2b2b2e',gold:'#b8804a',pagefg:'#f1ede4',dye:'#e6dfd0',nm:'#f2ebd9',lab:'#d9d1c1'}},
   ]});
 
 })()}catch(e){console.error("family cap failed",e)}
@@ -4151,11 +4165,13 @@ FAMILY({key:'dongeng',name:'Panggung Dongeng',meaning:'Paper toy theatre',
 
 /* ===== family: ebru ===== */
 try{(()=>{
-/* ebru: a sheet of Ottoman marbled paper, floated colour combed into a running wave, with marbled tulips and a carnation
-   dropped and pulled with the stylus, as a bookbinder would lay it. On it lies a cut card of heavy cream laid paper with
-   torn deckle edges, its bottom corner already lifting off the sheet; a fine tulip rule, script names and the guest's name
-   in letterpress. Cover: tap "Buka Jemputan" and the card peels off the marbled sheet from that corner.
-   Page: the marbled sheet as an endpaper round a cream bookplate. Skin: cream cards with a marbled fore-edge on the left. */
+/* ebru (round 11c): a pale wedding card edged in Ottoman marbled paper. The marbling is only the frame: a narrow
+   margin of floated, combed colour round a cream deckled card, and two small sprays of marbled tulips and a carnation
+   in opposite corners. The middle is plain paper holding the names in a flowing copperplate script.
+   Cover: tap "Buka Jemputan" and the card peels off the marbled sheet from its corner.
+   Page: the first screen is the card (kicker, names, date row, venue); the photo, Hijri date, time and the details
+   button sit below it on the same paper. Skin: cream cards with a marbled fore-edge on the left. */
+needFont('Mrs+Saint+Delafield');needFont('Great+Vibes');   // the names-font option most couples pick; loaded here too so it renders in a build of only these cards
 const ebF=n=>(+n).toFixed(1);
 // a marbled tulip: four nested pulled drops in turn, a stem and two leaves (local units, tip up)
 const ebDrop=(s)=>`M0 ${ebF(-30*s)}C${ebF(8*s)} ${ebF(-16*s)} ${ebF(16*s)} ${ebF(-2*s)} ${ebF(16*s)} ${ebF(10*s)}C${ebF(16*s)} ${ebF(22*s)} ${ebF(8*s)} ${ebF(28*s)} 0 ${ebF(28*s)}C${ebF(-8*s)} ${ebF(28*s)} ${ebF(-16*s)} ${ebF(22*s)} ${ebF(-16*s)} ${ebF(10*s)}C${ebF(-16*s)} ${ebF(-2*s)} ${ebF(-8*s)} ${ebF(-16*s)} 0 ${ebF(-30*s)}Z`;
@@ -4170,56 +4186,68 @@ const ebCarn=(x,y,k,a,c)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale
   <path d="M0 10C2 40 -6 64 2 96" fill="none" stroke="${c.m4}" stroke-width="2.2"/><path d="M0 56C18 46 30 30 30 14C16 26 6 40 0 56Z" fill="${c.leaf}"/>
   ${[-60,-30,0,30,60].map(r=>`<path d="${ebDrop(.62)}" fill="${c.f1}" transform="rotate(${r}) translate(0 -14)"/><path d="${ebDrop(.36)}" fill="${c.f2}" transform="rotate(${r}) translate(0 -12)"/>`).join('')}
   <circle r="9" fill="${c.f3}"/><circle r="4.5" fill="${c.f1}"/></g>`;
-// the marbled sheet: bands of floated colour, swept by a slow wave, rippled by a fine comb and veined at every edge, then
+// the marbled sheet: bands of floated colour swept by a slow wave and rippled by a fine comb, veined at every edge,
 // given an organic wobble by one soft noise; small stones of colour dropped on top
-function ebSheet(c,seed,w,h,flowers){const R=rng(seed),cols=[c.m0,c.m1,c.m0,c.m2,c.m3,c.m0,c.m1,c.m4,c.m0,c.m2],p1=R()*6,p2=R()*6,p3=R()*6;let st='',y=-160,i=0;
+function ebSheet(c,seed,w,h){const R=rng(seed),cols=[c.m0,c.m1,c.m0,c.m2,c.m3,c.m0,c.m1,c.m4,c.m0,c.m2],p1=R()*6,p2=R()*6,p3=R()*6;let st='',y=-160,i=0;
   const off=(x,y)=>34*Math.sin(x*.0105+y*.009+p1)+16*Math.sin(x*.031-y*.017+p2)+42*Math.sin(y*.0042+x*.0047+p3)+2.4*Math.sin(x*.42);
   while(y<h+60){const hh=5+R()*22;let d='';for(let x=-30;x<=w+30;x+=5)d+=(x===-30?'M':'L')+ebF(x)+' '+ebF(y+off(x,y));
-    st+=`<path d="${d}L${w+30} ${h+220}L-30 ${h+220}Z" fill="${cols[i%cols.length]}"/><path d="${d}" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".6"/>`;y+=hh;i++}
+    st+=`<path d="${d}L${w+30} ${h+220}L-30 ${h+220}Z" fill="${cols[i%cols.length]}"/><path d="${d}" fill="none" stroke="${c.m4}" stroke-opacity=".35" stroke-width=".6"/>`;y+=hh;i++}
   let stones='';for(let j=0;j<40;j++){const r=1.2+R()*4.5;stones+=`<circle cx="${ebF(R()*w)}" cy="${ebF(R()*h)}" r="${ebF(r)}" fill="${[c.m3,c.m2,c.m4][j%3]}" opacity=".8"/>`}
-  const fl=flowers?ebTulip(w*.16,h*.1,.9,-18,c)+ebTulip(w*.88,h*.06,.62,22,c)+ebCarn(w*.82,h*.9,.95,-30,c)+ebTulip(w*.1,h*.86,.7,12,c):'';
   return `<svg ${NS} viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><defs>
     <filter id="a" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="2" seed="${seed}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>
     <filter id="b" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="${seed+7}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter></defs>
-    <rect width="${w}" height="${h}" fill="${c.m0}"/><g filter="url(#a)">${st}</g><g filter="url(#b)">${stones}${fl}</g></svg>`}
-// a fine tulip rule for the card
+    <rect width="${w}" height="${h}" fill="${c.m0}"/><g filter="url(#a)">${st}</g><g filter="url(#b)">${stones}</g></svg>`}
+// a corner spray of marbled flowers, growing out of the top-left corner (turned for the bottom-right)
+const ebSpray=(c,seed)=>`<svg ${NS} viewBox="0 0 200 200"><defs><filter id="b" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" seed="${seed}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4"/></filter></defs>
+  <g filter="url(#b)">${ebTulip(170,30,.42,100,c)}${ebTulip(28,170,.42,170,c)}${ebTulip(124,64,.7,115,c)}${ebTulip(60,128,.7,155,c)}${ebCarn(82,82,.62,135,c)}</g></svg>`;
+// a fine tulip rule
 const ebRule=`<svg class="ebr-rule" viewBox="0 0 160 22" ${NS} aria-hidden="true"><path d="M4 12H62M98 12H156" stroke="currentColor" stroke-width=".7"/><circle cx="66" cy="12" r="1.3" fill="currentColor"/><circle cx="94" cy="12" r="1.3" fill="currentColor"/>
   <path d="M80 2C84 7 87 11 87 14C87 18 84 20 80 20C76 20 73 18 73 14C73 11 76 7 80 2Z" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M80 7C82 10 83 12 83 14.5C83 16.5 82 17.5 80 17.5C78 17.5 77 16.5 77 14.5C77 12 78 10 80 7Z" fill="currentColor" opacity=".55"/></svg>`;
 const ebCache={};
-const ebUri=(c,k,w,h,fl,seed)=>ebCache[k]||(ebCache[k]=K.uri(ebSheet(c,seed,w,h,fl)));
+const ebUri=(k,f)=>ebCache[k]||(ebCache[k]=K.uri(f()));
 const ebRuleUri=K.uri(ebRule.replace(/currentColor/g,'#000').replace(' class="ebr-rule"','').replace(' aria-hidden="true"',''));
-const ebVars=(th)=>{const c=th.c,k=th.id||'x',s=[...k].reduce((a,ch)=>a+ch.charCodeAt(0),0)%89+3;return `--ebm:${ebUri(c,k+'c',400,760,true,s)};--ebs:${ebUri(c,k+'s',120,600,false,s+11)};--ebrule:${ebRuleUri}`};
+const ebVars=(th)=>{const c=th.c,k=th.id||'x',s=[...k].reduce((a,ch)=>a+ch.charCodeAt(0),0)%89+3;
+  return `--ebm:${ebUri(k+'m',()=>ebSheet(c,s,400,760))};--ebs:${ebUri(k+'s',()=>ebSheet(c,s+11,120,600))};--ebsp:${ebUri(k+'p',()=>ebSpray(c,s+3))};--ebrule:${ebRuleUri};--lab:${c.lab};--edge:${c.edge}`};
+// the date as a row: day | big number | month and year
+const ebWhen=(o)=>{const d=new Date((o.date||'')+'T00:00:00');if(isNaN(d))return '';const l=o.lang==='en'?'en':'ms';
+  return `<div class="ebr-when"><span>${DAYS[l][d.getDay()]}</span><b>${d.getDate()}</b><span>${MONTHS[l][d.getMonth()]} ${d.getFullYear()}</span></div>`};
+const ebTime=(o)=>o.start?fmtTime(o.start,o.lang)+(o.end?' – '+fmtTime(o.end,o.lang):''):'';
 FAMILY({key:'ebru',name:'Ebru',meaning:'Marbled paper',
-  blurb:'A sheet of Ottoman marbled paper with combed colour and marbled tulips, and a deckle-edged cream card laid on it. The card peels off the sheet from one corner.',
-  fonts:{d:"'IM Fell English SC', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1350,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<section class="page pg-ebru" style="${ebVars(th)}"><i class="ebr-sheet"></i>
-      <div class="ebr-plate reveal"><i class="ebr-paper"></i>
-        <p class="ebr-k kicker">${ev(o,L)}</p>${ebRule}
-        <h1 class="ebr-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
-        <p class="ebr-date">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="ebr-hj">${esc(o.hijri)}</p>`:''}
-        ${o.venue?`<p class="ebr-ven">${esc(o.venue)}</p>`:''}</div>
-      <a class="ebr-pill reveal d2" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></section>`},
+  blurb:'A pale card edged in Ottoman marbled paper, with small sprays of marbled tulips in two corners and the names in copperplate script. The card peels off the marbled sheet to open.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Mrs Saint Delafield', cursive",b:"'Cormorant Garamond', serif"},ms:1350,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=ebTime(o);
+    return `<section class="page pg-ebru" style="${ebVars(th)}">
+      <div class="ebr-hero"><i class="ebr-frame"></i><i class="ebr-hair"></i><i class="ebr-spray tl"></i><i class="ebr-spray br"></i>
+        <p class="ebr-k kicker reveal">${ev(o,L)}</p>
+        <h1 class="ebr-names reveal">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
+        <div class="reveal d2">${ebWhen(o)}</div>
+        ${o.venue?`<p class="ebr-ven reveal d2">${esc(o.venue)}</p>`:''}</div>
+      <div class="ebr-more">${ebRule}
+        ${o.hijri?`<p class="ebr-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="ebr-tm">${esc(tm)}</p>`:''}
+        <a class="ebr-pill" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
     return `<div class="cover cv-ebru" style="${ebVars(th)}"><i class="ebr-sheet"></i>
-      <div class="ebr-card"><i class="ebr-lift"></i><i class="ebr-paper"></i>
-        <p class="ebr-k">${ev(o,L)}</p>${ebRule}
-        <p class="ebr-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>
-        <p class="ebr-d">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p>${o.venue?`<p class="ebr-v">${esc(o.venue)}</p>`:''}
+      <div class="ebr-card"><i class="ebr-paper"></i><i class="ebr-line"></i><i class="ebr-spray tl"></i><i class="ebr-spray br"></i>
+        <div class="ebr-txt"><p class="ebr-k">${ev(o,L)}</p>${ebRule}
+          <p class="ebr-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>
+          <p class="ebr-d">${esc(fmtDate(o.date,o.lang))}</p></div>
         <div class="ebr-guest">${guest?`<p class="ebr-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}
-          <${tag} class="ebr-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
-        <i class="ebr-curl"></i></div></div>`},
+          <${tag} class="ebr-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div></div>`},
   skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+ebVars(th);const sc=$('.scroller',el);
+    // the first screen is exactly one phone screen tall, its frame ending above the dock; the photo goes below it
+    const fit=()=>{const h=sc?sc.clientHeight:0,d=$('.dock',el)?.offsetHeight||0;if(h>300){el.style.setProperty('--ebfold',h+'px');el.style.setProperty('--ebdock',d+'px')}};
+    fit();requestAnimationFrame(fit);if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    const ph=$('.pg-ebru .couple-ph.front',el),more=$('.pg-ebru .ebr-more',el);if(ph&&more)more.prepend(ph);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
-    {k:'biru',n:'Biru Emas',desc:'Lapis blue marbling with gold and cream',c:{ground:'#1c335e',sheet:'#fbf6ea',ink:'#22283a',accent:'#1d3b6e',gold:'#b38a3c',pagefg:'#f2ecdf',m0:'#1d3b6e',m1:'#3767ab',m2:'#c9a24a',m3:'#ece3cc',m4:'#0f1f3d',f1:'#b8402f',f2:'#ecd9b0',f3:'#6b1f1a',leaf:'#3b6b4a'}},
-    {k:'mawar',n:'Mawar',desc:'Rose and blush marbling with olive leaves',c:{ground:'#e9cfcb',sheet:'#fffaf5',ink:'#3c2a2c',accent:'#9a3e55',gold:'#b38a5a',pagefg:'#3c2a2c',m0:'#e8c6c4',m1:'#c9788a',m2:'#f4e3d6',m3:'#9a3e55',m4:'#5e2c38',f1:'#a8324e',f2:'#f6e4dc',f3:'#5e1f30',leaf:'#6e7a4a'}},
-    {k:'hijau',n:'Hijau',desc:'Deep green marbling with ochre and cream',c:{ground:'#203b2e',sheet:'#fbf7ec',ink:'#1f2a22',accent:'#285a3c',gold:'#b08f45',pagefg:'#eef0e4',m0:'#25543a',m1:'#4f8a5f',m2:'#d4b25a',m3:'#ede6cf',m4:'#12271b',f1:'#c4572e',f2:'#f1e2c0',f3:'#6a2a17',leaf:'#a7b86a'}},
-    {k:'oker',n:'Oker',desc:'Ochre and sienna marbling on cream',c:{ground:'#efdcb4',sheet:'#fffaf0',ink:'#3a2a18',accent:'#8c5214',gold:'#b08a3e',pagefg:'#3a2a18',m0:'#e7c98a',m1:'#c18a36',m2:'#f6ecd4',m3:'#8c4a1c',m4:'#4a2a12',f1:'#9c3b1f',f2:'#f7e7c6',f3:'#3d2310',leaf:'#5f6e34'}},
-    {k:'ungu',n:'Ungu',desc:'Violet and lilac marbling with gold',c:{ground:'#2c2140',sheet:'#fbf7f0',ink:'#2a2433',accent:'#5a3a7c',gold:'#b59650',pagefg:'#efe8f3',m0:'#46336a',m1:'#7d62a8',m2:'#d8c7e6',m3:'#c9a54e',m4:'#1d1530',f1:'#c46a8a',f2:'#f3e6ee',f3:'#5a1f3a',leaf:'#6f8a5a'}},
-    {k:'teal',n:'Hijau Laut',desc:'Teal and turquoise marbling with coral',c:{ground:'#cfe4e1',sheet:'#fcfbf5',ink:'#1d2c2c',accent:'#14605c',gold:'#b0904c',pagefg:'#1d2c2c',m0:'#bfdcd8',m1:'#3f9a94',m2:'#f2ece0',m3:'#14605c',m4:'#0b3836',f1:'#d0614a',f2:'#f8e6da',f3:'#7a2c20',leaf:'#3c6d4c'}},
-    {k:'merah',n:'Merah',desc:'Turkey red marbling with indigo and cream',c:{ground:'#5a1a1c',sheet:'#fbf6ea',ink:'#2d1f1d',accent:'#8e2327',gold:'#b8924a',pagefg:'#f4e9df',m0:'#8e2327',m1:'#c04a3c',m2:'#efe2c8',m3:'#223a66',m4:'#3a0e10',f1:'#efe2c8',f2:'#c9a24a',f3:'#223a66',leaf:'#3f6a4a'}},
-    {k:'hitam',n:'Hitam',desc:'Black marbling veined in gold and grey',c:{ground:'#151515',sheet:'#f6f1e6',ink:'#1d1b19',accent:'#2b2723',gold:'#c3a25a',pagefg:'#efe9dc',m0:'#1a1a1a',m1:'#4a4a4a',m2:'#c9a85a',m3:'#d9d4c8',m4:'#000000',f1:'#c9a85a',f2:'#efe6d0',f3:'#6a5320',leaf:'#5c6a50'}},
+    {k:'mawar',n:'Mawar',desc:'Blush paper edged in rose marbling with olive leaves',c:{ground:'#f2e3dd',sheet:'#fdf8f4',ink:'#3b2a2c',accent:'#8a2e48',lab:'#7b3346',gold:'#b38a5a',edge:'#c9a07a',pagefg:'#3b2a2c',m0:'#f2dcd6',m1:'#dca2ad',m2:'#fbf0e9',m3:'#c98093',m4:'#9a4d60',f1:'#b5485f',f2:'#f9e7df',f3:'#7a2c40',leaf:'#7f8c5c'}},
+    {k:'biru',n:'Biru Emas',desc:'Powder-blue paper edged in lapis marbling with gold',c:{ground:'#e2e9f2',sheet:'#f8fafc',ink:'#1f2a3d',accent:'#22427a',lab:'#2e4876',gold:'#b08a42',edge:'#c4a463',pagefg:'#1f2a3d',m0:'#dbe5f1',m1:'#97b2d6',m2:'#f6f0e0',m3:'#d0b06a',m4:'#3c5f96',f1:'#b9574a',f2:'#f5e6cf',f3:'#7a3326',leaf:'#6f8f6a'}},
+    {k:'teal',n:'Hijau Laut',desc:'Sea-green tinted paper edged in teal marbling with coral',c:{ground:'#dfeae5',sheet:'#f8fbf8',ink:'#1d2c2a',accent:'#1d5a53',lab:'#245650',gold:'#a98c4c',edge:'#bba06a',pagefg:'#1d2c2a',m0:'#d6e8e3',m1:'#8cc0b7',m2:'#f4efe3',m3:'#44938a',m4:'#1f5f58',f1:'#cf735d',f2:'#f8e8dc',f3:'#8a3a2a',leaf:'#5d806a'}},
+    {k:'oker',n:'Oker',desc:'Champagne paper edged in ochre and sienna marbling',c:{ground:'#f0e5cf',sheet:'#fdf9f0',ink:'#3a2a18',accent:'#7a4813',lab:'#74481c',gold:'#b08a3e',edge:'#c8a466',pagefg:'#3a2a18',m0:'#efdcb2',m1:'#d6ab62',m2:'#faf1dc',m3:'#aa6c2e',m4:'#6a4018',f1:'#a8452a',f2:'#f7e7c6',f3:'#5a2c12',leaf:'#6a7a3e'}},
+    {k:'hijau',n:'Hijau',desc:'Deep green card edged in green and ochre marbling',c:{ground:'#15261d',sheet:'#1e3629',ink:'#f1ecdc',accent:'#e6cd8c',lab:'#dcc993',gold:'#c9a75a',edge:'#c9a75a',pagefg:'#eef0e4',m0:'#25543a',m1:'#4f8a5f',m2:'#d4b25a',m3:'#ede6cf',m4:'#12271b',f1:'#c4572e',f2:'#f1e2c0',f3:'#6a2a17',leaf:'#a7b86a'}},
+    {k:'ungu',n:'Ungu',desc:'Plum card edged in violet and lilac marbling',c:{ground:'#201830',sheet:'#2c2240',ink:'#f2ebf4',accent:'#ead3a0',lab:'#dccbe8',gold:'#c4a45a',edge:'#c4a45a',pagefg:'#efe8f3',m0:'#46336a',m1:'#7d62a8',m2:'#d8c7e6',m3:'#c9a54e',m4:'#1d1530',f1:'#c46a8a',f2:'#f3e6ee',f3:'#5a1f3a',leaf:'#6f8a5a'}},
+    {k:'merah',n:'Merah',desc:'Turkey-red card edged in red, indigo and cream marbling',c:{ground:'#45121a',sheet:'#5a1a22',ink:'#f7ede3',accent:'#f0d69c',lab:'#f0d9c2',gold:'#c8a256',edge:'#c8a256',pagefg:'#f4e9df',m0:'#8e2327',m1:'#c04a3c',m2:'#efe2c8',m3:'#223a66',m4:'#3a0e10',f1:'#efe2c8',f2:'#c9a24a',f3:'#223a66',leaf:'#3f6a4a'}},
+    {k:'hitam',n:'Hitam',desc:'Black card edged in black marbling veined in gold',c:{ground:'#121212',sheet:'#1c1b1a',ink:'#efe9dc',accent:'#ddbd70',lab:'#d4cab6',gold:'#c3a25a',edge:'#c3a25a',pagefg:'#efe9dc',m0:'#1a1a1a',m1:'#4a4a4a',m2:'#c9a85a',m3:'#d9d4c8',m4:'#000000',f1:'#c9a85a',f2:'#efe6d0',f3:'#6a5320',leaf:'#5c6a50'}},
   ]});
 
 })()}catch(e){console.error("family ebru failed",e)}
@@ -6189,17 +6217,16 @@ FAMILY({key:'kastil',name:'Kunci Istana',meaning:'Engraved card and gilt key',
 
 /* ===== family: kelip ===== */
 try{(()=>{
-/* kelip (round 11b rework): kelip-kelip, the fireflies of the Selangor river mangroves, as a foil-on-midnight print.
-   A heavy midnight card, the river scene screen-printed in one deep ink and gone over in engraved gold linework:
-   berembang crowns built from rows of scalloped leaf masses with short hatching under them, hanging strands, a hatched
-   trunk, the spiky breathing roots in the mud, and the water as an engraver's ruling, closer at the horizon and wider
-   towards the foot. The fireflies are tiny pale-gold foil dots, gathered on two or three trees the way they really
-   display, with a broken reflection on the ruled water. Names in a Didone italic stamped in foil, lapidary caps beside.
-   Cover: the guest's name and the button sit on a foil-ruled cartouche on the water; tap "Buka Jemputan" and the
-   printed scene lifts away. Ambient: the fireflies pulse together, slowly, as Pteroptyx tener does.
-   Page: the sky with the names and details, the river along the foot. Skin: midnight cards with a double foil rule,
-   lapidary heading caps over an engraved leaf-mass ornament, and a short water ruling along each foot. */
-needFont('Marcellus+SC');
+/* kelip (round 11c): kelip-kelip, the fireflies of the Selangor river mangroves, as a conventional Malaysian card.
+   Pale dawn or dusk paper in the middle, holding only the type; the mangrove is the border. A berembang bough reaches in
+   over each top corner with a few fireflies in its leaves, and along the foot the river: the tree line, two trees leaning
+   in from the banks, the water ruled like an engraving, all in soft tints of one colour with a fine engraved line. The
+   fireflies are small gold dots with a soft glow. Names in Parisienne, everything else in Cormorant Garamond.
+   Cover: kicker, names, date and the guest line on plain paper; "Buka Jemputan" lifts the printed card away.
+   Ambient: the fireflies pulse together, slowly. Night colourways stay as alternates further down the list.
+   Page: the same frame on one screen (kicker, names, date row, venue); the photo, Hijri date, time and button below.
+   Skin: paper cards with a fine double rule, spaced capitals over a small leaf-mass ornament, a water ruling at the foot. */
+needFont('Parisienne');
 let klN=0;
 const kf=v=>(+v).toFixed(1);
 /* one leaf mass: a scalloped top edge over a soft underside, an inner row of scallops and a few hatch strokes */
@@ -6255,60 +6282,100 @@ const klTree=(x,base,h,spread,lean,seed,flyOn,flies)=>{const r=rng(seed),dirL=Ma
 /* breathing roots: thin spikes out of the mud */
 const klRoots=(x0,x1,y,seed)=>{const r=rng(seed);let s='';for(let x=x0;x<x1;x+=2.4+r()*3.2){const h=3+r()*9;s+=`M${kf(x)} ${y}l${kf((r()-.5)*1.4)} ${kf(-h)}`}return s};
 const KLW=390;
-/* the whole print. vb crops it for the page; the reflection, the ruling and the fireflies' reflections are in the water */
-const klScene=(cls='',KLH=760,wy=548,sc=1)=>{const id='klp'+(++klN),r=rng(41),flies=[],vb=`0 0 ${KLW} ${KLH}`;
-  const far=`<path class="t2" d="M0 ${wy}V${wy-22}C40 ${wy-30} 66 ${wy-18} 104 ${wy-24}S170 ${wy-16} 214 ${wy-22}S300 ${wy-32} 342 ${wy-20}S384 ${wy-26} 390 ${wy-24}V${wy}Z"/>
-    <path class="f h" d="M0 ${wy-22}C40 ${wy-30} 66 ${wy-18} 104 ${wy-24}S170 ${wy-16} 214 ${wy-22}S300 ${wy-32} 342 ${wy-20}S384 ${wy-26} 390 ${wy-24}"/>
-    ${klClump(rng(3),170,wy-20,46,14,0,flies)}${klClump(rng(4),206,wy-22,34,11,0,flies)}${klClump(rng(5),252,wy-24,40,13,0,flies)}`;
-  const trees=klTree(52,wy+6,206*sc,200*sc,14*sc,3,true,flies)+klTree(-24,wy+10,160*sc,120*sc,8*sc,17,false,flies)+klTree(350,wy+6,196*sc,186*sc,-16*sc,5,true,flies)+klTree(418,wy+8,150*sc,110*sc,-8*sc,11,false,flies);
-  const banks=`<path class="t" d="M0 ${wy+9}C40 ${wy-4} 104 ${wy-2} 150 ${wy+7}L150 ${wy+13}H0Z M${KLW} ${wy+9}C${KLW-40} ${wy-6} ${KLW-100} ${wy-3} ${KLW-138} ${wy+7}L${KLW-138} ${wy+13}H${KLW}Z"/>
-    <path class="f h" d="${klRoots(2,146,wy+7,2)}${klRoots(KLW-136,KLW,wy+7,6)}M0 ${wy+9}C40 ${wy-4} 104 ${wy-2} 150 ${wy+7}M${KLW} ${wy+9}C${KLW-40} ${wy-6} ${KLW-100} ${wy-3} ${KLW-138} ${wy+7}"/>`;
-  // ruling: broken horizontal strokes, closer at the horizon
-  let rule='';for(let i=0;i<46;i++){const y=wy+12+i*3.1*Math.max(sc,.8)+i*i*.08*sc;if(y>KLH)break;let x=-4;while(x<KLW){const L=18+r()*90;rule+=`M${kf(x)} ${kf(y)}h${kf(L)}`;x+=L+2+r()*(4+i*.25)}}
-  let fd='',fr='';flies.forEach(([x,y,R])=>{fd+=`M${kf(x-R)} ${kf(y)}a${kf(R)} ${kf(R)} 0 1 0 ${kf(2*R)} 0a${kf(R)} ${kf(R)} 0 1 0 ${kf(-2*R)} 0`;
-    if(y>wy-150&&r()<.5){const ry=2*wy+10-y;fr+=`M${kf(x-R*1.6)} ${kf(ry)}h${kf(R*3.2)}`}});
-  // a few fireflies out over the water, low, near the far bank
-  for(let i=0;i<9;i++){const x=150+r()*110,y=wy-8-r()*40*sc,R=.7+r()*.6;fd+=`M${kf(x-R)} ${kf(y)}a${kf(R)} ${kf(R)} 0 1 0 ${kf(2*R)} 0a${kf(R)} ${kf(R)} 0 1 0 ${kf(-2*R)} 0`}
-  return `<svg class="klp-scene ${cls}" viewBox="${vb}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
-    <pattern id="${id}p" patternUnits="userSpaceOnUse" width="260" height="260"><rect width="260" height="260" style="fill:var(--gold)"/><image href="/assets/foil.jpg" width="260" height="260" preserveAspectRatio="none" opacity=".55" style="mix-blend-mode:overlay"/></pattern>
-    <clipPath id="${id}w"><rect x="0" y="${wy+8}" width="${KLW}" height="${KLH-wy}"/></clipPath></defs>
+/* a bough reaching in from off the card: a limb that sags and forks, ragged leaf clusters hanging along its outer half,
+   a few hanging strands with a fruit, fireflies in the outer leaves */
+const klBough=(seed,x0,y0,dir,reach,drop,flyOn,flies)=>{const r=rng(seed),ex=x0+dir*reach,ey=y0+drop,cl=[];let strands='';
+  const P=[[x0,y0],[x0+dir*reach*.34,y0-8],[x0+dir*reach*.72,y0+drop*.2],[ex,ey]];
+  const d=`M${kf(x0)} ${kf(y0)}C${kf(P[1][0])} ${kf(P[1][1])} ${kf(P[2][0])} ${kf(P[2][1])} ${kf(ex)} ${kf(ey)}q${kf(dir*8)} ${kf(4)} ${kf(dir*10)} ${kf(14)}`;
+  const [fx,fy]=klBez(P,.42),fex=fx+dir*reach*.32,fey=fy+drop*.9+26;
+  const fd=`M${kf(fx)} ${kf(fy)}Q${kf(fx+dir*reach*.2)} ${kf(fy+4)} ${kf(fex)} ${kf(fey)}`;
+  for(let t=.22;t<=1.001;t+=.055+r()*.04){const [px,py]=klBez(P,t),o=t>.55;cl.push([px+(r()-.5)*10,py-3-r()*6,6+r()*5,4.2+r()*2.4,o]);if(r()<.8)cl.push([px+(r()-.5)*12,py+4+r()*7,5.5+r()*4.5,4+r()*2.2,o])}
+  for(let t=.2;t<=1.001;t+=.16){cl.push([fx+(fex-fx)*t+(r()-.5)*9,fy+(fey-fy)*t+(r()-.5)*8,5.5+r()*4.5,4+r()*2.2,t>.45])}
+  for(let q=0;q<4;q++)cl.push([ex+dir*(8-q*1.5)+(r()-.5)*6,ey+2+q*6.5,6-q*.6+r()*2,4+r()*1.6,true]);
+  for(let q=0;q<3;q++){const [px,py]=klBez(P,.45+q*.22),L=9+r()*13;strands+=`M${kf(px)} ${kf(py+5)}q${kf((r()-.5)*3)} ${kf(L/2)} ${kf((r()-.5)*2)} ${kf(L)}M${kf(px-1.8)} ${kf(py+L+6.2)}a1.8 1.3 0 1 0 3.6 0a1.8 1.3 0 1 0 -3.6 0`}
+  cl.sort((a,b)=>a[1]-b[1]);
+  return `<path class="t l" d="${d}" style="stroke-width:3"/><path class="t l" d="${fd}" style="stroke-width:1.8"/><path class="f s" d="${d}${fd}${strands}"/>`+cl.map(([cx,cy,cw,ch,o])=>klLeaf(r,cx,cy,cw,ch,flyOn&&o&&r()<.35?1:0,flies)).join('')};
+const klFlies=(id,flies,extra='')=>{let fd='',fg='';flies.forEach(([x,y,R])=>{R=Math.min(R,1.6);fd+=`M${kf(x-R)} ${kf(y)}a${kf(R)} ${kf(R)} 0 1 0 ${kf(2*R)} 0a${kf(R)} ${kf(R)} 0 1 0 ${kf(-2*R)} 0`;
+    const G=R*2.6;fg+=`M${kf(x-G)} ${kf(y)}a${kf(G)} ${kf(G)} 0 1 0 ${kf(2*G)} 0a${kf(G)} ${kf(G)} 0 1 0 ${kf(-2*G)} 0`});
+  return `<g class="klp-flies"><path class="g" d="${fg}" filter="url(#${id}b)"/><path class="d" d="${fd}"/>${extra}</g>`};
+const klDefs=id=>`<filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <pattern id="${id}p" patternUnits="userSpaceOnUse" width="260" height="260"><rect width="260" height="260" style="fill:var(--line)"/><image href="/assets/foil.jpg" width="260" height="260" preserveAspectRatio="none" style="opacity:var(--foilo);mix-blend-mode:overlay"/></pattern>`;
+/* the top border: two boughs over the corners */
+const klCrest=(cls='')=>{const id='klp'+(++klN),flies=[];
+  const g=klBough(7,-14,34,1,150,30,true,flies)+klBough(9,KLW+14,22,-1,112,24,true,flies);
+  return `<svg class="klp-crest ${cls}" viewBox="0 0 ${KLW} 150" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs>${klDefs(id)}</defs><g style="--fo:url(#${id}p)">${g}${klFlies(id,flies)}</g></svg>`};
+/* the river along the foot: a dusk wash, the far tree line, two trees leaning in from the banks, the ruled water */
+const klBand=(cls='',H=250,wy=178,sc=1)=>{const id='klp'+(++klN),r=rng(41),tf=[];
+  const far=`<path class="t2" d="M96 ${wy}V${wy-10}C130 ${wy-16} 156 ${wy-8} 186 ${wy-13}S236 ${wy-8} 262 ${wy-14}S290 ${wy-12} 300 ${wy-10}V${wy}Z"/>
+    <path class="f h" d="M96 ${wy-10}C130 ${wy-16} 156 ${wy-8} 186 ${wy-13}S236 ${wy-8} 262 ${wy-14}S290 ${wy-12} 300 ${wy-10}"/>
+    ${klClump(rng(3),150,wy-10,34,9,0,tf)}${klClump(rng(4),196,wy-12,26,8,0,tf)}${klClump(rng(5),238,wy-13,30,9,0,tf)}`;
+  const trees=klTree(16,wy+6,150*sc,108*sc,16*sc,3,true,tf)+klTree(-34,wy+10,118*sc,80*sc,6*sc,17,false,tf)+klTree(376,wy+6,140*sc,100*sc,-16*sc,5,true,tf)+klTree(428,wy+8,112*sc,80*sc,-6*sc,11,false,tf);
+  // the trees light a firefly in every outer leaf cluster; a few are enough on a pale card
+  const flies=tf.filter((f,i)=>i%4===0);
+  const banks=`<path class="t" d="M0 ${wy+9}C30 ${wy-3} 76 ${wy-1} 112 ${wy+7}L112 ${wy+13}H0Z M${KLW} ${wy+9}C${KLW-30} ${wy-4} ${KLW-74} ${wy-2} ${KLW-104} ${wy+7}L${KLW-104} ${wy+13}H${KLW}Z"/>
+    <path class="f h" d="${klRoots(2,108,wy+7,2)}${klRoots(KLW-100,KLW,wy+7,6)}M0 ${wy+9}C30 ${wy-3} 76 ${wy-1} 112 ${wy+7}M${KLW} ${wy+9}C${KLW-30} ${wy-4} ${KLW-74} ${wy-2} ${KLW-104} ${wy+7}"/>`;
+  let rule='';for(let i=0;i<40;i++){const y=wy+12+i*2.8+i*i*.07;if(y>H)break;let x=-4;while(x<KLW){const L=18+r()*90;rule+=`M${kf(x)} ${kf(y)}h${kf(L)}`;x+=L+2+r()*(4+i*.3)}}
+  let fr='';flies.forEach(([x,y,R])=>{if(y>wy-120&&r()<.5){const ry=2*wy+10-y;fr+=`M${kf(x-R*1.6)} ${kf(ry)}h${kf(R*3.2)}`}});
+  for(let i=0;i<7;i++)flies.push([120+r()*150,wy-6-r()*34,.8+r()*.5]);
+  return `<svg class="klp-band ${cls}" viewBox="0 0 ${KLW} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>${klDefs(id)}
+    <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wash);stop-opacity:0"/><stop offset=".55" style="stop-color:var(--wash);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--wash);stop-opacity:1"/></linearGradient>
+    <clipPath id="${id}w"><rect x="0" y="${wy+8}" width="${KLW}" height="${H-wy}"/></clipPath></defs>
     <g style="--fo:url(#${id}p)">
-    <rect class="klp-water" x="0" y="${wy+6}" width="${KLW}" height="${KLH-wy}"/>
+    <rect x="0" y="${wy-110}" width="${KLW}" height="118" fill="url(#${id}g)"/>
+    <rect class="klp-water" x="0" y="${wy+6}" width="${KLW}" height="${H-wy}"/>
     <g clip-path="url(#${id}w)"><g class="klp-refl" transform="translate(0 ${2*wy+12}) scale(1 -1)">${far}${trees}</g><path class="f r" d="${rule}"/></g>
     ${far}${trees}${banks}
-    <g class="klp-flies"><path d="${fd}"/><path class="rf" d="${fr}"/></g></g></svg>`};
+    ${klFlies(id,flies,`<path class="rf" d="${fr}"/>`)}</g></svg>`};
 /* skin ornaments, as masks */
 const KL_ORN=K.uri(`<svg ${NS} viewBox="0 0 120 28"><g fill="none" stroke="#000" stroke-width="1"><path d="M2 20H44M76 20H118"/><path d="M46 20Q49 13 53 15Q56 8 60 9Q64 8 67 15Q71 13 74 20Q60 25 46 20Z"/><path d="M52 19Q55 15 58 16Q60 13 62 16Q65 15 68 19"/></g><circle cx="38" cy="14" r="1.3"/><circle cx="84" cy="12" r="1.6"/><circle cx="90" cy="16" r="1"/></svg>`);
 const KL_RULE=K.uri(`<svg ${NS} viewBox="0 0 120 16" preserveAspectRatio="none"><g stroke="#000" stroke-width=".8"><path d="M0 2h54M58 2h62M0 5.5h30M33 5.5h87M0 9.6h70M74 9.6h46M0 14.4h120"/></g></svg>`);
-const klVars=c=>`--tree:${c.tree};--far:${c.far};--water:${c.water};--mist:${c.mist};--fly:${c.fly||'#efe3a0'};--klorn:${KL_ORN};--klrule:${KL_RULE}`;
+const klVars=c=>`--tree:${c.tree};--far:${c.far};--water:${c.water};--wash:${c.wash};--line:${c.line};--foilo:${c.foilo};--fly:${c.fly};--glow:${c.glow};--lab:${c.lab};--glo:${c.glo||.4};--papo:${c.papo||.4};--klorn:${KL_ORN};--klrule:${KL_RULE}`;
+/* the date row: day | big date | month year */
+const klRow=o=>{const d=new Date((o.date||'')+'T00:00:00'),l=o.lang==='en'?'en':'ms';if(isNaN(d))return '';
+  return `<div class="klp-row"><span>${DAYS[l][d.getDay()]}</span><b>${d.getDate()}</b><span>${MONTHS[l][d.getMonth()]} ${d.getFullYear()}</span></div>`};
 FAMILY({key:'kelip',name:'Kelip-kelip',meaning:'Mangrove fireflies',
-  blurb:'A foil-on-midnight print of a mangrove river: berembang trees engraved in gold line over a deep ink, the water ruled like an engraving and the fireflies as tiny foil dots. The printed scene lifts away to open.',
-  fonts:{d:"'Marcellus SC', serif",s:"'Bodoni Moda', serif",b:"'Bodoni Moda', serif"},ms:1500,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
-    return `<section class="page pg-kelip" style="${klVars(th.c)}"><i class="klp-sky"></i><i class="klp-frame"></i>
-      <div class="klp-top">
-        <p class="klp-k kicker reveal">${ev(o,L)}</p>
-        <h1 class="klp-names reveal d1"><span class="klp-nm">${esc(n1)}</span><span class="klp-amp">&amp;</span><span class="klp-nm">${esc(n2)}</span></h1>
-        <i class="klp-orn reveal d1"></i>
-        <p class="klp-date reveal d2">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="klp-hj reveal d2">${esc(o.hijri)}</p>`:''}
-        <p class="klp-ven reveal d2">${[t,o.venue].filter(Boolean).map(esc).join(' · ')}</p>
-        <a class="klp-pill reveal d3" href="#" data-go="${o.x_rsvp?'rsvp':'when'}">${o.x_rsvp?(en?'Kindly reply':'Sahkan Kehadiran'):(en?'Event details':'Maklumat Majlis')}</a>
-      </div><div class="klp-river">${klScene('pg',170,112,.4)}</div></section>`},
+  blurb:'Pale dawn paper framed by a mangrove river: berembang boughs over the top corners, the tree line and ruled water along the foot, fireflies as small gold dots; the names in a flowing script. The printed card lifts away to open.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Parisienne', cursive",b:"'Cormorant Garamond', serif"},ms:1500,
+  page(o,th,L){const [n1,n2]=coverNames(o);
+    return `<section class="page pg-kelip" style="${klVars(th.c)}"><i class="klp-sky"></i>
+      <div class="klp-first">${klCrest('pg')}<i class="klp-frame"></i>
+        <div class="klp-top">
+          <p class="klp-k kicker reveal">${ev(o,L)}</p>
+          <h1 class="klp-names reveal d1"><span class="klp-nm">${esc(n1)}</span><span class="klp-amp">&amp;</span><span class="klp-nm">${esc(n2)}</span></h1>
+          <div class="reveal d2">${klRow(o)}</div>
+          ${o.venue?`<p class="klp-ven reveal d2">${esc(o.venue)}</p>`:''}
+        </div>
+        <div class="klp-river">${klBand('pg',230,166,.86)}</div>
+      </div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-kelip" style="${klVars(th.c)}"><div class="klp-scrim"><i class="klp-sky"></i>${klScene()}<i class="klp-frame"></i>
+    return `<div class="cover cv-kelip" style="${klVars(th.c)}"><div class="klp-scrim"><i class="klp-sky"></i>${klCrest()}<div class="klp-cband">${klBand()}</div><i class="klp-frame"></i>
       <div class="klp-foot">${guest?`<p class="klp-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="klp-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>
-      <div class="klp-txt"><p class="klp-k">${ev(o,L)}</p><p class="klp-n"><span class="klp-nm">${esc(n1)}</span><span class="klp-amp">&amp;</span><span class="klp-nm">${esc(n2)}</span></p><p class="klp-d">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+klVars(th.c);const sc=$('.scroller',el);
+      <div class="klp-txt"><p class="klp-k">${ev(o,L)}</p><p class="klp-n"><span class="klp-nm">${esc(n1)}</span><span class="klp-amp">&amp;</span><span class="klp-nm">${esc(n2)}</span></p><p class="klp-d">${esc(fmtDate(o.date,o.lang))}</p></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+klVars(th.c);const sc=$('.scroller',el),pg=$('.pg-kelip',el),sh=$('.sheet',el);
+    // below the first screen, as the first card: the couple's photo, the Hijri date, the time and the button
+    if(pg&&sh){const en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
+      sh.insertAdjacentHTML('afterbegin',`<section class="sec klp-lead" data-s="photo">
+        <i class="klp-orn"></i>${o.hijri?`<p class="klp-hj">${esc(o.hijri)}</p>`:''}${t?`<p class="klp-time"><small>${en?'Time':'Masa'}</small>${esc(t)}</p>`:''}
+        <a class="klp-pill" href="#" data-go="${o.x_rsvp?'rsvp':'when'}">${o.x_rsvp?(en?'Kindly reply':'Sahkan Kehadiran'):(en?'Event details':'Maklumat Majlis')}</a></section>`);
+      const ph=$('.couple-ph.front',pg),ld=$('.klp-lead',sh);if(ph&&ld){ph.classList.add('klp-ph');ld.prepend(ph)}}
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
-    {k:'hijau',n:'Hijau Malam',desc:'Night-green card, gold foil, pale-gold fireflies',c:{ground:'#0f1d18',sheet:'#13241e',ink:'#ece6cf',accent:'#e0c47c',gold:'#cfae62',pagefg:'#ece6cf',tree:'#08120e',far:'#172a23',water:'#0b1713',mist:'#a9bfae'}},
-    {k:'nila',n:'Nila',desc:'Indigo card, gold foil',c:{ground:'#121633',sheet:'#171c3c',ink:'#e9e6f2',accent:'#dcc488',gold:'#cdb274',pagefg:'#e9e6f2',tree:'#0a0d22',far:'#1d2347',water:'#0d1128',mist:'#aab2d6'}},
-    {k:'dakwat',n:'Dakwat',desc:'Ink-black card, warm gold foil',c:{ground:'#111113',sheet:'#18181b',ink:'#ede8dc',accent:'#e2c27a',gold:'#d2ae62',pagefg:'#ede8dc',tree:'#060607',far:'#1e1e22',water:'#0b0b0d',mist:'#a8a49a',fly:'#f3e7a6'}},
-    {k:'ungu',n:'Ungu Malam',desc:'Plum card, pale gold foil',c:{ground:'#21132a',sheet:'#2a1a31',ink:'#f1e6ee',accent:'#e5c88e',gold:'#d4b174',pagefg:'#f1e6ee',tree:'#12081a',far:'#2f1c38',water:'#190d20',mist:'#c7adc8',fly:'#f6eaa8'}},
-    {k:'teal',n:'Teal Dalam',desc:'Deep teal card, gold foil',c:{ground:'#0d2226',sheet:'#11292d',ink:'#e6eee8',accent:'#e0c47c',gold:'#cdae66',pagefg:'#e6eee8',tree:'#061416',far:'#133034',water:'#091a1d',mist:'#9fc3c0'}},
-    {k:'arang',n:'Arang',desc:'Charcoal card, soft gold foil',c:{ground:'#1b1b1b',sheet:'#232323',ink:'#eeeae2',accent:'#dfc283',gold:'#c9aa6a',pagefg:'#eeeae2',tree:'#0e0e0e',far:'#272725',water:'#141414',mist:'#b4b0a6'}},
-    {k:'biru',n:'Biru Malam',desc:'Navy card, warm gold foil',c:{ground:'#0e1a35',sheet:'#13203f',ink:'#e8ebf2',accent:'#e4c680',gold:'#d0b06a',pagefg:'#e8ebf2',tree:'#070f22',far:'#182749',water:'#0a142b',mist:'#a3b3d4',fly:'#f2eaa6'}},
-    {k:'zaitun',n:'Zaitun Malam',desc:'Olive card, green-gold foil',c:{ground:'#1a1b10',sheet:'#222415',ink:'#eeebd6',accent:'#e1c97e',gold:'#ccb068',pagefg:'#eeebd6',tree:'#0d0e07',far:'#26281a',water:'#13140b',mist:'#bdbf9c',fly:'#ecf0a0'}},
+    {k:'hijau',n:'Hijau Subuh',desc:'Ivory dawn paper, sage mangrove, gold fireflies',c:{ground:'#f3f0e6',sheet:'#faf8f1',ink:'#34402f',accent:'#3d5642',gold:'#a8894c',pagefg:'#34402f',lab:'#5b6a52',
+      tree:'#d6dece',far:'#e2e7da',water:'#e9eee3',wash:'#f1e2cc',line:'#7e917a',foilo:.18,fly:'#c3922c',glow:'#f0cf72'}},
+    {k:'ungu',n:'Ungu Senja',desc:'Lavender dusk paper, rose sky, gold fireflies',c:{ground:'#f4eef1',sheet:'#fbf7f9',ink:'#3f3343',accent:'#5a3d5e',gold:'#ad8b69',pagefg:'#3f3343',lab:'#6b5770',
+      tree:'#e0d5e1',far:'#e9e1ea',water:'#ede6ef',wash:'#f2d9d4',line:'#8f7a96',foilo:.18,fly:'#c39032',glow:'#f0cf7a'}},
+    {k:'biru',n:'Biru Subuh',desc:'Powder-blue dawn, peach sky, gold fireflies',c:{ground:'#edf1f4',sheet:'#f8fafb',ink:'#2c3946',accent:'#30506d',gold:'#a38b60',pagefg:'#2c3946',lab:'#55687a',
+      tree:'#d3dde6',far:'#e0e7ed',water:'#e5ecf1',wash:'#f3e2d0',line:'#7891a6',foilo:.18,fly:'#c29234',glow:'#f0d07c'}},
+    {k:'zaitun',n:'Zaitun Senja',desc:'Champagne paper, olive mangrove, amber dusk',c:{ground:'#f5efe1',sheet:'#fbf7ec',ink:'#3c3925',accent:'#565026',gold:'#a6873c',pagefg:'#3c3925',lab:'#6b6540',
+      tree:'#e2ddc4',far:'#ebe6d2',water:'#eee9d8',wash:'#f2d9bb',line:'#978c5c',foilo:.18,fly:'#bb8a26',glow:'#efc96c'}},
+    {k:'teal',n:'Teal Malam',desc:'Deep teal night, gold foil, pale-gold fireflies',c:{ground:'#0d2226',sheet:'#11292d',ink:'#e6eee8',accent:'#ecd59a',gold:'#cdae66',pagefg:'#e6eee8',lab:'#e3cf98',
+      tree:'#0a1b1e',far:'#133034',water:'#091a1d',wash:'#163a3e',line:'#cdae66',foilo:.55,glo:.75,papo:.6,fly:'#f3e7a6',glow:'#f0dc8a'}},
+    {k:'nila',n:'Nila Malam',desc:'Indigo night, gold foil',c:{ground:'#121633',sheet:'#171c3c',ink:'#e9e6f2',accent:'#e8d39c',gold:'#cdb274',pagefg:'#e9e6f2',lab:'#e2cf9e',
+      tree:'#0c1027',far:'#1d2347',water:'#0d1128',wash:'#232a55',line:'#cdb274',foilo:.55,glo:.75,papo:.6,fly:'#f3e9b0',glow:'#efdc8e'}},
+    {k:'dakwat',n:'Dakwat',desc:'Ink-black night, warm gold foil',c:{ground:'#111113',sheet:'#18181b',ink:'#ede8dc',accent:'#ead09a',gold:'#d2ae62',pagefg:'#ede8dc',lab:'#e2c88e',
+      tree:'#0a0a0b',far:'#1e1e22',water:'#0b0b0d',wash:'#24242a',line:'#d2ae62',foilo:.55,glo:.75,papo:.6,fly:'#f3e7a6',glow:'#efd98a'}},
+    {k:'arang',n:'Arang',desc:'Charcoal night, soft gold foil',c:{ground:'#1b1b1b',sheet:'#232323',ink:'#eeeae2',accent:'#e9d29e',gold:'#c9aa6a',pagefg:'#eeeae2',lab:'#e0c993',
+      tree:'#121212',far:'#272725',water:'#141414',wash:'#2e2d2a',line:'#c9aa6a',foilo:.55,glo:.75,papo:.6,fly:'#f3e7a6',glow:'#eed88c'}},
   ]});
 
 })()}catch(e){console.error("family kelip failed",e)}
@@ -6745,81 +6812,83 @@ FAMILY({key:'kertas',name:'Kertas',meaning:'Torn paper',
 
 /* ===== family: khatam ===== */
 try{(()=>{
-/* khatam: the lid of a pencil box in khatam-kari, the Persian and Malay-courts micro-mosaic of bone, brass and dyed wood
-   cut into rods, bundled, sliced and laid as a field of eight-point stars. The lid has a polished wood moulding, a band of
-   brass stringing, the star field, and a bone cartouche inlaid at its centre with the names cut into it. A brass plate
-   below carries the guest's name; a bone slip at its foot is the pull.
-   Cover: tap "Buka Jemputan" and the lid slides off sideways like a pencil-box lid. Page: the open box, a bone card on
-   its velvet lining inside the inlaid rim. Skin: bone cards edged top and bottom with a strip of star inlay. */
-let ktmN=0;
+/* khatam (round 11c): a pale card bordered by a band of khatam-kari, the Persian and Malay-courts micro-mosaic of
+   bone, brass and dyed wood cut into rods, bundled and sliced into eight-point stars. The inlay is only the border:
+   a narrow strip of tiny stars between two brass strings, a star medallion at each corner and one larger khatam star
+   as a crest at the top. The middle is plain bone-coloured paper with the names in a round formal script.
+   Cover: the same bordered panel is the lid of a pencil box; tap "Buka Jemputan" and it slides off sideways.
+   Page: the first screen is the bordered card (kicker, names, date row, venue); photo, Hijri date, time and the
+   details button follow below on the same paper. Skin: cards edged along the top with a strip of star inlay. */
+needFont('Parisienne');
+needFont('EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500');
 const ktF=v=>(+v).toFixed(2);
-// one eight-point star of khatam: eight points in alternating bone and brass, an inner octagon of dyed lozenges, a brass core
-const ktStar=(cx,cy,R)=>{const r=R*.54,pts=K.ring(16,1,cx,cy,-Math.PI/2);let s='';
+// one eight-point star of khatam: points in alternating bone and brass, dyed lozenges round an inner star, a brass core
+const ktStar=(cx,cy,R,c)=>{const r=R*.54;let s='';
   for(let i=0;i<8;i++){const a0=-Math.PI/2+i*Math.PI/4,a1=a0+Math.PI/8,am=a0-Math.PI/8;
     const P=(a,rr)=>`${ktF(cx+Math.cos(a)*rr)} ${ktF(cy+Math.sin(a)*rr)}`;
-    s+=`<path d="M${P(am,r)}L${P(a0,R)}L${P(a1,r)}L${cx} ${cy}Z" style="fill:${i%2?'var(--gold)':'var(--sheet)'}"/>`;
-    s+=`<path d="M${P(a0,r*.98)}L${P(a1,r*.62)}L${P(a0+Math.PI/4,r*.98)}L${P(a1,r*1.02)}Z" style="fill:var(--accent)"/>`}
-  s+=`<path d="${K.star(8,r*.62,r*.36,cx,cy)}" style="fill:var(--sheet)"/><circle cx="${cx}" cy="${cy}" r="${ktF(r*.2)}" style="fill:var(--gold)"/>`;
-  return s+`<path d="${K.star(8,R,r,cx,cy)}" fill="none" style="stroke:var(--dark)" stroke-width=".35"/>`};
-const ktPattern=(id,S)=>{const R=S*.34,h=S/2,m=S*.06;
-  const mini=(x,y)=>`<path d="${K.star(8,S*.085,S*.04,x,y)}" style="fill:var(--sheet)"/>`;
-  const tri=(x,y,a)=>`<path d="M${ktF(x)} ${ktF(y)}m${ktF(Math.cos(a)*m)} ${ktF(Math.sin(a)*m)}l${ktF(Math.cos(a+2.4)*m*1.4)} ${ktF(Math.sin(a+2.4)*m*1.4)}l${ktF(Math.cos(a-1.57)*m*1.7)} ${ktF(Math.sin(a-1.57)*m*1.7)}z" style="fill:var(--gold)"/>`;
-  return `<pattern id="${id}" width="${S}" height="${S}" patternUnits="userSpaceOnUse"><rect width="${S}" height="${S}" style="fill:var(--dark)"/>
-    <path d="M0 0L${S} ${S}M${S} 0L0 ${S}" style="stroke:var(--gold)" stroke-width=".35" opacity=".6"/>
-    ${[[0,0],[S,0],[0,S],[S,S],[h,h]].map(([x,y])=>ktStar(x,y,R)).join('')}
-    ${[[h,0],[0,h],[S,h],[h,S]].map(([x,y])=>mini(x,y)+[0,1.57,3.14,4.71].map(a=>tri(x,y,a+.785)).join('')).join('')}</pattern>`};
-// the whole lid as one svg, sized to its box; the field is a star pattern, the stringing a set of fine brass and bone lines
-const ktLid=(W,H)=>{const id='ktp'+(++ktmN),f=24,b=10;
-  const line=(i,c,w,dash)=>`<rect x="${i}" y="${i}" width="${W-2*i}" height="${H-2*i}" fill="none" style="stroke:var(--${c})" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:''}/>`;
-  return `<svg class="ktm-lidsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs>${ktPattern(id,30)}${ktPattern(id+'s',14)}</defs>
-    <rect x="${f}" y="${f}" width="${W-2*f}" height="${H-2*f}" fill="url(#${id})"/>
-    <rect x="${b}" y="${b}" width="${W-2*b}" height="${f-b}" fill="url(#${id}s)"/><rect x="${b}" y="${H-f}" width="${W-2*b}" height="${f-b}" fill="url(#${id}s)"/>
-    <rect x="${b}" y="${f}" width="${f-b}" height="${H-2*f}" fill="url(#${id}s)"/><rect x="${W-f}" y="${f}" width="${f-b}" height="${H-2*f}" fill="url(#${id}s)"/>
-    ${line(b,'gold',1.2)}${line(b+1.6,'sheet',.6)}${line(f-1.6,'sheet',.6)}${line(f,'gold',1.2)}${line(f+2.2,'gold',.5,'1.4 1.4')}</svg>`};
-// the bone cartouche: a rectangle with ogee arches top and bottom (used as a mask)
-const KT_CART=(()=>{const W=200,H=300,a=34;
-  const d=`M10 ${a+18}Q10 ${a} ${W/2-46} ${a-6}Q${W/2-14} ${a-10} ${W/2} 6Q${W/2+14} ${a-10} ${W/2+46} ${a-6}Q${W-10} ${a} ${W-10} ${a+18}V${H-a-18}Q${W-10} ${H-a} ${W/2+46} ${H-a+6}Q${W/2+14} ${H-a+10} ${W/2} ${H-6}Q${W/2-14} ${H-a+10} ${W/2-46} ${H-a+6}Q10 ${H-a} 10 ${H-a-18}Z`;
-  return {mask:K.uri(`<svg ${NS} viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}"/></svg>`),
-    line:K.uri(`<svg ${NS} viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#000" stroke-width="1.6" transform="translate(${W/2} ${H/2}) scale(.94 .955) translate(-${W/2} -${H/2})"/><path d="${d}" fill="none" stroke="#000" stroke-width=".6" stroke-dasharray="1 2.2" transform="translate(${W/2} ${H/2}) scale(.9 .925) translate(-${W/2} -${H/2})"/></svg>`)}})();
+    s+=`<path d="M${P(am,r)}L${P(a0,R)}L${P(a1,r)}L${cx} ${cy}Z" fill="${i%2?c.gold:c.bone}"/>`;
+    s+=`<path d="M${P(a0,r*.98)}L${P(a1,r*.62)}L${P(a0+Math.PI/4,r*.98)}L${P(a1,r*1.02)}Z" fill="${c.dye}"/>`}
+  s+=`<path d="${K.star(8,r*.62,r*.36,cx,cy)}" fill="${c.bone}"/><circle cx="${cx}" cy="${cy}" r="${ktF(r*.2)}" fill="${c.gold}"/>`;
+  return s+`<path d="${K.star(8,R,r,cx,cy)}" fill="none" stroke="${c.dark}" stroke-width=".35"/>`};
+// one tile of the band: stars at the corners and the centre, small bone stars and brass triangles between, on dark wood
+const ktTile=(c)=>{const S=30,R=S*.34,h=S/2,m=S*.06;
+  const mini=(x,y)=>`<path d="${K.star(8,S*.085,S*.04,x,y)}" fill="${c.bone}"/>`;
+  const tri=(x,y,a)=>`<path d="M${ktF(x)} ${ktF(y)}m${ktF(Math.cos(a)*m)} ${ktF(Math.sin(a)*m)}l${ktF(Math.cos(a+2.4)*m*1.4)} ${ktF(Math.sin(a+2.4)*m*1.4)}l${ktF(Math.cos(a-1.57)*m*1.7)} ${ktF(Math.sin(a-1.57)*m*1.7)}z" fill="${c.gold}"/>`;
+  return `<svg ${NS} width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><rect width="${S}" height="${S}" fill="${c.dark}"/>
+    <path d="M0 0L${S} ${S}M${S} 0L0 ${S}" stroke="${c.gold}" stroke-width=".35" opacity=".6"/>
+    ${[[0,0],[S,0],[0,S],[S,S],[h,h]].map(([x,y])=>ktStar(x,y,R,c)).join('')}
+    ${[[h,0],[0,h],[S,h],[h,S]].map(([x,y])=>mini(x,y)+[0,1.57,3.14,4.71].map(a=>tri(x,y,a+.785)).join('')).join('')}</svg>`};
+// a corner medallion: a square of dark wood in a brass string, one star in it
+const ktCorner=(c)=>`<svg ${NS} viewBox="0 0 40 40"><rect x=".8" y=".8" width="38.4" height="38.4" fill="${c.dark}" stroke="${c.gold}" stroke-width="1.6"/><rect x="3.6" y="3.6" width="32.8" height="32.8" fill="none" stroke="${c.bone}" stroke-width=".6"/>${ktStar(20,20,14.5,c)}</svg>`;
+// the crest: one large khatam star in a brass ring, edged by a ring of tiny bone stars
+const ktCrest=(c)=>`<svg ${NS} viewBox="-50 -50 100 100"><circle r="47" fill="${c.dark}" stroke="${c.gold}" stroke-width="2"/><circle r="42.5" fill="none" stroke="${c.bone}" stroke-width=".7"/>
+  ${K.ring(16,38.5,0,0).map(([x,y])=>`<path d="${K.star(8,2.6,1.3,x,y)}" fill="${c.bone}"/>`).join('')}<circle r="34" fill="none" stroke="${c.gold}" stroke-width=".9"/>${ktStar(0,0,31,c)}</svg>`;
 // wood grain: stretched fractal noise, grey, laid over the wood colour
 const KT_GRAIN=K.uri(`<svg ${NS} width="300" height="300"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".2 .007" numOctaves="3" seed="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter><rect width="300" height="300" filter="url(#g)"/></svg>`);
-// a small star medallion and a strip of star inlay (masks) for the page and the skin
+// a small star (mask) and a strip of star inlay (mask) for the date row and the skin
 const KT_STAR=K.uri(`<svg ${NS} viewBox="-20 -20 40 40"><path d="${K.star(8,19,10.5)}"/></svg>`);
-const KT_STRIP=K.uri(`<svg ${NS} viewBox="0 0 20 12"><path d="${K.star(8,5.4,3)}" transform="translate(10 6)"/><path d="M0 6l2-2 2 2-2 2z M16 6l2-2 2 2-2 2z" transform="translate(0 0)"/><path d="M0 .6H20M0 11.4H20" stroke="#000" stroke-width=".8"/></svg>`);
-const ktVars=c=>`--dark:${c.dark};--wood:${c.wood};--grain:${KT_GRAIN};--cart:${KT_CART.mask};--cartl:${KT_CART.line};--kstar:${KT_STAR};--kstrip:${KT_STRIP}`;
-FAMILY({key:'khatam',name:'Khatam',meaning:'Marquetry box lid',
-  blurb:'The lid of a pencil box inlaid in khatam: a field of tiny eight-point stars in bone, brass and dyed wood around a bone cartouche with the names. The lid slides off sideways to open.',
-  fonts:{d:"'Marcellus', serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1200,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<section class="page pg-khatam" style="${ktVars(th.c)}"><i class="ktm-lining"></i><div class="ktm-rim">${ktLid(390,760)}</div>
-      <div class="ktm-pcard reveal">
-        <i class="ktm-medal"></i>
-        <p class="ktm-k kicker">${ev(o,L)}</p>
-        <h1 class="ktm-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
-        <i class="ktm-strip"></i>
-        <p class="ktm-date">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="ktm-hj">${esc(o.hijri)}</p>`:''}
-        ${o.venue?`<p class="ktm-ven">${esc(o.venue)}</p>`:''}
-        <a class="ktm-pill" href="#" data-go="${o.x_rsvp?'rsvp':'when'}">${o.x_rsvp?(en?'Kindly reply':'Sahkan Kehadiran'):(en?'Event details':'Maklumat Majlis')}</a>
-      </div></section>`},
+const KT_STRIP=K.uri(`<svg ${NS} viewBox="0 0 20 12"><path d="${K.star(8,5.4,3)}" transform="translate(10 6)"/><path d="M0 6l2-2 2 2-2 2z M16 6l2-2 2 2-2 2z"/><path d="M0 .6H20M0 11.4H20" stroke="#000" stroke-width=".8"/></svg>`);
+const ktC={};
+const ktVars=(th)=>{const c=th.c,k=th.id||'x';const u=ktC[k]||(ktC[k]={t:K.uri(ktTile(c)),n:K.uri(ktCorner(c)),r:K.uri(ktCrest(c))});
+  return `--dark:${c.dark};--wood:${c.wood};--lab:${c.lab};--bone:${c.bone};--grain:${KT_GRAIN};--kstar:${KT_STAR};--kstrip:${KT_STRIP};--kttile:${u.t};--ktcorner:${u.n};--ktcrest:${u.r}`};
+const ktWhen=(o)=>{const d=new Date((o.date||'')+'T00:00:00');if(isNaN(d))return '';const l=o.lang==='en'?'en':'ms';
+  return `<div class="ktm-when"><span>${DAYS[l][d.getDay()]}</span><i></i><b>${d.getDate()}</b><i></i><span>${MONTHS[l][d.getMonth()]} ${d.getFullYear()}</span></div>`};
+const ktTime=(o)=>o.start?fmtTime(o.start,o.lang)+(o.end?' – '+fmtTime(o.end,o.lang):''):'';
+const ktBorder=`<i class="ktm-band"></i><i class="ktm-str"></i><i class="ktm-c c1"></i><i class="ktm-c c2"></i><i class="ktm-c c3"></i><i class="ktm-c c4"></i><i class="ktm-crest"></i>`;
+FAMILY({key:'khatam',name:'Khatam',meaning:'Marquetry border',
+  blurb:'A pale card bordered by a fine band of khatam inlay, tiny eight-point stars of bone, brass and dyed wood, with a star medallion in each corner and the names in a formal script. The panel slides off sideways like a pencil-box lid.',
+  fonts:{d:"'EB Garamond', serif",s:"'Parisienne', cursive",b:"'EB Garamond', serif"},ms:1200,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=ktTime(o);
+    return `<section class="page pg-khatam" style="${ktVars(th)}">
+      <div class="ktm-hero">${ktBorder}
+        <p class="ktm-k kicker reveal">${ev(o,L)}</p>
+        <h1 class="ktm-names reveal">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
+        <div class="reveal d2">${ktWhen(o)}</div>
+        ${o.venue?`<p class="ktm-ven reveal d2">${esc(o.venue)}</p>`:''}</div>
+      <div class="ktm-more"><i class="ktm-strip"></i>
+        ${o.hijri?`<p class="ktm-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="ktm-tm">${esc(tm)}</p>`:''}
+        <a class="ktm-pill" href="#" data-go="${o.x_rsvp?'rsvp':'when'}">${o.x_rsvp?(en?'Kindly reply':'Sahkan Kehadiran'):(en?'Event details':'Maklumat Majlis')}</a></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-khatam" style="${ktVars(th.c)}"><i class="ktm-table"></i>
-      <div class="ktm-box"><i class="ktm-inside"></i>
-        <div class="ktm-lid"><i class="ktm-wood"></i><div class="ktm-inlay">${ktLid(300,620)}</div>
-          <i class="ktm-cart"></i>
-          <div class="ktm-plate">${guest?`<p class="ktm-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="ktm-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
-        </div></div>
-      <div class="ktm-zone"><div class="ktm-txt"><p class="ktm-k">${ev(o,L)}</p><p class="ktm-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p><p class="ktm-d">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+ktVars(th.c);const sc=$('.scroller',el);
+    return `<div class="cover cv-khatam" style="${ktVars(th)}"><i class="ktm-inside"></i>
+      <div class="ktm-lid"><i class="ktm-wood"></i><i class="ktm-panel"></i>${ktBorder}
+        <div class="ktm-txt"><p class="ktm-k">${ev(o,L)}</p><p class="ktm-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p><p class="ktm-d">${esc(fmtDate(o.date,o.lang))}</p></div>
+        <div class="ktm-guest">${guest?`<p class="ktm-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="ktm-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
+      </div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+ktVars(th);const sc=$('.scroller',el);
+    // the first screen is one phone screen tall, its border ending above the dock; the photo goes below it
+    const fit=()=>{const h=sc?sc.clientHeight:0,d=$('.dock',el)?.offsetHeight||0;if(h>300){el.style.setProperty('--ktfold',h+'px');el.style.setProperty('--ktdock',d+'px')}};
+    fit();requestAnimationFrame(fit);if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    const ph=$('.pg-khatam .couple-ph.front',el),more=$('.pg-khatam .ktm-more',el);if(ph&&more)more.insertBefore(ph,more.children[1]||null);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
-    {k:'kenari',n:'Kenari',desc:'Walnut lid, bone and brass stars, green dyed wood',c:{ground:'#d8cdbb',sheet:'#efe4cc',ink:'#2e2219',accent:'#3f6b4a',gold:'#c39a4a',pagefg:'#2e2219',wood:'#5a3a24',dark:'#3a2516'}},
-    {k:'eboni',n:'Eboni',desc:'Ebony lid with brass and bone, a red dyed piece',c:{ground:'#2a2724',sheet:'#ece2c9',ink:'#1e1a16',accent:'#8e2a26',gold:'#d0a650',pagefg:'#ede4d2',wood:'#1e1915',dark:'#141110'}},
-    {k:'sena',n:'Sena',desc:'Rosewood lid, bone and brass, deep blue dyed wood',c:{ground:'#e6d9cf',sheet:'#f1e6d0',ink:'#341d1a',accent:'#2c4a78',gold:'#c79d4e',pagefg:'#341d1a',wood:'#5e2620',dark:'#3d1612'}},
-    {k:'jati',n:'Jati',desc:'Golden teak lid, bone, brass and walnut',c:{ground:'#3a2e24',sheet:'#f3e8cf',ink:'#33241a',accent:'#5a3a22',gold:'#cfa24c',pagefg:'#f1e6d0',wood:'#9a6a37',dark:'#6a4422'}},
-    {k:'zaitun',n:'Zaitun',desc:'Olive-wood lid, bone and brass, sage dyed wood',c:{ground:'#e3e0cf',sheet:'#f0e9d1',ink:'#2b2b1c',accent:'#6e7a3c',gold:'#bf9845',pagefg:'#2b2b1c',wood:'#6b5a32',dark:'#3e3520'}},
-    {k:'nila',n:'Nila',desc:'Indigo-dyed lid, bone and brass stars',c:{ground:'#1f2738',sheet:'#ede5d0',ink:'#1b2233',accent:'#2f5c8e',gold:'#d0a854',pagefg:'#ebe5d6',wood:'#1f2f50',dark:'#131d33'}},
-    {k:'merah',n:'Merah',desc:'Red-lacquered lid, bone and brass, green dyed wood',c:{ground:'#efe4d6',sheet:'#f3e8d1',ink:'#3a1716',accent:'#2f6a4e',gold:'#c89c47',pagefg:'#3a1716',wood:'#7c1f1c',dark:'#4c1110'}},
-    {k:'madu',n:'Madu',desc:'Honey maple lid, bone, brass and cherry',c:{ground:'#f3ead9',sheet:'#fbf3df',ink:'#3a2a16',accent:'#9a3d2a',gold:'#b8862e',pagefg:'#3a2a16',wood:'#b88544',dark:'#7e5426'}},
+    {k:'zaitun',n:'Zaitun',desc:'Ivory card, olive-wood border with bone, brass and sage stars',c:{ground:'#e7e9dd',sheet:'#fbfaf3',ink:'#2b2e22',accent:'#3d5634',lab:'#4f5a38',gold:'#b8954a',pagefg:'#2b2e22',wood:'#8a7a4c',dark:'#5e5634',bone:'#f6f0dc',dye:'#7d8a4a'}},
+    {k:'kenari',n:'Kenari',desc:'Cream card, walnut border with bone, brass and green stars',c:{ground:'#efe6d6',sheet:'#fcf8ef',ink:'#2e2219',accent:'#5a3520',lab:'#64432a',gold:'#bf964a',pagefg:'#2e2219',wood:'#6a4a30',dark:'#4a3020',bone:'#f4ead2',dye:'#3f6b4a'}},
+    {k:'sena',n:'Sena',desc:'Blush card, rosewood border with bone, brass and blue stars',c:{ground:'#f2e4df',sheet:'#fdf7f4',ink:'#341d1a',accent:'#7a2b2c',lab:'#743a36',gold:'#c39a4e',pagefg:'#341d1a',wood:'#7a3a32',dark:'#57221d',bone:'#f6e9dc',dye:'#2c4a78'}},
+    {k:'madu',n:'Madu',desc:'Champagne card, honey-maple border with bone, brass and cherry',c:{ground:'#f3ead9',sheet:'#fdf8ee',ink:'#3a2a16',accent:'#7e3a22',lab:'#74461e',gold:'#b8862e',pagefg:'#3a2a16',wood:'#b88544',dark:'#8a5a2a',bone:'#fbf3df',dye:'#9a3d2a'}},
+    {k:'merah',n:'Merah',desc:'Ivory card, red-lacquer border with bone, brass and green',c:{ground:'#f1e6dc',sheet:'#fdf8f2',ink:'#3a1716',accent:'#7c1f1c',lab:'#6e2a24',gold:'#c39646',pagefg:'#3a1716',wood:'#7c1f1c',dark:'#5e1614',bone:'#f6ead6',dye:'#2f6a4e'}},
+    {k:'nila',n:'Nila',desc:'Indigo card, bone and brass star border',c:{ground:'#111a2d',sheet:'#18233b',ink:'#ece6d6',accent:'#e6c886',lab:'#d6cdb6',gold:'#d0a854',pagefg:'#ebe5d6',wood:'#1f2f50',dark:'#0d1526',bone:'#ede5d0',dye:'#3a6ea6'}},
+    {k:'eboni',n:'Eboni',desc:'Ebony card, brass and bone stars with a red dyed piece',c:{ground:'#141110',sheet:'#1e1a17',ink:'#eee5d2',accent:'#e2c178',lab:'#d4c8ae',gold:'#d0a650',pagefg:'#ede4d2',wood:'#2a2420',dark:'#0e0c0b',bone:'#ece2c9',dye:'#9a302a'}},
+    {k:'jati',n:'Jati',desc:'Dark teak card, bone, brass and green stars',c:{ground:'#241910',sheet:'#33251a',ink:'#f3e8cf',accent:'#ecc87c',lab:'#e0cfa8',gold:'#cfa24c',pagefg:'#f1e6d0',wood:'#9a6a37',dark:'#4e3218',bone:'#f3e8cf',dye:'#2f6a4e'}},
   ]});
 
 })()}catch(e){console.error("family khatam failed",e)}
@@ -7108,74 +7177,76 @@ FAMILY({key:'komik',name:'Komik',meaning:'Graphic-novel panel',
 
 /* ===== family: kompang ===== */
 try{(()=>{
-/* kompang: a wedding kompang seen from straight above, resting on a songket runner. A turned nangka-wood rim with a row of
-   domed brass tacks, the goatskin stretched over it, mottled and a little translucent at the edge, and the couple's names
-   printed on the skin inside a ring of tiny leaves. A second drum lies half out of frame beside it; a brass plaque is the button.
-   Cover: tap "Buka Jemputan" and the drum lifts and tilts away; the card that lay under it rises.
-   Page: the cream card with a small drum resting on its top edge, the date printed on its skin.
-   Skin: cream cards edged with a row of brass tacks, headings in engraved small capitals under a tiny drum ring. */
+/* kompang (round 11c): a pale wedding card with a pair of kompang peeking in at its top corners, the way the drums are
+   raised as the couple arrives. Each drum is seen from above: a turned nangka-wood rim set with domed brass tacks and the
+   goatskin stretched over it. A fine rule frames the paper with a row of brass tacks along its head and foot; the middle is
+   plain paper, the names in Parisienne and everything else in EB Garamond.
+   Cover: tap "Buka Jemputan"; the two drums swing out of the corners and the card fades into the opened page.
+   Page: the same framed first screen (kicker, names, date row, venue); the photo, Hijri date, time and details below.
+   Skin: paper cards edged with a row of brass tacks, headings in the script under a tiny drum ring. */
+needFont('Parisienne');
+needFont('EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500');
 const kF=v=>(+v).toFixed(1);
 let kN=0;
 // one drum, viewBox -200..200. Rim from r=166 to 198, skin r=166.
-function kDrum(seed,print){const u=++kN,r=rng(seed);
-  const tacks=K.ring(32,182,0,0).map(([x,y])=>`<g transform="translate(${kF(x)} ${kF(y)})"><circle cx="1.3" cy="1.8" r="5.4" fill="#000" opacity=".35"/><circle r="5.2" fill="url(#kT${u})"/><circle cx="-1.6" cy="-1.8" r="1.4" fill="#fffbe6" opacity=".85"/></g>`).join('');
-  const leaves=K.ring(44,150,0,0).map(([x,y,a],i)=>`<path d="M0-4.6C2.4-2.6 2.4 1.8 0 4C-2.4 1.8-2.4-2.6 0-4.6Z" transform="translate(${kF(x)} ${kF(y)}) rotate(${kF(a*180/Math.PI+(i%2?40:-40))})"/>`).join('');
-  const dots=K.ring(44,150,0,0,-Math.PI/2+Math.PI/44).map(([x,y])=>`<circle cx="${kF(x)}" cy="${kF(y)}" r="1.1"/>`).join('');
+function kDrum(seed){const u=++kN,r=rng(seed);
+  const tacks=K.ring(32,182,0,0).map(([x,y])=>`<g transform="translate(${kF(x)} ${kF(y)})"><circle cx="1.3" cy="1.8" r="5.4" fill="#000" opacity=".3"/><circle r="5.2" fill="url(#kT${u})"/><circle cx="-1.6" cy="-1.8" r="1.4" fill="#fffbe6" opacity=".85"/></g>`).join('');
   return `<svg class="kmp-svg" viewBox="-200 -200 400 400" aria-hidden="true"><defs>
     <radialGradient id="kT${u}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff4c8"/><stop offset=".3" stop-color="#e3be62"/><stop offset=".75" stop-color="#9a7024"/><stop offset="1" stop-color="#5c3f12"/></radialGradient>
     <filter id="kG${u}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="3" seed="${seed}"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .06  0 0 0 0 .02  0 0 0 -2.2 1.25"/></filter>
-    <filter id="kH${u}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="4" seed="${seed+3}"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .12  0 0 0 -1.9 1.05"/></filter>
-    <radialGradient id="kR${u}" r=".5" cx=".5" cy=".5"><stop offset=".83" stop-color="#fff" stop-opacity=".0"/><stop offset=".845" stop-color="#fff" stop-opacity=".5"/><stop offset=".88" stop-color="#fff" stop-opacity="0"/><stop offset=".965" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
-    <radialGradient id="kS${u}" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#5a3a1a" stop-opacity=".12"/><stop offset="1" stop-color="#3a220c" stop-opacity=".5"/></radialGradient>
-    <linearGradient id="kL${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
-    <clipPath id="kC${u}"><circle r="198"/></clipPath><mask id="kM${u}"><circle r="198" fill="#fff"/><circle r="166" fill="#000"/></mask></defs>
+    <radialGradient id="kR${u}" r=".5" cx=".5" cy=".5"><stop offset=".83" stop-color="#fff" stop-opacity=".0"/><stop offset=".845" stop-color="#fff" stop-opacity=".5"/><stop offset=".88" stop-color="#fff" stop-opacity="0"/><stop offset=".965" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+    <radialGradient id="kS${u}" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#5a3a1a" stop-opacity=".1"/><stop offset="1" stop-color="#3a220c" stop-opacity=".4"/></radialGradient>
+    <mask id="kM${u}"><circle r="198" fill="#fff"/><circle r="166" fill="#000"/></mask></defs>
     <circle r="198" class="kmp-wood"/>
     <g mask="url(#kM${u})"><rect x="-200" y="-200" width="400" height="400" filter="url(#kG${u})" transform="rotate(${kF(r()*180)})"/></g>
     <circle r="198" fill="url(#kR${u})"/>
-    <circle r="190" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".8"/><circle r="172" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8"/>
+    <circle r="190" fill="none" stroke="#000" stroke-opacity=".2" stroke-width=".8"/><circle r="172" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8"/>
     ${tacks}
-    <circle r="166" class="kmp-hide"/>
-    <g clip-path="url(#kC${u})"><circle r="166" filter="url(#kH${u})" opacity=".2"/></g>
-    <circle r="166" fill="url(#kS${u})"/>
-    ${print?`<g class="kmp-print"><circle r="158" fill="none" stroke-width=".7"/><circle r="142" fill="none" stroke-width=".7"/><circle r="139" fill="none" stroke-width=".35"/><g class="kmp-lv">${leaves}${dots}</g></g>`:''}
-    <circle r="198" fill="url(#kL${u})"/>
-    <circle r="166" fill="none" stroke="#3a220c" stroke-opacity=".35" stroke-width="1.2"/></svg>`}
+    <circle r="166" class="kmp-hide"/><circle r="166" fill="url(#kS${u})"/>
+    <circle r="150" fill="none" class="kmp-pr" stroke-width="1"/><circle r="144" fill="none" class="kmp-pr" stroke-width=".5"/>
+    <circle r="166" fill="none" stroke="#3a220c" stroke-opacity=".3" stroke-width="1.2"/></svg>`}
 let kCache={};
-const kD=(seed,print)=>kCache[seed+'-'+print]||(kCache[seed+'-'+print]=kDrum(seed,print));
-const kSash=(c,cls)=>`<div class="kmp-sash ${cls}"><i class="kmp-songket" style="${c.sash?`--sash:${c.sash}`:''}"></i></div>`;
-const kTacks=K.uri(`<svg ${NS} viewBox="0 0 22 14"><defs><radialGradient id="t" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff4c8"/><stop offset=".3" stop-color="#e3be62"/><stop offset=".75" stop-color="#9a7024"/><stop offset="1" stop-color="#5c3f12"/></radialGradient></defs><circle cx="11.8" cy="7.9" r="4" fill="#000" opacity=".25"/><circle cx="11" cy="7" r="3.8" fill="url(#t)"/></svg>`);
+const kD=seed=>kCache[seed]||(kCache[seed]=kDrum(seed));
+const kTacks=K.uri(`<svg ${NS} viewBox="0 0 22 14"><defs><radialGradient id="t" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff4c8"/><stop offset=".3" stop-color="#e3be62"/><stop offset=".75" stop-color="#9a7024"/><stop offset="1" stop-color="#5c3f12"/></radialGradient></defs><circle cx="11.6" cy="7.6" r="3.2" fill="#000" opacity=".2"/><circle cx="11" cy="7" r="3" fill="url(#t)"/></svg>`);
 const kRing=K.uri(`<svg ${NS} viewBox="-20 -20 40 40"><circle r="17" fill="none" stroke="#000" stroke-width="2.4"/><circle r="12" fill="none" stroke="#000" stroke-width=".8"/>${K.ring(12,14.6,0,0).map(([x,y])=>`<circle cx="${kF(x)}" cy="${kF(y)}" r="1.1"/>`).join('')}<circle r="2"/></svg>`);
+const kV=c=>`--pbl:${parseInt(c.ground.slice(1,3),16)<128?'multiply':'soft-light'};--wood:${c.wood};--hide:${c.hide};--kmk:${c.nm};--kml:${c.lab};--kmln:${c.ln};--ktacks:${kTacks};--kring:${kRing}`;
+const kFrame=()=>`<i class="kmp-fr"></i><i class="kmp-tk t"></i><i class="kmp-tk b"></i><div class="kmp-dr l">${kD(13)}</div><div class="kmp-dr r">${kD(29)}</div>`;
+const kWhen=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';
+  return `<div class="kmp-when"><span>${esc(DAYS[o.lang][d.getDay()])}</span><b>${d.getDate()}</b><span>${esc(MONTHS[o.lang][d.getMonth()])} ${d.getFullYear()}</span></div>`};
 FAMILY({key:'kompang',name:'Kompang',meaning:'Wedding drum',
-  blurb:'A kompang seen from above: a turned wood rim set with brass tacks, the names printed on the stretched skin, resting on a songket runner. The drum lifts away to open.',
-  fonts:{d:"'IM Fell English SC', serif",s:"'IM Fell English', serif",b:"'Cormorant Garamond', serif"},ms:1300,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',d=o.date?new Date(o.date+'T00:00:00'):null,ok=d&&!isNaN(d);
-    return `<section class="page pg-kompang" style="--hide:${th.c.hide}">${kSash(th.c,'pg')}
-      <div class="kmp-card reveal"><i class="kmp-tk"></i>
-        <div class="kmp-mini">${kD(7,0)}<p class="kmp-day">${ok?`<b>${d.getDate()}</b><small>${esc(MONTHS[o.lang][d.getMonth()])}</small>`:''}</p></div>
+  blurb:'A pale card with a pair of kompang peeking in at its top corners, a fine rule set with brass tacks, the names in a flowing script. The drums swing away to open.',
+  fonts:{d:"'EB Garamond', serif",s:"'Parisienne', cursive",b:"'EB Garamond', serif"},ms:1300,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang);
+    return `<section class="page pg-kompang" style="${kV(th.c)}">
+      <div class="kmp-fold">${kFrame()}
+        <div class="kmp-front">
+          <p class="kmp-k kicker reveal">${ev(o,L)}</p>
+          <h1 class="kmp-names reveal d1">${esc(n1)}<i>&amp;</i>${esc(n2)}</h1>
+          <div class="reveal d2">${kWhen(o)}</div>
+          ${o.venue?`<p class="kmp-ven reveal d2">${esc(o.venue)}</p>`:''}
+        </div></div>
+      <div class="kmp-more">
         ${o.bismillah?'<p class="kmp-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
-        <p class="kmp-k kicker">${ev(o,L)}</p>
-        <h1 class="kmp-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</h1>
-        <p class="kmp-date">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="kmp-hj">${esc(o.hijri)}</p>`:''}
-        ${o.venue?`<p class="kmp-ven">${esc(o.venue)}</p>`:''}
-        <a class="kmp-plaque" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
+        <i class="kmp-ring"></i>
+        ${o.hijri?`<p class="kmp-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="kmp-tm">${tm}</p>`:''}
+        <a class="kmp-btn" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-kompang" style="--hide:${th.c.hide}"><i class="kmp-mat"></i>${kSash(th.c,'cv')}
-      <div class="kmp-d2">${kD(29,0)}</div>
-      <div class="kmp-lift"><div class="kmp-d1">${kD(13,1)}</div>
-        <div class="kmp-txt"><p class="kmp-k">${ev(o,L)}</p><p class="kmp-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</p>
-          <p class="kmp-date">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div></div>
+    return `<div class="cover cv-kompang" style="${kV(th.c)}">${kFrame()}
+      <div class="kmp-txt"><p class="kmp-k">${ev(o,L)}</p><p class="kmp-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</p>${kWhen(o)}</div>
       <div class="kmp-foot">${guest?`<p class="kmp-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="kmp-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.setProperty('--ktacks',kTacks);el.style.setProperty('--kring',kRing);const sc=$('.scroller',el);
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+kV(th.c);const sc=$('.scroller',el),pg=$('.pg-kompang',el);
+    const ph=$('.couple-ph.front',el),more=$('.kmp-more',el);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
-    {k:'nangka',n:'Nangka',desc:'Honey jackfruit wood on a dark table',c:{ground:'#2b211a',sheet:'#fbf4e4',ink:'#33261b',accent:'#7c2a1f',gold:'#b8914a',pagefg:'#f1e6d2',wood:'#c58a43',hide:'#efe0c0'}},
-    {k:'merbau',n:'Merbau',desc:'Dark merbau rim on pale mengkuang',c:{ground:'#d8c9ad',sheet:'#fdf8ec',ink:'#33261b',accent:'#6a2c1c',gold:'#a88644',pagefg:'#33261b',wood:'#5e321d',hide:'#f1e4c6'}},
-    {k:'lakar',n:'Merah Lakar',desc:'Red lacquer rim on deep green',c:{ground:'#18302a',sheet:'#fbf5e8',ink:'#2d2420',accent:'#9a2620',gold:'#c4a055',pagefg:'#eef0e4',wood:'#9a2a20',hide:'#f0e3c6'}},
-    {k:'zamrud',n:'Zamrud',desc:'Cream skin with an emerald songket sash',c:{ground:'#e6ddc9',sheet:'#fdf9ef',ink:'#26302a',accent:'#1f5a44',gold:'#a88a4c',pagefg:'#26302a',wood:'#a8723f',hide:'#f3e8cf',sash:'#1d5a42'}},
-    {k:'marun',n:'Marun',desc:'Honey rim on a maroon cloth',c:{ground:'#4a1820',sheet:'#fbf3e6',ink:'#35221e',accent:'#7a1f2a',gold:'#c6a157',pagefg:'#f6e8dc',wood:'#94603a',hide:'#efe0c2'}},
-    {k:'nila',n:'Nila',desc:'Warm wood on indigo, indigo sash',c:{ground:'#1c2846',sheet:'#fbf6ea',ink:'#252a38',accent:'#2b3f78',gold:'#c4a259',pagefg:'#eef0f5',wood:'#a8733f',hide:'#f0e4c8',sash:'#283c78'}},
-    {k:'sage',n:'Sage',desc:'Light wood on sage, sage sash',c:{ground:'#cbd3bf',sheet:'#fbfcf4',ink:'#2b3329',accent:'#334c2d',gold:'#a6905a',pagefg:'#2b3329',wood:'#a87a4a',hide:'#f2e8cf',sash:'#4f6c48'}},
-    {k:'eboni',n:'Eboni',desc:'Ebony rim, gold tacks, black cloth',c:{ground:'#121110',sheet:'#f8f2e4',ink:'#24201b',accent:'#563a12',gold:'#c9a65a',pagefg:'#eee6d4',wood:'#2c2520',hide:'#ede0c2'}},
+    {k:'nangka',n:'Nangka',desc:'Cream paper, honey jackfruit drums',c:{ground:'#faf4e8',sheet:'#fffcf4',ink:'#3a2a1c',accent:'#7c2a1f',gold:'#b8914a',pagefg:'#3a2a1c',wood:'#c58a43',hide:'#f3e6c8',nm:'#7a281d',lab:'#74552a',ln:'#b8914a'}},
+    {k:'sage',n:'Sage',desc:'Sage-tint paper, light wood drums',c:{ground:'#eef1e6',sheet:'#fbfcf6',ink:'#2b3329',accent:'#334c2d',gold:'#a6905a',pagefg:'#2b3329',wood:'#b0824e',hide:'#f4ebd3',nm:'#2e4a2a',lab:'#4c5c3e',ln:'#9a8a58'}},
+    {k:'merbau',n:'Merbau',desc:'Pale mengkuang paper, dark merbau rims',c:{ground:'#f4ecde',sheet:'#fdf8ec',ink:'#33261b',accent:'#6a2c1c',gold:'#a88644',pagefg:'#33261b',wood:'#6a3a22',hide:'#f3e7cb',nm:'#5e2a1a',lab:'#6c5032',ln:'#a88644'}},
+    {k:'zamrud',n:'Zamrud',desc:'Ivory paper, emerald names, warm drums',c:{ground:'#f4f2e7',sheet:'#fdfcf4',ink:'#26302a',accent:'#1f5a44',gold:'#a88a4c',pagefg:'#26302a',wood:'#a8723f',hide:'#f4eacf',nm:'#1b4e3c',lab:'#485a46',ln:'#a88a4c'}},
+    {k:'marun',n:'Marun',desc:'Maroon cloth, honey drums',c:{ground:'#4a1820',sheet:'#fbf3e6',ink:'#35221e',accent:'#7a1f2a',gold:'#c6a157',pagefg:'#f6e8dc',wood:'#a06a3e',hide:'#efe0c2',nm:'#f2d9a8',lab:'#dcb877',ln:'#c6a157'}},
+    {k:'lakar',n:'Merah Lakar',desc:'Deep green with red lacquer drums',c:{ground:'#18302a',sheet:'#fbf5e8',ink:'#2d2420',accent:'#9a2620',gold:'#c4a055',pagefg:'#eef0e4',wood:'#a02c22',hide:'#f0e3c6',nm:'#f0dcae',lab:'#d0b46a',ln:'#c4a055'}},
+    {k:'nila',n:'Nila',desc:'Indigo with warm wood drums',c:{ground:'#1c2846',sheet:'#fbf6ea',ink:'#252a38',accent:'#2b3f78',gold:'#c4a259',pagefg:'#eef0f5',wood:'#a8733f',hide:'#f0e4c8',nm:'#efdcae',lab:'#d4b869',ln:'#c4a259'}},
+    {k:'eboni',n:'Eboni',desc:'Black cloth, ebony drums, gold tacks',c:{ground:'#161514',sheet:'#f8f2e4',ink:'#24201b',accent:'#563a12',gold:'#c9a65a',pagefg:'#eee6d4',wood:'#3e332b',hide:'#ede0c2',nm:'#ecd6a2',lab:'#d0b068',ln:'#c9a65a'}},
   ]});
 
 })()}catch(e){console.error("family kompang failed",e)}
@@ -8424,15 +8495,15 @@ FAMILY({key:'mancis',name:'Mancis',meaning:'Matchbox',
 
 /* ===== family: manggar ===== */
 try{(()=>{
-/* manggar (round 11b): a full-bleed card in coloured stock, foil-stamped with one bunga manggar as a stationer would draw
-   it from the real thing: a ribbon-wrapped bamboo pole, a paper ruff where the lidi stems are pushed into the head, and the
-   stems themselves rising and then weeping down like a coconut blossom (mayang), each one dressed with small paper buds
-   that alternate along it and end in a hanging drop. Gold and silver stems alternate, as the paper ones do.
-   Type: Bodoni Moda (a Didone, upright) for the names and the date numerals, Jost in spaced capitals for everything small.
-   Cover: the manggar stands at the left, the wording sits flush-left in the column beside the pole, and the guest's name
-   is set at the foot like an addressed card, above a foil-stamped label that opens it. Opening: the manggar is carried on
-   out of the frame, as it walks ahead of the couple. Page: two manggar flank the names, the procession arrived.
+/* manggar (round 11c): pale card stock with two bunga manggar standing at its sides, as they flank a bridal path.
+   Each is a stationer's drawing of the real thing: a ribbon-wrapped bamboo pole, a paper ruff where the lidi stems are
+   pushed into the head, and the stems rising then weeping down like a coconut blossom (mayang), dressed with small
+   paper buds that end in a hanging drop. Gold and silver stems alternate, as the paper ones do.
+   The poles are the card's side borders and the heads weep over its top corners; a foil ground rule joins their feet.
+   The middle is plain paper: the kicker, the names in Alex Brush, a day | date | month row and the venue, all else in
+   Cormorant Garamond. Opening: the two manggar are carried away to either side (1.25 s).
    Skin: paper cards with a foil double rule, each heading under a small weeping sprig. */
+needFont('Alex+Brush');
 const mF=v=>(+v).toFixed(1);
 // a point and its tangent on a cubic
 const mCub=(p,u)=>{const v=1-u,a=v*v*v,b=3*v*v*u,c=3*v*u*u,d=u*u*u;
@@ -8472,56 +8543,66 @@ const mRuff=s=>{let pet='';for(let q=0;q<12;q++)pet+=`<ellipse cx="0" cy="${mF(-
 const mMask=(vb,body)=>K.uri(`<svg ${NS} viewBox="${vb}">${body}</svg>`);
 let mC=null;
 const mArt=()=>mC||(mC=(()=>{
-  // cover: one head, short reach to the left (the card edge), long to the right over the wording column
-  const c=mHead(11,62,182,122,31),cVB='-90 -82 300 250';
-  // page: a smaller head on each side, the long reach towards the middle
-  const p=mHead(23,40,128,116,23),pVB='-60 -70 210 200';
+  // a corner head: a short reach to the card edge, a longer one over the top band, a long weeping fall down the side
+  const c=mHead(23,30,112,150,21),cVB='-48 -72 196 232';
   // skin: a small sprig for each heading
   const k=mHead(5,58,58,40,13),kVB='-66 -46 132 96';
-  // a ribbon-wrapped pole, as a repeating mask unit: a diagonal wrap with a bamboo node every few turns
-  return {cA:mMask(cVB,c.A),cB:mMask(cVB,c.B),cR:mMask(cVB,mRuff(1.9)),
-    pA:mMask(pVB,p.A),pB:mMask(pVB,p.B),pR:mMask(pVB,mRuff(1.5)),
-    kA:mMask(kVB,k.A+mRuff(.8)),kB:mMask(kVB,k.B)}})());
-const mDate=(o)=>{const d=new Date(o.date+'T00:00:00');return isNaN(d)?`<b>${esc(fmtShort(o.date))}</b>`:`<b>${String(d.getDate()).padStart(2,'0')}</b><i></i><b>${String(d.getMonth()+1).padStart(2,'0')}</b><i></i><b>${d.getFullYear()}</b>`};
-const mVars=th=>{const a=mArt();return `--fo:${th.c.fo};--m2:${th.c.m2};--mgA:${a.cA};--mgB:${a.cB};--mgR:${a.cR};--mpA:${a.pA};--mpB:${a.pB};--mpR:${a.pR};--mkA:${a.kA};--mkB:${a.kB}`};
-// one manggar: pole (ribbon wrap) + ruff + gold stems + silver stems, each a foil layer through its own mask
-const mTree=(cls,pfx)=>`<div class="mgr-tree ${cls}"><i class="mgr-pole"></i><i class="mgr-f mgr-fb" style="--m:var(--${pfx}B)"></i><i class="mgr-f mgr-fa" style="--m:var(--${pfx}A)"></i><i class="mgr-f mgr-fa" style="--m:var(--${pfx}R)"></i></div>`;
+  return {cA:mMask(cVB,c.A),cB:mMask(cVB,c.B),cR:mMask(cVB,mRuff(1.6)),kA:mMask(kVB,k.A+mRuff(.8)),kB:mMask(kVB,k.B)}})());
+const mMon={ms:['Jan','Feb','Mac','Apr','Mei','Jun','Julai','Ogos','Sep','Okt','Nov','Dis'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+// one date row: day | the date, large | month and year
+const mDate=o=>{const d=new Date(o.date+'T00:00:00');if(isNaN(d))return `<p class="mgr-dl">${esc(fmtDate(o.date,o.lang))}</p>`;
+  return `<div class="mgr-date"><span>${DAYS[o.lang][d.getDay()]}</span><b>${d.getDate()}</b><span>${mMon[o.lang][d.getMonth()]} ${d.getFullYear()}</span></div>`};
+const mVars=th=>{const a=mArt(),c=th.c;return `--fo:${c.fo};--nm:${c.nm};--m2:${c.m2};--mgA:${a.cA};--mgB:${a.cB};--mgR:${a.cR};--mkA:${a.kA};--mkB:${a.kB}`};
+// one manggar: pole (ribbon wrap) + silver stems + gold stems + ruff, each a foil layer through its own mask
+const mTree=cls=>`<div class="mgr-tree ${cls}" aria-hidden="true"><i class="mgr-pole"></i><i class="mgr-f mgr-fb" style="--m:var(--mgB)"></i><i class="mgr-f mgr-fa" style="--m:var(--mgA)"></i><i class="mgr-f mgr-fa" style="--m:var(--mgR)"></i></div>`;
+const mNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="mgr-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`};
+const mSprig='<i class="mgr-sprig" aria-hidden="true"><i class="mgr-f mgr-fb" style="--m:var(--mkB)"></i><i class="mgr-f mgr-fa" style="--m:var(--mkA)"></i></i>';
 FAMILY({key:'manggar',name:'Bunga Manggar',meaning:'Palm-blossom procession',
-  blurb:'A coloured card foil-stamped with a bunga manggar on its ribboned pole, the gold and silver stems weeping like a coconut blossom; it is carried on out of the frame to open the card.',
-  fonts:{d:"'Jost', sans-serif",s:"'Bodoni Moda', serif",b:"'Bodoni Moda', serif"},ms:1300,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<section class="page pg-manggar" style="${mVars(th)}"><i class="mgr-stock"></i><i class="mgr-frame"></i>
-      ${mTree('l','mp')}${mTree('r','mp')}
-      <div class="mgr-pbody reveal">
-        <p class="mgr-k kicker">${ev(o,L)}</p>
-        <h1 class="mgr-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
-        <p class="mgr-date">${mDate(o)}</p><p class="mgr-day">${esc(fmtDate(o.date,o.lang))}</p>
-        ${o.hijri?`<p class="mgr-ven">${esc(o.hijri)}</p>`:''}${o.venue?`<p class="mgr-ven">${esc(o.venue)}</p>`:''}
-        <a class="mgr-tab" data-go="when" href="#">${en?'Event details':'Maklumat majlis'}</a></div></section>`},
-  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-manggar" style="${mVars(th)}"><i class="mgr-stock"></i><i class="mgr-frame"></i>
-      ${mTree('c','mg')}
+  blurb:'Pale card stock flanked by two foil bunga manggar on their ribboned poles, the gold and silver stems weeping over the corners; they are carried away to either side to open the card.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Alex Brush', cursive",b:"'Cormorant Garamond', serif"},ms:1300,
+  page(o,th,L){const en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
+    return `<section class="page pg-manggar" style="${mVars(th)}"><i class="mgr-stock"></i>
+      <div class="mgr-hero">${mTree('l')}${mTree('r')}<i class="mgr-base"></i>
+        <div class="mgr-pbody reveal">
+          <p class="mgr-k kicker">${ev(o,L)}</p>
+          ${mNames(o,'h1')}
+          ${mDate(o)}
+          ${o.venue?`<p class="mgr-ven">${esc(o.venue)}</p>`:''}
+        </div></div>
+      <div class="mgr-more">${mSprig}
+        ${o.hijri?`<p class="mgr-hj">${esc(o.hijri)}</p>`:''}${t?`<p class="mgr-tm"><small>${en?'Time':'Masa'}</small>${esc(t)}</p>`:''}
+        <a class="mgr-tab" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const en=o.lang==='en';
+    return `<div class="cover cv-manggar" style="${mVars(th)}"><i class="mgr-stock"></i>
+      ${mTree('l')}${mTree('r')}<i class="mgr-base"></i>
       <div class="mgr-txt">
         <p class="mgr-k">${ev(o,L)}</p>
-        <p class="mgr-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>
-        <p class="mgr-date">${mDate(o)}</p>
-        ${o.venue?`<p class="mgr-ven">${esc(o.venue)}</p>`:''}
+        ${mNames(o,'p')}
+        ${mDate(o)}
       </div>
       <div class="mgr-foot">${guest?`<p class="mgr-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}
         <${tag} class="mgr-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+mVars(th);const sc=$('.scroller',el);
-    $$('.sec h2',el).forEach(h=>{if(!h.querySelector('.mgr-sprig'))h.insertAdjacentHTML('beforebegin','<i class="mgr-sprig" aria-hidden="true"><i class="mgr-f mgr-fb" style="--m:var(--mkB)"></i><i class="mgr-f mgr-fa" style="--m:var(--mkA)"></i></i>')});
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+mVars(th);const sc=$('.scroller',el),pg=$('.pg-manggar',el);
+    // the couple photo goes below the first screen, above the Hijri date and the time
+    const ph=pg&&$('.couple-ph.front',pg),more=pg&&$('.mgr-more',pg);if(ph&&more)more.insertBefore(ph,more.children[1]||null);
+    // and it sits after the front page, so it stays clear when the front page fades while scrolling
+    if(more)pg.after(more);
+    // the first screen is the visible card above the dock
+    const hero=pg&&$('.mgr-hero',pg),dock=$('.dock',el);
+    const fit=()=>{if(hero&&sc&&sc.clientHeight>300)hero.style.minHeight=(sc.clientHeight-(dock?dock.offsetHeight:0))+'px'};fit();requestAnimationFrame(fit);
+    if(typeof ResizeObserver!=='undefined'&&sc)new ResizeObserver(fit).observe(sc);
+    $$('.sec h2',el).forEach(h=>{if(!h.previousElementSibling?.classList.contains('mgr-sprig'))h.insertAdjacentHTML('beforebegin',mSprig)});
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
-  /* fo: the foil colour the wording is stamped in on the ground (must read on ground); m2: the second metal of the stems */
+  /* fo: the wording on the ground; nm: the names on the ground; gold / m2: the two metals of the stems */
   themes:[
-    {k:'marun',n:'Marun',desc:'Gold and silver foil on maroon stock',c:{ground:'#5a1420',sheet:'#fbf5e6',ink:'#2e1d18',accent:'#6d1a26',gold:'#d6ae58',pagefg:'#f7ead0',fo:'#e6c47a',m2:'#e4e0d6'}},
-    {k:'nila',n:'Nila',desc:'Silver and gold foil on navy stock',c:{ground:'#15213d',sheet:'#f7f7f4',ink:'#1d2433',accent:'#22335c',gold:'#cfd3da',pagefg:'#eef0f6',fo:'#dfe3ea',m2:'#d8b665'}},
-    {k:'zamrud',n:'Zamrud',desc:'Gold and silver foil on emerald stock',c:{ground:'#0f3b2f',sheet:'#faf6e9',ink:'#1d2a22',accent:'#145040',gold:'#d8b15a',pagefg:'#f2ecd6',fo:'#e5c77f',m2:'#e2e0d6'}},
-    {k:'jambu',n:'Jambu',desc:'Rose-gold foil on blush stock',c:{ground:'#efd6cf',sheet:'#fffaf6',ink:'#3e2a2a',accent:'#7e3a42',gold:'#b27a62',pagefg:'#4a2c2e',fo:'#7e3a42',m2:'#9c8f8a'}},
-    {k:'krim',n:'Krim',desc:'Gold foil on warm cream stock',c:{ground:'#f0e6d0',sheet:'#fffdf7',ink:'#3a2e1e',accent:'#5e4216',gold:'#b38c3c',pagefg:'#3a2e1e',fo:'#5e4216',m2:'#8f8a80'}},
-    {k:'ungu',n:'Ungu',desc:'Silver and gold foil on plum stock',c:{ground:'#3a1b3a',sheet:'#f9f4f5',ink:'#2f2130',accent:'#57284f',gold:'#d2d2d9',pagefg:'#f3e8ef',fo:'#e2dbe3',m2:'#d6b468'}},
-    {k:'hitam',n:'Hitam',desc:'Gold and silver foil on black stock',c:{ground:'#141311',sheet:'#f8f2e4',ink:'#221d16',accent:'#2a231a',gold:'#d4ae5a',pagefg:'#efe3c8',fo:'#e2c27c',m2:'#dcd9d2'}},
-    {k:'laut',n:'Laut',desc:'Copper and silver foil on deep teal stock',c:{ground:'#11454c',sheet:'#f8f3ea',ink:'#1c2c2e',accent:'#135257',gold:'#d08a58',pagefg:'#f1ebe0',fo:'#eab48a',m2:'#dfe2df'}},
+    {k:'krim',n:'Krim',desc:'Gold and silver foil on warm cream stock',c:{ground:'#f4ecdb',sheet:'#fffdf7',ink:'#3a2e1e',accent:'#6a4a1a',gold:'#b38c3c',pagefg:'#3a2e1e',fo:'#4f3c1e',nm:'#6a4a1a',m2:'#a39c90'}},
+    {k:'jambu',n:'Jambu',desc:'Rose-gold foil on blush stock',c:{ground:'#f6e4df',sheet:'#fffaf7',ink:'#3e2a2a',accent:'#7e3a42',gold:'#bf8a72',pagefg:'#4a2c2e',fo:'#5a3236',nm:'#7e3a42',m2:'#ab9f9b'}},
+    {k:'nila',n:'Nila',desc:'Silver and gold foil on powder-blue stock',c:{ground:'#e6edf3',sheet:'#fbfcfd',ink:'#1d2433',accent:'#2c3e66',gold:'#a3acba',pagefg:'#1d2433',fo:'#2a3550',nm:'#2c3e66',m2:'#c0a061'}},
+    {k:'zamrud',n:'Zamrud',desc:'Gold foil and emerald ink on sage-tint stock',c:{ground:'#e7ede2',sheet:'#fbfcf8',ink:'#1d2a22',accent:'#1f5040',gold:'#b2944e',pagefg:'#1d2a22',fo:'#2a3d31',nm:'#1f5040',m2:'#a2a99c'}},
+    {k:'marun',n:'Marun',desc:'Gold and silver foil on maroon stock',c:{ground:'#5a1420',sheet:'#fbf5e6',ink:'#2e1d18',accent:'#6d1a26',gold:'#d6ae58',pagefg:'#f7ead0',fo:'#f3e2c0',nm:'#f0d89a',m2:'#e4e0d6'}},
+    {k:'ungu',n:'Ungu',desc:'Silver and gold foil on plum stock',c:{ground:'#3a1b3a',sheet:'#f9f4f5',ink:'#2f2130',accent:'#57284f',gold:'#d2d2d9',pagefg:'#f3e8ef',fo:'#f0e6ee',nm:'#ead7e6',m2:'#d6b468'}},
+    {k:'hitam',n:'Hitam',desc:'Gold and silver foil on black stock',c:{ground:'#141311',sheet:'#f8f2e4',ink:'#221d16',accent:'#2a231a',gold:'#d4ae5a',pagefg:'#efe3c8',fo:'#efe3c8',nm:'#e8c987',m2:'#dcd9d2'}},
+    {k:'laut',n:'Laut',desc:'Copper and silver foil on deep teal stock',c:{ground:'#11454c',sheet:'#f8f3ea',ink:'#1c2c2e',accent:'#135257',gold:'#d08a58',pagefg:'#f1ebe0',fo:'#f1ebe0',nm:'#f0c39c',m2:'#dfe2df'}},
   ]});
 
 })()}catch(e){console.error("family manggar failed",e)}
@@ -11936,67 +12017,63 @@ FAMILY({key:'rococo',name:'Kotak Mutiara',meaning:'Silk keepsake box',
 
 /* ===== family: rotan ===== */
 try{(()=>{
-/* rotan: a cabinet panel of Vienna cane webbing (the open octagonal weave) set in a bent-rattan frame with wrapped corners.
-   Behind it lies a cream card; through an oval hoop of cane in the middle of the webbing the names show, the weave's shadow
-   falls on the card through every opening. A linen tag on a cord hangs from the bottom rail with the guest's name and the button.
-   Cover: tap "Buka Jemputan" and the cane panel swings up on its top edge like a cabinet door.
-   Page: the cream card, framed by a band of cane, with the linen tag tied to its corner.
-   Skin: cream cards with a strip of cane webbing across the top and soft serif italic headings. */
-needFont('Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600');
-needFont('Jost:wght@300;400;500');
+/* rotan (round 11c): a pale card framed in bent rattan. A thin rattan rod runs round the card with cane bindings near
+   each corner, and in each corner sits a small fan of Vienna cane webbing (the open octagonal weave) under a curved
+   rod, as on the corner braces of a rattan chair. The middle is plain cream paper with the names in brush script.
+   Cover: tap "Buka Jemputan" and the framed panel swings up on its top edge like a cabinet door.
+   Page: the first screen is the framed card (kicker, names, date row, venue); photo, Hijri date, time and the
+   details button follow below on the same paper. Skin: cards with a strip of cane webbing across the top. */
+needFont('Alex+Brush');
+needFont('EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500');
 const rF=v=>(+v).toFixed(1);
-let rN=0;
 // one 14px tile of Vienna cane: paired horizontals and verticals, two diagonals; each strand a dark edge, the cane, a highlight
 const rTile=(id,s)=>{const h=s/2,str=(d,w)=>`<path d="${d}" class="rt-e" stroke-width="${w+1.1}"/><path d="${d}" class="rt-c" stroke-width="${w}"/><path d="${d}" class="rt-h" stroke-width="${rF(w*.32)}" transform="translate(-.35 -.35)"/>`;
   const H=`M-2 -1.3H${s+2}M-2 1.3H${s+2}M-2 ${s-1.3}H${s+2}M-2 ${s+1.3}H${s+2}`,V=`M-1.3 -2V${s+2}M1.3 -2V${s+2}M${s-1.3} -2V${s+2}M${s+1.3} -2V${s+2}`;
   const D1=`M${h-2} -2L${s+2} ${h+2}M-2 ${h-2}L${h+2} ${s+2}`,D2=`M-2 ${h+2}L${h+2} -2M${h-2} ${s+2}L${s+2} ${h-2}`;
   return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${s}" height="${s}"><g fill="none">${str(D1,1.7)}${str(V,1.6)}${str(D2,1.7)}${str(H,1.6)}</g></pattern>`};
-// the bent-rattan rod: dark edge, cane, a round highlight, node rings
-const rRod=(d,w,cls='')=>`<g class="rt-rod ${cls}" fill="none"><path d="${d}" class="rt-e" stroke-width="${w+2}"/><path d="${d}" class="rt-c" stroke-width="${w}"/><path d="${d}" class="rt-s" stroke-width="${rF(w*.45)}" transform="translate(${rF(w*.18)} ${rF(w*.2)})"/>
-  <path d="${d}" class="rt-h" stroke-width="${rF(w*.22)}" transform="translate(${rF(-w*.18)} ${rF(-w*.2)})"/><path d="${d}" class="rt-node" stroke-width="${w}" stroke-dasharray="1.4 74"/></g>`;
-// cane wrapping: a few turns of binding across the rod at (x,y), rod running at angle a
-const rWrap=(x,y,a,w)=>{let s='';for(let i=-3;i<=3;i++)s+=`<path d="M${rF(i*2.1)} ${rF(-w/2-1)}V${rF(w/2+1)}" class="rt-w" stroke-width="1.8"/>`;return `<g transform="translate(${x} ${y}) rotate(${a})" fill="none">${s}</g>`};
-function rPanel(W,H,R,ov){const u=++rN,rect=`M${R} 8H${W-R}Q${W-8} 8 ${W-8} ${R}V${H-R}Q${W-8} ${H-8} ${W-R} ${H-8}H${R}Q8 ${H-8} 8 ${H-R}V${R}Q8 8 ${R} 8Z`;
-  const [cx,cy,rx,ry]=ov,oval=`M${cx-rx} ${cy}a${rx} ${ry} 0 1 0 ${2*rx} 0a${rx} ${ry} 0 1 0 ${-2*rx} 0Z`;
-  return `<svg class="rtn-panel" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>${rTile('rc'+u,14)}
-    <mask id="rm${u}"><rect width="${W}" height="${H}" fill="#000"/><path d="${rect}" fill="#fff"/><path d="${oval}" fill="#000"/></mask></defs>
-    <g mask="url(#rm${u})" class="rt-web"><rect width="${W}" height="${H}" fill="url(#rc${u})"/></g>
-    <path d="${oval}" class="rt-lip" fill="none" stroke-width="14"/>
-    ${rRod(oval,9,'hoop')}${rWrap(cx,cy-ry,0,9)}${rWrap(cx,cy+ry,0,9)}${rWrap(cx-rx,cy,90,9)}${rWrap(cx+rx,cy,90,9)}
-    ${rRod(rect,15,'frame')}${[[R,8,0],[W-R,8,0],[R,H-8,0],[W-R,H-8,0],[8,R,90],[W-8,R,90],[8,H-R,90],[W-8,H-R,90]].map(([x,y,a])=>rWrap(x,y,a,15)).join('')}</svg>`}
-let rC=null;const rCover=()=>rC||(rC=rPanel(340,560,44,[170,268,126,174]));
-const rStrip=()=>{const u='s';return K.uri(`<svg ${NS} width="56" height="28" viewBox="0 0 56 28"><defs>${rTile('t',14)}<style>.rt-e{stroke:#5a3c1c}.rt-c{stroke:#d2ae72}.rt-h{stroke:#fff3d6}</style></defs><rect width="56" height="28" fill="url(#t)"/></svg>`)};
-let rS=null;
-const rV=c=>`--cane:${c.cane};--cdk:${c.cdk};--tag:${c.tag}`;
-FAMILY({key:'rotan',name:'Rotan',meaning:'Cane webbing',
-  blurb:'A panel of Vienna cane webbing in a bent-rattan frame, a cream card showing through an oval hoop, and a linen tag on a cord. The cane panel swings up like a cabinet door to open.',
-  fonts:{d:"'Jost', sans-serif",s:"'Fraunces', serif",b:"'Fraunces', serif"},ms:1300,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<section class="page pg-rotan" style="${rV(th.c)}"><div class="rtn-pcard reveal"><i class="rtn-band t"></i><i class="rtn-band b"></i>
+// the webbing in the theme's own cane colours, as a repeating image
+const rWeb=(c)=>K.uri(`<svg ${NS} width="56" height="56" viewBox="0 0 56 56"><defs>${rTile('t',14)}<style>.rt-e{stroke:${c.cdk}}.rt-c{stroke:${c.cane}}.rt-h{stroke:#fff6e0;opacity:.7}</style></defs><rect width="56" height="56" fill="url(#t)"/></svg>`);
+const rC={};
+const rV=(th)=>{const c=th.c,k=th.id||'x';return `--cane:${c.cane};--cdk:${c.cdk};--lab:${c.lab};--rweb:${rC[k]||(rC[k]=rWeb(c))}`};
+const rWhen=(o)=>{const d=new Date((o.date||'')+'T00:00:00');if(isNaN(d))return '';const l=o.lang==='en'?'en':'ms';
+  return `<div class="rtn-when"><span>${DAYS[l][d.getDay()]}</span><b>${d.getDate()}</b><span>${MONTHS[l][d.getMonth()]} ${d.getFullYear()}</span></div>`};
+const rTime=(o)=>o.start?fmtTime(o.start,o.lang)+(o.end?' – '+fmtTime(o.end,o.lang):''):'';
+// the frame: four corner fans of webbing, the rod, and eight bindings
+const rFrame=`<i class="rtn-fan f1"></i><i class="rtn-fan f2"></i><i class="rtn-fan f3"></i><i class="rtn-fan f4"></i><i class="rtn-rod"></i>${['t1','t2','b1','b2','l1','l2','r1','r2'].map(k=>`<i class="rtn-w ${k}"></i>`).join('')}`;
+FAMILY({key:'rotan',name:'Rotan',meaning:'Rattan frame',
+  blurb:'A pale card framed in bent rattan, with small fans of cane webbing in the corners and the names in brush script. The framed panel swings up like a cabinet door to open.',
+  fonts:{d:"'EB Garamond', serif",s:"'Alex Brush', cursive",b:"'EB Garamond', serif"},ms:1300,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=rTime(o);
+    return `<section class="page pg-rotan" style="${rV(th)}">
+      <div class="rtn-hero">${rFrame}
         ${o.bismillah?'<p class="rtn-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
-        <p class="rtn-k kicker">${ev(o,L)}</p>
-        <h1 class="rtn-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</h1>
-        <p class="rtn-date">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="rtn-hj">${esc(o.hijri)}</p>`:''}
-        ${o.venue?`<p class="rtn-ven">${esc(o.venue)}</p>`:''}</div>
-      <a class="rtn-ptag reveal d2" data-go="when" href="#"><i class="rtn-cord"></i><span>${en?'Event details':'Maklumat Majlis'}</span></a></section>`},
+        <p class="rtn-k kicker reveal">${ev(o,L)}</p>
+        <h1 class="rtn-names reveal">${esc(n1)}<i>&amp;</i>${esc(n2)}</h1>
+        <div class="reveal d2">${rWhen(o)}</div>
+        ${o.venue?`<p class="rtn-ven reveal d2">${esc(o.venue)}</p>`:''}</div>
+      <div class="rtn-more"><i class="rtn-strip"></i>
+        ${o.hijri?`<p class="rtn-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="rtn-tm">${esc(tm)}</p>`:''}
+        <a class="rtn-pill" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-rotan" style="${rV(th.c)}"><i class="rtn-wall"></i>
-      <div class="rtn-cab"><i class="rtn-card"></i>
-        <div class="rtn-door">${rCover()}</div>
-        <div class="rtn-txt"><p class="rtn-k">${ev(o,L)}</p><p class="rtn-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</p><p class="rtn-date">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div></div>
-      <div class="rtn-tagw"><i class="rtn-cord"></i><div class="rtn-tag">${guest?`<p class="rtn-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="rtn-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div></div>`},
-  skin(el,o,th,L){K.cards(el);const c=th.c;['cane','cdk','tag'].forEach(k=>el.style.setProperty('--'+k,c[k]));el.style.setProperty('--rstrip',rS||(rS=rStrip()));
-    const sc=$('.scroller',el);
+    return `<div class="cover cv-rotan" style="${rV(th)}"><i class="rtn-wall"></i>
+      <div class="rtn-door"><i class="rtn-paper"></i>${rFrame}
+        <div class="rtn-txt"><p class="rtn-k">${ev(o,L)}</p><p class="rtn-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</p><p class="rtn-date">${esc(fmtDate(o.date,o.lang))}</p></div>
+        <div class="rtn-guest">${guest?`<p class="rtn-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="rtn-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+rV(th);const sc=$('.scroller',el);
+    // the first screen is one phone screen tall, its frame ending above the dock; the photo goes below it
+    const fit=()=>{const h=sc?sc.clientHeight:0,d=$('.dock',el)?.offsetHeight||0;if(h>300){el.style.setProperty('--rtfold',h+'px');el.style.setProperty('--rtdock',d+'px')}};
+    fit();requestAnimationFrame(fit);if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    const ph=$('.pg-rotan .couple-ph.front',el),more=$('.pg-rotan .rtn-more',el);if(ph&&more)more.insertBefore(ph,more.children[1]||null);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
-    {k:'asli',n:'Rotan Asli',desc:'Natural cane on a cream wall',c:{ground:'#e8dfcd',sheet:'#fbf6ea',ink:'#3a2c1c',accent:'#6b4a22',gold:'#b08d55',pagefg:'#3a2c1c',cane:'#d7b47a',cdk:'#6e4c22',tag:'#ece2cc'}},
-    {k:'hitam',n:'Rotan Hitam',desc:'Black lacquered cane on stone',c:{ground:'#e3ded6',sheet:'#fcfaf5',ink:'#2a2622',accent:'#2a2622',gold:'#8c7a62',pagefg:'#2a2622',cane:'#3a332d',cdk:'#0d0b0a',tag:'#e9e3d7'}},
-    {k:'sage',n:'Sage',desc:'Natural cane on a sage wall',c:{ground:'#cbd4c1',sheet:'#fbfbf4',ink:'#2b3328',accent:'#4a6343',gold:'#a8935f',pagefg:'#2b3328',cane:'#d4b57e',cdk:'#6a4d26',tag:'#e7e4d2'}},
-    {k:'terakota',n:'Terakota',desc:'Honey cane on a terracotta wall',c:{ground:'#d49b7c',sheet:'#fdf6ee',ink:'#3a2418',accent:'#8a3e22',gold:'#b5844c',pagefg:'#2e1a10',cane:'#dcb97f',cdk:'#6e4320',tag:'#efe3d0'}},
-    {k:'zaitun',n:'Zaitun',desc:'Pale cane on deep olive',c:{ground:'#4f5535',sheet:'#fbf8ec',ink:'#2e3020',accent:'#55602f',gold:'#b8a066',pagefg:'#f1efdf',cane:'#dbbd84',cdk:'#6a5027',tag:'#e9e3cc'}},
-    {k:'jambu',n:'Jambu',desc:'Light cane on a blush wall',c:{ground:'#ecd5cd',sheet:'#fffaf7',ink:'#442e2c',accent:'#80444b',gold:'#bf9a7a',pagefg:'#442e2c',cane:'#dfc28d',cdk:'#77562c',tag:'#f1e6de'}},
-    {k:'nila',n:'Biru Dakwat',desc:'Natural cane on ink blue',c:{ground:'#21304a',sheet:'#fbf7ee',ink:'#232b3c',accent:'#2b3f68',gold:'#c5a368',pagefg:'#eef0f4',cane:'#dcbc80',cdk:'#6a4c24',tag:'#e8e2d2'}},
-    {k:'walnut',n:'Walnut',desc:'Walnut-stained cane on dark wood',c:{ground:'#36271d',sheet:'#fbf5e9',ink:'#33251a',accent:'#6a4426',gold:'#b8905a',pagefg:'#f2e8d8',cane:'#93633a',cdk:'#2e1c0e',tag:'#e6dcc6'}},
+    {k:'asli',n:'Rotan Asli',desc:'Cream card framed in natural rattan',c:{ground:'#ece4d4',sheet:'#fcf8ef',ink:'#3a2c1c',accent:'#6a4420',lab:'#664825',gold:'#b08d55',pagefg:'#3a2c1c',cane:'#d7b47a',cdk:'#7a5426'}},
+    {k:'sage',n:'Sage',desc:'Sage-tinted card framed in natural rattan',c:{ground:'#dfe5d6',sheet:'#fafbf5',ink:'#2b3328',accent:'#3d5837',lab:'#475c40',gold:'#a8935f',pagefg:'#2b3328',cane:'#d4b57e',cdk:'#6f5028'}},
+    {k:'jambu',n:'Jambu',desc:'Blush card framed in light rattan',c:{ground:'#f2e2dc',sheet:'#fffaf7',ink:'#442e2c',accent:'#7a3a43',lab:'#734249',gold:'#bf9a7a',pagefg:'#442e2c',cane:'#dfc28d',cdk:'#7d5a2f'}},
+    {k:'terakota',n:'Terakota',desc:'Peach card framed in honey rattan',c:{ground:'#f3e0d3',sheet:'#fdf7f1',ink:'#3a2418',accent:'#86391e',lab:'#7a3f25',gold:'#b5844c',pagefg:'#3a2418',cane:'#dcb97f',cdk:'#74461f'}},
+    {k:'hitam',n:'Rotan Hitam',desc:'White card framed in black lacquered rattan',c:{ground:'#e6e2da',sheet:'#fcfaf6',ink:'#2a2622',accent:'#2a2622',lab:'#4a433b',gold:'#8c7a62',pagefg:'#2a2622',cane:'#3d362f',cdk:'#0d0b0a'}},
+    {k:'zaitun',n:'Zaitun',desc:'Deep olive card framed in pale rattan',c:{ground:'#33381f',sheet:'#3f4429',ink:'#f3f0e0',accent:'#ecd59a',lab:'#e0dac0',gold:'#c8ae70',pagefg:'#f1efdf',cane:'#dbbd84',cdk:'#2a2610'}},
+    {k:'nila',n:'Biru Dakwat',desc:'Ink-blue card framed in natural rattan',c:{ground:'#162034',sheet:'#1f2c46',ink:'#eef0f4',accent:'#e8cb92',lab:'#d6dae4',gold:'#c5a368',pagefg:'#eef0f4',cane:'#dcbc80',cdk:'#3a2810'}},
+    {k:'walnut',n:'Walnut',desc:'Walnut-brown card framed in stained rattan',c:{ground:'#261b12',sheet:'#36271d',ink:'#f2e8d8',accent:'#ebcb90',lab:'#e0d2bb',gold:'#b8905a',pagefg:'#f2e8d8',cane:'#b98450',cdk:'#1a0f06'}},
   ]});
 
 })()}catch(e){console.error("family rotan failed",e)}
@@ -13133,30 +13210,25 @@ FAMILY({key:'taman',name:'Taman',meaning:'English garden',
 
 /* ===== family: tanjak ===== */
 try{(()=>{
-/* tanjak: a songket tanjak (tengkolok) folded into its peaked shape and set on a small velvet cushion with gold piping and
-   tassels, resting on the head of a thick cream card with a gilt edge. The songket is the real woven cloth: gold bunga
-   tabur on the body and a gold border on the band, recoloured to each colourway; each pleat has its own light and a gold
-   trim. The names are on the card below in a flowing script.
-   Cover: tap "Buka Jemputan"; the tanjak is lifted up and away and the card comes forward.
-   Page: the card with the tanjak resting small at its head. Skin: cream cards headed by a strip of songket. */
-needFont('Great+Vibes');
+/* tanjak (round 11c): an ivory wedding card framed like a royal invitation. A band of songket runs along the head and foot of
+   the card, a fine gilt double rule with pucuk rebung corners frames the paper, and a small songket tanjak sits on the top
+   band as the crest. The middle is plain paper: the names in Alex Brush, everything else in Cormorant Garamond.
+   Cover: tap "Buka Jemputan"; the tanjak crest is lifted away and the card fades into the opened page.
+   Page: the same framed first screen (kicker, names, date row, venue); the photo, Hijri date, time and details below.
+   Skin: paper cards headed by a strip of songket. */
+needFont('Alex+Brush');
 let tnN=0;
-// the tanjak and its cushion, one svg; ids are numbered so several cards on one page never share them
+// the tanjak (no cushion): a small crest; ids are numbered so several cards on one page never share them
 const tnHat=()=>{const id='tnj'+(++tnN),T=A+'pd-textile-2.jpg';
   const piece=(d,m,shade,lit)=>`<path d="${d}" style="fill:var(--accent)"/><path d="${d}" style="fill:var(--gold)" mask="url(#${id}${m})"/>
     ${shade?`<path d="${d}" fill="#000" opacity="${shade}"/>`:''}${lit?`<path d="${d}" fill="url(#${id}l)" opacity="${lit}"/>`:''}
-    <path d="${d}" fill="none" style="stroke:var(--gold)" stroke-width="2.4" stroke-linejoin="round"/><path d="${d}" fill="none" style="stroke:var(--accent)" stroke-width=".8" stroke-linejoin="round" opacity=".9"/>`;
+    <path d="${d}" fill="none" style="stroke:var(--gold)" stroke-width="3" stroke-linejoin="round"/>`;
   const band='M36 150C90 136 210 136 264 150L268 196C210 214 90 214 32 196Z';
-  return `<svg class="tnj-svg" viewBox="0 0 300 250" aria-hidden="true"><defs>
+  return `<svg class="tnj-svg" viewBox="20 0 260 220" aria-hidden="true"><defs>
     <filter id="${id}g" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="3.4" intercept="-.62"/><feFuncG type="linear" slope="3.4" intercept="-.62"/><feFuncB type="linear" slope="3.4" intercept="-.62"/></feComponentTransfer></filter>
     <mask id="${id}b" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><image href="${T}" x="-30" y="-40" width="520" height="437" preserveAspectRatio="none" filter="url(#${id}g)"/></mask>
     <mask id="${id}n" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><image href="${T}" x="-120" y="146" width="620" height="521" preserveAspectRatio="none" filter="url(#${id}g)"/></mask>
-    <linearGradient id="${id}l" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
-    <g class="tnj-cush"><path d="M14 214C14 192 286 192 286 214C286 240 14 240 14 214Z" style="fill:var(--cush)"/><path d="M14 214C14 192 286 192 286 214C286 240 14 240 14 214Z" fill="url(#${id}c)"/>
-      <path d="M14 214C14 192 286 192 286 214C286 240 14 240 14 214Z" fill="none" style="stroke:var(--gold)" stroke-width="1.6"/>
-      <path d="M16 214C40 220 260 220 284 214" fill="none" style="stroke:var(--gold)" stroke-width=".8" stroke-dasharray="1.2 2.2"/>
-      ${[[12,214,-1],[288,214,1]].map(([x,y,d])=>`<circle cx="${x}" cy="${y}" r="3.4" style="fill:var(--gold)"/>${Array.from({length:7},(_,i)=>`<path d="M${x} ${y+2}q${d*(i-3)*.6} 10 ${d*(1.5+(i-3)*1.1)} 22" fill="none" style="stroke:var(--gold)" stroke-width=".7"/>`).join('')}`).join('')}</g>
+    <linearGradient id="${id}l" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <g class="tnj-cloth">
       ${piece('M40 152L72 92L114 150Z','b',.3)}
       ${piece('M126 150L198 26L248 150Z','b',.38)}
@@ -13164,45 +13236,52 @@ const tnHat=()=>{const id='tnj'+(++tnN),T=A+'pd-textile-2.jpg';
       ${piece('M106 152L160 12L232 152Z','b',.06,.35)}
       ${piece('M142 154L174 42L210 156Z','b',.24)}
       ${piece('M108 198L150 148L194 200C172 206 128 206 108 198Z','b',.14,.2)}
-      <path d="M40 158C92 146 208 146 260 158" fill="none" style="stroke:var(--gold)" stroke-width=".8" stroke-dasharray="1 2.4"/>
-      <path d="M34 190C90 206 210 206 266 190" fill="none" style="stroke:var(--gold)" stroke-width=".8" stroke-dasharray="1 2.4"/>
-      <circle cx="160" cy="12" r="2.6" style="fill:var(--gold)"/></g></svg>`};
-// a gilt corner for the card: a pucuk rebung bracket (mask)
-const TN_CORNER=K.uri(`<svg ${NS} viewBox="0 0 40 40"><path d="M2 38V2H38" fill="none" stroke="#000" stroke-width="1.4"/><path d="M6 34V6H34" fill="none" stroke="#000" stroke-width=".6"/><path d="M10 10l8 3-5 5zM10 22l5-3v9zM22 10l-3 5h9z"/><circle cx="10" cy="10" r="1.6"/></svg>`);
-const TN_RULE=K.uri(`<svg ${NS} viewBox="0 0 140 14"><path d="M0 7H50M90 7H140" stroke="#000" stroke-width=".8"/><path d="M58 12L64 2L70 12M70 12L76 2L82 12" fill="none" stroke="#000" stroke-width=".9"/><path d="M53 7l3-3 3 3-3 3zM81 7l3-3 3 3-3 3z"/></svg>`);
-const tnVars=c=>`--cush:${c.cush};--tnk:${c.nm||'var(--accent)'};--tncorner:${TN_CORNER};--tnrule:${TN_RULE}`;
-const tnCorners='<i class="tnj-cn a"></i><i class="tnj-cn b"></i><i class="tnj-cn c"></i><i class="tnj-cn d"></i>';
+      <circle cx="160" cy="12" r="3.2" style="fill:var(--gold)"/></g></svg>`};
+// a gilt corner: a pucuk rebung bracket (mask)
+const TN_CORNER=K.uri(`<svg ${NS} viewBox="0 0 40 40"><path d="M2 38V2H38" fill="none" stroke="#000" stroke-width="1.2"/><path d="M6 34V6H34" fill="none" stroke="#000" stroke-width=".5"/><path d="M10 10l8 3-5 5zM10 22l5-3v9zM22 10l-3 5h9z"/><circle cx="10" cy="10" r="1.6"/></svg>`);
+// the songket band: a repeat of small gold lozenges and pucuk rebung teeth (mask), laid over the songket colour
+const TN_BAND=K.uri(`<svg ${NS} viewBox="0 0 36 22"><path d="M0 2.2H36M0 19.8H36" stroke="#000" stroke-width="1"/><path d="M18 5.5L23 11 18 16.5 13 11Z" fill="none" stroke="#000" stroke-width="1"/><path d="M18 8.6L20.2 11 18 13.4 15.8 11Z"/><path d="M0 5L4 11 0 17M36 5L32 11 36 17" fill="none" stroke="#000" stroke-width=".9"/><circle cx="9" cy="11" r="1.1"/><circle cx="27" cy="11" r="1.1"/></svg>`);
+const TN_RULE=K.uri(`<svg ${NS} viewBox="0 0 140 14"><path d="M0 7H54M86 7H140" stroke="#000" stroke-width=".7"/><path d="M70 2L75 7 70 12 65 7Z" fill="none" stroke="#000" stroke-width=".8"/><circle cx="70" cy="7" r="1.3"/><circle cx="59" cy="7" r="1"/><circle cx="81" cy="7" r="1"/></svg>`);
+const tnVars=c=>`--pbl:${parseInt(c.ground.slice(1,3),16)<128?'multiply':'soft-light'};--tnk:${c.nm};--tnl:${c.lab};--tnln:${c.ln};--tncorner:${TN_CORNER};--tnband:${TN_BAND};--tnrule:${TN_RULE}`;
+const tnFrame=()=>`<i class="tnj-band t"></i><i class="tnj-band b"></i><i class="tnj-fr"></i><i class="tnj-cn a"></i><i class="tnj-cn b"></i><i class="tnj-cn c"></i><i class="tnj-cn d"></i>`;
+const tnWhen=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';
+  return `<div class="tnj-when"><span>${esc(DAYS[o.lang][d.getDay()])}</span><b>${d.getDate()}</b><span>${esc(MONTHS[o.lang][d.getMonth()])} ${d.getFullYear()}</span></div>`};
 FAMILY({key:'tanjak',name:'Tanjak',meaning:'Songket headcloth',
-  blurb:'A songket tanjak folded into its peak and set on a velvet cushion at the head of a gilt-edged card, the names in a flowing script below. The tanjak is lifted away to open.',
-  fonts:{d:"'Marcellus', serif",s:"'Great Vibes', cursive",b:"'Cormorant Garamond', serif"},ms:1300,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<section class="page pg-tanjak" style="${tnVars(th.c)}"><i class="tnj-ground"></i>
-      <div class="tnj-phat reveal">${tnHat()}</div>
-      <div class="tnj-pcard reveal d1">${tnCorners}
-        <p class="tnj-k kicker">${ev(o,L)}</p>
-        <h1 class="tnj-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
+  blurb:'An ivory card framed with bands of songket and a fine gilt rule, a small songket tanjak as its crest, the names in a flowing script. The tanjak is lifted away to open.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Alex Brush', cursive",b:"'Cormorant Garamond', serif"},ms:1300,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang);
+    return `<section class="page pg-tanjak" style="${tnVars(th.c)}">
+      <div class="tnj-fold">${tnFrame()}<div class="tnj-crest reveal">${tnHat()}</div>
+        <div class="tnj-front">
+          <p class="tnj-k kicker reveal">${ev(o,L)}</p>
+          <h1 class="tnj-names reveal d1">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
+          <div class="reveal d2">${tnWhen(o)}</div>
+          ${o.venue?`<p class="tnj-ven reveal d2">${esc(o.venue)}</p>`:''}
+        </div></div>
+      <div class="tnj-more">
+        ${o.bismillah?'<p class="tnj-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
         <i class="tnj-rule"></i>
-        <p class="tnj-date">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="tnj-hj">${esc(o.hijri)}</p>`:''}
-        ${o.venue?`<p class="tnj-ven">${esc(o.venue)}</p>`:''}
+        ${o.hijri?`<p class="tnj-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="tnj-tm">${tm}</p>`:''}
         <div class="tnj-links"><a href="#" data-go="when">${en?'Event details':'Maklumat Majlis'}</a>${o.x_rsvp?`<a href="#" data-go="rsvp">${en?'Kindly reply':'Sahkan Kehadiran'}</a>`:''}</div>
       </div></section>`},
   cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-tanjak" style="${tnVars(th.c)}"><i class="tnj-ground"></i>
-      <div class="tnj-card">${tnCorners}
-        <div class="tnj-foot">${guest?`<p class="tnj-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="tnj-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>
-      <div class="tnj-hat">${tnHat()}</div>
-      <div class="tnj-zone"><div class="tnj-txt"><p class="tnj-k">${ev(o,L)}</p><p class="tnj-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p><p class="tnj-d">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+tnVars(th.c);const sc=$('.scroller',el);
+    return `<div class="cover cv-tanjak" style="${tnVars(th.c)}">${tnFrame()}<div class="tnj-crest">${tnHat()}</div>
+      <div class="tnj-txt"><p class="tnj-k">${ev(o,L)}</p><p class="tnj-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>${tnWhen(o)}</div>
+      <div class="tnj-foot">${guest?`<p class="tnj-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="tnj-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+tnVars(th.c);const sc=$('.scroller',el),pg=$('.pg-tanjak',el);
+    // the couple photo goes below the first screen
+    const ph=$('.couple-ph.front',el),more=$('.tnj-more',el);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
-    {k:'marun',n:'Marun Emas',desc:'Maroon songket with gold, on a deep velvet',c:{ground:'#2a1014',sheet:'#fbf4e4',ink:'#33201c',accent:'#6e1420',gold:'#d6aa52',pagefg:'#f2e6cf',cush:'#3d2b5a'}},
-    {k:'kuning',n:'Kuning Diraja',desc:'Royal yellow songket with pale gold, on deep green',c:{ground:'#15261c',sheet:'#fffaea',ink:'#2e2616',accent:'#c9930f',gold:'#fbefc0',pagefg:'#f1ead2',cush:'#6e1420',nm:'#8a5a06'}},
-    {k:'nila',n:'Nila',desc:'Navy songket with gold, on midnight velvet',c:{ground:'#0f1730',sheet:'#f8f3e6',ink:'#1d2336',accent:'#1c2c5c',gold:'#d8b05a',pagefg:'#ece6d6',cush:'#7a1a26'}},
-    {k:'zamrud',n:'Zamrud',desc:'Emerald songket with gold, on dark jade',c:{ground:'#0e211a',sheet:'#f8f4e4',ink:'#1c2a22',accent:'#12553c',gold:'#d6ae55',pagefg:'#e9e5d2',cush:'#5a1a2a'}},
-    {k:'hitam',n:'Hitam',desc:'Black songket with gold, on charcoal',c:{ground:'#1b1a19',sheet:'#f6f0e2',ink:'#1f1b17',accent:'#151313',gold:'#d4ae5e',pagefg:'#eee6d4',cush:'#6e1420'}},
-    {k:'krim',n:'Krim',desc:'Cream songket with gold, on warm ivory',c:{ground:'#e8dcc6',sheet:'#fffaf0',ink:'#38291a',accent:'#e6d3a8',gold:'#a3771f',pagefg:'#38291a',cush:'#7a5a2e',nm:'#7a5320'}},
-    {k:'ungu',n:'Ungu',desc:'Purple songket with gold, on plum velvet',c:{ground:'#22132c',sheet:'#fbf5ec',ink:'#2c1f33',accent:'#4d1f64',gold:'#d8b062',pagefg:'#efe5ee',cush:'#14404a'}},
-    {k:'teal',n:'Teal',desc:'Teal songket with gold, on pale sea-grey',c:{ground:'#cfdcd9',sheet:'#fdfaf2',ink:'#1d2e2e',accent:'#155e63',gold:'#c79c45',pagefg:'#1d2e2e',cush:'#7a1a26'}},
+    {k:'krim',n:'Krim',desc:'Ivory paper, maroon songket bands, gilt rule',c:{ground:'#f8f2e6',sheet:'#fffcf4',ink:'#3a2a1c',accent:'#6e1622',gold:'#c9a04e',pagefg:'#3a2a1c',nm:'#6a1622',lab:'#7a5320',ln:'#b08a40'}},
+    {k:'kuning',n:'Kuning Diraja',desc:'Champagne paper, royal yellow songket',c:{ground:'#f7f0dc',sheet:'#fffbef',ink:'#33291a',accent:'#b8860e',gold:'#f8e7a8',pagefg:'#33291a',nm:'#6e4606',lab:'#6e5420',ln:'#b08a40'}},
+    {k:'teal',n:'Teal',desc:'Sea-mist paper, teal songket with gold',c:{ground:'#edf3f1',sheet:'#fbfdfc',ink:'#1d2e2e',accent:'#155e63',gold:'#d2ae5c',pagefg:'#1d2e2e',nm:'#10494d',lab:'#3a5c59',ln:'#a88a45'}},
+    {k:'ungu',n:'Ungu',desc:'Lilac paper, purple songket with gold',c:{ground:'#f4eef3',sheet:'#fdfafc',ink:'#2c1f33',accent:'#4d1f64',gold:'#d4ae5e',pagefg:'#2c1f33',nm:'#481c5e',lab:'#664670',ln:'#a8884a'}},
+    {k:'marun',n:'Marun Emas',desc:'Deep maroon with gold songket',c:{ground:'#3b1219',sheet:'#fbf4e4',ink:'#33201c',accent:'#6e1420',gold:'#d6aa52',pagefg:'#f2e6cf',nm:'#f1d9a2',lab:'#dcbb72',ln:'#c69c4c'}},
+    {k:'zamrud',n:'Zamrud',desc:'Dark jade with emerald songket',c:{ground:'#0f2a20',sheet:'#f8f4e4',ink:'#1c2a22',accent:'#12553c',gold:'#d6ae55',pagefg:'#e9e5d2',nm:'#efdcaa',lab:'#d6b462',ln:'#bd9a4c'}},
+    {k:'nila',n:'Nila',desc:'Midnight navy with gold songket',c:{ground:'#121b36',sheet:'#f8f3e6',ink:'#1d2336',accent:'#23356a',gold:'#d8b05a',pagefg:'#ece6d6',nm:'#efdcae',lab:'#d8b866',ln:'#c09c50'}},
+    {k:'hitam',n:'Hitam',desc:'Charcoal with black and gold songket',c:{ground:'#1c1b1a',sheet:'#f6f0e2',ink:'#1f1b17',accent:'#0f0e0e',gold:'#d4ae5e',pagefg:'#eee6d4',nm:'#ecd7a4',lab:'#d4b468',ln:'#bc9a52'}},
   ]});
 
 })()}catch(e){console.error("family tanjak failed",e)}
@@ -14826,6 +14905,10 @@ FAMILY({key:'wayang',name:'Wayang Kulit',meaning:'Shadow-play puppet',
   const all=Object.entries(FAMILIES);all.forEach(([k])=>delete FAMILIES[k]);
   [...all.filter(([k])=>FIRST.includes(k)).sort((a,b)=>rank(a[0])-rank(b[0])),...all.filter(([k])=>!FIRST.includes(k))].forEach(([k,v])=>{FAMILIES[k]=v})})();
 THEMES.forEach(t=>{THEME[t.id]=t});
+/* round-11 designs taken out of the gallery (2026-12-05): their code stays and a card on one still renders by id,
+   but they are no longer offered (THEMES drives the gallery, the editor and the template check) */
+(()=>{const HIDE=['astrolab','pamor','saji','perahu','ufuk','guntingan','aura','fasad','sayong','mozek'];
+  for(let i=THEMES.length;i--;)if(HIDE.includes(THEMES[i].fam))THEMES.splice(i,1)})();
 /* needFont() fonts are loaded by src/app/fonts.ts */
 
 

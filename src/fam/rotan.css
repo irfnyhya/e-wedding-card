@@ -1,90 +1,93 @@
-/* ===== rotan ===== */
-.inv .rt-e{stroke:var(--cdk)}
-.inv .rt-c{stroke:var(--cane)}
-.inv .rt-h{stroke:color-mix(in srgb,var(--cane) 45%,#fff);opacity:.85}
-.inv .rt-s{stroke:var(--cdk);opacity:.35}
-.inv .rt-node{stroke:var(--cdk);opacity:.45}
-.inv .rt-w{stroke:color-mix(in srgb,var(--cane) 80%,#fff);filter:drop-shadow(.6px .4px 0 color-mix(in srgb,var(--cdk) 80%,transparent))}
-.inv .rt-lip{stroke:color-mix(in srgb,var(--cdk) 40%,transparent)}
-.inv .rt-web{filter:drop-shadow(1.2px 2px 1px color-mix(in srgb,var(--cdk) 55%,transparent))}
-.inv .rtn-wall,.inv .pg-rotan::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 80% 60% at 40% 30%,rgba(255,255,255,.18),transparent 60%),radial-gradient(ellipse 120% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.22)),url(assets/linen.jpg) 0 0/280px,var(--ground);
-  background-blend-mode:normal,normal,soft-light,normal}
+/* ===== rotan (round 11c): a pale card framed in bent rattan, cane fans in the corners ===== */
+/* the frame, shared by the cover and the page: --rti inset, --rtb bottom inset */
+.inv .rtn-rod{position:absolute;z-index:2;left:var(--rti);right:var(--rti);top:var(--rti);bottom:var(--rtb);border:6px solid var(--cane);border-radius:24px;pointer-events:none;
+  box-shadow:0 0 0 1px var(--cdk),inset 0 0 0 1px var(--cdk),0 3px 4px -1px rgba(0,0,0,.22),inset 0 3px 4px -2px rgba(0,0,0,.18)}
+.inv .rtn-rod::before{content:"";position:absolute;inset:-4.6px;border-radius:22px;border:1.3px solid color-mix(in srgb,var(--cane) 40%,#fff);opacity:.85}
+.inv .rtn-rod::after{content:"";position:absolute;inset:-2.2px;border-radius:20px;border:1px solid color-mix(in srgb,var(--cdk) 35%,transparent)}
+.inv .rtn-fan{position:absolute;z-index:1;width:min(21cqi,84px);aspect-ratio:1;box-sizing:border-box;pointer-events:none;
+  left:calc(var(--rti) + 5px);top:calc(var(--rti) + 5px);border-radius:20px 0 100% 0;border-right:4px solid var(--cane);border-bottom:4px solid var(--cane);
+  background:var(--rweb) 0 0/28px 28px;filter:drop-shadow(.8px .8px 0 var(--cdk)) drop-shadow(0 0 .5px var(--cdk))}
+.inv .rtn-fan.f2{left:auto;right:calc(var(--rti) + 5px);scale:-1 1}
+.inv .rtn-fan.f3{top:auto;bottom:calc(var(--rtb) + 5px);scale:1 -1}
+.inv .rtn-fan.f4{left:auto;top:auto;right:calc(var(--rti) + 5px);bottom:calc(var(--rtb) + 5px);scale:-1 -1}
+.inv .rtn-w{position:absolute;z-index:3;width:13px;height:10px;pointer-events:none;border-radius:2px;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--cane) 70%,#fff) 0 1.7px,color-mix(in srgb,var(--cdk) 70%,transparent) 1.7px 2.3px);box-shadow:0 0 0 .6px var(--cdk)}
+.inv .rtn-w.t1,.inv .rtn-w.t2{top:calc(var(--rti) - 2px)}.inv .rtn-w.b1,.inv .rtn-w.b2{bottom:calc(var(--rtb) - 2px)}
+.inv .rtn-w.t1,.inv .rtn-w.b1{left:calc(var(--rti) + 30px)}.inv .rtn-w.t2,.inv .rtn-w.b2{right:calc(var(--rti) + 30px)}
+.inv .rtn-w.l1,.inv .rtn-w.l2,.inv .rtn-w.r1,.inv .rtn-w.r2{width:10px;height:13px;background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--cane) 70%,#fff) 0 1.7px,color-mix(in srgb,var(--cdk) 70%,transparent) 1.7px 2.3px)}
+.inv .rtn-w.l1,.inv .rtn-w.l2{left:calc(var(--rti) - 2px)}.inv .rtn-w.r1,.inv .rtn-w.r2{right:calc(var(--rti) - 2px)}
+.inv .rtn-w.l1,.inv .rtn-w.r1{top:calc(var(--rti) + 30px)}.inv .rtn-w.l2,.inv .rtn-w.r2{bottom:calc(var(--rtb) + 30px)}
 /* type */
-.inv .rtn-k{font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--accent);margin:0}
-.inv .rtn-names{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:clamp(44px,13.5cqi,54px);line-height:.98;letter-spacing:-.01em;color:var(--ink);margin:10px 0 8px;display:flex;flex-direction:column;align-items:center;font-variation-settings:"opsz" 144}
-.inv .rtn-names i{font-size:.5em;line-height:1.25;color:var(--accent);font-weight:400}
-.inv .rtn-date{font-family:"Jost",sans-serif;font-weight:500;font-size:13px;letter-spacing:.24em;padding-left:.24em;color:var(--ink);margin:0}
-.inv .rtn-hj,.inv .rtn-ven{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:17px;color:var(--ink);margin:6px 0 0}
-.inv .rtn-hj{font-size:15px;opacity:.8;margin-top:2px}
-.inv .rtn-bis{font-family:"Amiri",serif;font-size:17px;color:var(--accent);margin:0 0 10px}
-/* cover: the cane door, the card behind it, the tag */
+.inv .rtn-k{font-family:"EB Garamond",serif;font-weight:500;font-size:12.5px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;line-height:1.5;color:var(--lab);margin:0}
+.inv .rtn-names{font-family:"Alex Brush",cursive;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none;line-height:1.05;color:var(--accent);margin:0;display:flex;flex-direction:column;align-items:center;overflow-wrap:anywhere}
+.inv .rtn-names i{font-family:"EB Garamond",serif;font-style:italic;font-size:.4em;line-height:1.3;color:var(--lab)}
+.inv .rtn-bis{font-family:"Amiri",serif;font-size:18px;color:var(--accent);margin:0 0 14px;position:relative;z-index:4}
+
+/* cover: the framed panel on the wall */
 .inv .cv-rotan{overflow:hidden;background:var(--ground);transition:opacity .45s .9s}
-.inv .rtn-cab{position:absolute;left:50%;top:3.5%;width:min(87cqi,340px);aspect-ratio:340/560;translate:-50% 0;perspective:1100px}
-.inv .rtn-card{position:absolute;inset:14px 14px;background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 50%,rgba(0,0,0,.04)),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;
-  border-radius:30px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 50%,transparent),inset 0 0 30px rgba(0,0,0,.12)}
-.inv .rtn-door{position:absolute;inset:0;transform-origin:50% 0;transition:transform 1.25s cubic-bezier(.55,0,.2,1),opacity .5s .7s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3)) drop-shadow(0 18px 24px rgba(0,0,0,.32))}
-.inv .rtn-panel{display:block;width:100%;height:100%;overflow:visible}
-.inv .rtn-txt{position:absolute;left:17%;right:17%;top:48.4%;translate:0 -50%;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .4s .3s}
-.inv .rtn-txt::after{content:"";width:40px;height:1px;margin-top:12px;background:var(--gold)}
-.inv .cv-rotan .rtn-txt:has(.cv-mono) .rtn-names{font-size:clamp(36px,11cqi,44px)}
-.inv .cv-rotan .cv-mono{margin-bottom:8px}
-.inv .rtn-tagw{position:absolute;left:50%;bottom:2.5%;width:236px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;transform-origin:50% -60px;transition:opacity .4s,transform 1.2s cubic-bezier(.55,0,.2,1)}
-.inv .rtn-cord{display:block;width:60px;height:34px;border:1.6px solid color-mix(in srgb,var(--cdk) 70%,var(--cane));border-bottom:0;border-radius:30px 30px 0 0;margin-bottom:-7px;position:relative;z-index:1}
-.inv .rtn-tag{position:relative;width:100%;padding:18px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);transform:rotate(-1.5deg);
-  background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 50%,rgba(0,0,0,.06)),url(assets/linen.jpg) 0 0/200px,var(--tag);background-blend-mode:normal,soft-light,normal;
-  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
-.inv .rtn-tag::before{content:"";position:absolute;left:50%;top:7px;width:9px;height:9px;translate:-50% 0;border-radius:50%;background:var(--ground);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--gold) 80%,#fff)}
-.inv .rtn-to{text-align:center;margin:0}
-.inv .rtn-to small{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;opacity:.85}
-.inv .rtn-to b{display:block;font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-size:21px;color:var(--accent);margin-top:2px}
-.inv .rtn-open{border:0;cursor:pointer;padding:12px 26px;border-radius:999px;white-space:nowrap;background:var(--accent);color:var(--sheet);
-  font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.26em;text-transform:uppercase;box-shadow:0 6px 12px -6px rgba(0,0,0,.5)}
-/* opening: the cane panel swings up on its top edge */
+.inv .rtn-wall{position:absolute;inset:0;background:radial-gradient(ellipse 120% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.2)),url(assets/linen.jpg) 0 0/280px,var(--ground);background-blend-mode:normal,soft-light,normal}
+.inv .rtn-door{position:absolute;inset:0;--rti:16px;--rtb:16px;transform-origin:50% 0;transition:transform 1.25s cubic-bezier(.55,0,.2,1),opacity .5s .7s;color:var(--ink)}
+.inv .rtn-paper{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 50%,rgba(0,0,0,.03)),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal}
+.inv .rtn-txt{position:absolute;z-index:4;left:13%;right:13%;top:24%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .rtn-txt .rtn-names{font-size:clamp(56px,17.5cqi,68px);margin:16px 0 16px}
+.inv .rtn-date{font-family:"EB Garamond",serif;font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;color:var(--lab);margin:0}
+.inv .cv-rotan .cv-mono{color:var(--accent);margin-top:14px;margin-bottom:8px}
+.inv .rtn-txt:has(.cv-mono){top:15%}
+.inv .rtn-txt:has(.cv-mono:not(.solo)) .rtn-names{font-size:clamp(46px,14cqi,56px);margin:8px 0 10px}
+.inv .rtn-guest{position:absolute;z-index:4;left:13%;right:13%;bottom:11%;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.inv .rtn-to{margin:0}
+.inv .rtn-to small{display:block;font-family:"EB Garamond",serif;font-weight:500;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--lab)}
+.inv .rtn-to b{display:block;font-family:"EB Garamond",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.3;color:var(--ink);margin-top:2px}
+.inv .rtn-open,.inv .rtn-pill{border:0;cursor:pointer;padding:12px 28px;border-radius:999px;white-space:nowrap;text-decoration:none;background:var(--accent);color:var(--sheet);
+  font-family:"EB Garamond",serif;font-weight:500;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;
+  box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--cane),0 0 0 6px var(--cdk),0 8px 14px -8px rgba(0,0,0,.4)}
+/* opening: the framed panel swings up on its top edge */
+.inv .cv-rotan{perspective:1100px}
 .inv.opening .cv-rotan .rtn-door{transform:rotateX(78deg);opacity:0}
-.inv.opening .cv-rotan .rtn-txt{opacity:0;transition-delay:0s}
-.inv.opening .cv-rotan .rtn-tagw{opacity:0;transform:translateY(30px) rotate(4deg)}
 .inv.opening .cv-rotan{opacity:0}
 
-/* page: the cream card with bands of cane, the tag tied to it */
-.inv .pg-rotan{background:var(--ground);padding:70px 22px 110px;justify-content:center;gap:0}
-.inv .rtn-pcard{position:relative;z-index:1;width:min(100%,320px);padding:66px 26px 64px;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:26px;
-  background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 50%),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;
-  box-shadow:0 0 0 9px var(--cane),0 0 0 10.5px var(--cdk),0 24px 40px -18px rgba(0,0,0,.55)}
-.inv .rtn-band{position:absolute;left:18px;right:18px;height:28px;background:var(--cane);-webkit-mask:var(--rstrip) 0 0/56px 28px;mask:var(--rstrip) 0 0/56px 28px;filter:drop-shadow(0 1px 0 var(--cdk))}
-.inv .rtn-band.t{top:16px}.inv .rtn-band.b{bottom:16px}
-.inv .rtn-pcard .couple-ph{margin-bottom:16px;border-radius:50%;box-shadow:0 0 0 2px var(--cdk),0 0 0 7px var(--cane),0 0 0 8.5px var(--cdk),0 14px 24px -8px rgba(0,0,0,.4)}
-.inv .rtn-pcard .rtn-names{font-size:clamp(48px,14.5cqi,58px);margin:12px 0 12px}
-.inv .rtn-pcard .rtn-date{font-size:12.5px;letter-spacing:.14em;padding-left:0}
-.inv .rtn-ptag{position:relative;z-index:2;margin-top:-6px;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);transform:rotate(2deg)}
-.inv .rtn-ptag span{padding:14px 28px 12px;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 50%),url(assets/linen.jpg) 0 0/200px,var(--tag);background-blend-mode:normal,soft-light,normal;
-  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%,0 14px);font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+/* page: the first screen is the framed card; the rest follows on the same paper */
+.inv .pg-rotan{background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 50%),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;color:var(--ink);padding:0;justify-content:flex-start}
+.inv .rtn-hero{position:relative;width:100%;box-sizing:border-box;min-height:var(--rtfold,100svh);--rti:14px;--rtb:calc(var(--rtdock,58px) + 14px);
+  padding:60px 13% calc(var(--rtdock,58px) + 46px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.inv.thumb .pg-rotan{height:100%}
+.inv.thumb .rtn-hero{min-height:100%;--rtb:14px;padding-bottom:56px}
+.inv .rtn-hero > p,.inv .rtn-hero > h1,.inv .rtn-hero > div{position:relative;z-index:4}
+.inv .rtn-hero .rtn-names{font-size:clamp(58px,18cqi,70px);margin:18px 0 22px}
+.inv .rtn-when{display:flex;align-items:center;justify-content:center;color:var(--lab)}
+.inv .rtn-when span{font-family:"EB Garamond",serif;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:0 14px}
+.inv .rtn-when b{font-family:"EB Garamond",serif;font-weight:500;font-size:46px;line-height:1;font-variant-numeric:lining-nums;color:var(--accent);padding:0 16px;border-left:1.5px solid var(--cane);border-right:1.5px solid var(--cane)}
+.inv .rtn-ven{font-family:"EB Garamond",serif;font-style:italic;font-size:19px;line-height:1.35;margin:20px 0 0;color:var(--ink)}
+.inv .rtn-more{width:100%;box-sizing:border-box;padding:36px 13% 46px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.inv .rtn-strip{display:block;width:150px;height:14px;margin:0 0 16px;background:var(--rweb) 0 0/28px 28px;border-top:2px solid var(--cane);border-bottom:2px solid var(--cane);box-shadow:0 -1px 0 var(--cdk),0 1px 0 var(--cdk);border-radius:2px}
+.inv .rtn-more .couple-ph.front{width:min(56%,210px);margin:0 auto 14px;box-shadow:0 0 0 2px var(--cdk),0 0 0 6px var(--cane),0 0 0 7px var(--cdk),0 14px 24px -10px rgba(0,0,0,.35)}
+.inv .rtn-hj{font-family:"EB Garamond",serif;font-style:italic;font-size:17px;margin:0;color:var(--ink)}
+.inv .rtn-tm{font-family:"EB Garamond",serif;font-weight:500;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--lab)}
+.inv .rtn-pill{margin-top:20px;display:inline-block}
 
-/* skin: cream cards with a strip of cane across the top */
-.fam-rotan .scroller{background:radial-gradient(ellipse 120% 80% at 50% 40%,transparent 50%,rgba(0,0,0,.2)),url(assets/linen.jpg) 0 0/280px,var(--ground);background-blend-mode:normal,soft-light,normal}
-.fam-rotan.cardsecs .sec{background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 50%),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;color:var(--ink);border-radius:18px;
-  padding-top:58px;box-shadow:0 0 0 1px color-mix(in srgb,var(--cdk) 30%,transparent),0 18px 30px -16px rgba(0,0,0,.45)}
-.fam-rotan.cardsecs .sec::before{content:"";position:absolute;left:16px;right:16px;top:14px;height:21px;background:var(--cane);-webkit-mask:var(--rstrip) 0 0/42px 21px;mask:var(--rstrip) 0 0/42px 21px;filter:drop-shadow(0 1px 0 var(--cdk));border-radius:4px}
-.fam-rotan .sec h2{font-family:"Fraunces",serif;font-style:italic;font-weight:300;text-transform:none;letter-spacing:0;font-size:34px;color:var(--accent)}
+/* skin: cards on the paper colour with a strip of cane webbing across the top */
+.fam-rotan .scroller{background:radial-gradient(ellipse 120% 80% at 50% 40%,transparent 50%,rgba(0,0,0,.12)),url(assets/linen.jpg) 0 0/280px,var(--ground);background-blend-mode:normal,soft-light,normal}
+.fam-rotan.cardsecs .sec{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 50%),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;color:var(--ink);border-radius:18px;
+  padding-top:56px!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--cdk) 30%,transparent),0 16px 26px -16px rgba(0,0,0,.4)}
+.fam-rotan.cardsecs .sec::before{content:"";position:absolute;left:18px;right:18px;top:14px;height:18px;background:var(--rweb) 0 0/28px 28px;border-top:2px solid var(--cane);border-bottom:2px solid var(--cane);box-shadow:0 -1px 0 var(--cdk),0 1px 0 var(--cdk);border-radius:3px}
+.fam-rotan .sec h2{font-family:"Alex Brush",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:40px;line-height:1.2;color:var(--accent)}
+.fam-rotan .sec,.fam-rotan .sec p,.fam-rotan .info b{color:var(--ink)}
 .fam-rotan .info,.fam-rotan .info > div{border:0!important;background:none!important;box-shadow:none!important}
 .fam-rotan .info > div{border-bottom:1px solid color-mix(in srgb,var(--cdk) 22%,transparent)!important;padding:13px 6px!important}
 .fam-rotan .info > div:last-child{border-bottom:0!important}
-.fam-rotan .info span{color:var(--accent);font-family:"Jost",sans-serif;font-weight:500;letter-spacing:.2em}
+.fam-rotan .info span{color:var(--lab);font-family:"EB Garamond",serif;font-weight:500;letter-spacing:.14em;font-size:12px!important;opacity:1!important}
+.fam-rotan .count span{color:var(--lab);font-size:12px!important;opacity:1!important}
+.fam-rotan .count b{color:var(--accent)}
+.fam-rotan .sec div>span{font-size:12px!important}
+.fam-rotan .att span{opacity:.85!important}
 .fam-rotan .ibtn{border-radius:999px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.fam-rotan form input,.fam-rotan form select,.fam-rotan form textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--sheet));border-color:color-mix(in srgb,var(--cdk) 35%,transparent)}
+.fam-rotan .seg button{border-radius:999px;color:var(--ink);border-color:color-mix(in srgb,var(--cdk) 35%,transparent)}
 .fam-rotan .seg button[aria-pressed="true"],.fam-rotan button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
 .fam-rotan button.submit{border-radius:999px}
 .fam-rotan .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
 .fam-rotan .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .rtn-door,.inv .rtn-txt,.inv .rtn-tagw{transition:none}}
-/* cover options: the monogram inside the hoop, the names a size down */
-.inv .cv-rotan .cv-mono{--mw:clamp(50px,14cqi,58px);width:calc(var(--mw)*var(--ms,1));font-size:calc(clamp(22px,6.5cqi,26px)*var(--ms,1)*var(--mfz,1));margin:6px auto 6px;color:var(--accent)}
-.inv .cv-rotan .cv-mono.solo{--mw:clamp(84px,24cqi,96px);font-size:calc(clamp(36px,10.5cqi,42px)*var(--ms,1)*var(--mfz,1))}
-.inv .cv-rotan .rtn-txt:has(.cv-mono) .rtn-names{font-size:clamp(34px,10cqi,40px);margin:4px 0 6px}
-.inv .cv-rotan .rtn-txt:has(.cv-mono)::after{display:none}
-.inv .cv-rotan .cv-mono{width:calc(var(--mw)*min(var(--ms,1),1.35));font-size:calc(clamp(22px,6.5cqi,26px)*min(var(--ms,1),1.35)*var(--mfz,1))}
-.inv .cv-rotan .cv-mono.solo{font-size:calc(clamp(36px,10.5cqi,42px)*min(var(--ms,1),1.35)*var(--mfz,1))}
-.inv .cv-rotan .cv-mono .mono-img{width:calc(var(--mw)*min(var(--ms,1),1.35)*var(--mk));height:calc(var(--mw)*min(var(--ms,1),1.35)*var(--mk))}
-.fam-rotan .info span{font-size:12px!important;opacity:1!important}
-.fam-rotan .count span{font-size:12px!important;opacity:1!important}
-.fam-rotan .sec div>span{font-size:12px!important}
-.fam-rotan .att span{opacity:.85!important}
+@media (prefers-reduced-motion: reduce){.inv .rtn-door{transition:none}.inv .cv-rotan{transition:opacity .4s}}
+/* the engine fades and drifts the front page while reading down; here the page runs on below the first screen, so only the first screen fades */
+.inv.immersive .scroller > .pg-rotan{transform:none;opacity:1}
+.inv.immersive .pg-rotan .rtn-hero{opacity:var(--fade,1)}

@@ -1,80 +1,80 @@
-/* ===== bayang (round 11): a cotton card in late sun, window and frond shadows across it ===== */
-.inv .byg-desk{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 30% 25%,color-mix(in srgb,var(--sun) 30%,transparent),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.2)),url(assets/linen.jpg) 0 0/260px,var(--ground);background-blend-mode:soft-light,normal,soft-light,normal}
-.inv .byg-num::before{content:attr(data-n)}
-.inv .byg-num{position:absolute;right:11%;top:5%;font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(120px,40cqi,168px);line-height:1;color:var(--sheet);
-  text-shadow:-1px -1px 0 rgba(0,0,0,.13),1px 1px 0 rgba(255,255,255,.55),0 0 1px rgba(0,0,0,.05);pointer-events:none}
-.inv .byg-deb{position:absolute;inset:5.5% 7%;border:1px solid rgba(0,0,0,.07);box-shadow:1px 1px 0 rgba(255,255,255,.45),inset 1px 1px 0 rgba(0,0,0,.05);pointer-events:none}
+/* ===== bayang (round 11c): a cotton card in late sun; the window light on the middle, frond shadows over the corners ===== */
+.inv .byg-desk{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 40% 30%,color-mix(in srgb,var(--sun) 22%,transparent),transparent 70%),var(--ground)}
+.inv .byg-desk::after{content:"";position:absolute;inset:0;background:url(assets/paper.jpg) 0 0/300px;mix-blend-mode:multiply;opacity:.35}
+.inv .byg-deb{position:absolute;inset:16px;border:1px solid rgba(0,0,0,.08);box-shadow:1px 1px 0 rgba(255,255,255,.5),inset 1px 1px 0 rgba(0,0,0,.05);pointer-events:none}
+.inv .byg-deb::after{content:"";position:absolute;inset:5px;border:1px solid rgba(0,0,0,.06);box-shadow:1px 1px 0 rgba(255,255,255,.45)}
+/* the light: shade round the bright pane, the fronds' shadows, a warm glow */
+.inv .byg-lit,.inv .byg-shade,.inv .byg-frond,.inv .byg-sun{position:absolute;inset:-4%;pointer-events:none;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .85s}
+.inv .byg-lit{background:var(--sun);opacity:var(--lo);mix-blend-mode:var(--lb);-webkit-mask:var(--bylit) 0 0/100% 100% no-repeat;mask:var(--bylit) 0 0/100% 100% no-repeat}
+.inv .byg-shade{background:var(--shade);opacity:var(--so);mix-blend-mode:multiply;-webkit-mask:var(--byshade) 0 0/100% 100% no-repeat;mask:var(--byshade) 0 0/100% 100% no-repeat}
+.inv .byg-frond{background:var(--shade);opacity:var(--fo);mix-blend-mode:multiply;-webkit-mask:var(--byfrond) 0 0/100% 100% no-repeat;mask:var(--byfrond) 0 0/100% 100% no-repeat;transform-origin:100% 0;animation:bygSway 11s ease-in-out infinite alternate}
+@keyframes bygSway{from{rotate:-.6deg}to{rotate:.7deg}}
+.inv .byg-sun{background:linear-gradient(118deg,color-mix(in srgb,var(--sun) 60%,transparent) 0,transparent 45%);mix-blend-mode:soft-light;opacity:.7}
+/* type: Rouge Script names, Cormorant Garamond for the rest */
+.inv .byg-nm{display:block;font-family:"Rouge Script",cursive;font-weight:400;color:var(--accent);padding:0 .1em}
+.inv .byg-amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:.46em;line-height:1.1;color:color-mix(in srgb,var(--gold) 75%,var(--ink))}
+.inv .byg-k{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--lab);margin:0;padding-left:.34em}
 /* cover */
 .inv .cv-bayang{background:var(--ground);overflow:hidden;transition:opacity .5s .95s}
-.inv .byg-card{position:absolute;left:7%;right:7%;top:5%;bottom:6%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.22)) drop-shadow(0 2px 2px rgba(0,0,0,.18));transition:transform .7s .6s cubic-bezier(.4,0,.2,1),opacity .55s .75s}
-.inv .byg-card::before{content:"";position:absolute;inset:0;background:url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:multiply;-webkit-mask:url(assets/deckle.png) center/100% 100% no-repeat;mask:url(assets/deckle.png) center/100% 100% no-repeat}
-.inv .byg-foot{position:absolute;left:12%;right:12%;bottom:9%;text-align:left;color:var(--ink);z-index:1}
-.inv .byg-to small{display:block;font-family:"Jost",sans-serif;font-size:10px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;opacity:.85}
-.inv .byg-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:24px;line-height:1.3;margin:3px 0 14px}
-.inv .byg-open{position:relative;cursor:pointer;padding:12px 26px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 70%,transparent);background:color-mix(in srgb,var(--sheet) 60%,transparent);color:var(--ink);
-  font-family:"Jost",sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase}
-.inv .byg-open::after{content:"";display:inline-block;width:18px;height:1px;background:currentColor;vertical-align:middle;margin-left:12px}
-/* the light: shade everywhere but the four panes, the frond's shadow, a warm glow */
-.inv .byg-lit{background:var(--sun);opacity:var(--lo);mix-blend-mode:var(--lb);-webkit-mask:var(--bylit) 0 0/100% 100% no-repeat;mask:var(--bylit) 0 0/100% 100% no-repeat}
-.inv .byg-lit,.inv .byg-shade,.inv .byg-frond,.inv .byg-sun{position:absolute;inset:-4%;pointer-events:none;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .85s}
-.inv .byg-shade{background:var(--shade);opacity:var(--so,.3);mix-blend-mode:multiply;-webkit-mask:var(--byshade) 0 0/100% 100% no-repeat;mask:var(--byshade) 0 0/100% 100% no-repeat}
-.inv .byg-frond{background:var(--shade);opacity:var(--fo,.3);mix-blend-mode:multiply;-webkit-mask:var(--byfrond) 0 0/100% 100% no-repeat;mask:var(--byfrond) 0 0/100% 100% no-repeat;transform-origin:100% 0;animation:bygSway 11s ease-in-out infinite alternate}
-@keyframes bygSway{from{rotate:-.8deg}to{rotate:.9deg}}
-.inv .byg-sun{background:linear-gradient(118deg,color-mix(in srgb,var(--sun) 70%,transparent) 0,transparent 55%);mix-blend-mode:soft-light;opacity:.8}
-.inv .byg-zone{position:absolute;left:12%;right:10%;top:8%;height:62%;z-index:2;pointer-events:none}
-.inv .byg-txt{position:absolute;left:0;right:0;top:40%;text-align:left;color:var(--ink);transition:transform .7s .6s cubic-bezier(.4,0,.2,1),opacity .55s .75s}
-.inv .byg-txt .cv-mono,.inv .byg-txt .cv-mono.solo{margin-left:0;margin-right:auto}
-.inv.mono-noring .byg-txt .cv-mono{width:fit-content}
-.inv .byg-txt:has(.cv-mono){top:6%}
-.inv .byg-k{font-family:"Jost",sans-serif;font-size:10.5px;font-weight:400;letter-spacing:.34em;text-transform:uppercase}
-.inv .byg-n{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(50px,16cqi,64px);line-height:.98;margin:16px 0 18px;color:var(--accent);letter-spacing:-.005em}
-.inv .byg-n span{font-style:italic;font-size:.62em;color:color-mix(in srgb,var(--gold) 80%,var(--ink));margin:0 .22em 0 .08em}
-.inv .byg-n span::before{content:"\A";white-space:pre}
-.inv .byg-d{font-family:"Jost",sans-serif;font-size:13px;font-weight:400;letter-spacing:.34em}
-.inv .byg-d::before{content:"";display:inline-block;width:34px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px;opacity:.7}
-.inv.opening .byg-lit,.inv.opening .byg-shade,.inv.opening .byg-frond{transform:translate(-34%,10%);opacity:0}
-.inv.opening .byg-sun{opacity:0}
-.inv.opening .byg-card,.inv.opening .byg-txt{transform:translateY(-4%) scale(1.035);opacity:0}
+.inv .byg-card{position:absolute;inset:0;transition:transform .7s .6s cubic-bezier(.4,0,.2,1),opacity .55s .75s}
+.inv .byg-txt{position:absolute;left:13%;right:13%;top:19%;z-index:2;text-align:center;color:var(--ink);transition:transform .7s .6s cubic-bezier(.4,0,.2,1),opacity .55s .75s}
+.inv .byg-n{font-size:clamp(54px,17.5cqi,70px);line-height:1;margin:22px 0 18px}
+.inv .byg-d{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:15px;letter-spacing:.14em;margin:0;color:var(--ink)}
+.inv .byg-d::before,.inv .byg-d::after{content:"";display:inline-block;width:22px;height:1px;background:currentColor;vertical-align:middle;margin:0 10px;opacity:.45}
+.inv .byg-foot{position:absolute;left:13%;right:13%;bottom:19%;text-align:center;color:var(--ink);z-index:1}
+.inv .byg-to{margin:0 0 16px}
+.inv .byg-to small{display:block;font-family:"Cormorant Garamond",serif;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--lab)}
+.inv .byg-to b{display:block;font-family:"Rouge Script",cursive;font-weight:400;font-size:32px;line-height:1.2;margin-top:4px;color:var(--accent)}
+.inv .byg-open{position:relative;cursor:pointer;padding:12px 28px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 60%,transparent);background:color-mix(in srgb,var(--ground) 70%,transparent);color:var(--ink);
+  font-family:"Cormorant Garamond",serif;font-size:14px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.inv .byg-txt .cv-mono{margin:16px auto 0}
+.inv .byg-txt:has(.cv-mono){top:9%}
+.inv .byg-txt:has(.cv-mono:not(.solo)) .byg-n{font-size:clamp(46px,14.5cqi,58px);margin:10px 0 14px}
+.inv.opening .cv-bayang :is(.byg-lit,.byg-shade,.byg-frond){transform:translate(-34%,10%);opacity:0}
+.inv.opening .cv-bayang .byg-sun{opacity:0}
+.inv.opening .cv-bayang :is(.byg-card,.byg-txt){transform:translateY(-4%) scale(1.035);opacity:0}
 .inv.opening .cv-bayang{opacity:0}
 
-/* page: the card in full light */
-.inv .pg-bayang{background:var(--ground);color:var(--ink);padding:26px 18px 116px;overflow:hidden}
+/* page: one screen in the same light, the photo and details below it */
+.inv .pg-bayang{background:var(--ground);color:var(--ink);justify-content:flex-start;align-items:stretch;padding:0;overflow:hidden}
 .inv .pg-bayang > .byg-desk{z-index:0}
-.inv .byg-pcard{position:relative;z-index:1;width:100%;max-width:360px;padding:52px 30px 40px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;filter:drop-shadow(0 16px 18px rgba(0,0,0,.2)) drop-shadow(0 2px 2px rgba(0,0,0,.15))}
-.inv .byg-pcard::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:multiply;-webkit-mask:url(assets/deckle.png) center/100% 100% no-repeat;mask:url(assets/deckle.png) center/100% 100% no-repeat}
-.inv .byg-pcard .byg-num{top:22px;right:24px;font-size:clamp(96px,30cqi,124px)}
-.inv .byg-pcard .byg-deb{inset:16px}
-.inv .byg-small{position:absolute;right:0;top:0;width:62%;height:44%;background:var(--shade);opacity:.16;mix-blend-mode:multiply;-webkit-mask:var(--bysmall) 0 0/100% 100% no-repeat;mask:var(--bysmall) 0 0/100% 100% no-repeat;pointer-events:none}
-.inv .pg-bayang .couple-ph.front{margin:0 0 18px;width:min(44%,150px)}
-.inv .byg-pcard .byg-k{position:relative}
-.inv .byg-names{position:relative;font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(50px,15.5cqi,62px);line-height:.98;margin:14px 0 22px;color:var(--accent)}
-.inv .byg-names span{font-style:italic;font-size:.62em;color:color-mix(in srgb,var(--gold) 80%,var(--ink));margin:0 .22em 0 .08em}
-.inv .byg-names span::before{content:"\A";white-space:pre}
-.inv .byg-list{list-style:none;margin:0;padding:0;width:100%;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
-.inv .byg-list li{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
-.inv .byg-list a{display:flex;align-items:baseline;gap:14px;padding:12px 0;text-decoration:none;color:var(--ink)}
-.inv .byg-list small{flex:0 0 62px;font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
-.inv .byg-list b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:18px;line-height:1.3}
-.inv .byg-pill{position:relative;margin-top:24px;padding:12px 26px;border-radius:999px;text-decoration:none;color:var(--sheet);background:var(--accent);font-family:"Jost",sans-serif;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.inv .byg-first{position:relative;width:100%;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:90px 13% 150px;box-sizing:border-box;overflow:hidden}
+.inv .byg-first > .byg-deb{bottom:66px}
+.inv .byg-top{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .byg-names{font-size:clamp(54px,17.5cqi,70px);line-height:1;margin:20px 0 20px;font-weight:400}
+.inv .byg-row{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--ink);font-family:"Cormorant Garamond",serif}
+.inv .byg-row span{min-width:84px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent);font-size:14px;font-weight:600;letter-spacing:.08em}
+.inv .byg-row b{font-weight:500;font-size:42px;line-height:1;color:var(--accent)}
+.inv .byg-ven{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px;line-height:1.4;margin:18px 0 0;color:var(--ink)}
+.fam-bayang .sec.byg-lead{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:34px!important}
+.fam-bayang .sec.byg-lead::after{display:none}
+.fam-bayang .couple-ph.byg-ph{width:min(52%,190px);margin:0 auto 20px;box-shadow:0 16px 24px -14px rgba(0,0,0,.35)}
+.inv .byg-rule{display:block;width:40px;height:1px;background:color-mix(in srgb,var(--gold) 80%,var(--ink))}
+.inv .byg-hj,.fam-bayang .sec p.byg-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:18px;margin:14px 0 0;color:var(--ink)}
+.inv .byg-time,.fam-bayang .sec p.byg-time{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px;margin:10px 0 0;color:var(--ink)}
+.fam-bayang .byg-time small{display:block;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--lab);margin-bottom:2px}
+.inv .byg-pill{position:relative;margin-top:22px;padding:12px 28px;border-radius:999px;text-decoration:none;color:var(--sheet);background:var(--accent);font-family:"Cormorant Garamond",serif;font-size:14px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 
 /* skin: cotton cards, italic headings, a frond shadow resting over each card's corner */
-.fam-bayang .scroller{background:radial-gradient(ellipse 90% 50% at 20% 0,color-mix(in srgb,var(--sun) 25%,transparent),transparent 70%),url(assets/linen.jpg) 0 0/260px,var(--ground);background-blend-mode:soft-light,soft-light,normal}
-.fam-bayang.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;overflow:hidden;background:url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:multiply;
-  box-shadow:inset 0 0 0 12px var(--sheet),inset 0 0 0 13px rgba(0,0,0,.06),inset 1px 1px 0 13px rgba(255,255,255,.3),0 14px 22px -12px rgba(0,0,0,.32)}
-.fam-bayang.cardsecs .sec::after{content:"";position:absolute;right:-10px;top:-6px;width:170px;height:200px;background:var(--shade);opacity:.13;mix-blend-mode:multiply;pointer-events:none;-webkit-mask:var(--bysmall) 0 0/100% 100% no-repeat;mask:var(--bysmall) 0 0/100% 100% no-repeat}
-.fam-bayang .sec h2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:28px;letter-spacing:0;text-transform:none;color:var(--accent)}
+.fam-bayang .scroller{background:radial-gradient(ellipse 90% 50% at 20% 0,color-mix(in srgb,var(--sun) 18%,transparent),transparent 70%),var(--ground)}
+.fam-bayang.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;overflow:hidden;background:linear-gradient(color-mix(in srgb,var(--sheet) 55%,transparent),color-mix(in srgb,var(--sheet) 55%,transparent)),url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:normal,multiply;
+  box-shadow:inset 0 0 0 12px var(--sheet),inset 0 0 0 13px rgba(0,0,0,.06),inset 1px 1px 0 13px rgba(255,255,255,.3),0 14px 22px -14px rgba(0,0,0,.26)}
+.fam-bayang.cardsecs .sec::after{content:"";position:absolute;right:-10px;top:-6px;width:150px;height:176px;background:var(--shade);opacity:.11;mix-blend-mode:multiply;pointer-events:none;-webkit-mask:var(--bysmall) 0 0/100% 100% no-repeat;mask:var(--bysmall) 0 0/100% 100% no-repeat}
+.fam-bayang .sec h2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:28px;letter-spacing:0;text-transform:none;color:var(--accent)}
 .fam-bayang .sec h2::after{content:"";display:block;width:40px;height:1px;margin:12px auto 0;background:color-mix(in srgb,var(--gold) 80%,var(--ink))}
 .fam-bayang .sec,.fam-bayang .sec p,.fam-bayang .info b{color:var(--ink)}
 .fam-bayang .info,.fam-bayang .info > div{border:0!important;background:none!important;box-shadow:none!important}
 .fam-bayang .info > div{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)!important;padding:13px 6px!important}
 .fam-bayang .info > div:last-child{border-bottom:0!important}
-.fam-bayang .info span{color:var(--ink);font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.22em;opacity:.85}
-.fam-bayang .ibtn{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 45%,transparent);border-radius:999px;background:transparent;font-family:"Jost",sans-serif}
+.fam-bayang .info span{color:var(--lab);font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12px;letter-spacing:.22em;opacity:1}
+.fam-bayang .ibtn{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 45%,transparent);border-radius:999px;background:transparent}
 .fam-bayang form input,.fam-bayang form select,.fam-bayang form textarea{color:var(--ink);background:color-mix(in srgb,var(--sheet) 70%,#fff 10%);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.fam-bayang form select option{background:var(--sheet);color:var(--ink)}
 .fam-bayang .seg button{border-radius:999px}
 .fam-bayang .seg button[aria-pressed="true"],.fam-bayang button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:transparent!important}
 .fam-bayang .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--ink);backdrop-filter:blur(6px)}
 .fam-bayang .foot{color:var(--pagefg)}
 @media (prefers-reduced-motion: reduce){.inv .byg-frond{animation:none}.inv .byg-lit,.inv .byg-shade,.inv .byg-frond,.inv .byg-sun,.inv .byg-card,.inv .byg-txt{transition:none}}
-/* lead fix: without a ring the initials line up left with the wording */
-.inv.mono-noring .byg-txt .cv-mono{justify-content:flex-start;width:auto!important}
+.inv.mono-noring .byg-txt .cv-mono{width:auto}
+/* wording "in the middle": centred a little higher, so the date clears the guest line above the open button */
+.inv .cv-bayang .byg-txt[style*="50%"]{top:42%!important}

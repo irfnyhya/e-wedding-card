@@ -1,23 +1,21 @@
-/* ===== bungaemas: gold tribute tree ===== */
+/* ===== bungaemas (round 11c): pale silk, gilt rule, the gold tree as a small crest, gold sprays in the corners ===== */
 .inv .cv-bungaemas,.inv .pg-bungaemas{background:linear-gradient(color-mix(in srgb,var(--ground) 78%,transparent),color-mix(in srgb,var(--ground) 78%,transparent)),url(assets/velvet.jpg) 0 0/220px,var(--ground);background-blend-mode:normal,soft-light,normal}
-.inv .cv-bungaemas.bge-lt,.inv .pg-bungaemas.bge-lt{background:linear-gradient(color-mix(in srgb,var(--ground) 70%,transparent),color-mix(in srgb,var(--ground) 70%,transparent)),url(assets/silk.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
+.inv .cv-bungaemas.bge-lt,.inv .pg-bungaemas.bge-lt{background:linear-gradient(color-mix(in srgb,var(--ground) 88%,transparent),color-mix(in srgb,var(--ground) 88%,transparent)),url(assets/silk.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
 .inv .cv-bungaemas{overflow:hidden;transition:opacity .55s .95s}
-/* a soft pool of light from above, as in a display case */
-.inv .bge-spot{position:absolute;left:-20%;right:-20%;top:-14%;height:78%;pointer-events:none;background:radial-gradient(ellipse 50% 54% at 50% 46%,rgba(255,236,190,.2),rgba(255,236,190,.07) 55%,transparent 75%)}
-.inv .bge-lt .bge-spot{background:radial-gradient(ellipse 50% 54% at 50% 46%,rgba(255,255,255,.55),rgba(255,255,255,.18) 55%,transparent 75%)}
-.inv .cv-bungaemas::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 42%,transparent 55%,rgba(0,0,0,.38))}
-.inv .cv-bungaemas.bge-lt::after{background:radial-gradient(ellipse 85% 70% at 50% 42%,transparent 60%,rgba(80,50,30,.16))}
+/* a soft pool of light over the crest */
+.inv .bge-spot{position:absolute;left:-10%;right:-10%;top:-12%;height:44%;pointer-events:none;background:radial-gradient(ellipse 40% 50% at 50% 40%,rgba(255,236,190,.16),transparent 75%)}
+.inv .bge-lt .bge-spot{background:radial-gradient(ellipse 40% 50% at 50% 40%,rgba(255,255,255,.6),transparent 75%)}
 
-/* the gilt rule round the cover and the plate, with small gold rosettes at the corners */
+/* the gilt double rule, a gold spray in each corner */
 .inv .bge-frame{position:absolute;inset:14px;pointer-events:none;z-index:1}
-.inv .bge-rule{position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--gold) 80%,transparent);pointer-events:none}
-.inv .bge-rule::after{content:"";position:absolute;inset:4px;border:.6px solid color-mix(in srgb,var(--gold) 50%,transparent)}
-.inv .bge-cn{position:absolute;width:20px;height:20px;pointer-events:none}
-.inv .bge-cn svg{width:100%;height:100%;display:block}
-.inv .bge-cn.tl{left:-8px;top:-8px}.inv .bge-cn.tr{right:-8px;top:-8px}.inv .bge-cn.bl{left:-8px;bottom:-8px}.inv .bge-cn.br{right:-8px;bottom:-8px}
+.inv .bge-rule{position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--gold) 85%,transparent);pointer-events:none}
+.inv .bge-rule::after{content:"";position:absolute;inset:4px;border:.6px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.inv .bge-spray{position:absolute;width:38cqi;max-width:160px;aspect-ratio:1;display:block;overflow:visible;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.inv .bge-spray.bl{left:-7px;bottom:-7px}.inv .bge-spray.br{right:-7px;bottom:-7px;transform:scaleX(-1)}
+.inv .bge-spray.tl{left:-7px;top:-7px;transform:scaleY(-1)}.inv .bge-spray.tr{right:-7px;top:-7px;transform:scale(-1,-1)}
 
-/* the tree, drawn twice and cut down the stem so it can part */
-.inv .bge-stage{position:absolute;left:50%;top:5%;width:60%;aspect-ratio:240/344;translate:-50% 0;z-index:2}
+/* the crest: the tree, drawn twice and cut down the stem so it can part */
+.inv .bge-stage{position:absolute;left:50%;top:3.6%;width:27%;aspect-ratio:240/344;translate:-50% 0;z-index:2}
 .inv .bge-half{position:absolute;inset:0}
 .inv .bge-half.l{clip-path:inset(-4% 50% -4% -10%)}
 .inv .bge-half.r{clip-path:inset(-4% -10% -4% 50%)}
@@ -26,94 +24,87 @@
 .inv .pg-bungaemas .bge-sheen{animation:none}
 @keyframes bgeSheen{0%{transform:translateX(0)}45%,100%{transform:translateX(480px)}}
 
-/* type */
-.inv .bge-text{position:absolute;left:9%;right:9%;top:52%;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--accent);transition:opacity .5s}
-.inv .bge-k{font-family:"Cinzel",serif;font-size:12px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);margin:0;opacity:.9}
-.inv .bge-names{font-family:"Cinzel",serif;font-weight:500;font-size:clamp(28px,8.6cqi,35px);letter-spacing:.12em;line-height:1.08;color:var(--accent);margin:12px 0 6px;display:flex;flex-direction:column;align-items:center;
-  text-shadow:0 1px 0 rgba(0,0,0,.35)}
-.inv .bge-lt .bge-names{text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.inv .bge-names i{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:.72em;color:var(--gold);line-height:1;margin:2px 0}
-.inv .bge-sprig{width:120px;height:16px;display:block;margin:4px auto 8px}
-.inv .bge-date{font-family:"Cinzel",serif;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin:0}
-.inv .bge-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--ink);opacity:.85;margin:4px 0 0}
-.inv .bge-bis{font-family:"Amiri",serif;font-size:18px;color:var(--accent);margin:0 0 10px}
+/* type: spaced capitals, Pinyon Script names, a day | date | month row, the venue */
+.inv .bge-k{font-family:"Cormorant Garamond",serif;font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);margin:0}
+.inv .bge-names{font-family:"Pinyon Script",cursive;font-weight:400;font-style:normal;font-size:clamp(48px,15.6cqi,66px);letter-spacing:0;text-transform:none;line-height:1.12;color:var(--accent);margin:16px 0 14px;
+  display:flex;flex-direction:column;align-items:center}
+.inv .bge-names span{display:block;padding:0 .12em}
+.inv .bge-names i{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;letter-spacing:0;font-size:.5em;color:var(--ink);line-height:1;margin:0 0 4px}
+.inv .bge-date{display:flex;align-items:stretch;justify-content:center;font-family:"Cormorant Garamond",serif;color:var(--ink)}
+.inv .bge-date span{display:flex;align-items:center;justify-content:center;min-width:86px;padding:0 14px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.inv .bge-date b{font-weight:500;font-size:44px;line-height:1;padding:2px 16px 4px;color:var(--accent);border-left:1px solid color-mix(in srgb,var(--gold) 80%,transparent);border-right:1px solid color-mix(in srgb,var(--gold) 80%,transparent);font-feature-settings:"lnum"}
+.inv .bge-dl{font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:600;color:var(--ink);margin:0}
+.inv .bge-ven{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px;line-height:1.4;color:var(--ink);margin:18px 0 0;max-width:15em}
+.inv .bge-sprig{width:120px;height:16px;display:block;margin:0 auto 18px}
+.inv .bge-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:18px;color:var(--ink);margin:0 0 10px}
+.inv .bge-tm{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:18px;line-height:1.35;color:var(--ink);margin:0}
+.inv .bge-tm small{display:block;font-weight:600;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:4px}
+.inv .bge-bis{font-family:"Amiri",serif;font-size:20px;color:var(--accent);margin:0 0 12px}
 
-/* guest and button */
-.inv .bge-foot{position:absolute;left:0;right:0;bottom:6.2%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .45s}
+/* cover: the wording under the crest, the guest and the gold pill at the foot */
+.inv .bge-text{position:absolute;left:12%;right:12%;top:27.5%;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .5s}
+.inv .bge-foot{position:absolute;left:12%;right:12%;bottom:8%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .45s}
 .inv .bge-to{margin:0;text-align:center;color:var(--ink)}
-.inv .bge-to small{display:block;font-family:"Cinzel",serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+.inv .bge-to small{display:block;font-family:"Cormorant Garamond",serif;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
 .inv .bge-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.3;color:var(--accent)}
-.inv .bge-open{border:0;cursor:pointer;padding:13px 34px;border-radius:999px;white-space:nowrap;color:color-mix(in srgb,var(--gd) 55%,#000);
+.inv .bge-open{border:0;cursor:pointer;padding:13px 32px;min-height:46px;border-radius:999px;white-space:nowrap;color:color-mix(in srgb,var(--gd) 60%,#000);
   background:linear-gradient(100deg,var(--gm),var(--gl) 30%,var(--gm) 55%,var(--gl) 80%,var(--gm));
-  font-family:"Cinzel",serif;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--gd) 70%,transparent),0 0 0 4px color-mix(in srgb,var(--ground) 80%,transparent),0 0 0 5px color-mix(in srgb,var(--gold) 55%,transparent),0 10px 20px -10px #000}
+  font-family:"Cormorant Garamond",serif;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--gd) 70%,transparent),0 0 0 4px color-mix(in srgb,var(--ground) 80%,transparent),0 0 0 5px color-mix(in srgb,var(--gold) 55%,transparent),0 10px 18px -10px rgba(0,0,0,.5)}
 
-/* room for the couple's monogram, and for the wording in the middle: the tree stands smaller and higher */
-.inv .cv-bungaemas:has(.cv-mono) .bge-stage,.inv .cv-bungaemas:has(.bge-text[style*="top: 50%"]) .bge-stage{top:3.6%;width:calc(52% - var(--ms,1)*8.5%)}
-.inv .cv-bungaemas:has(.cv-mono) .bge-text{top:calc(43.4% - var(--ms,1)*6.2%)}
-.inv .cv-bungaemas:has(.cv-mono.solo) .bge-text{top:calc(45% - var(--ms,1)*6.2%)}
-.inv .cv-bungaemas:has(.cv-mono) .bge-names{font-size:clamp(24px,7.4cqi,30px);margin-top:8px}
-.inv .cv-bungaemas .cv-mono{margin:12px auto 10px}
+/* room for the couple's monogram: the crest stands smaller and the wording moves up a little */
+.inv .cv-bungaemas:has(.cv-mono) .bge-stage{width:20%}
+.inv .cv-bungaemas:has(.cv-mono) .bge-text{top:21.5%}
+.inv .cv-bungaemas:has(.cv-mono) .bge-names{font-size:calc(clamp(38px,11.4cqi,46px) - 8px*(var(--ms,1) - 1));margin:6px 0 10px}
+.inv .cv-bungaemas:has(.cv-mono) .bge-date b{font-size:36px}
+.inv .cv-bungaemas .cv-mono{color:var(--accent);margin:10px auto 6px}
 
 /* opening: the leaves catch the light and the tree parts into two halves */
 .inv .bge-half{transition:transform 1.25s .2s cubic-bezier(.55,0,.25,1),opacity .8s .6s,filter .5s}
-.inv.opening .bge-half{filter:brightness(1.45) saturate(1.1)}
+.inv.opening .bge-half{filter:brightness(1.4) saturate(1.1)}
 .inv.opening .bge-half.l{transform:translateX(-62%) rotate(-5deg);opacity:0}
 .inv.opening .bge-half.r{transform:translateX(62%) rotate(5deg);opacity:0}
 .inv.opening .bge-text,.inv.opening .bge-foot{opacity:0}
 .inv.opening .cv-bungaemas{opacity:0}
 
-/* page: the tree in its light above the tribute plate */
-.inv .pg-bungaemas{padding:0 0 96px;justify-content:flex-start}
-.inv .pg-bungaemas .bge-spot{top:-6%;height:46%}
-.inv .bge-ptree{position:relative;width:46%;margin:26px auto -6px;z-index:1}
-.inv .bge-plate{position:relative;margin:0 22px;width:calc(100% - 44px);box-sizing:border-box;padding:34px 22px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;
-  background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--sheet) 80%,#fff 6%),var(--sheet) 75%);box-shadow:0 20px 34px -18px rgba(0,0,0,.6)}
-.inv .bge-lt .bge-plate{background:linear-gradient(color-mix(in srgb,var(--sheet) 60%,transparent),color-mix(in srgb,var(--sheet) 60%,transparent)),url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:normal,multiply,normal;box-shadow:0 18px 30px -18px rgba(80,50,30,.45)}
-.inv .bge-plate .bge-rule{inset:8px}
-.inv .bge-plate .bge-cn{width:18px;height:18px}
-.inv .bge-plate .bge-cn.tl{left:0;top:0}.inv .bge-plate .bge-cn.tr{right:0;top:0;left:auto}.inv .bge-plate .bge-cn.bl{left:0;bottom:0;top:auto}.inv .bge-plate .bge-cn.br{right:0;bottom:0;left:auto;top:auto}
-.inv .bge-plate .bge-names{font-size:clamp(32px,10cqi,40px)}
-.inv .bge-ph{margin:0 auto 16px;border:1px solid var(--gold);box-shadow:0 0 0 4px var(--sheet),0 0 0 5px color-mix(in srgb,var(--gold) 55%,transparent)}
-.inv .bge-row{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;margin:22px 0 4px;border-top:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-bottom:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
-.inv .bge-row a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 3px;color:var(--ink);text-decoration:none;min-width:0}
-.inv .bge-row a + a{border-left:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
-.inv .bge-row small{font-family:"Cinzel",serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.inv .bge-row b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.inv .bge-pill{margin-top:22px;padding:12px 30px;border-radius:999px;white-space:nowrap;text-decoration:none;color:color-mix(in srgb,var(--gd) 55%,#000);
-  background:linear-gradient(100deg,var(--gm),var(--gl) 30%,var(--gm) 55%,var(--gl) 80%,var(--gm));font-family:"Cinzel",serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 0 0 1px color-mix(in srgb,var(--gd) 60%,transparent),0 8px 16px -8px #000}
+/* page: the first screen in the gilt frame; the photo, Hijri date, time and button below it */
+.inv .pg-bungaemas{padding:0;justify-content:flex-start}
+.inv .bge-hero{position:relative;width:100%;min-height:680px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:190px 0 64px}
+.inv .bge-ptree{position:absolute;left:50%;top:26px;width:27%;translate:-50% 0;z-index:1}
+.inv .bge-pbody{position:relative;z-index:2;padding:0 12cqi;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .bge-more{position:relative;z-index:2;background:linear-gradient(color-mix(in srgb,var(--ground) 78%,transparent),color-mix(in srgb,var(--ground) 78%,transparent)),url(assets/velvet.jpg) 0 0/220px,var(--ground);background-blend-mode:normal,soft-light,normal;padding:34px 13cqi 104px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .bge-ph{width:min(62%,200px);margin:0 auto 22px;border:1px solid var(--gold);box-shadow:0 0 0 4px var(--ground),0 0 0 5px color-mix(in srgb,var(--gold) 55%,transparent)}
+.inv .bge-pill{margin-top:26px;padding:12px 30px;min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;white-space:nowrap;text-decoration:none;color:color-mix(in srgb,var(--gd) 60%,#000);
+  background:linear-gradient(100deg,var(--gm),var(--gl) 30%,var(--gm) 55%,var(--gl) 80%,var(--gm));font-family:"Cormorant Garamond",serif;font-size:13.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 0 0 1px color-mix(in srgb,var(--gd) 60%,transparent),0 8px 16px -10px rgba(0,0,0,.5)}
 
-/* skin: velvet cards with a double gold rule */
+/* skin: silk or velvet cards with a double gold rule */
 .fam-bungaemas .scroller{background:linear-gradient(color-mix(in srgb,var(--ground) 78%,transparent),color-mix(in srgb,var(--ground) 78%,transparent)),url(assets/velvet.jpg) 0 0/220px,var(--ground);background-blend-mode:normal,soft-light,normal}
-.fam-bungaemas.bge-light .scroller{background:linear-gradient(color-mix(in srgb,var(--ground) 70%,transparent),color-mix(in srgb,var(--ground) 70%,transparent)),url(assets/silk.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
+.fam-bungaemas.bge-light .scroller{background:linear-gradient(color-mix(in srgb,var(--ground) 88%,transparent),color-mix(in srgb,var(--ground) 88%,transparent)),url(assets/silk.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
 .fam-bungaemas.cardsecs .sec{position:relative;border-radius:0;color:var(--ink);background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--sheet) 82%,#fff 5%),var(--sheet) 70%);
-  box-shadow:inset 0 0 0 8px var(--sheet),inset 0 0 0 9px color-mix(in srgb,var(--gold) 75%,transparent),inset 0 0 0 12px var(--sheet),inset 0 0 0 12.6px color-mix(in srgb,var(--gold) 45%,transparent),0 18px 30px -18px rgba(0,0,0,.6)}
-.fam-bungaemas.bge-light.cardsecs .sec{background:linear-gradient(color-mix(in srgb,var(--sheet) 60%,transparent),color-mix(in srgb,var(--sheet) 60%,transparent)),url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:normal,multiply,normal}
-.fam-bungaemas .sec h2{font-family:"Cinzel",serif;font-weight:500;letter-spacing:.24em;font-size:17px;text-transform:uppercase;color:var(--accent);display:flex;flex-direction:column;align-items:center;gap:8px}
+  box-shadow:inset 0 0 0 8px var(--sheet),inset 0 0 0 9px color-mix(in srgb,var(--gold) 75%,transparent),inset 0 0 0 12px var(--sheet),inset 0 0 0 12.6px color-mix(in srgb,var(--gold) 45%,transparent),0 18px 30px -18px rgba(0,0,0,.5)}
+.fam-bungaemas.bge-light.cardsecs .sec{background:linear-gradient(color-mix(in srgb,var(--sheet) 70%,transparent),color-mix(in srgb,var(--sheet) 70%,transparent)),url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:normal,multiply,normal}
+.fam-bungaemas .sec h2{font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;font-size:34px;line-height:1.15;text-transform:none;color:var(--accent);display:flex;flex-direction:column;align-items:center;gap:8px}
 .fam-bungaemas .bge-hfl{display:block;width:22px;height:22px}
 .fam-bungaemas .bge-hfl svg{width:100%;height:100%;display:block}
-.fam-bungaemas .sec,.fam-bungaemas .sec p,.fam-bungaemas .info b{color:var(--ink)}
+.fam-bungaemas .sec,.fam-bungaemas .sec p,.fam-bungaemas .info b{color:var(--ink);font-family:"Cormorant Garamond",serif}
+.fam-bungaemas .sec p{font-size:17px;line-height:1.55}
 .fam-bungaemas .info,.fam-bungaemas .info > div{border:0!important;background:none!important;box-shadow:none!important}
 .fam-bungaemas .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 34%,transparent)!important;padding:13px 6px!important}
 .fam-bungaemas .info > div:last-child{border-bottom:0!important}
-.fam-bungaemas .info span{color:var(--accent);letter-spacing:.2em}
-.fam-bungaemas .ibtn{border-radius:999px;color:var(--accent);border-color:color-mix(in srgb,var(--gold) 60%,transparent);background:transparent}
+.fam-bungaemas .info span{color:var(--accent);letter-spacing:.2em;font-weight:600;opacity:1!important;font-size:12.5px!important}
+.fam-bungaemas .info b{font-size:17px;font-weight:600}
+.fam-bungaemas .sec .small,.fam-bungaemas .sec small{opacity:1!important}
+.fam-bungaemas .count span,.fam-bungaemas .att span{font-size:12px!important;opacity:1!important}
+.fam-bungaemas .ibtn{border-radius:999px;color:var(--accent);border-color:color-mix(in srgb,var(--gold) 60%,transparent);background:transparent;font-family:"Cormorant Garamond",serif;font-weight:600}
 .fam-bungaemas input,.fam-bungaemas select,.fam-bungaemas textarea{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 .fam-bungaemas input::placeholder,.fam-bungaemas textarea::placeholder{color:color-mix(in srgb,var(--ink) 62%,transparent)}
 .fam-bungaemas select option{color:#222;background:#fff}
 .fam-bungaemas .seg button{color:var(--ink);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
-.fam-bungaemas .seg button[aria-pressed="true"],.fam-bungaemas button.submit{font-weight:700;color:color-mix(in srgb,var(--gd) 55%,#000)!important;background:linear-gradient(100deg,var(--gm),var(--gl) 40%,var(--gm))!important;border-color:var(--gm)!important}
+.fam-bungaemas .seg button[aria-pressed="true"],.fam-bungaemas button.submit{font-weight:700;color:color-mix(in srgb,var(--gd) 60%,#000)!important;background:linear-gradient(100deg,var(--gm),var(--gl) 40%,var(--gm))!important;border-color:var(--gm)!important}
 .fam-bungaemas button.submit{border-radius:999px}
 .fam-bungaemas .dock{background:color-mix(in srgb,var(--ground) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
 .fam-bungaemas .foot{color:var(--pagefg)}
 @media (prefers-reduced-motion: reduce){.inv .bge-sheen{animation:none}.inv .bge-half,.inv .bge-text,.inv .bge-foot{transition:none}.inv .cv-bungaemas{transition:opacity .3s}}
-
-.fam-bungaemas .info span{opacity:1!important;font-size:12px!important}
-.fam-bungaemas .info span,.fam-bungaemas .sec .small,.fam-bungaemas .sec small{opacity:1!important}
-.inv .bge-lt .bge-names i{color:var(--accent)}
-/* a taller name font: the tree steps back a little so the wording keeps clear of the guest line */
-.inv.nf .cv-bungaemas:not(:has(.cv-mono)) .bge-stage{width:53%;top:4%}
-.inv.nf .cv-bungaemas:not(:has(.cv-mono)) .bge-text:not([style*="top: 50%"]){top:47.5%}
-.inv .bge-pill{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
-.fam-bungaemas .count span,.fam-bungaemas .att span{font-size:12px!important;opacity:1!important}
-.inv .bge-k,.inv .bge-to small{opacity:1}
+.fam-bungaemas .ibtn.solid{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-bungaemas.bge-light .bge-more,.inv .pg-bungaemas.bge-lt .bge-more{background:linear-gradient(color-mix(in srgb,var(--ground) 88%,transparent),color-mix(in srgb,var(--ground) 88%,transparent)),url(assets/silk.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
+.fam-bungaemas .wl-t span{opacity:1!important;color:var(--ink)!important}

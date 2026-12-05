@@ -1,8 +1,9 @@
-/* bungaemas: Bunga Emas. The royal tribute tree: a tiered tree of beaten-gold leaves and flowers on a central stem,
-   standing in a footed pot on a stepped plinth, lit from above on dark velvet inside a fine gilt-ruled frame.
-   Opening: the leaves catch the light and the tree parts down the stem into two halves (1.4 s).
-   Page: the tree in its spotlight over a gilt-ruled tribute plate holding the names and details.
-   Skin: velvet cards with a double gold rule, a small gold blossom over each spaced-caps heading. */
+/* bungaemas (round 11c): Bunga Emas. Pale silk inside a fine gilt double rule; the royal tribute tree, a tiered tree of
+   beaten-gold leaves and flowers in a footed pot, stands small as the crest, and a spray cut from the same gold fills
+   each corner. The middle is plain silk: the kicker, the names in Pinyon Script, a day | date | month row and the
+   venue, all else in Cormorant Garamond. Dark velvet colourways stay as alternates.
+   Opening: the leaves catch the light and the crest tree parts down the stem into two halves (1.4 s).
+   Skin: silk or velvet cards with a double gold rule, a small gold blossom over each heading. */
 const bgeP=(x,y,a,L,W)=>{const c=Math.cos(a),s=Math.sin(a),px=-s,py=c,f=n=>n.toFixed(1);
   const tx=x+c*L,ty=y+s*L,mx=x+c*L*.5,my=y+s*L*.5;
   return [`M${f(x)} ${f(y)}Q${f(mx+px*W)} ${f(my+py*W)} ${f(tx)} ${f(ty)}Q${f(mx-px*W)} ${f(my-py*W)} ${f(x)} ${f(y)}Z`,`M${f(x)} ${f(y)}L${f(x+c*L*.86)} ${f(y+s*L*.86)}`]};
@@ -54,31 +55,50 @@ const bgeTree=(c,cls)=>{const u=c.ground.slice(1),S=BGE;
   </svg>`};
 // the fine gilt frame ruled round the cover and the plate
 const bgeRose=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="${c.gold}">${bgeFl(12,12,9,8).p}</g><circle cx="12" cy="12" r="2.4" fill="${c.ground}"/><circle cx="12" cy="12" r="1.3" fill="${c.gold}"/></svg>`;
-const bgeFrame=c=>`<i class="bge-rule"></i>${['tl','tr','bl','br'].map(k=>`<i class="bge-cn ${k}">${bgeRose(c)}</i>`).join('')}`;
-const bgeNames=o=>{const [n1,n2]=coverNames(o);return `<h1 class="bge-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></h1>`};
+/* a corner spray cut from the same beaten gold: two branches leave the corner, one up the side and one along the edge,
+   leaves alternating along them and a blossom at each tip (in a 150 x 150 box, the corner at bottom left) */
+const BGS=(()=>{const R=rng(7);let leaf='',ribs='',fl='',flc='',st='';
+  const q=(p,t)=>{const u=1-t;return [u*u*p[0]+2*u*t*p[2]+t*t*p[4],u*u*p[1]+2*u*t*p[3]+t*t*p[5],2*u*(p[2]-p[0])+2*t*(p[4]-p[2]),2*u*(p[3]-p[1])+2*t*(p[5]-p[3])]};
+  [[14,136,30,80,16,12,1],[14,136,80,120,142,134,1],[14,136,34,104,60,84,0]].forEach((p,b)=>{st+=`<path d="M${p[0]} ${p[1]}Q${p[2]} ${p[3]} ${p[4]} ${p[5]}"/>`;
+    const n=p[6]?9:4;for(let k=0;k<n;k++){const t=.14+k*(.8/n),[x,y,tx,ty]=q(p,t),a=Math.atan2(ty,tx),sd=k%2?1:-1,L=(p[6]?18:14)-k*1.1;
+      const [pp,rb]=bgeP(x,y,a+sd*(.7+(R()-.5)*.25),L,L*.38);leaf+=`<path d="${pp}"/>`;ribs+=`<path d="${rb}"/>`}
+    const [x,y,tx,ty]=q(p,1),F=bgeFl(x,y,p[6]?8:9,8,R());fl+=F.p;flc+=F.c;
+    if(p[6]){const [mx,my]=q(p,.55),G=bgeFl(mx+(b?3:9),my+(b?-9:3),5.4,6,R());fl+=G.p;flc+=G.c;
+      const [hp,hr]=bgeP(x,y,Math.atan2(ty,tx)+.5,11,4);leaf+=`<path d="${hp}"/>`;ribs+=`<path d="${hr}"/>`}});
+  const C=bgeFl(18,132,11,10,.3);fl+=C.p;flc+=C.c;
+  return {leaf,ribs,fl,flc,st}})();
+const bgeSpray=(c,k)=>{const u=c.ground.slice(1)+k,S=BGS;
+  return `<svg class="bge-spray ${k}" ${NS} viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="bgeSG${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.gm}"/><stop offset=".3" stop-color="${c.gl}"/><stop offset=".55" stop-color="${c.gm}"/><stop offset="1" stop-color="${c.gd}"/></linearGradient></defs>
+    <g fill="none" stroke="url(#bgeSG${u})" stroke-width="1.6" stroke-linecap="round">${S.st}</g>
+    <g fill="url(#bgeSG${u})" stroke="${c.gd}" stroke-width=".4">${S.leaf}${S.fl}</g>
+    <g fill="none" stroke="${c.gd}" stroke-width=".4" stroke-opacity=".8">${S.ribs}</g><g fill="${c.gd}">${S.flc}</g></svg>`};
+// the gilt double rule with a spray in each corner
+const bgeFrame=c=>`<i class="bge-rule"></i>${['tl','tr','bl','br'].map(k=>bgeSpray(c,k)).join('')}`;
+const bgeNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="bge-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`};
 const bgeV=['gl','gm','gd'];
 const bgeVars=c=>bgeV.map(k=>`--${k}:${c[k]}`).join(';');
-const bgeDay=o=>{if(!o.date)return'';const d=new Date(o.date+'T00:00:00');return isNaN(d)?'':DAYS[o.lang][d.getDay()]};
-const bgeSprig=c=>`<svg class="bge-sprig" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 8H46M74 8H116" stroke="${c.gold}" stroke-width=".7"/><g fill="${c.gold}"><path d="${bgeP(50,8,Math.PI-.45,10,3.4)[0]}"/><path d="${bgeP(70,8,.45-Math.PI*0,10,3.4)[0]}"/><path d="${bgeP(50,8,Math.PI+.45,10,3.4)[0]}"/><path d="${bgeP(70,8,-.45,10,3.4)[0]}"/>${bgeFl(60,8,6,8).p}</g><circle cx="60" cy="8" r="1.7" fill="${c.ground}"/></svg>`;
+const bgeMon={ms:['Jan','Feb','Mac','Apr','Mei','Jun','Julai','Ogos','Sep','Okt','Nov','Dis'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+// one date row: day | the date | month and year, divided by gilt hairlines
+const bgeDate=o=>{const d=new Date(o.date+'T00:00:00');if(isNaN(d))return `<p class="bge-dl">${esc(fmtDate(o.date,o.lang))}</p>`;
+  return `<div class="bge-date"><span>${DAYS[o.lang][d.getDay()]}</span><b>${d.getDate()}</b><span>${bgeMon[o.lang][d.getMonth()]} ${d.getFullYear()}</span></div>`};
+const bgeSprig=c=>`<svg class="bge-sprig" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 8H46M74 8H116" stroke="${c.gold}" stroke-width=".7"/><g fill="${c.gold}"><path d="${bgeP(50,8,Math.PI-.45,10,3.4)[0]}"/><path d="${bgeP(70,8,.45,10,3.4)[0]}"/><path d="${bgeP(50,8,Math.PI+.45,10,3.4)[0]}"/><path d="${bgeP(70,8,-.45,10,3.4)[0]}"/>${bgeFl(60,8,6,8).p}</g><circle cx="60" cy="8" r="1.7" fill="${c.ground}"/></svg>`;
 
 FAMILY({key:'bungaemas',name:'Bunga Emas',meaning:'Gold tribute tree',
-  blurb:'The royal bunga emas: a tiered tree of beaten-gold leaves and blossoms in a footed pot, spot-lit on dark velvet inside a fine gilt frame. The leaves catch the light and the tree parts in two.',
-  fonts:{d:"'Cinzel', serif",s:"'Cinzel', serif",b:"'Cormorant Garamond', serif"},ms:1500,
+  blurb:'Pale silk inside a fine gilt frame, a small bunga emas of beaten gold standing as the crest and gold sprays in the corners; the tree catches the light and parts in two to open the card.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1500,
   page(o,th,L){const c=th.c,en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
     return `<section class="page pg-bungaemas${c.lt?' bge-lt':''}" style="${bgeVars(c)}">
-      <div class="bge-spot"></div>
-      <div class="bge-ptree reveal">${bgeTree(c)}</div>
-      <div class="bge-plate reveal d1">${bgeFrame(c)}
+      <div class="bge-hero"><div class="bge-frame">${bgeFrame(c)}</div><div class="bge-spot"></div>
+        <div class="bge-ptree">${bgeTree(c)}</div>
+        <div class="bge-pbody reveal">
+          <p class="bge-k kicker">${ev(o,L)}</p>
+          ${bgeNames(o,'h1')}
+          ${bgeDate(o)}
+          ${o.venue?`<p class="bge-ven">${esc(o.venue)}</p>`:''}
+        </div></div>
+      <div class="bge-more">${bgeSprig(c)}
         ${o.bismillah?`<p class="bge-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>`:''}
-        <p class="bge-k kicker">${ev(o,L)}</p>
-        ${bgeNames(o)}
-        ${bgeSprig(c)}
-        <p class="bge-date">${esc(fmtDate(o.date,o.lang,false))}</p>${o.hijri?`<p class="bge-hj">${esc(o.hijri)}</p>`:''}
-        <div class="bge-row">
-          <a href="#" data-go="when"><small>${esc(bgeDay(o))}</small><b>${esc(fmtShort(o.date))}</b></a>
-          <a href="#" data-go="when"><small>${en?'Time':'Masa'}</small><b>${esc(t)}</b></a>
-          <a href="#" data-go="loc"><small>${en?'Venue':'Tempat'}</small><b>${esc(o.venue)}</b></a>
-        </div>
+        ${o.hijri?`<p class="bge-hj">${esc(o.hijri)}</p>`:''}${t?`<p class="bge-tm"><small>${en?'Time':'Masa'}</small>${esc(t)}</p>`:''}
         ${o.x_rsvp?`<a class="bge-pill" data-go="rsvp" href="#">${en?'Kindly reply':'Sahkan Kehadiran'}</a>`:`<a class="bge-pill" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a>`}
       </div>
     </section>`},
@@ -87,23 +107,30 @@ FAMILY({key:'bungaemas',name:'Bunga Emas',meaning:'Gold tribute tree',
       <div class="bge-spot"></div>
       <div class="bge-frame">${bgeFrame(c)}</div>
       <div class="bge-stage"><div class="bge-half l">${bgeTree(c)}</div><div class="bge-half r">${bgeTree(c)}</div></div>
-      <div class="bge-text"><p class="bge-k">${ev(o,L)}</p>${bgeNames(o)}${bgeSprig(c)}<p class="bge-date">${esc(fmtDate(o.date,o.lang,false))}</p></div>
+      <div class="bge-text"><p class="bge-k">${ev(o,L)}</p>${bgeNames(o,'p')}${bgeDate(o)}</div>
       <div class="bge-foot">${guest?`<p class="bge-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="bge-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
     </div>`},
   skin(el,o,th,L){K.cards(el);if(th.c.lt)el.classList.add('bge-light');bgeV.forEach(k=>el.style.setProperty('--'+k,th.c[k]));
-    const pg=$('.pg-bungaemas',el),ph=pg&&$('.couple-ph.front',pg);if(ph)ph.classList.add('bge-ph');
+    const pg=$('.pg-bungaemas',el),sc=$('.scroller',el);
+    // the couple photo goes below the first screen, above the Hijri date and the time
+    const ph=pg&&$('.couple-ph.front',pg),more=pg&&$('.bge-more',pg);if(ph&&more){ph.classList.add('bge-ph');more.insertBefore(ph,more.children[1]||null)}
+    // and it sits after the front page, so it stays clear when the front page fades while scrolling
+    if(more)pg.after(more);
+    // the first screen is the visible card above the dock
+    const hero=pg&&$('.bge-hero',pg),dock=$('.dock',el);
+    const fit=()=>{if(hero&&sc&&sc.clientHeight>300)hero.style.minHeight=(sc.clientHeight-(dock?dock.offsetHeight:0))+'px'};fit();requestAnimationFrame(fit);
+    if(typeof ResizeObserver!=='undefined'&&sc)new ResizeObserver(fit).observe(sc);
     $$('.sheet > .sec h2',el).forEach(h=>{if(!h.querySelector('.bge-hfl'))h.insertAdjacentHTML('afterbegin',`<i class="bge-hfl">${bgeRose(th.c)}</i>`)});
-    const sc=$('.scroller',el);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.go;
       if(k==='loc'){$('[data-dock="loc"]',el)?.click();return}
       const s=$(`[data-s="${k}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   themes:[
+    {k:'krim',n:'Krim',desc:'Gold tree on cream silk',c:{ground:'#f3ead8',sheet:'#fbf6ea',ink:'#3b3020',accent:'#6b4c16',gold:'#a8823a',pagefg:'#3b3020',lt:1,gl:'#f8e3a2',gm:'#c49a48',gd:'#6b4a14'}},
+    {k:'jambu',n:'Emas Jambu',desc:'Rose-gold tree on blush silk',c:{ground:'#f5e3dd',sheet:'#fbf1ee',ink:'#4a2e2c',accent:'#7a3a30',gold:'#b97c69',pagefg:'#4a2e2c',lt:1,gl:'#fbe0d4',gm:'#cd917d',gd:'#6e3a2e'}},
+    {k:'nila',n:'Nila',desc:'Silver tree on powder-blue silk',c:{ground:'#e5ecf4',sheet:'#f4f7fb',ink:'#1f2a3d',accent:'#2f4370',gold:'#8592a8',pagefg:'#1f2a3d',lt:1,gl:'#ffffff',gm:'#a9b4c5',gd:'#4a5568'}},
+    {k:'ungu',n:'Ungu',desc:'Silver tree on lilac silk',c:{ground:'#ede5f1',sheet:'#f8f3fa',ink:'#33253a',accent:'#5a3768',gold:'#9a8aab',pagefg:'#33253a',lt:1,gl:'#ffffff',gm:'#bcb0c8',gd:'#54465f'}},
     {k:'marun',n:'Marun',desc:'Gold tree on maroon velvet',c:{ground:'#3a0e16',sheet:'#481420',ink:'#f2e4cf',accent:'#ecc97f',gold:'#c9a050',pagefg:'#f2e4cf',gl:'#fbe7a8',gm:'#cfa553',gd:'#6b4512'}},
-    {k:'nila',n:'Nila',desc:'Silver tree on navy velvet',c:{ground:'#101a33',sheet:'#17223f',ink:'#e8ecf3',accent:'#dfe5ee',gold:'#aeb7c6',pagefg:'#e8ecf3',gl:'#ffffff',gm:'#b8c1ce',gd:'#46505f'}},
     {k:'hitam',n:'Hitam',desc:'Gold tree on black velvet',c:{ground:'#121110',sheet:'#1d1b18',ink:'#efe6d3',accent:'#e6c475',gold:'#c49a48',pagefg:'#efe6d3',gl:'#fbe6a6',gm:'#c99f4c',gd:'#5e3f10'}},
     {k:'zamrud',n:'Zamrud',desc:'Gold tree on emerald velvet',c:{ground:'#0e2d23',sheet:'#13392d',ink:'#efe8d4',accent:'#e8c87c',gold:'#c9a050',pagefg:'#efe8d4',gl:'#fbe7a8',gm:'#cfa553',gd:'#614211'}},
-    {k:'jambu',n:'Emas Jambu',desc:'Rose-gold tree on blush silk',c:{ground:'#ead5ce',sheet:'#f6e9e4',ink:'#4a2e2c',accent:'#6a3329',gold:'#b97c69',pagefg:'#4a2e2c',lt:1,gl:'#fbe0d4',gm:'#cd917d',gd:'#6e3a2e'}},
-    {k:'krim',n:'Krim',desc:'Gold tree on cream silk',c:{ground:'#ebe2cd',sheet:'#f8f2e3',ink:'#3b3020',accent:'#5a4314',gold:'#b08a3c',pagefg:'#3b3020',lt:1,gl:'#fbe8ae',gm:'#c99f4c',gd:'#6b4a14'}},
-    {k:'ungu',n:'Ungu',desc:'Silver tree on plum velvet',c:{ground:'#2c1832',sheet:'#38203f',ink:'#f0e8f1',accent:'#e3dbe8',gold:'#b8aec0',pagefg:'#f0e8f1',gl:'#ffffff',gm:'#c0b8c6',gd:'#4c4252'}},
     {k:'laut',n:'Laut',desc:'Gold tree on deep teal velvet',c:{ground:'#0d3034',sheet:'#123e43',ink:'#eef0e6',accent:'#e6c67c',gold:'#c9a050',pagefg:'#eef0e6',gl:'#fbe7a8',gm:'#cfa553',gd:'#5a4012'}},
   ]});

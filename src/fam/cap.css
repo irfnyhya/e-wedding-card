@@ -1,84 +1,75 @@
-/* ===== cap ===== */
-.inv .cap-field{position:absolute;inset:0;overflow:hidden}
-.inv .cap-field i{position:absolute;width:128px;height:128px;background:var(--cloth);-webkit-mask:var(--ctile) 0 0/64px 64px;mask:var(--ctile) 0 0/64px 64px}
-.inv .cap-crk{position:absolute;inset:0;background:url(assets/crackle.png) 0 0/320px;mix-blend-mode:multiply;opacity:.38;pointer-events:none}
-.inv .cap-fold{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(104deg,transparent 18%,rgba(255,255,255,.1) 24%,transparent 30%,transparent 62%,rgba(0,0,0,.16) 70%,transparent 78%),url(assets/linen.jpg) 0 0/220px;background-blend-mode:normal,soft-light;mix-blend-mode:soft-light;opacity:.9}
-.inv .cap-cres,.inv .cap-res{background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.35),transparent 60%),url(assets/linen.jpg) 0 0/220px,var(--cloth);background-blend-mode:normal,soft-light,normal;
-  box-shadow:inset 0 0 0 30px transparent,inset 0 0 0 1px var(--dye),inset 0 0 0 5px var(--cloth),inset 0 0 0 6px var(--dye)}
-.inv .cap-tum{position:absolute;left:10px;right:10px;height:16px;background:var(--dye);-webkit-mask:var(--ctum) 0 0/21px 16px repeat-x;mask:var(--ctum) 0 0/21px 16px repeat-x;opacity:.92}
-.inv .cap-tum.t{top:9px;transform:scaleY(-1)}
-.inv .cap-tum.b{bottom:9px}
+/* ===== cap (round 11c): pale cotton stamped with kawung bands at head and foot, plain in the middle ===== */
+/* the kepala bands: a row of hand-stamped kawung blocks closed by a pucuk rebung row */
+.inv .cap-kp{position:absolute;left:0;right:0;height:66px;overflow:hidden;pointer-events:none}
+.inv .cap-kp.t{top:0}.inv .cap-kp.b{bottom:0;transform:scaleY(-1)}
+.inv .cap-row{position:absolute;left:50%;top:4px;width:528px;height:44px;translate:-50% 0;box-shadow:0 -3px 0 -1.5px var(--dye),0 2px 0 -1px var(--dye)}
+.inv .cap-row i{position:absolute;width:44px;height:44px;background:var(--dye);-webkit-mask:var(--ctile) 0 0/44px 44px;mask:var(--ctile) 0 0/44px 44px}
+.inv .cap-tum{position:absolute;left:0;right:0;top:50px;height:13px;background:var(--dye);-webkit-mask:var(--ctum) 50% 0/17px 13px repeat-x;mask:var(--ctum) 50% 0/17px 13px repeat-x;transform:scaleY(-1);opacity:.9}
+.inv .cap-sel{position:absolute;top:74px;bottom:74px;width:4px;border-left:1.5px solid color-mix(in srgb,var(--dye) 70%,transparent);border-right:.75px solid color-mix(in srgb,var(--dye) 55%,transparent);pointer-events:none}
+.inv .cap-sel.l{left:5.5%}.inv .cap-sel.r{right:5.5%}
 /* type */
-.inv .cap-k{font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:var(--ink);margin:0}
-.inv .cap-names{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:clamp(46px,14cqi,56px);line-height:.98;color:var(--accent);margin:10px 0 10px;display:flex;flex-direction:column;align-items:center}
-.inv .cap-names i{font-size:.46em;line-height:1.3;color:var(--ink);opacity:.75}
-.inv .cap-date{font-family:"Jost",sans-serif;font-weight:500;font-size:13px;letter-spacing:.26em;padding-left:.26em;color:var(--ink);margin:0}
-.inv .cap-hj,.inv .cap-ven{font-family:"Bodoni Moda",serif;font-style:italic;font-size:16px;color:var(--ink);margin:6px 0 0}
-.inv .cap-hj{font-size:14px;opacity:.8;margin-top:2px}
-.inv .cap-bis{font-family:"Amiri",serif;font-size:17px;color:var(--accent);margin:0 0 10px}
+.inv .cap-k{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12.5px;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:var(--cpl);margin:0}
+.inv .cap-names{font-family:"Rouge Script",cursive;font-weight:400;font-size:clamp(54px,17.5cqi,70px);line-height:1.05;color:var(--cpk);margin:18px 0 16px;display:flex;flex-direction:column;align-items:center}
+.inv .cap-names i{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.36em;line-height:1.2;color:var(--cpl);margin:0 0 4px}
+.inv .cap-when{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--pagefg);font-family:"Cormorant Garamond",serif}
+.inv .cap-when span{flex:1 1 0;max-width:118px;font-size:16px;font-weight:500;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--dye) 60%,transparent);border-bottom:1px solid color-mix(in srgb,var(--dye) 60%,transparent);white-space:nowrap}
+.inv .cap-when b{font-weight:500;font-size:42px;line-height:1;color:var(--cpk);font-variant-numeric:lining-nums}
+.inv .cap-ven,.inv .cap-hj{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.4;color:var(--pagefg);margin:22px 0 0}
+.inv .cap-hj{font-style:italic;font-size:18px;margin:0}
+.inv .cap-tm{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin:8px 0 0;color:var(--cpl)}
+.inv .cap-bis{font-family:"Amiri",serif;font-size:19px;color:var(--cpk);margin:0 0 14px}
+.inv .cap-dia{display:block;width:9px;height:9px;margin:0 0 16px;background:var(--dye);transform:rotate(45deg);box-shadow:16px -16px 0 -3px var(--dye),-16px 16px 0 -3px var(--dye)}
 /* cover */
-.inv .cv-cap{overflow:hidden;background:transparent;transition:opacity .4s 1.05s}
-.inv .cap-cloth{position:absolute;inset:0;background:var(--dye);clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.6,0,.3,1) .45s}
-.inv .cap-cres{position:absolute;left:8%;right:8%;top:7%;height:52%}
-.inv .cap-txt{position:absolute;left:14%;right:14%;top:33%;translate:0 -50%;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .cap-txt::before{content:"";width:9px;height:9px;margin-bottom:14px;background:var(--dye);transform:rotate(45deg);box-shadow:16px 0 0 -3px var(--dye),-16px 0 0 -3px var(--dye)}
-.inv .cv-cap .cap-txt:has(.cv-mono)::before{display:none}
-.inv .cv-cap .cap-txt:has(.cv-mono) .cap-names{font-size:clamp(38px,11.5cqi,46px)}
-/* the selvedge: an unprinted edge with the guest's name */
-.inv .cap-sel{position:absolute;left:0;right:0;bottom:0;height:22%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:10px 8% 0;
-  background:radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.3),transparent 60%),url(assets/linen.jpg) 0 0/220px,var(--cloth);background-blend-mode:normal,soft-light,normal;
-  box-shadow:inset 0 6px 0 -2px var(--dye),inset 0 9px 0 -2px var(--cloth),inset 0 10px 0 -2px var(--dye)}
-.inv .cap-to{margin:0;color:var(--ink)}
-.inv .cap-to small{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
-.inv .cap-to b{display:block;font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:22px;color:var(--accent);margin-top:2px}
-.inv .cap-open,.inv .cap-pill{border:0;cursor:pointer;padding:13px 26px;border-radius:2px;white-space:nowrap;text-decoration:none;background:var(--dye);color:var(--cloth);
-  font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.28em;text-transform:uppercase;
-  box-shadow:inset 0 0 0 3px var(--dye),inset 0 0 0 4px color-mix(in srgb,var(--cloth) 70%,transparent),0 8px 14px -8px rgba(0,0,0,.6)}
-/* the copper block */
-.inv .cap-blkw{position:absolute;z-index:3;right:-5%;top:49%;width:58cqi;aspect-ratio:1;transform:rotate(13deg);
-  filter:drop-shadow(2px 3px 2px rgba(0,0,0,.5)) drop-shadow(14px 24px 22px rgba(0,0,0,.45));transition:transform .85s cubic-bezier(.5,0,.25,1),opacity .4s .6s,filter .85s}
-.inv .cap-blk{display:block;width:100%;height:100%;overflow:visible}
-.inv .cap-dot{fill:#d9956a;stroke:none}
-/* opening: the block lifts off, then the cloth rolls up into the card */
-.inv.opening .cv-cap .cap-blkw{transform:translate(-14%,-46%) rotate(4deg) scale(1.2);opacity:0;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.3)) drop-shadow(40px 70px 40px rgba(0,0,0,.3))}
+.inv .cv-cap{overflow:hidden;background:transparent;transition:opacity .4s 1s}
+.inv .cap-cloth{position:absolute;inset:0;background:url(assets/linen.jpg) 0 0/240px,var(--cloth);background-blend-mode:soft-light;color:var(--pagefg);clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.6,0,.3,1) .2s}
+.inv .cap-txt{position:absolute;left:13%;right:13%;top:20%;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .cap-foot{position:absolute;left:13%;right:13%;bottom:12%;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .cap-to{margin:0 0 16px;color:var(--pagefg)}
+.inv .cap-to small{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--cpl)}
+.inv .cap-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:24px;margin-top:4px}
+.inv .cap-open,.inv .cap-pill{border:0;cursor:pointer;padding:13px 28px;border-radius:2px;white-space:nowrap;text-decoration:none;background:var(--cpk);color:var(--cloth);
+  font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;
+  box-shadow:inset 0 0 0 3px var(--cpk),inset 0 0 0 4px color-mix(in srgb,var(--cloth) 70%,transparent)}
+.inv .cv-cap .cv-mono{margin:0 auto 14px;color:var(--cpk)}
+.inv .cap-txt:has(.cv-mono:not(.solo)) .cap-names{font-size:clamp(44px,14cqi,56px);margin:12px 0 12px}
+.inv .cap-txt:has(.cv-mono){top:14%}
+.inv .cap-txt:has(.cv-mono.solo){top:24%}
 .inv.opening .cv-cap .cap-cloth{clip-path:inset(0 0 100% 0)}
 .inv.opening .cv-cap{opacity:0}
 
-/* page: the printed cloth, the reserve grown into the card */
-.inv .pg-cap{background:var(--dye);padding:60px 24px 100px;justify-content:center}
-.inv .pg-cap > .cap-field,.inv .pg-cap > .cap-crk{position:absolute}
-.inv .cap-res{position:relative;z-index:1;width:min(100%,322px);padding:52px 26px 46px;display:flex;flex-direction:column;align-items:center;text-align:center;
-  box-shadow:inset 0 0 0 1px var(--dye),inset 0 0 0 5px var(--cloth),inset 0 0 0 6px var(--dye),0 20px 40px -16px rgba(0,0,0,.6)}
-.inv .cap-res .couple-ph{margin-bottom:16px;border-radius:0;box-shadow:0 0 0 1px var(--dye),0 0 0 5px var(--cloth),0 0 0 6px var(--dye),0 12px 22px -10px rgba(0,0,0,.4)}
-.inv .cap-res .cap-names{font-size:clamp(48px,14.5cqi,58px);margin:12px 0 12px}
-.inv .cap-res .cap-date{font-size:12.5px;letter-spacing:.12em;padding-left:0}
-.inv .cap-pill{margin-top:22px}
+/* page */
+.inv .pg-cap{background:url(assets/linen.jpg) 0 0/240px,var(--cloth);background-blend-mode:soft-light;color:var(--pagefg);justify-content:flex-start;padding:0 0 30px}
+.inv .cap-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 13% 84px}
+.inv .cap-front{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.inv .cap-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 13% 8px;width:100%}
+.inv .cap-more .couple-ph{margin:0 auto 26px;width:min(62%,220px);border-radius:0;box-shadow:0 0 0 1px var(--dye),0 0 0 5px var(--cloth),0 0 0 6px var(--dye),0 12px 22px -10px rgba(0,0,0,.35)}
+.inv .cap-pill{margin-top:24px;display:inline-block}
 
-/* skin: cream reserves with stamped borders over the printed cloth */
-.fam-cap .scroller{background:url(assets/crackle.png) 0 0/320px,var(--ctilec) 0 0/64px 64px,var(--dye);background-blend-mode:multiply,normal,normal}
-.fam-cap.cardsecs .sec{background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.35),transparent 60%),url(assets/linen.jpg) 0 0/220px,var(--cloth);background-blend-mode:normal,soft-light,normal;color:var(--ink);border-radius:0;
-  padding-top:50px;padding-bottom:50px;box-shadow:inset 0 0 0 1px var(--dye),inset 0 0 0 5px var(--cloth),inset 0 0 0 6px var(--dye),0 18px 30px -14px rgba(0,0,0,.6)}
-.fam-cap.cardsecs .sec::before,.fam-cap.cardsecs .sec::after{content:"";position:absolute;left:12px;right:12px;height:16px;background:var(--dye);-webkit-mask:var(--ctum) 0 0/21px 16px repeat-x;mask:var(--ctum) 0 0/21px 16px repeat-x;opacity:.9;pointer-events:none}
+/* skin: paper reserves edged with stamped pucuk rebung */
+.fam-cap .scroller{background:url(assets/linen.jpg) 0 0/240px,var(--cloth);background-blend-mode:soft-light}
+.fam-cap.cardsecs .sec{background:var(--sheet);color:var(--ink);border-radius:0;
+  padding-top:50px;padding-bottom:50px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 60%,transparent),inset 0 0 0 5px var(--sheet),inset 0 0 0 6px color-mix(in srgb,var(--accent) 40%,transparent),0 12px 26px -16px rgba(0,0,0,.4)}
+.fam-cap.cardsecs .sec::before,.fam-cap.cardsecs .sec::after{content:"";position:absolute;left:12px;right:12px;height:13px;background:var(--accent);-webkit-mask:var(--ctum) 50% 0/17px 13px repeat-x;mask:var(--ctum) 50% 0/17px 13px repeat-x;opacity:.8;pointer-events:none}
 .fam-cap.cardsecs .sec::before{top:12px;transform:scaleY(-1)}.fam-cap.cardsecs .sec::after{bottom:12px}
-.fam-cap .sec h2{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:32px;color:var(--accent)}
+.fam-cap .sec h2{font-family:"Rouge Script",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:40px;color:var(--accent)}
 .fam-cap .info,.fam-cap .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-cap .info > div{border-bottom:1px solid color-mix(in srgb,var(--dye) 30%,transparent)!important;padding:13px 6px!important}
+.fam-cap .info > div{border-bottom:1px solid color-mix(in srgb,var(--accent) 25%,transparent)!important;padding:13px 6px!important}
 .fam-cap .info > div:last-child{border-bottom:0!important}
-.fam-cap .info span{color:var(--accent);font-family:"Jost",sans-serif;font-weight:500;letter-spacing:.2em}
-.fam-cap .ibtn{border-radius:2px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--dye) 50%,transparent)}
-.fam-cap .seg button[aria-pressed="true"],.fam-cap button.submit{background:var(--dye)!important;color:var(--cloth)!important;border-color:var(--dye)!important}
-.fam-cap .dock{background:color-mix(in srgb,var(--cloth) 95%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-cap .info span{color:var(--accent);font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.2em;font-size:12px!important;opacity:1!important}
+.fam-cap .ibtn{border-radius:2px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.fam-cap .seg button[aria-pressed="true"],.fam-cap button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-cap .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
 .fam-cap .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .cap-blkw,.inv .cap-cloth{transition:none}}
-/* cover options: the monogram stamped in the reserve; centring moves the reserve and the block with it */
-.inv .cv-cap .cv-mono{--mw:clamp(58px,17cqi,70px);width:calc(var(--mw)*var(--ms,1));font-size:calc(clamp(26px,8cqi,32px)*var(--ms,1)*var(--mfz,1));margin:6px auto 8px;color:var(--accent)}
-.inv .cv-cap .cv-mono.solo{--mw:clamp(96px,28cqi,116px);font-size:calc(clamp(40px,12cqi,50px)*var(--ms,1)*var(--mfz,1))}
-.inv .cv-cap:has(.cap-txt[style*="top: 50%"]) .cap-cres{top:23%;height:54%}
-.inv .cv-cap:has(.cap-txt[style*="top: 50%"]) .cap-blkw{top:63%;right:-16%;width:50cqi}
-.inv .cv-cap .cap-txt:has(.cv-mono){top:31%}
-.inv .cv-cap:has(.cv-mono) .cap-blkw{top:60%;right:-13%;width:50cqi}
-.fam-cap .info span{font-size:12px!important;opacity:1!important}
 .fam-cap .count span{font-size:12px!important;opacity:1!important}
 .fam-cap .sec div>span{font-size:12px!important}
 .fam-cap .att span{opacity:.85!important}
+@media (prefers-reduced-motion: reduce){.inv .cap-cloth,.inv .cv-cap{transition:none}}
+/* the photo and details live below the first screen, so only the framed first screen fades as guests read on (the page itself stays put) */
+.inv.fam-cap.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-cap.immersive .cap-fold{opacity:var(--fade,1)}
+/* cover monogram: a little smaller than the engine default and capped at 1.45x, with air above it under the kicker */
+.inv .cv-cap .cv-mono{--mw:clamp(66px,19cqi,80px);width:calc(var(--mw)*min(var(--ms,1),1.45));font-size:calc(clamp(30px,8.6cqi,36px)*min(var(--ms,1),1.45)*var(--mfz,1));margin:16px auto 12px}
+.inv .cv-cap .cv-mono.solo{--mw:clamp(104px,30cqi,124px);font-size:calc(clamp(44px,13cqi,54px)*min(var(--ms,1),1.45)*var(--mfz,1));margin:20px auto 18px}
+/* wording in the middle: lift the block a little so the date row keeps clear of the guest line */
+.inv .cv-cap .cap-txt[style*="top: 50%"]{translate:0 -58% !important}
+.inv .cv-cap:has(.cap-txt[style*="top: 50%"]) .cap-foot{bottom:8.5%}
