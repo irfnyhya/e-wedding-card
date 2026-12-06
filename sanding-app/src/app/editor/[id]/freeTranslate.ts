@@ -7,6 +7,8 @@
  * if it ever comes back changed, the words around it are translated on their own instead.
  */
 
+import { phraseFor } from './weddingPhrases';
+
 type Lang = 'en' | 'ms';
 type ChromeTranslator = { translate: (s: string) => Promise<string> };
 type TranslatorApi = {
@@ -58,9 +60,11 @@ async function myMemory(q: string, from: Lang, to: Lang): Promise<string> {
 
 const capFirst = (src: string, out: string) => (/^\p{Lu}/u.test(src) ? out.replace(/^\p{Ll}/u, (m) => m.toUpperCase()) : out);
 
-async function translateLine(line: string, tr: (s: string) => Promise<string>): Promise<string> {
+async function translateLine(line: string, tr: (s: string) => Promise<string>, from: Lang, to: Lang): Promise<string> {
   if (!line.trim()) return line;
   const lead = line.match(/^\s*/)![0], trail = line.match(/\s*$/)![0], core = line.trim();
+  const known = phraseFor(core, from, to); // common wedding phrases the free translators get wrong
+  if (known) return lead + known + trail;
   const holds = (core.match(/\{hosts\}/g) || []).length;
   const whole = capFirst(core, (await Promise.all(chunks(core).map(tr))).join(' '));
   if ((whole.match(/\{hosts\}/g) || []).length === holds) return lead + whole + trail;
@@ -87,7 +91,7 @@ export async function freeTranslate(items: { id: string; text: string }[], from:
   for (const it of items) {
     const lines = it.text.split('\n');
     const done: string[] = [];
-    for (const line of lines) done.push(await translateLine(line, tr));
+    for (const line of lines) done.push(await translateLine(line, tr, from, to));
     out[it.id] = done.join('\n');
   }
   return out;
