@@ -32,12 +32,17 @@ function chunks(line: string): string[] {
   return out;
 }
 
+/** Some browsers list the built-in translator but never answer; never wait on it for long. */
+function within<T>(p: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([p, new Promise<T>((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+}
+
 async function chromeTranslator(from: Lang, to: Lang): Promise<ChromeTranslator | null> {
   const T = (globalThis as unknown as { Translator?: TranslatorApi }).Translator;
   if (!T) return null;
   try {
     const opts = { sourceLanguage: from, targetLanguage: to };
-    return (await T.availability(opts)) === 'available' ? await T.create(opts) : null;
+    return (await within(T.availability(opts), 3000)) === 'available' ? await within(T.create(opts), 5000) : null;
   } catch { return null; }
 }
 
@@ -67,7 +72,14 @@ async function translateLine(line: string, tr: (s: string) => Promise<string>): 
 /** Translates each item's text; returns { id: translation }. Throws QuotaError when today's free allowance is used up. */
 export async function freeTranslate(items: { id: string; text: string }[], from: Lang, to: Lang): Promise<Record<string, string>> {
   const chrome = await chromeTranslator(from, to);
-  const one = (s: string) => (chrome ? chrome.translate(s) : myMemory(s, from, to));
+  let useChrome = !!chrome;
+  const one = async (s: string) => {
+    if (useChrome && chrome) {
+      try { const t = await within(chrome.translate(s), 8000); if (t && t.trim()) return t; } catch { /* fall through */ }
+      useChrome = false; // it failed once: use MyMemory for the rest
+    }
+    return myMemory(s, from, to);
+  };
   const cache = new Map<string, Promise<string>>();
   const tr = (s: string) => { if (!cache.has(s)) cache.set(s, one(s)); return cache.get(s)!; };
 
