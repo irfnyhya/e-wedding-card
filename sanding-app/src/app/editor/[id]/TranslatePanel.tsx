@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { CARD_SECTIONS, copyFor } from '@/lib/invite/engine';
 import type { Card, TrText } from '@/lib/card';
+import { freeTranslate, QuotaError } from './freeTranslate';
 
 /** One piece of the couple's own wording that can have a second-language version. Ids match the translate route and TrText. */
 type Item = { id: string; label: string; src: string; long: boolean; max: number };
@@ -74,8 +75,13 @@ export default function TranslatePanel({ c, orderId, update, flash, previewLang,
     try {
       const r = await fetch(`/api/orders/${orderId}/translate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ to: other, items: items.map((it) => ({ id: it.id, text: it.src })) }) });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) { flash(d.error || 'Translation failed. Please try again.'); return; }
-      const got = (d.items || {}) as Record<string, string>;
+      let got: Record<string, string>;
+      if (r.status === 503) {
+        // No Claude key on this site: use the free translator from this browser instead.
+        try { got = await freeTranslate(items.map((it) => ({ id: it.id, text: it.src })), c.lang === 'en' ? 'en' : 'ms', other); }
+        catch (e) { flash(e instanceof QuotaError ? 'Today’s free translations are used up. Please try again tomorrow, or type the wording yourself.' : 'Translation failed. Please check your connection and try again.'); return; }
+      } else if (!r.ok) { flash(d.error || 'Translation failed. Please try again.'); return; }
+      else got = (d.items || {}) as Record<string, string>;
       update((o) => { let tr = o.tr?.[other]; for (const it of items) if (got[it.id]) tr = setTr(tr, it.id, got[it.id].slice(0, it.max)); return { ...o, tr: { ...o.tr, [other]: tr } }; });
       setPreviewLang(other);
       flash(`${name} suggestion added. Read it through and fix anything before you publish.`);
@@ -94,7 +100,7 @@ export default function TranslatePanel({ c, orderId, update, flash, previewLang,
           <button type="button" className="btn btn-sm" disabled={busy} onClick={translate}>{busy ? 'Translating…' : `Translate to ${name}`}</button>
           <button type="button" className="btn btn-ghost btn-sm" aria-pressed={previewLang === other} onClick={() => setPreviewLang(previewLang === other ? '' : other)}>{previewLang === other ? `Preview in ${c.lang === 'en' ? 'English' : 'BM'}` : `Preview in ${name}`}</button>
         </div>
-        <span className="hint" style={{ display: 'block', marginBottom: 12 }}>The translation is an AI suggestion. Read it and change anything that doesn&rsquo;t sound like you.</span>
+        <span className="hint" style={{ display: 'block', marginBottom: 12 }}>The translation is a machine suggestion. Read it and change anything that doesn&rsquo;t sound like you.</span>
         <div className="fieldset">
           {items.map((it) => {
             const v = getTr(t, it.id), id = `tr-${it.id.replace(/\./g, '-')}`;
