@@ -371,11 +371,26 @@ function fixMonoImg(el,o){
     if(/text/.test(s.webkitBackgroundClip||s.backgroundClip||'')){m.style.backgroundImage=s.backgroundImage;m.style.backgroundSize=s.backgroundSize;m.style.backgroundBlendMode=s.backgroundBlendMode;m.style.backgroundColor=s.backgroundColor;return}}
   m.style.background='var(--gold,var(--ink))'})}
 
+/* the couple's wording in the card's second language (o.tr.en on a Malay card, o.tr.ms on an English one).
+   Lists are matched by position; an empty translation keeps the original text. Names, venue and address are never translated. */
+const TR_TEXT=['txtSalam','txtIntro','txtDoaT','txtDoa','giftMsg','wlMsg','dress'];
+function applyTr(o,t){const ok=v=>typeof v==='string'&&v.trim()!=='';const n={...o};
+  TR_TEXT.forEach(k=>{if(ok(t[k]))n[k]=t[k]});
+  if(t.secTitles&&typeof t.secTitles==='object'){n.secTitles={...(o.secTitles||{})};for(const k of Object.keys(t.secTitles))if(ok(t.secTitles[k]))n.secTitles[k]=t.secTitles[k]}
+  const each=(key,fields)=>{if(Array.isArray(o[key])&&Array.isArray(t[key]))n[key]=o[key].map((x,i)=>{const y=t[key][i];if(!x||!y||typeof y!=='object')return x;const z={...x};fields.forEach(f=>{if(ok(y[f]))z[f]=y[f]});return z})};
+  each('customSecs',['title','text']);each('events',['label']);each('schedule',['label']);each('contacts',['role']);each('wishlist',['name']);
+  return n}
+
 /* ================= invitation renderer =================
    mode: 'thumb' (front only, static) | 'preview' (editor/gallery, nothing saved) | 'live' (guests, saves RSVP + wishes) */
 function renderInvite(host,o,opts={}){
+  // the card's own language (its wording is written in it); a re-render in the other language starts from the untranslated card again
+  const trBase=o.__trBase||(o.lang==='en'?'en':'ms');if(o.__orig)o={...o.__orig,lang:o.lang};
   // a guest who switched language keeps it when they come back to the same card in this tab
   if(o.x_lang&&opts.mode==='live'&&!opts.relang&&(o.slug||o.id)){try{const l=sessionStorage.getItem('sanding-lang-'+(o.slug||o.id));if(l==='en'||l==='ms')o={...o,lang:l}}catch(e){}}
+  // the couple's own wording in the other language, when they added it (empty fields keep what they wrote)
+  {const want=o.lang==='en'?'en':'ms',t=o.tr&&typeof o.tr==='object'?o.tr[want]:null;
+    o=want!==trBase&&t&&typeof t==='object'?{...applyTr(o,t),__orig:o,__trBase:trBase}:{...o,__trBase:trBase}}
   const mode=opts.mode||'preview',L=copyFor(o),th=themeOf(o.template),fam=FAMILIES[th.fam],c={...th.c};
   if(o.useAccent&&o.accent){c.accent=o.accent}
   const el=document.createElement('div');el.className=`inv ${mode} fam-${th.fam}${o.x_lang&&mode!=='thumb'?' has-lang':''} ${['ukiran','catair','tipografi'].includes(th.fam)?'flush':''}`;

@@ -9,6 +9,12 @@ export type ScheduleItem = { time: string; label: string };
 export type Contact = { name: string; role: string; phone: string };
 export type GiftAccount = { bank: string; accName: string; accNo: string; qr?: string };
 export type WishItem = { name: string; price: string; link: string };
+/** The couple's own wording in the card's second language. Lists line up with the card's own lists by position. */
+export type TrText = {
+  txtSalam?: string; txtIntro?: string; txtDoaT?: string; txtDoa?: string; giftMsg?: string; wlMsg?: string; dress?: string;
+  secTitles?: Record<string, string>; customSecs?: { title: string; text: string }[];
+  events?: { label: string }[]; schedule?: { label: string }[]; contacts?: { role: string }[]; wishlist?: { name: string }[];
+};
 export type Card = {
   template: string; lang: 'ms' | 'en'; jawi: string;
   /** Guests can switch the card between BM and English (the couple's own wording stays as written). */
@@ -40,6 +46,8 @@ export type Card = {
   txtSalam: string; txtIntro: string; txtDoaT: string; txtDoa: string;
   /** Content step: hidden sections, renamed headings and the couple's own sections. */
   hideSecs: string[]; secTitles: Record<string, string>; customSecs: { title: string; text: string }[];
+  /** Translations for the BM/EN switch: tr.en on a Malay card, tr.ms on an English one. */
+  tr: { en?: TrText; ms?: TrText };
   /** Custom image for the WhatsApp / social link preview (og:image), 1200×630. */
   ogImage: string;
   /** The couple's photo, framed at the top of the card. */
@@ -138,6 +146,36 @@ const mediaUrl = (v: unknown) => {
   return /^https?:\/\//.test(s) && !/["'<>\s()\\;]/.test(s) ? s : ''; // also lands inside CSS url()
 };
 
+/** Same limits as the fields they translate. */
+export function sanitizeTrText(v: unknown): TrText | undefined {
+  if (!v || typeof v !== 'object') return undefined;
+  const t = v as Record<string, unknown>;
+  const list = (x: unknown, n: number) => (Array.isArray(x) ? x.slice(0, n) : []) as Record<string, unknown>[];
+  const out: TrText = {};
+  const lim: [keyof TrText, number][] = [['txtSalam', 120], ['txtIntro', 600], ['txtDoaT', 60], ['txtDoa', 500], ['giftMsg', 300], ['wlMsg', 300], ['dress', 80]];
+  for (const [k, n] of lim) { const val = str(t[k], n).trim(); if (val) (out as Record<string, string>)[k] = val; }
+  if (t.secTitles && typeof t.secTitles === 'object') {
+    const st = Object.fromEntries(SECTION_KEYS.map((k) => [k, str((t.secTitles as Record<string, unknown>)[k], 60).trim()]).filter(([, x]) => x));
+    if (Object.keys(st).length) out.secTitles = st;
+  }
+  const cs = list(t.customSecs, 6).map((x) => ({ title: str(x?.title, 60), text: str(x?.text, 600) }));
+  if (cs.some((x) => x.title || x.text)) out.customSecs = cs;
+  const one = (key: 'events' | 'schedule' | 'contacts' | 'wishlist', f: string, n: number, max: number) => {
+    const a = list(t[key], n).map((x) => ({ [f]: str(x?.[f], max) }));
+    if (a.some((x) => x[f])) (out as Record<string, unknown>)[key] = a;
+  };
+  one('events', 'label', 6, 80); one('schedule', 'label', 12, 80); one('contacts', 'role', 3, 60); one('wishlist', 'name', 12, 80);
+  return Object.keys(out).length ? out : undefined;
+}
+const sanitizeTr = (v: unknown): Card['tr'] => {
+  const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+  const out: Card['tr'] = {};
+  const en = sanitizeTrText(o.en), ms = sanitizeTrText(o.ms);
+  if (en) out.en = en;
+  if (ms) out.ms = ms;
+  return out;
+};
+
 export function sanitizeCard(input: unknown): Card {
   const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   const arr = (v: unknown) => (Array.isArray(v) ? v : []);
@@ -183,6 +221,7 @@ export function sanitizeCard(input: unknown): Card {
     hideSecs: arr(o.hideSecs).filter((k): k is string => typeof k === 'string' && SECTION_KEYS.includes(k)),
     secTitles: Object.fromEntries(SECTION_KEYS.map((k) => [k, str((o.secTitles as Record<string, unknown> | undefined)?.[k], 60)]).filter(([, v]) => v)),
     customSecs: arr(o.customSecs).slice(0, 6).map((x: Record<string, unknown>) => ({ title: str(x?.title, 60), text: str(x?.text, 600) })),
+    tr: sanitizeTr(o.tr),
     ownDesign: mediaUrl(o.ownDesign),
     photoChosen: o.photoChosen === true,
     couplePhoto: mediaUrl(o.couplePhoto) || (/^\/?assets\/[\w.-]+$/.test(String(o.couplePhoto ?? '')) ? String(o.couplePhoto) : ''),

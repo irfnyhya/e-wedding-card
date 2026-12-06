@@ -6,6 +6,7 @@ import { families } from '@/components/HomeCards';
 import { CARD_SECTIONS, copyFor, coverNames, defaultCopy, EFFECTS, FAMILIES, Music, NAME_FONTS, coverOk, PHOTO_DESIGNS, plainOf, renderInvite, T, THEMES, themeOf, fmtDate, fmtTime, ALL_EVENTS } from '@/lib/invite/engine';
 import Mini from '@/components/Mini';
 import JawiField from './JawiField';
+import TranslatePanel from './TranslatePanel';
 import { ADDON_OWN, BANKS, PKG, displayLink, missingField, needPkg, needsPayment, type Card, type GiftAccount, type PackageId, type WishItem } from '@/lib/card';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import { blankEvent, MAX_EXTRA_EVENTS, type EventItem } from '@/lib/events';
@@ -137,6 +138,8 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
   const [toast, setToast] = useState('');
   const [full, setFull] = useState(false);
   const [uploading, setUploading] = useState<string | null>(null);
+  /** '' = the card's own language; otherwise the preview shows the card as guests see it after tapping BM / EN. */
+  const [previewLang, setPreviewLang] = useState<'' | 'en' | 'ms'>('');
   const [playing, setPlaying] = useState(false);
   const [openFam, setOpenFam] = useState<string | null>(() => themeOf(initial.template).fam);
   const preview = useRef<HTMLDivElement>(null);
@@ -177,11 +180,12 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
       const st = newDesign ? 0 : host.querySelector('.scroller')?.scrollTop || 0;
       const opened = !newDesign && (host.querySelector('.inv')?.classList.contains('opened') || false);
       if (newDesign) Music.stop();
-      renderInvite(host, c, { mode: 'preview', opened, guest: c.x_guestlinks ? sampleGuest(c) : '' });
+      const shown = previewLang && previewLang !== c.lang ? ({ ...c, lang: previewLang, __trBase: c.lang } as Card) : c;
+      renderInvite(host, shown, { mode: 'preview', opened, guest: c.x_guestlinks ? sampleGuest(c) : '' });
       const sc = host.querySelector('.scroller'); if (sc) sc.scrollTop = st;
     }, 220);
     return () => clearTimeout(t);
-  }, [c]);
+  }, [c, previewLang]);
 
   async function upload(file: File, kind: Media, idx?: number) {
     setUploading(idx == null ? kind : `${kind}${idx}`);
@@ -414,6 +418,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                 <div className="field"><label htmlFor="f-tdt">Closing title</label><input type="text" id="f-tdt" value={c.txtDoaT} maxLength={60} placeholder={plainOf(dflt.doaT)} onChange={(e) => set('txtDoaT', e.target.value)} /></div>
                 <div className="field full"><label htmlFor="f-td">Closing blessing / doa</label><textarea id="f-td" rows={3} value={c.txtDoa} maxLength={500} placeholder={plainOf(dflt.doa)} onChange={(e) => set('txtDoa', e.target.value)} /></div>
               </div>
+              <TranslatePanel c={c} orderId={orderId} update={(fn) => { dirty.current = true; setC(fn); }} flash={flash} previewLang={previewLang} setPreviewLang={setPreviewLang} />
             </div>}
 
             {tab === 4 && <div className="panel on">
