@@ -16945,3 +16945,8 @@ details.more-opts>summary .muted{font-family:var(--f-body);font-size:12px}
 .brand .wm-logo{display:block;height:32px;width:auto}
 .wm-logo-foot{display:block;height:54px;width:auto}
 @media (max-width:720px){.brand .wm-logo{height:25px}}
+/* Editor: English / Malay version panel (TranslatePanel). trn- so it never meets the card's own .tr-panel door animation. */
+.trn-panel{margin-top:22px}
+.trn-panel .trn-src{margin:4px 0 8px;padding:8px 12px;font-size:13px;font-style:italic;line-height:1.5;color:var(--muted);white-space:pre-line;background:var(--sunk);border-left:3px solid var(--line);border-radius:0 6px 6px 0}
+.trn-panel .trn-src::before{content:"Original";display:block;font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;opacity:.8}
+.trn-panel .trn-note{font-size:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;margin:0 0 12px}

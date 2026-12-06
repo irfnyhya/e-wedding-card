@@ -83,12 +83,12 @@ export default function TranslatePanel({ c, orderId, update, flash, previewLang,
   }
 
   return (
-    <div className="tr-panel">
+    <div className="trn-panel">
       <div className="section-title"><h3>{name} version</h3></div>
       <p className="muted" style={{ fontSize: 13, margin: '-6px 0 10px' }}>
         Guests who tap <b>{other === 'en' ? 'EN' : 'BM'}</b> on your card see this wording. The card&rsquo;s own labels (dates, RSVP, buttons) switch by themselves. Names, venue and address stay as you wrote them, and an empty box shows your own wording.
       </p>
-      {!c.x_lang && <p className="tr-note">Guests can only switch language when the BM / EN switch is on. <button type="button" className="btn btn-ghost btn-sm" onClick={() => update((o) => ({ ...o, x_lang: true }))}>Turn on the switch</button></p>}
+      {!c.x_lang && <p className="trn-note">Guests can only switch language when the BM / EN switch is on. <button type="button" className="btn btn-ghost btn-sm" onClick={() => update((o) => ({ ...o, x_lang: true }))}>Turn on the switch</button></p>}
       {items.length === 0 ? <p className="muted" style={{ fontSize: 13 }}>You haven&rsquo;t written any wording of your own yet. The default wording already comes in both languages.</p> : <>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
           <button type="button" className="btn btn-sm" disabled={busy} onClick={translate}>{busy ? 'Translating…' : `Translate to ${name}`}</button>
@@ -100,7 +100,7 @@ export default function TranslatePanel({ c, orderId, update, flash, previewLang,
             const v = getTr(t, it.id), id = `tr-${it.id.replace(/\./g, '-')}`;
             return <div className="field full" key={it.id}>
               <label htmlFor={id}>{it.label}</label>
-              <p className="tr-src">{it.src}</p>
+              <p className="trn-src">{it.src}</p>
               {it.long
                 ? <textarea id={id} rows={3} maxLength={it.max} value={v} placeholder={`${name} wording`} onChange={(e) => setOne(it.id, e.target.value)} />
                 : <input id={id} type="text" maxLength={it.max} value={v} placeholder={`${name} wording`} onChange={(e) => setOne(it.id, e.target.value)} />}

@@ -541,7 +541,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
           </div>
         </aside>
       </div>
-      {full && <InviteOverlay card={c} opts={{ guest: c.x_guestlinks ? sampleGuest(c) : '' }} closeLabel="← Back to editor" onClose={() => setFull(false)} />}
+      {full && <InviteOverlay card={previewLang && previewLang !== c.lang ? ({ ...c, lang: previewLang, __trBase: c.lang } as Card) : c} opts={{ guest: c.x_guestlinks ? sampleGuest(c) : '' }} closeLabel="← Back to editor" onClose={() => setFull(false)} />}
       <div className={`toast ${toast ? 'on' : ''}`} role="status" aria-live="polite">{toast}</div>
     </div>
   );
