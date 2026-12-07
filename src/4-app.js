@@ -89,13 +89,14 @@ const thumbRO=new ResizeObserver(es=>es.forEach(e=>{const s=$('.scale',e.target)
 function fitThumbs(root=document){$$('.mini',root).forEach(t=>thumbRO.observe(t))}
 const lazyIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;lazyIO.unobserve(e.target);e.target.__paint&&e.target.__paint()}),{rootMargin:'600px 0px'});
 function mini(tpl,style='',face){const d=document.createElement('div');d.className='mini';d.setAttribute('style',style);d.innerHTML='<div class="scale"></div>';d.__paint=()=>{renderInvite($('.scale',d),{...SAMPLE,template:tpl},{mode:'thumb',face});d.__paint=null};lazyIO.observe(d);thumbRO.observe(d);return d}
-let homeInit=false,demoFam='kompang';
+let homeInit=false,demoFam='sampul';
 function initHome(){
   if(homeInit)return;homeInit=true;
   $('#pricing-cards').innerHTML=PKGS.map((p,i)=>`<div class="price-row"><div class="top"><h3>${p.name}</h3><span class="lead-dots"></span><b>RM${p.price}</b></div><p>${p.feats.map(esc).join(' · ')}</p><div class="row-cta"><a href="#create" data-go="create" class="btn ${i===1?'btn-primary':'btn-ghost'} btn-sm">Start with ${p.name}</a></div></div>`).join('');
   // flat-lay: three real cards, a loose seal and a cut rose on a linen table
   const tb=$('#hero-table');
-  tb.append(mini('bungatelur-merah','width:40%;left:52%;top:5%;transform:rotate(7deg)','page'),mini('tipografi-gading','width:42%;left:6%;top:9%;transform:rotate(-8deg)','cover'),mini('kompang-nangka','width:40%;left:31%;top:40%;transform:rotate(2deg);z-index:2','page'));
+  tb.append(mini('mihrab-zamrud','width:40%;left:52%;top:5%;transform:rotate(7deg)','page'),mini('sampul-gading','width:42%;left:6%;top:9%;transform:rotate(-8deg)','cover'),mini('ukiran-sepia','width:40%;left:31%;top:40%;transform:rotate(2deg);z-index:2','page'));
+  tb.insertAdjacentHTML('beforeend',`<img class="prop" src="${A}flower-cabbage-rose.webp" alt="" style="width:38%;right:-9%;bottom:-6%;transform:rotate(-28deg);z-index:3;filter:drop-shadow(0 10px 10px rgba(30,18,10,.35))"><img class="prop" src="${A}seal-merah.webp" alt="" style="width:15%;left:9%;bottom:8%;z-index:3;transform:rotate(18deg);filter:drop-shadow(0 4px 4px rgba(30,18,10,.4))">`);
   // families
   const fams=$('#families');
   const famList=Object.entries(FAMILIES).filter(([k])=>THEMES.some(t=>t.fam===k));
@@ -109,7 +110,7 @@ function initHome(){
   fams.insertAdjacentHTML('beforeend',`<div class="fam-more"><a class="btn btn-primary" href="#designs" data-go="designs">See all ${famList.length} designs →</a><span class="muted">${THEMES.length} colourways in the full collection</span></div>`);
   // live demo
   const tabs=$('#demo-tabs');tabs.innerHTML=Object.entries(FAMILIES).map(([k,f])=>`<button type="button" data-fam="${k}" aria-pressed="${k===demoFam}">${esc(f.name)}</button>`).join('');
-  const paint=()=>{Music.stop();const id=(THEMES.find(t=>t.fam===demoFam)||THEMES[0]).id;renderInvite($('#demo-screen'),{...SAMPLE,template:id},{mode:'preview'})};paint();
+  const paint=()=>{Music.stop();const id=THEMES.find(t=>t.fam===demoFam).id;renderInvite($('#demo-screen'),{...SAMPLE,template:id},{mode:'preview'})};paint();
   $$('[data-fam]',tabs).forEach(b=>b.onclick=()=>{demoFam=b.dataset.fam;$$('[data-fam]',tabs).forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});
   $('#demo-replay').onclick=()=>{Music.stop();$('#demo-screen .inv')?.reopen?.()};
 }
@@ -127,7 +128,7 @@ function initDesigns(){
     blk.innerHTML=`<div class="about"><p class="eyebrow">${esc(f.meaning)}</p><h2>${esc(f.name)}</h2><p class="muted">${esc(f.blurb)}</p></div><div class="row"></div>`;
     THEMES.filter(t=>t.fam===k&&pick(t)).forEach(t=>{const c=document.createElement('article');c.className='dcard';
       c.innerHTML=`<div class="slot"></div><div class="meta"><div style="min-width:0"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p></div><button type="button" class="btn btn-ghost btn-sm" data-use="${t.id}">Use</button></div>`;
-      const m=mini(t.id,'',k==='sampul'?'cover':'page');m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label','Preview '+t.name);
+      const m=mini(t.id,'',k==='sampul'?'cover':'page');m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label','Preview '+t.name);m.insertAdjacentHTML('beforeend','<div class="hover"><span class="btn btn-sm" style="background:#fbf8f2;color:#221b17">Open card</span></div>');
       const go=()=>{invReturn='designs';openInvite({...SAMPLE,template:t.id},{closeLabel:'← Back to the collection'})};m.onclick=go;m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
       $('.slot',c).append(m);$('[data-use]',c).onclick=()=>startNew(t.id);$('.row',blk).append(c)});
     grid.append(blk)});

@@ -3223,190 +3223,106 @@ FAMILY({key:'bungaraya',name:'Bunga Raya',meaning:'Botanical plate',
 
 /* ===== family: bungatelur ===== */
 try{(()=>{
-/* bungatelur (redrawn): the bunga telur, the egg-flower gift handed to guests, drawn as a flat illustration:
-   fine ink line over a few flat fills, like a textile print. Each head is a crepe-paper flower cradling an egg,
-   on a taped wire stem with paper leaves. The flowers are the composition, not a prop under the text.
-   Three layouts, spread over light and dark colourways:
-     pahar      a brass pahar holding a songket-wrapped core; its stems rise up both edges of the card and meet
-                over the top, an arch of flowers framing the names;
-     barisan    a frieze of five single bunga telur, each egg in its footed cup, standing along a songket hem
-                at the foot of the card;
-     setangkai  one stem drawn large up the right of the card, tied with a ribbon; the wording set flush left.
-   Cover: tap the button; the wording fades and the flowers lift away into the opened page.
-   Skin: paper cards, each heading under a small egg-flower, egg-and-line dividers. */
-needFont('Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600');
-const F=v=>(+v).toFixed(1);
-const R2D=180/Math.PI,D2R=Math.PI/180;
-let btUid=0;
-
-/* a wavy (crepe) edge from x0,y0 to x1,y1: n bumps bulging to the left of the direction of travel */
-function frill(x0,y0,x1,y1,n,amp){const dx=(x1-x0)/n,dy=(y1-y0)/n,l=Math.hypot(dx,dy)||1,nx=dy/l*amp,ny=-dx/l*amp;let d='';
-  for(let i=0;i<n;i++){const ax=x0+dx*i,ay=y0+dy*i;d+=`Q${F(ax+dx/2+nx)} ${F(ay+dy/2+ny)} ${F(ax+dx)} ${F(ay+dy)}`}return d}
-/* one crepe petal from base bx,by, leaning a degrees from upright, L long and W wide at its frilled top, with crepe creases */
-function petal(bx,by,a,L,W,cls,n=4){const s=Math.sin(a*D2R),c=Math.cos(a*D2R),tx=bx+s*L,ty=by-c*L,px=c,py=s;
-  const ax=tx-px*W/2,ay=ty-py*W/2,cx=tx+px*W/2,cy=ty+py*W/2;
-  const q1x=bx-px*W*.55+s*L*.55,q1y=by-py*W*.55-c*L*.55,q2x=bx+px*W*.55+s*L*.55,q2y=by+py*W*.55-c*L*.55;
-  let v='';for(let k=1;k<=n;k++){const t=k/(n+1),ex=ax+(cx-ax)*t,ey=ay+(cy-ay)*t;v+=`M${F(bx+(ex-bx)*.3)} ${F(by+(ey-by)*.3)}L${F(bx+(ex-bx)*.84)} ${F(by+(ey-by)*.84)}`}
-  return `<path class="${cls}" d="M${F(bx)} ${F(by)}Q${F(q1x)} ${F(q1y)} ${F(ax)} ${F(ay)}${frill(ax,ay,cx,cy,Math.max(3,Math.round(W/4)),1.6)}Q${F(q2x)} ${F(q2y)} ${F(bx)} ${F(by)}Z"/><path class="b-fl" d="${v}"/>`}
-const EGG='M0 -32.5C5.6 -32.5 8.6 -24.6 8.6 -19.6C8.6 -13.6 4.9 -10 0 -10C-4.9 -10 -8.6 -13.6 -8.6 -19.6C-8.6 -24.6 -5.6 -32.5 0 -32.5Z';
-/* the head of a bunga telur, pointing up, the stem joining at 0,0: an egg cradled in crepe petals over a leaf calyx */
-const calyx=`<path class="b-f" d="M0 -2C-4 -2 -9 1 -12 5C-7 5 -3 3 0 0C3 3 7 5 12 5C9 1 4 -2 0 -2Z"/>`;
-const HEAD=(()=>[petal(0,-4,-56,22,16,'b-p2'),petal(0,-4,56,22,16,'b-p2'),petal(0,-4,-24,27,17,'b-p2'),petal(0,-4,24,27,17,'b-p2')].join('')+
-  `<path class="b-e" d="${EGG}"/><path class="b-fl b-hi" d="M-4.6 -27.4Q-6.4 -23.6 -5.6 -19.4"/>`+
-  [petal(0,-2.5,-38,15,15,'b-p',3),petal(0,-2.5,38,15,15,'b-p',3),petal(0,-2.5,0,14.5,17,'b-p',3)].join('')+calyx)();
-/* a paper flower on its own (no egg): back petals, a furled bud, front petals */
-const BLOOM=(()=>[petal(0,-4,-58,21,15,'b-p2'),petal(0,-4,58,21,15,'b-p2'),petal(0,-4,-26,25,16,'b-p2'),petal(0,-4,26,25,16,'b-p2')].join('')+
-  `<path class="b-p" d="M0 -29C6 -29 9 -22 9 -16C9 -11 5 -8 0 -8C-5 -8 -9 -11 -9 -16C-9 -22 -6 -29 0 -29Z"/><path class="b-fl" d="M-5 -21Q0 -27 5 -21M-6.5 -16Q0 -24 6.5 -16M-3 -25Q1 -28 3.5 -24"/>`+
-  [petal(0,-2.5,-40,15,15,'b-p',3),petal(0,-2.5,40,15,15,'b-p',3),petal(0,-2.5,0,13,17,'b-p',3)].join('')+calyx)();
-const head=(x,y,a,s,bloom,k=1)=>`<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a)}) scale(${s})" style="--bs:${F(s*k*100)/100}">${bloom?BLOOM:HEAD}</g>`;
-/* a paper leaf along +x, L long, with a midrib and veins */
-function leaf(x,y,a,L){let v='';for(let k=1;k<=3;k++){const t=k/4.4;v+=`M${F(L*t)} 0L${F(L*(t+.13))} ${F(-L*.13)}M${F(L*t)} 0L${F(L*(t+.13))} ${F(L*.12)}`}
-  return `<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a)})"><path class="b-f" d="M0 0C${F(L*.25)} ${F(-L*.3)} ${F(L*.7)} ${F(-L*.27)} ${F(L)} 0C${F(L*.7)} ${F(L*.22)} ${F(L*.25)} ${F(L*.25)} 0 0Z"/><path class="b-fl" d="M${F(L*.04)} 0Q${F(L*.5)} ${F(-L*.03)} ${F(L*.9)} 0${v}"/></g>`}
-/* a taped wire stem: ink outline, leaf-green tape */
-const stem=(d,w)=>`<path class="b-so" d="${d}"${w?` style="--sw:${w}"`:''}/><path class="b-si" d="${d}"${w?` style="--sw:${w}"`:''}/>`;
-/* point and heading (degrees from upright) at t on a cubic */
-function onC(p,t){const [x0,y0,x1,y1,x2,y2,x3,y3]=p,u=1-t;
-  const x=u*u*u*x0+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x3,y=u*u*u*y0+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y3;
-  const dx=3*u*u*(x1-x0)+6*u*t*(x2-x1)+3*t*t*(x3-x2),dy=3*u*u*(y1-y0)+6*u*t*(y2-y1)+3*t*t*(y3-y2);return [x,y,Math.atan2(dx,-dy)*R2D]}
-const cub=p=>`M${F(p[0])} ${F(p[1])}C${p.slice(2).map(F).join(' ')}`;
-/* pucuk rebung triangles between x0 and x1, base on y, h high */
-const rebung=(x0,x1,y,h,n,cls)=>{const w=(x1-x0)/n;let d='';for(let i=0;i<n;i++){const x=x0+i*w;d+=`M${F(x)} ${F(y)}L${F(x+w/2)} ${F(y-h)}L${F(x+w)} ${F(y)}M${F(x+w*.27)} ${F(y)}L${F(x+w/2)} ${F(y-h*.5)}L${F(x+w*.73)} ${F(y)}`}return `<path class="${cls}" d="${d}"/>`};
-/* a songket hem: two rules with a row of four-petal cengkih flowers between */
-const hem=(y,x0=0,x1=300)=>{let d='';const n=Math.round((x1-x0)/14);for(let i=0;i<n;i++){const x=x0+7+i*(x1-x0)/n;d+=`M${F(x)} ${F(y-4)}Q${F(x+1.6)} ${F(y-1.6)} ${F(x)} ${F(y)}Q${F(x-1.6)} ${F(y-1.6)} ${F(x)} ${F(y-4)}M${F(x)} ${F(y+4)}Q${F(x+1.6)} ${F(y+1.6)} ${F(x)} ${F(y)}Q${F(x-1.6)} ${F(y+1.6)} ${F(x)} ${F(y+4)}M${F(x-4)} ${F(y)}Q${F(x-1.6)} ${F(y-1.6)} ${F(x)} ${F(y)}Q${F(x-1.6)} ${F(y+1.6)} ${F(x-4)} ${F(y)}M${F(x+4)} ${F(y)}Q${F(x+1.6)} ${F(y-1.6)} ${F(x)} ${F(y)}Q${F(x+1.6)} ${F(y+1.6)} ${F(x+4)} ${F(y)}`}
-  return `<path class="b-l b-th" d="M${x0} ${F(y-8)}H${x1}M${x0} ${F(y+8)}H${x1}M${x0} ${F(y-10.5)}H${x1}M${x0} ${F(y+10.5)}H${x1}"/><path class="b-m b-thin" d="${d}"/>`};
-
-/* ---------- pahar: the stand, stems rising up both edges and arching over the names ---------- */
-function artPahar(){const id=++btUid;
-  // one half (the left), mirrored for the right
-  let back='',front='';
-  const lane=i=>13+i*8.4, tipY=[0,132,198,262,324];
-  for(let i=4;i>=0;i--){const th=(-62+i*12)*D2R,sx=150+58*Math.sin(th),sy=488-66*Math.cos(th),nx=Math.sin(th),ny=-Math.cos(th),x=lane(i),yb=420-10*i;
-    const s1=[sx,sy,sx+nx*26,sy+ny*26,x,yb+32,x,yb];
-    if(i===0){const s2=[x,yb,x,320,x-2,210,x+2,150],s3=[x+2,150,x+8,92,84,60,140,72];
-      back+=stem(cub(s1)+cub(s2).replace(/^M[^C]+/,'')+cub(s3).replace(/^M[^C]+/,''));
-      // two short shoots off the arch
-      const [ax,ay]=onC(s3,.3),[bx,by]=onC(s3,.66);
-      back+=stem(`M${F(ax)} ${F(ay)}Q${F(ax-3)} ${F(ay-9)} ${F(ax-1)} ${F(ay-17)}`)+stem(`M${F(bx)} ${F(by)}Q${F(bx-1)} ${F(by-8)} ${F(bx+2)} ${F(by-15)}`);
-      front+=leaf(...onC(s3,.48).slice(0,2),-62,15);
-      front+=head(ax-1,ay-17,-10,.8)+head(bx+2,by-15,6,.8);
-    }else{const ty=tipY[i],tx=x+5,s2=[x,yb,x,ty+46,x,ty+16,tx,ty];
-      back+=stem(cub(s1)+cub(s2).replace(/^M[^C]+/,''));
-      front+=head(tx,ty,onC(s2,1)[2]+(i%2?-4:3),.8);}
-  }
-  // paper leaves low on the outer stems, clear of the wording
-  front+=leaf(13,392,236,19)+leaf(21.4,352,232,17)+leaf(13,250,240,15);
-  const half=back+front;
-  const dome='M92 488C92 450 118 424 150 422C182 424 208 450 208 488Z';
-  let tabur='';for(let r=0;r<5;r++)for(let c=0;c<9;c++){const x=96+c*14+(r%2)*7,y=438+r*9;tabur+=`M${x} ${y-2.6}L${x+2.2} ${y}L${x} ${y+2.6}L${x-2.2} ${y}Z`}
-  let sc='';for(let i=0;i<20;i++){const x=68+i*8.2;sc+=`M${F(x)} 491q4.1 4.6 8.2 0`}
-  return `<svg class="bt-art" viewBox="0 0 300 580" aria-hidden="true"><defs><clipPath id="btd${id}"><path d="${dome}"/></clipPath></defs>
-    <g>${half}</g><g transform="translate(300 0) scale(-1 1)">${half}</g>
-    ${head(150,74,0,1)}
-    <path class="b-c" d="${dome}"/>
-    <g clip-path="url(#btd${id})"><path class="b-m b-thin" d="${tabur}"/><path class="b-cd" d="M80 474H220V488H80Z"/>${rebung(86,214,486,9,14,'b-m b-thin')}<path class="b-l b-th" d="M80 474H220"/></g>
-    <path class="b-l" d="${dome}"/><path class="b-l b-th" d="M118 432Q150 418 182 432"/>
-    <path class="b-m" d="M66 488H234C228 500 205 512 178 516Q166 518 157 521H143Q134 518 122 516C95 512 72 500 66 488Z"/>
-    ${rebung(98,202,512,7,12,'b-l b-th')}<path class="b-l b-th" d="${sc}"/>
-    <path class="b-m" d="M62 488Q62 484 66 484H234Q238 484 238 488Q238 491.5 234 491.5H66Q62 491.5 62 488Z"/>
-    <path class="b-m" d="M143 521H157L155 532H145Z"/><path class="b-m" d="M135 536A15 5 0 0 0 165 536A15 5 0 0 0 135 536Z"/>
-    <path class="b-m" d="M141 540H159C166 552 184 556 190 566H110C116 556 134 552 141 540Z"/><path class="b-m" d="M104 566H196V571H104Z"/>
-    <path class="b-l" d="M66 488H234C228 500 205 512 178 516Q166 518 157 521H143Q134 518 122 516C95 512 72 500 66 488ZM62 488Q62 484 66 484H234Q238 484 238 488Q238 491.5 234 491.5H66Q62 491.5 62 488ZM143 521H157L155 532H145ZM135 536A15 5 0 0 0 165 536A15 5 0 0 0 135 536ZM141 540H159C166 552 184 556 190 566H110C116 556 134 552 141 540ZM104 566H196V571H104Z"/>
-    <path class="b-l b-th" d="M126 556H174M118 561H182M146 545V562M154 545V562"/>
+/* bungatelur: the egg-flower stand. A brass pahar holds a domed songket base; dozens of fine gold stems
+   fan out like fireworks, each tipped with a paper flower and an egg in its cup. Fine foil linework on paper.
+   Cover: the arrangement on a stationery card; touching it lifts the spray away. Page: egg-flower stems as
+   side borders. Skin: paper cards, egg-flower bullets on headings, dotted gold dividers. */
+let uid=0;
+const f1=v=>(+v).toFixed(1);
+// one egg in its cup above a ring of paper petals, drawn pointing up at 0,0
+function tip(s,petals){const P=K.ring(petals,3.6*s,0,0).map(([x,y,a])=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(1.7*s)}" ry="${f1(3.6*s)}" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(x)} ${f1(y)})"/>`).join('');
+  return `<g class="bt-pt">${P}</g><circle r="${f1(1.6*s)}" class="bt-gd"/>
+   <path d="M${f1(-2.6*s)} ${f1(-2.4*s)}h${f1(5.2*s)}l${f1(-.9*s)} ${f1(2.6*s)}h${f1(-3.4*s)}z" class="bt-gd"/>
+   <ellipse cy="${f1(-6.4*s)}" rx="${f1(2.9*s)}" ry="${f1(3.9*s)}" class="bt-egg"/><path d="M${f1(-1.2*s)} ${f1(-8.6*s)}q${f1(-.9*s)} ${f1(1.6*s)} 0 ${f1(3.4*s)}" class="bt-hi"/>`}
+// the full spray. full=false gives just the fan of stems, for the page crest
+function spray(full){const id=++uid,R=rng(7),stems=[],tips=[],leaves=[];
+  const ox=150,oy=full?262:200;
+  const tier=(n,a0,a1,L0,L1,s,pet)=>{for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1),th=(a0+(a1-a0)*t+(R()-.5)*4)*Math.PI/180,L=(L0+(L1-L0)*R())*(.55+.6*Math.cos(th));
+    const sx=ox+Math.sin(th)*22,sy=oy+(1-Math.cos(th))*30+8,ex=sx+Math.sin(th)*L,ey=sy-Math.cos(th)*L+Math.pow(Math.sin(th),2)*L*.22;
+    const cx=sx+Math.sin(th)*L*.55,cy=sy-Math.cos(th)*L*.78;
+    stems.push(`M${f1(sx)} ${f1(sy)}Q${f1(cx)} ${f1(cy)} ${f1(ex)} ${f1(ey)}`);
+    const ang=Math.atan2(ey-cy,ex-cx)*180/Math.PI+90;
+    tips.push(`<g transform="translate(${f1(ex)} ${f1(ey)}) rotate(${f1(ang)})">${tip(s,pet)}</g>`);
+    if(L>90){const mx=(sx+2*cx+ex)/4,my=(sy+2*cy+ey)/4;leaves.push(`<path d="M${f1(mx)} ${f1(my)}l-3.6 -4.4M${f1(mx)} ${f1(my)}l3.6 -4.4" transform="rotate(${f1(ang)} ${f1(mx)} ${f1(my)})"/>`)}}};
+  tier(17,-76,76,170,192,1.05,8);tier(14,-66,66,118,136,.95,8);tier(9,-52,52,72,84,.85,6);tier(3,-14,14,34,38,.8,6);
+  const tinsel=Array.from({length:22},(_,i)=>{const th=(-80+160*i/21)*Math.PI/180,L=40+R()*30,sx=ox+Math.sin(th)*24,sy=oy+(1-Math.cos(th))*30+6;
+    return `M${f1(sx)} ${f1(sy)}l${f1(Math.sin(th)*L)} ${f1(-Math.cos(th)*L)}`}).join('');
+  const defs=`<defs><linearGradient id="btm${id}" x1="0" x2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 55%,#000)"/><stop offset=".3" style="stop-color:color-mix(in srgb,var(--gold) 60%,#fff)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset=".8" style="stop-color:color-mix(in srgb,var(--gold) 70%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 50%,#000)"/></linearGradient>
+   <pattern id="bts${id}" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M5 1.2l2.6 3.8-2.6 3.8-2.6-3.8z" fill="none" style="stroke:var(--gold)" stroke-width=".6"/><circle cx="5" cy="5" r=".7" style="fill:var(--gold)"/><circle cx="0" cy="0" r=".5" style="fill:var(--gold)"/><circle cx="10" cy="10" r=".5" style="fill:var(--gold)"/></pattern>
+   <radialGradient id="btr${id}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><pattern id="btf${id}" width="200" height="200" patternUnits="userSpaceOnUse"><image href="/assets/foil.jpg" width="200" height="200"/></pattern></defs>`;
+  const fan=`<path class="bt-tin" d="${tinsel}"/><path class="bt-st" d="${stems.join('')}"/><g class="bt-lf">${leaves.join('')}</g>${tips.join('')}`;
+  if(!full)return `<svg class="bt-fan" viewBox="0 0 300 226">${defs}${fan}<circle cx="150" cy="208" r="12" class="bt-pt"/><circle cx="150" cy="208" r="8" class="bt-gd"/></svg>`;
+  // dome base wrapped in songket, with a gold band, on the pahar
+  const dome='M96 334C94 290 118 256 150 250C182 256 206 290 204 334Z';
+  const rimSc=Array.from({length:21},(_,i)=>{const x=52+i*9.8;return `<path d="M${f1(x)} 0q4.9 6 9.8 0"/>`}).join('');
+  const rebung=Array.from({length:18},(_,i)=>{const x=-6+i*17.4;return `<path d="M${x} 404l8.5-9 8.5 9z"/><path d="M${x+4} 404l4.5-4.6 4.5 4.6" class="bt-in"/>`}).join('');
+  const fringe=Array.from({length:76},(_,i)=>`M${f1(-4+i*4.1)} 414v${f1(4+(i%3))}`).join('');
+  return `<svg class="bt-art" viewBox="0 -8 300 432">${defs}
+   <ellipse cx="150" cy="404" rx="128" ry="9" class="bt-sh"/>
+   <g class="bt-run"><path d="M-6 392H306V414H-6Z" class="bt-runf"/><path d="M-6 395.5H306M-6 410.5H306" class="bt-ln"/><g class="bt-reb">${rebung}</g><path d="${fringe}" class="bt-fr"/></g>
+   ${fan}
+   <g class="bt-metal">
+    <path d="M128 360C130 374 112 386 98 398H202C188 386 170 374 172 360Z" fill="url(#btm${id})"/>
+    <ellipse cx="150" cy="398" rx="52" ry="5" fill="url(#btm${id})"/><path d="M100 398.5Q150 404 200 398.5" class="bt-eng"/>
+    <path d="M110 390H190M119 383.5H181" class="bt-eng"/>
+    <ellipse cx="150" cy="360" rx="23" ry="5.5" fill="url(#btm${id})"/><ellipse cx="150" cy="360" rx="23" ry="5.5" class="bt-eng"/>
+    <path d="M52 336C62 356 238 356 248 336Z" fill="url(#btm${id})"/>
+    <path d="${Array.from({length:15},(_,i)=>{const t=(i+1)/16,a=Math.PI*t,x=150-Math.cos(a)*96,y=336+Math.sin(a)*8.5,bx=150-Math.cos(a)*22,by=354;return `M${f1(x)} ${f1(y)}Q${f1((x+bx)/2)} ${f1(Math.max(y,by)+1)} ${f1(bx)} ${f1(by)}`}).join('')}" class="bt-eng"/>
+    <path d="${Array.from({length:9},(_,i)=>{const k=i-4;return `M${f1(150+k*4.4)} 365L${f1(150+k*10.5)} 396`}).join('')}" class="bt-eng"/>
+    <path d="${Array.from({length:24},(_,i)=>{const P=a=>[150-Math.cos(a)*98,336+Math.sin(a)*9],a0=Math.PI*i/24,a1=Math.PI*(i+1)/24,am=(a0+a1)/2,[x0,y0]=P(a0),[x1,y1]=P(a1);return `M${f1(x0)} ${f1(y0)}Q${f1(150-Math.cos(am)*101)} ${f1(336+Math.sin(am)*9+3.2)} ${f1(x1)} ${f1(y1)}Z`}).join('')}" fill="url(#btm${id})" class="bt-lip"/>
+    <path d="M70 346Q150 360 230 346M84 351.5Q150 361 216 351.5" class="bt-eng"/>
+    ${Array.from({length:25},(_,i)=>{const a=Math.PI*(i+.5)/25;return `<circle cx="${f1(150-Math.cos(a)*95)}" cy="${f1(336+Math.sin(a)*7.8)}" r=".9" class="bt-bead"/>`}).join('')}
+    <ellipse cx="150" cy="336" rx="98" ry="9" fill="url(#btm${id})"/><ellipse cx="150" cy="336" rx="92" ry="6.6" class="bt-dish"/>
+    <clipPath id="btc${id}"><path d="M128 360C130 374 112 386 98 398H202C188 386 170 374 172 360Z"/><ellipse cx="150" cy="398" rx="52" ry="5"/><ellipse cx="150" cy="360" rx="23" ry="5.5"/><path d="M52 336C62 356 238 356 248 336Z"/><ellipse cx="150" cy="336" rx="98" ry="9"/></clipPath>
+    <rect x="40" y="320" width="220" height="90" fill="url(#btf${id})" class="bt-foil" clip-path="url(#btc${id})"/>
+   </g>
+   <path d="${dome}" class="bt-dome"/><path d="${dome}" fill="url(#bts${id})" opacity=".8"/>
+   <path d="M96 334C96 322 98 312 101 304H199C202 312 204 322 204 334Z" class="bt-band"/>
+   <path d="M101 304H199M98 316H202M97 326H203" class="bt-ln"/>
+   ${Array.from({length:9},(_,i)=>`<path d="M${108+i*10.5} 310l3 -3 3 3 -3 3z" class="bt-gd"/>`).join('')}
+   <path d="${dome}" fill="url(#btr${id})"/><path d="${dome}" class="bt-domeo"/>
+   <circle cx="150" cy="250" r="7" class="bt-pt"/><circle cx="150" cy="250" r="4" class="bt-gd"/>
   </svg>`}
-
-/* ---------- barisan: five single bunga telur, each egg in a footed cup, along a songket hem ---------- */
-function unit(H,lean,bloomLeft){
-  const cup=`<path class="b-m" d="M-8 0H8L6 -3Q2 -4.5 2 -8H-2Q-2 -4.5 -6 -3Z"/><path class="b-m" d="M-15 -19Q-14 -9 -2 -8H2Q14 -9 15 -19Z"/>`;
-  const rim=`<path class="b-m" d="M-16 -19.5H16V-22H-16Z"/><path class="b-l b-th" d="${Array.from({length:8},(_,i)=>`M${F(-16+i*4)} -19.5q2 3 4 0`).join('')}M-11 -14H11"/>`;
-  const st=[0,-30,lean*.3,-H*.45,lean,-H*.7,lean,-H];
-  const [l1x,l1y]=onC(st,.38),[l2x,l2y]=onC(st,.62);
-  return `${stem(cub(st))}${leaf(l1x,l1y,bloomLeft?200:-20,19)}${leaf(l2x,l2y,bloomLeft?-24:204,16)}
-    ${head(lean,-H,lean*.6,1,true,1.22)}
-    <g transform="translate(0 -12) scale(.92)" style="--bs:1.12"><path class="b-e" d="${EGG}"/><path class="b-fl b-hi" d="M-4.6 -27.4Q-6.4 -23.6 -5.6 -19.4"/></g>
-    ${cup}${rim}<path class="b-l" d="M-8 0H8L6 -3Q2 -4.5 2 -8H-2Q-2 -4.5 -6 -3ZM-15 -19Q-14 -9 -2 -8H2Q14 -9 15 -19ZM-16 -19.5H16V-22H-16Z"/>`}
-function artBaris(){
-  const U=[[37,92,-3],[93.5,124,3],[150,146,0],[206.5,124,-3],[263,92,3]];
-  return `<svg class="bt-art" viewBox="0 0 300 580" aria-hidden="true">
-    ${hem(14)}
-    ${U.map(([x,h,l],i)=>`<g transform="translate(${x} 548) scale(1.22)" style="--bs:1.22">${unit(h,l,i%2===0)}</g>`).join('')}
-    <path class="b-l" d="M0 549H300"/>${hem(563)}
-  </svg>`}
-
-/* ---------- setangkai: one stem, large, up the right of the card, tied with a ribbon ---------- */
-function artTangkai(){
-  const st=[238,600,242,470,212,330,212,196];
-  const [b1x,b1y]=onC(st,.55),[r1x,r1y]=onC(st,.25);
-  const bud=[b1x,b1y,b1x+14,b1y-6,b1x+32,b1y-14,b1x+40,b1y-38];
-  // the ribbon: two loops and two tails, flat, with fold lines
-  const rb=`<g transform="translate(${F(r1x)} ${F(r1y)}) rotate(-6)">
-    <path class="b-c" d="M0 0C-8 -16 -34 -22 -38 -10C-41 0 -18 4 0 0Z"/><path class="b-c" d="M0 0C8 -18 36 -24 40 -11C43 0 18 4 0 0Z"/>
-    <path class="b-c" d="M-1 1C-8 14 -16 30 -26 44L-18 42L-14 50C-6 34 -1 18 2 2Z"/><path class="b-c" d="M1 1C6 16 10 34 18 50L22 42L30 44C20 30 10 14 2 0Z"/>
-    <path class="b-l" d="M0 0C-8 -16 -34 -22 -38 -10C-41 0 -18 4 0 0ZM0 0C8 -18 36 -24 40 -11C43 0 18 4 0 0ZM-1 1C-8 14 -16 30 -26 44L-18 42L-14 50C-6 34 -1 18 2 2ZM1 1C6 16 10 34 18 50L22 42L30 44C20 30 10 14 2 0Z"/>
-    <path class="b-fl" d="M-6 -4Q-20 -12 -32 -10M6 -4Q22 -14 34 -11M-4 8Q-10 24 -19 38M4 8Q8 24 22 40"/>
-    <path class="b-c" d="M-5 -4H5V5H-5Z"/><path class="b-l" d="M-5 -4H5V5H-5Z"/></g>`;
-  return `<svg class="bt-art" viewBox="0 0 300 580" aria-hidden="true">
-    <g style="--sw:3.4">${stem(cub(st),3.4)}${stem(cub(bud),2)}</g>
-    ${leaf(...onC(st,.42).slice(0,2),-18,58)}${leaf(...onC(st,.7).slice(0,2),198,44)}${leaf(...onC(st,.86).slice(0,2),-34,40)}${leaf(...onC(bud,.5).slice(0,2),-70,22)}
-    ${head(bud[6],bud[7],34,1.25,true)}
-    ${rb}
-    ${head(212,198,-12,3.3)}
-  </svg>`}
-
-const ICON=K.uri(`<svg ${NS} viewBox="-22 -36 44 44"><g fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round">${HEAD}</g></svg>`);
-const ART={pahar:artPahar,barisan:artBaris,setangkai:artTangkai};
-const bLay=th=>ART[th.c.lay]?th.c.lay:'pahar';
-const bDark=c=>parseInt(c.ground.slice(1,3),16)<110;
-const bV=c=>`--bln:${c.ln};--bbl:${c.bl};--bbl2:${c.bl2};--begg:${c.egg};--blf:${c.lf};--bcl:${c.cl||c.bl2};--bmt:${c.mt};--bnm:${c.nm};--blab:${c.lab};--pbl:${bDark(c)?'multiply':'soft-light'};--bpo:${bDark(c)?.35:.55};--begm:${ICON}`;
-/* names longer than 8 letters are set smaller so each still fits on one line */
-const nk=(o,lay)=>{const m=Math.max(...coverNames(o).map(s=>String(s||'').length));return (Math.min(1,(lay==='barisan'?12:8.6)/Math.max(m,1))).toFixed(2)};
-const when=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';
-  return `<p class="bt-date"><i>${esc(DAYS[o.lang][d.getDay()])},</i> ${d.getDate()} ${esc(MONTHS[o.lang][d.getMonth()])} ${d.getFullYear()}</p>`};
-const names=(o,tagN,cls='')=>{const [n1,n2]=coverNames(o);return `<${tagN} class="bt-names${cls}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tagN}>`};
-const egg='<i class="bt-egg" aria-hidden="true"></i>';
-/* the wording: the event title is set in italic under the names (pahar, barisan) or above them (setangkai) */
-const words=(o,L,lay,tagN,rv)=>{const r=c=>rv?` reveal ${c}`:'';
-  return lay==='setangkai'
-    ?`<p class="bt-ev${r('')}">${ev(o,L)}</p>${names(o,tagN,r('d1'))}<div class="bt-rule${r('d1')}">${egg}</div>${when(o)}`
-    :`${names(o,tagN,r(''))}<div class="bt-rule${r('d1')}">${egg}</div><p class="bt-ev${r('d1')}">${ev(o,L)}</p>${when(o)}`};
-
-FAMILY({key:'bungatelur',name:'Bunga Telur',meaning:'Egg-flower gift',
-  blurb:'The bunga telur drawn in fine line and flat colour: an arch of stems from a pahar, a row of five in their cups, or one tall stem.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1300,
-  page(o,th,L){const en=o.lang==='en',lay=bLay(th),tm=timeRange(o.start,o.end,o.lang);
-    return `<section class="page pg-bungatelur bt-${lay}" style="${bV(th.c)};--nk:${nk(o,lay)}">
-      <div class="bt-fold"><div class="bt-plate">${ART[lay]()}
-        <div class="bt-txt">${words(o,L,lay,'h1',1)}${o.venue?`<p class="bt-ven reveal d2">${esc(o.venue)}</p>`:''}</div></div></div>
-      <div class="bt-more">
-        ${o.bismillah?'<p class="bt-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
-        ${egg}${o.hijri?`<p class="bt-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="bt-tm">${tm}</p>`:''}
-        <a class="bt-btn" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
-  cover(o,th,L,guest,tag,attr){const en=o.lang==='en',lay=bLay(th);
-    return `<div class="cover cv-bungatelur bt-${lay}" style="${bV(th.c)};--nk:${nk(o,lay)}"><div class="bt-plate">${ART[lay]()}
-      <div class="bt-txt">${words(o,L,lay,'p')}</div>
-      <div class="bt-foot">${guest?`<p class="bt-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="bt-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div></div>`},
-  skin(el,o,th){K.cards(el);el.style.cssText+=';'+bV(th.c);const sc=$('.scroller',el),pg=$('.pg-bungatelur',el);
-    const ph=$('.couple-ph.front',el),more=$('.bt-more',el);if(ph&&more)more.prepend(ph);
-    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
-    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}));
-    $$('.sec .rule',el).forEach(r=>r.outerHTML=`<div class="bt-rule">${egg}</div>`)},
-  // same keys as before so published cards keep working; lay = which of the three layouts
+const EGG=c=>svgUriSq(`<svg ${NS} viewBox="-12 -16 24 24"><g fill="${c.bloom||c.accent}">${K.ring(8,3.8,0,0).map(([x,y,a])=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="1.8" ry="3.8" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(x)} ${f1(y)})"/>`).join('')}</g><circle r="1.7" fill="${c.gold}"/><path d="M-2.7-2.4h5.4l-.9 2.6h-3.6z" fill="${c.gold}"/><ellipse cy="-6.6" rx="3" ry="4" fill="${c.sheet}" stroke="${c.gold}" stroke-width=".7"/></svg>`);
+// a tall stem with alternating egg-flower branches, tiled down the page edges
+const BORDER=c=>svgUriSq(`<svg ${NS} width="56" height="96" viewBox="0 0 56 96"><g fill="none" stroke="${c.gold}" stroke-width=".9" stroke-linecap="round"><path d="M28 0V96"/><path d="M28 30Q28 18 14 12M28 78Q28 66 42 60"/><path d="M28 48l-4-5M28 48l4-5M28 4l-3-4M28 4l3-4" stroke-width=".7"/></g>
+  <g transform="translate(14 12) rotate(-52)">${tipFlat(c)}</g><g transform="translate(42 60) rotate(52)">${tipFlat(c)}</g><circle cx="28" cy="48" r="1.4" fill="${c.gold}"/></svg>`);
+function tipFlat(c){return `<g fill="${c.bloom||c.accent}">${K.ring(8,3.4,0,0).map(([x,y,a])=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="1.6" ry="3.4" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(x)} ${f1(y)})"/>`).join('')}</g><circle r="1.5" fill="${c.gold}"/><path d="M-2.4-2.2h4.8l-.8 2.4h-3.2z" fill="${c.gold}"/><ellipse cy="-6" rx="2.7" ry="3.6" fill="${c.sheet}" stroke="${c.gold}" stroke-width=".6"/>`}
+const DOTS=c=>svgUriSq(`<svg ${NS} width="7" height="4" viewBox="0 0 7 4"><circle cx="3.5" cy="2" r=".9" fill="${c.gold}"/></svg>`);
+const corner=c=>`<svg viewBox="0 0 40 40"><path d="M2 38V10Q2 2 10 2H38" fill="none" stroke="${c.gold}" stroke-width=".8"/><path d="M6 38V12Q6 6 12 6H38" fill="none" stroke="${c.gold}" stroke-width=".5" stroke-dasharray="1 2"/><g transform="translate(15 15) rotate(-45)">${tipFlat(c)}</g></svg>`;
+const vars=c=>`--cloth:${c.cloth||c.accent};--bloom:${c.bloom||c.accent};--bt-egg:${EGG(c)};--bt-dots:${DOTS(c)};--bt-bord:${BORDER(c)}`;
+FAMILY({key:'bungatelur',name:'Bunga Telur',meaning:'Egg-flower stand',
+  blurb:'A brass pahar holding a tall spray of gold stems, each tipped with a paper flower and an egg in its cup, fanning out like fireworks.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1400,
+  page(o,th,L){const [n1,n2]=coverNames(o),c=th.c,en=o.lang==='en';
+    return `<section class="page pg-bungatelur ${c.dk?'bt-dk':''}" style="${vars(c)}"><div class="bt-card">
+     <i class="bt-side l"></i><i class="bt-side r"></i><i class="bt-c tl">${corner(c)}</i><i class="bt-c tr">${corner(c)}</i><i class="bt-c bl">${corner(c)}</i><i class="bt-c br">${corner(c)}</i>
+     <div class="bt-crest reveal">${spray(false)}</div>
+     <p class="kicker reveal d1">${ev(o,L)}</p>
+     <h1 class="names reveal d1">${esc(n1)}<span class="amp">&amp;</span>${esc(n2)}</h1>
+     <div class="bt-dot reveal d2"><i></i><b></b><i></i></div>
+     <p class="bt-date reveal d2">${esc(fmtDate(o.date,o.lang))}</p>
+     <p class="bt-time reveal d3">${en?'from':'jam'} ${esc(fmtTime(o.start,o.lang))}</p>
+     <p class="bt-ven reveal d3">${esc(o.venue)}</p></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),c=th.c,en=o.lang==='en';
+    return `<div class="cover cv-bungatelur ${c.dk?'bt-dk':''}" style="${vars(c)}"><div class="bt-paper"></div><i class="bt-fr1"></i><i class="bt-fr2"></i>
+     <i class="bt-c tl">${corner(c)}</i><i class="bt-c tr">${corner(c)}</i><i class="bt-c bl">${corner(c)}</i><i class="bt-c br">${corner(c)}</i>
+     <div class="bt-head"><p class="bt-k">${ev(o,L)}</p><p class="bt-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>
+      <div class="bt-dot"><i></i><b></b><i></i></div><p class="bt-d">${esc(fmtDate(o.date,o.lang))}</p></div>
+     <${tag} class="bt-arr" ${attr} aria-label="${L.open}">${spray(true)}</${tag}>
+     <div class="bt-foot">${guest?`<p class="bt-to">${L.dear}<b>${esc(guest)}</b></p>`:''}<p class="bt-hint">${en?'Open invitation':'Buka Jemputan'}</p></div></div>`},
+  skin(el,o,th){K.cards(el);const c=th.c;el.style.cssText+=';'+vars(c);if(c.dk)el.classList.add('bt-dk');
+    $$('.sec h2',el).forEach(h=>{h.insertAdjacentHTML('afterbegin','<i class="bt-hb"></i>');h.insertAdjacentHTML('beforeend','<i class="bt-hb"></i>')});
+    $$('.sec .rule',el).forEach(r=>r.outerHTML='<div class="bt-dot"><i></i><b></b><i></i></div>')},
   themes:[
-    {k:'merah',n:'Merah',desc:'Deep red, an arch of flowers from a brass pahar.',c:{lay:'pahar',show:1,ground:'#5c1820',sheet:'#fbf3e6',ink:'#35221e',accent:'#8a2430',gold:'#b8914a',pagefg:'#f6e6d2',
-      ln:'#ecd29a',bl:'#f4e3cb',bl2:'#d98a80',egg:'#fbf2e2',lf:'#a9a46a',cl:'#a8353a',mt:'#d7b36a',nm:'#f6e2bc',lab:'#e2c58c'}},
-    {k:'gading',n:'Gading',desc:'Ivory paper, an arch of rose flowers from a brass pahar.',c:{lay:'pahar',show:1,ground:'#f6efe1',sheet:'#fffaf1',ink:'#3a2b20',accent:'#8a2a24',gold:'#a8844a',pagefg:'#3a2b20',
-      ln:'#4e3020',bl:'#eea79c',bl2:'#c75f57',egg:'#fffaf2',lf:'#a3ad80',cl:'#a33a36',mt:'#dcbc78',nm:'#7c2620',lab:'#6e5232'}},
-    {k:'hitam',n:'Hitam',desc:'Black card, the pahar and its flowers in gold line.',c:{lay:'pahar',ground:'#151413',sheet:'#f8f2e4',ink:'#24201b',accent:'#6b4a1a',gold:'#c4a05a',pagefg:'#eee6d4',
-      ln:'#d8ba78',bl:'#ece0c8',bl2:'#b04a44',egg:'#f7efde',lf:'#7f8556',cl:'#7d1f26',mt:'#c9a35a',nm:'#efd9a6',lab:'#cdb072'}},
-    {k:'zamrud',n:'Zamrud',desc:'Deep green, five bunga telur in their cups.',c:{lay:'barisan',show:1,ground:'#15342a',sheet:'#fbf6ea',ink:'#26302a',accent:'#1f5a44',gold:'#b9975a',pagefg:'#eef0e4',
-      ln:'#e6cf98',bl:'#f3c0b6',bl2:'#d9786f',egg:'#fbf3e3',lf:'#96ad74',mt:'#dcbb70',nm:'#f2e0b2',lab:'#d6be80'}},
-    {k:'sage',n:'Sage',desc:'Sage paper, five bunga telur in their cups.',c:{lay:'barisan',show:1,ground:'#e7ecdd',sheet:'#fbfcf6',ink:'#2b3329',accent:'#36543a',gold:'#9c8550',pagefg:'#2b3329',
-      ln:'#2f4430',bl:'#f3c9bf',bl2:'#d98476',egg:'#fffaf0',lf:'#9aac84',mt:'#d4b97e',nm:'#2c4a32',lab:'#5b6b4b'}},
-    {k:'ungu',n:'Ungu',desc:'Lilac paper, five bunga telur in violet.',c:{lay:'barisan',ground:'#f0e9f1',sheet:'#fdf9fc',ink:'#2f2433',accent:'#5e3470',gold:'#a88a56',pagefg:'#2f2433',
-      ln:'#3f2a4a',bl:'#d6b6e0',bl2:'#9a68ac',egg:'#fffaf3',lf:'#a4b090',mt:'#d6bb80',nm:'#58306a',lab:'#6d5876'}},
-    {k:'jambu',n:'Jambu',desc:'Blush paper, one tall stem tied with a ribbon.',c:{lay:'setangkai',show:1,ground:'#f7e6e0',sheet:'#fffaf6',ink:'#3d2b2b',accent:'#9a3348',gold:'#b08a5a',pagefg:'#3d2b2b',
-      ln:'#4a2a2c',bl:'#f0a0a8',bl2:'#cc5a70',egg:'#fffaf2',lf:'#9fae86',cl:'#cc5a70',mt:'#d2ae6c',nm:'#922e44',lab:'#6e4a48'}},
-    {k:'nila',n:'Nila',desc:'Midnight indigo, one tall stem in pink and gold.',c:{lay:'setangkai',show:1,ground:'#1a2140',sheet:'#fbf6ea',ink:'#252a38',accent:'#2b3f78',gold:'#c4a259',pagefg:'#eef0f5',
-      ln:'#e2ca92',bl:'#f4bcc4',bl2:'#cc6f87',egg:'#fbf3e4',lf:'#8aa48f',cl:'#cc6f87',mt:'#d2aa5e',nm:'#f4ddb0',lab:'#cfb57c'}},
+    {k:'merah',n:'Merah',desc:'Red paper flowers, brass pahar, ivory card',c:{ground:'#6a1820',sheet:'#fbf3e4',ink:'#2e221c',accent:'#a3212d',gold:'#b8893a',pagefg:'#f7ead2'}},
+    {k:'jambu',n:'Jambu',desc:'Rose-pink flowers on blush paper',c:{ground:'#e8cbc4',sheet:'#fff8f2',ink:'#3d2b2b',accent:'#c4566d',gold:'#b08a4c',pagefg:'#3d2b2b'}},
+    {k:'zamrud',n:'Zamrud',desc:'Gold on deep emerald',c:{ground:'#0c241d',sheet:'#143a2f',ink:'#f1e7cf',accent:'#f0cf86',gold:'#d6ae5c',pagefg:'#efe4c9',line:'rgba(240,225,190,.22)',dk:1,cloth:'#7a1f2b',bloom:'#f3d79a'}},
+    {k:'gading',n:'Gading',desc:'Ivory, champagne and antique gold',c:{ground:'#d8ccb2',sheet:'#fffaf0',ink:'#3a3027',accent:'#8c6a32',gold:'#b8953f',pagefg:'#3a3027',bloom:'#c0837b'}},
+    {k:'nila',n:'Nila',desc:'Blush flowers on midnight indigo',c:{ground:'#0f1730',sheet:'#1a2448',ink:'#eee6d6',accent:'#f2b9c2',gold:'#d2aa5e',pagefg:'#eee6d6',line:'rgba(238,230,214,.2)',dk:1,cloth:'#9c4a62'}},
+    {k:'sage',n:'Sage',desc:'Soft sage with olive-gold stems',c:{ground:'#a9b5a0',sheet:'#f8f6ee',ink:'#2e3429',accent:'#6b7d55',gold:'#a88c4c',pagefg:'#262b22',bloom:'#b2675a'}},
+    {k:'ungu',n:'Ungu',desc:'Violet flowers on lilac-white',c:{ground:'#3d2849',sheet:'#fbf6fb',ink:'#2f2433',accent:'#7a3f86',gold:'#b49152',pagefg:'#f3e9f5'}},
+    {k:'hitam',n:'Hitam',desc:'Gold foil on black card',c:{ground:'#0b0b0c',sheet:'#181614',ink:'#eee4d0',accent:'#e0bd72',gold:'#c9a257',pagefg:'#eee4d0',line:'rgba(238,228,208,.2)',dk:1,cloth:'#7d1b26'}},
   ]});
 
 })()}catch(e){console.error("family bungatelur failed",e)}
@@ -3937,114 +3853,70 @@ FAMILY({key:'chinoiserie',name:'Biru Putih',meaning:'Blue and white',
 
 /* ===== family: debos ===== */
 try{(()=>{
-/* debos (round 12, redone): blind deboss on thick cotton board. The impression is the design: a shape pressed into the
-   board with no ink, seen only by its shadowed upper wall and the lit lower wall, the paper fibre still showing on its floor.
-   One ink, letterpressed, carries the wording. Three ways of laying out the board, each in light and dark stock:
-     tarikh  the date pressed huge, day high on the left and month low on the right; the wording flush left below;
-     huruf   the couple's initials pressed as a large mark inside a beaded double ring; the wording centred;
-     awan    a band of awan larat (the Malay cloud-scroll vine) pressed down the left edge; the wording in the column beside it.
-   The open control is a thumb-cut in the foot of the board with "Buka jemputan" inked above it.
-   Cover: tap, the board lifts off the desk and slides away (1.25 s).
-   Page: the same board as the first screen; the couple photo tipped into a pressed window below it.
-   Skin: board cards, italic inked headings over a pressed rule, form fields pressed as wells. */
+/* debos: a rigid presentation box wrapped in thick coloured stock. The lid is blind-debossed, tone on tone: a huge date
+   in a light Garamond pressed deep into the board so it shows only as shadow and a lit lip, a raised double frame round
+   the edge, the names letterpressed in spaced caps, and a cream label set into a pressed recess with the guest's name.
+   A grosgrain pull ribbon comes out from under the lid.
+   Cover: tap the ribbon "Buka Jemputan": the lid lifts and rises off the box, showing the card lying in the tray.
+   Page: the open tray with the card in it; the ribbon (a link) hangs out at the foot.
+   Skin: coloured-stock cards with a pressed frame, debossed headings and a pressed rule. */
 let dbN=0;
-const dbF2=v=>(+v).toFixed(2);
 const dbParts=o=>{const m=String(o.date||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?{d:m[3],m:m[2],y:m[1]}:{d:'00',m:'00',y:''}};
-const dbLay=th=>th.c.lay||'tarikh';
-/* the deboss: whatever is drawn (any colour) becomes a recess. s = depth in the svg's own units; light from the upper left.
-   floor: a faint darkening; wall: shadow along the upper-left edges; lit wall along the lower-right; a fine lit crest outside the upper-left edge. */
-function dbFilter(id,s,dk){
-  return `<filter id="${id}" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-    <feComponentTransfer in="SourceAlpha" result="A"><feFuncA type="linear" slope="30"/></feComponentTransfer>
-    <feComponentTransfer in="A" result="I"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
-    <feFlood class="dbs-fs" flood-opacity="${dk?.16:.13}"/><feComposite in2="A" operator="in" result="floor"/>
-    <feOffset in="I" dx="${dbF2(s*.75)}" dy="${dbF2(s)}"/><feGaussianBlur stdDeviation="${dbF2(s*.55)}"/><feComposite in2="A" operator="in" result="w0"/>
-    <feFlood class="dbs-fs" flood-opacity="${dk?.9:.72}"/><feComposite in2="w0" operator="in" result="wall"/>
-    <feOffset in="I" dx="${dbF2(-s*.45)}" dy="${dbF2(-s*.6)}"/><feGaussianBlur stdDeviation="${dbF2(s*.28)}"/><feComposite in2="A" operator="in" result="l0"/>
-    <feFlood class="dbs-fh" flood-opacity="${dk?.72:.8}"/><feComposite in2="l0" operator="in" result="lit"/>
-    <feOffset in="A" dx="${dbF2(-s*.22)}" dy="${dbF2(-s*.3)}"/><feGaussianBlur stdDeviation="${dbF2(s*.12)}"/><feComposite in2="A" operator="out" result="c0"/>
-    <feFlood class="dbs-fh" flood-opacity="${dk?.4:.45}"/><feComposite in2="c0" operator="in" result="crest"/>
-    <feMerge><feMergeNode in="floor"/><feMergeNode in="wall"/><feMergeNode in="lit"/><feMergeNode in="crest"/></feMerge></filter>`}
-/* tarikh: the day high on the left, the month low on the right, one svg so both share one light */
-const dbDate=(o,dk)=>{const p=dbParts(o),id='dbf'+(++dbN);
-  return `<div class="dbs-art dbs-date"><svg ${NS} viewBox="0 0 300 330" aria-hidden="true"><defs>${dbFilter(id,4.2,dk)}</defs>
-    <g filter="url(#${id})" class="dbs-num"><text x="-6" y="150" font-size="196">${p.d}</text><text x="306" y="318" font-size="196" text-anchor="end">${p.m}</text></g></svg></div>`};
-/* the couple's own monogram, pressed: an uploaded image (its shape only) or their Jawi initials; '' when neither */
-const dbOwn=o=>{if(monoImgOk(o.monoImg))return `<image href="${esc(o.monoImg)}" x="46" y="46" width="108" height="108" preserveAspectRatio="xMidYMid meet"/>`;
-  const j=String(o.jawi||'').trim();return j?`<text class="dbs-jw" x="100" y="124" font-size="${j.length>6?44:64}" text-anchor="middle">${esc(j)}</text>`:''};
-/* huruf: the two initials, the second lower and overlapping, inside a beaded double ring */
-const dbMark=(o,dk)=>{const [a,b]=K.initials(o),id='dbf'+(++dbN);
-  const beads=K.ring(72,93,100,100).map(([x,y])=>`<circle cx="${dbF2(x)}" cy="${dbF2(y)}" r="1.05"/>`).join('');
-  const tick=K.ring(4,82,100,100).map(([x,y,t])=>`<path d="M${dbF2(x)} ${dbF2(y)}l${dbF2(Math.cos(t)*-7)} ${dbF2(Math.sin(t)*-7)}" />`).join('');
-  return `<div class="dbs-art dbs-mono"><svg ${NS} viewBox="0 0 200 200" aria-hidden="true"><defs>${dbFilter(id,2.3,dk)}</defs>
-    <g filter="url(#${id})"><g fill="none" stroke="#000"><circle cx="100" cy="100" r="98" stroke-width="1.6"/><circle cx="100" cy="100" r="88" stroke-width=".8"/>
-    <circle cx="100" cy="100" r="82" stroke-width=".8"/><g stroke-width="1.2" stroke-linecap="round">${tick}</g></g>${beads}
-    ${dbOwn(o)||`<g class="dbs-ini"><text x="80" y="112" font-size="104" text-anchor="middle">${esc(a)}</text><text x="122" y="152" font-size="104" text-anchor="middle">${esc(b)}</text></g>`}</g></svg></div>`};
-/* awan larat: a waving stem, a scroll curling into every bay, a leaf and a bud on the other side; one tile, mirrored half way */
-const dbAwanTile=(()=>{const W=64,H=156,cx=32,A=10.5,f=dbF2,sx=y=>cx+A*Math.sin(2*Math.PI*y/H);
-  let stem='';for(let y=0;y<=H;y+=2)stem+=(y?'L':'M')+f(sx(y))+' '+f(y);
-  const spir=(x0,y0,r0,a0,turns,dir,k=.8)=>{let d='';for(let i=0;i<=72;i++){const t=i/72,a=a0+dir*t*turns*2*Math.PI,r=r0*(1-k*t);d+=(i?'L':'M')+f(x0+r*Math.cos(a))+' '+f(y0+r*Math.sin(a))}return d};
-  const y1=8,xs=sx(y1),cxs=17,cys=46,r0=11.5;
-  const one=`<path d="M${f(xs)} ${f(y1)}C${f(xs-2)} ${f(y1+14)} ${f(cxs+10)} ${f(cys-r0-3)} ${f(cxs)} ${f(cys-r0)}" stroke-width="2"/>
-    <path d="${spir(cxs,cys,r0,-Math.PI/2,1.45,-1)}" stroke-width="2"/>
-    <path d="M${f(cxs-3)} ${f(cys-r0+.4)}C${f(cxs-12)} ${f(cys-r0-2)} ${f(cxs-15)} ${f(cys-r0-9)} ${f(cxs-11)} ${f(cys-r0-13)}" stroke-width="1.3"/><circle cx="${f(cxs-10.4)}" cy="${f(cys-r0-14.6)}" r="2.1" stroke="none"/>
-    <path d="M${f(sx(52))} 52C${f(sx(52)+5)} 50 ${f(sx(52)+13)} 53 ${f(sx(52)+17)} 61C${f(sx(52)+10)} 63 ${f(sx(52)+3)} 59 ${f(sx(52))} 52Z" stroke="none"/>
-    <path d="M${f(sx(66))} 66C${f(sx(66)+6)} 70 ${f(sx(66)+5)} 77 ${f(sx(66)+11)} 80" stroke-width="1.2"/><circle cx="${f(sx(66)+11.6)}" cy="80.6" r="1.7" stroke="none"/>`;
-  return `<path d="${stem}" stroke-width="2.4"/>${one}<g transform="translate(${2*cx} ${H/2}) scale(-1 1)">${one}</g><g transform="translate(${2*cx} ${-H/2}) scale(-1 1)">${one}</g>`})();
-const dbBand=dk=>{const id='dbf'+(++dbN),pid='dbp'+dbN;
-  return `<div class="dbs-art dbs-band"><svg ${NS} aria-hidden="true"><defs>${dbFilter(id,1.7,dk)}
-    <pattern id="${pid}" patternUnits="userSpaceOnUse" width="64" height="156" x="8" y="-30" patternTransform="scale(1.25)"><g fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round" style="fill-opacity:1"><g fill="none">${dbAwanTile.replace(/stroke="none"/g,'stroke="none" fill="#000"')}</g></g></pattern></defs>
-    <g filter="url(#${id})"><rect x="8" y="0" width="84" height="100%" fill="url(#${pid})"/><rect x="4" y="0" width="1.3" height="100%"/><rect x="98" y="0" width="1.4" height="100%"/><rect x="102.5" y="0" width=".7" height="100%"/></g></svg></div>`};
-const dbArt=(o,lay,dk)=>lay==='huruf'?dbMark(o,dk):lay==='awan'?dbBand(dk):dbDate(o,dk);
-// --nl: the longer of the two lines ("n1" and "& n2"), so the css can size the names to keep them on two lines
-const dbNames=(o,tag,gone)=>{const [n1,n2]=coverNames(o),nl=Math.max(String(n1||'').trim().length,String(n2||'').trim().length+2,6);return `<${tag} class="dbs-names${gone?' cv-gone':''}" style="--nl:${nl}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`};
-const dbIsDark=c=>!!c.dark;
-const dbV=c=>`--nk:${c.nk||c.accent}`;
-
-FAMILY({key:'debos',name:'Debos',meaning:'Blind-pressed board',
-  blurb:'Thick cotton board pressed without ink, with a huge date, the couple\'s initials or a band of awan larat, and the wording in one letterpress ink.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1350,
-  page(o,th,L){const c=th.c,lay=dbLay(th),dk=dbIsDark(c),en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang);
-    return `<section class="page pg-debos dbs-${lay}${dk?' dbs-dark':''}" style="${dbV(c)}">
-      <div class="dbs-card dbs-pcard reveal"><div class="dbs-face"><i class="dbs-sheen"></i>
-        ${dbArt(o,lay,dk)}
-        <div class="dbs-txt">
-          ${o.bismillah?'<p class="dbs-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
-          <p class="dbs-ev kicker">${ev(o,L)}</p>${dbNames(o,'h1')}
-          <i class="dbs-rule"></i>
-          <p class="dbs-when">${esc(fmtDate(o.date,o.lang))}</p>
-          ${tm?`<p class="dbs-tm">${tm}</p>`:''}${o.hijri?`<p class="dbs-hj">${esc(o.hijri)}</p>`:''}
-          ${o.venue?`<p class="dbs-ven">${esc(o.venue)}</p>`:''}
-        </div></div></div>
-      <div class="dbs-more"><a class="dbs-go" data-go="when" href="#">${en?'Event details':'Maklumat majlis'}</a></div></section>`},
-  // the cover monogram is drawn here: the pressed mark itself on huruf, a letterpress monogram over the names elsewhere
-  custom:{mono:1},
-  cover(o,th,L,guest,tag,attr){const c=th.c,lay=dbLay(th),dk=dbIsDark(c),en=o.lang==='en',cs=o.coverShow;
-    const mono=cs&&lay!=='huruf'?`<span class="cv-mono${cs==='mono'?' solo':''}" aria-hidden="true">${monoHTML(o)}</span>`:'';
-    return `<div class="cover cv-debos dbs-${lay}${dk?' dbs-dark':''}" style="${dbV(c)}"><div class="dbs-desk"></div>
-      <div class="dbs-card dbs-ccard"><div class="dbs-face"><i class="dbs-sheen"></i>
-        ${dbArt(o,lay,dk)}
-        ${lay==='tarikh'?`<p class="dbs-ev dbs-evtop">${ev(o,L)}</p>`:''}
-        <div class="dbs-txt">${lay==='tarikh'?'':`<p class="dbs-ev">${ev(o,L)}</p>`}${mono}${dbNames(o,'p',cs==='mono')}
-          <p class="dbs-when">${esc(fmtDate(o.date,o.lang))}</p>${o.venue?`<p class="dbs-ven">${esc(o.venue)}</p>`:''}</div>
-        <div class="dbs-foot">${guest?`<p class="dbs-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}
-          <${tag} class="dbs-open" ${attr}><span>${en?'Open invitation':'Buka jemputan'}</span></${tag}></div>
-      </div></div></div>`},
-  skin(el,o,th,L){K.cards(el);const c=th.c;el.classList.toggle('dbs-dark',dbIsDark(c));el.style.setProperty('--nk',c.nk||c.accent);
-    const sc=$('.scroller',el),pg=$('.pg-debos',el);
-    const ph=pg&&$('.couple-ph.front',pg),more=pg&&$('.dbs-more',pg);if(ph&&more){const w=document.createElement('div');w.className='dbs-window';w.append(ph);more.prepend(w)}
-    const fit=()=>{if(sc&&pg&&sc.clientHeight>240)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();setTimeout(fit,900);if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+// pressed type: the glyphs filled a shade darker than the stock, an inner shadow along their upper-left walls, a lit lip under them
+function dbPress(text,c,W,H,size,cls,ls=0,weight=300,anchor='middle',x='50%'){const u=++dbN,dk=!!c.dark;
+  return `<svg class="${cls}" ${NS} viewBox="0 0 ${W} ${H}"><defs><filter id="dbf${u}" x="-5%" y="-10%" width="110%" height="120%">
+    <feFlood flood-color="#000" flood-opacity="${dk?.8:.5}"/><feComposite in2="SourceAlpha" operator="out" result="inv"/>
+    <feOffset in="inv" dx="${(size*.02).toFixed(2)}" dy="${(size*.03).toFixed(2)}"/><feGaussianBlur stdDeviation="${(size*.018).toFixed(2)}"/><feComposite in2="SourceAlpha" operator="in" result="ish"/>
+    <feOffset in="SourceAlpha" dx="${(size*.008).toFixed(2)}" dy="${(size*.012).toFixed(2)}"/><feGaussianBlur stdDeviation="${(size*.004).toFixed(2)}"/><feComposite in2="SourceAlpha" operator="out" result="rim"/>
+    <feFlood flood-color="#fff" flood-opacity="${dk?.2:.7}"/><feComposite in2="rim" operator="in" result="hl"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ish"/><feMergeNode in="hl"/></feMerge></filter></defs>
+    <text x="${x}" y="${(H*.5+size*.34).toFixed(1)}" text-anchor="${anchor}" font-size="${size}" letter-spacing="${ls}" font-weight="${weight}" class="dbs-glyph" filter="url(#dbf${u})">${text}</text></svg>`}
+// the date pressed huge on two lines: day high on the left, month low on the right, a fine pressed slash between
+const dbBig=(o,c)=>{const p=dbParts(o);return `<div class="dbs-big">${dbPress(p.d,c,220,150,190,'dbs-d1',-4,300,'start','0')}${dbPress(p.m,c,220,150,190,'dbs-d2',-4,300,'end','100%')}<i class="dbs-slash"></i></div>`};
+const dbNames=(o,tag='p',cls='')=>{const [n1,n2]=coverNames(o);return `<${tag} class="dbs-names ${cls}">${esc(n1)}<i>&amp;</i>${esc(n2)}</${tag}>`};
+const dbRib=c=>`--rib:${c.rib};--ribink:${c.ribink}`;
+FAMILY({key:'debos',name:'Debos',meaning:'Debossed box lid',
+  blurb:'A rigid box wrapped in coloured stock, its lid blind-debossed with a huge date and a raised frame, the guest\'s name on a label pressed into it. Pull the ribbon and the lid lifts off.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1450,
+  page(o,th,L){const en=o.lang==='en',c=th.c,p=dbParts(o);
+    return `<section class="page pg-debos${c.dark?' dbs-dark':''}" style="${dbRib(c)}"><div class="dbs-board"></div>
+      <div class="dbs-tray dbs-ptray reveal"><div class="dbs-card dbs-pcard"><i class="dbs-light"></i>
+        <div class="dbs-ph"></div>
+        ${o.bismillah?'<p class="dbs-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
+        <p class="dbs-k kicker">${ev(o,L)}</p>${dbNames(o,'h1')}
+        ${dbBig(o,c)}<p class="dbs-yr">${esc(p.y)}</p>
+        <i class="dbs-rule"></i>
+        <p class="dbs-day">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="dbs-hj">${esc(o.hijri)}</p>`:''}
+        ${o.venue?`<p class="dbs-ven">${esc(o.venue)}</p>`:''}</div></div>
+      <a class="dbs-tab dbs-ptab reveal d2" data-go="when" href="#"><span>${en?'Event details':'Maklumat Majlis'}</span></a></section>`},
+  cover(o,th,L,guest,tag,attr){const en=o.lang==='en',c=th.c,p=dbParts(o);
+    return `<div class="cover cv-debos${c.dark?' dbs-dark':''}" style="${dbRib(c)}"><div class="dbs-board"></div>
+      <div class="dbs-box">
+        <div class="dbs-tray dbs-ctray"><div class="dbs-card"><p class="dbs-k">${ev(o,L)}</p>${dbNames(o)}${dbBig(o,c)}</div></div>
+        <div class="dbs-lid">
+          <div class="dbs-top"><i class="dbs-light"></i><i class="dbs-frame"></i>
+            <p class="dbs-k">${ev(o,L)}</p>
+            ${dbBig(o,c)}
+            <p class="dbs-yr">${esc(p.y)}</p>
+            ${dbNames(o)}${o.venue?`<p class="dbs-cv">${esc(o.venue)}</p>`:''}
+            <div class="dbs-well"><div class="dbs-label">${guest?`<small>${L.dear}</small><b>${esc(guest)}</b>`:`<small>${en?'You are invited':'Jemputan khas'}</small><b>${en?'With love':'Dengan kasih'}</b>`}</div></div>
+          </div>
+          <${tag} class="dbs-tab dbs-ctab" ${attr}><span>${en?'Open invitation':'Buka Jemputan'}</span></${tag}>
+        </div></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.setProperty('--onacc',th.c.sheet);el.classList.toggle('dbs-dark',!!th.c.dark);el.style.setProperty('--rib',th.c.rib);el.style.setProperty('--ribink',th.c.ribink);
+    const pg=$('.pg-debos',el),ph=pg&&$('.couple-ph.front',pg),img=ph&&$('img',ph);
+    if(img){img.removeAttribute('style');img.className='dbs-photo';$('.dbs-ph',pg).append(img);pg.classList.add('has-photo');ph.remove()}
+    const sc=$('.scroller',el);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
-  // same keys as before so published cards keep working; lay = which of the three pressings
   themes:[
-    {k:'sage',n:'Sage',desc:'Sage board, the date pressed huge, forest ink',c:{lay:'tarikh',show:1,ground:'#8f9a84',sheet:'#bcc5b0',ink:'#2a3326',accent:'#26361f',gold:'#7f8c71',pagefg:'#1f281b'}},
-    {k:'biru',n:'Biru',desc:'Dusty blue board, pressed initials, navy ink',c:{lay:'huruf',ground:'#8797a8',sheet:'#bcc8d4',ink:'#1e2b3b',accent:'#1b2a44',gold:'#7d8ea2',pagefg:'#162232'}},
-    {k:'terakota',n:'Terakota',desc:'Terracotta board, a pressed awan larat band, rust ink',c:{lay:'awan',show:1,ground:'#a46f55',sheet:'#d2a68c',ink:'#3c2014',accent:'#5a2414',gold:'#b08068',pagefg:'#160904'}},
-    {k:'jambu',n:'Jambu',desc:'Blush board, a pressed awan larat band, berry ink',c:{lay:'awan',ground:'#bf9d94',sheet:'#ead1c9',ink:'#46282a',accent:'#6e2a36',gold:'#c4a39a',pagefg:'#3a2022'}},
-    {k:'pasir',n:'Pasir',desc:'Cotton-white board, pressed initials, umber ink',c:{lay:'huruf',show:1,ground:'#b9ad99',sheet:'#efe9dd',ink:'#3a3024',accent:'#4a3622',gold:'#c4b8a2',pagefg:'#2e261b'}},
-    {k:'lumut',n:'Lumut',desc:'Olive board, a pressed awan larat band, cream ink',c:{lay:'awan',show:1,dark:1,ground:'#2f331f',sheet:'#555b3b',ink:'#ece8d3',accent:'#f3eed6',gold:'#7c8160',pagefg:'#ece8d3',nk:'#f1e9c9'}},
-    {k:'nila',n:'Nila',desc:'Navy board, the date pressed huge, champagne ink',c:{lay:'tarikh',show:1,dark:1,ground:'#121a2a',sheet:'#26334d',ink:'#e6e9f0',accent:'#eadfc4',gold:'#53627f',pagefg:'#e6e9f0',nk:'#eadcbc'}},
-    {k:'marun',n:'Marun',desc:'Oxblood board, pressed initials, blush ink',c:{lay:'huruf',show:1,dark:1,ground:'#2e1014',sheet:'#5d252c',ink:'#f6e4df',accent:'#f4dcd4',gold:'#80434a',pagefg:'#f6e4df',nk:'#f2d6cc'}},
+    {k:'sage',n:'Sage',desc:'Sage stock, forest ribbon',c:{ground:'#a3ad96',sheet:'#b9c2ad',ink:'#2d3527',accent:'#2f3a28',gold:'#8e9a80',pagefg:'#26301f',rib:'#3b4732',ribink:'#e6ead9'}},
+    {k:'biru',n:'Biru',desc:'Dusty blue stock, navy ribbon',c:{ground:'#9fafbf',sheet:'#b7c4d1',ink:'#223040',accent:'#1f2f45',gold:'#8696a8',pagefg:'#1c2a3b',rib:'#1f2f47',ribink:'#e3e9f0'}},
+    {k:'terakota',n:'Terakota',desc:'Terracotta stock, rust ribbon',c:{ground:'#b98468',sheet:'#cc9a7f',ink:'#3e2215',accent:'#3a1e12',gold:'#a77459',pagefg:'#341b10',rib:'#6a2f1a',ribink:'#f6e2d4'}},
+    {k:'jambu',n:'Jambu',desc:'Blush stock, berry ribbon',c:{ground:'#d6b5ab',sheet:'#e6cac1',ink:'#4a2c28',accent:'#5a3430',gold:'#c09f95',pagefg:'#43282a',rib:'#7d3d43',ribink:'#f9e8e4'}},
+    {k:'pasir',n:'Pasir',desc:'Sand stock, chocolate ribbon',c:{ground:'#cdbca0',sheet:'#dfd1b8',ink:'#3b2f1f',accent:'#3f3120',gold:'#b5a283',pagefg:'#34291b',rib:'#4f3a24',ribink:'#f3ead8'}},
+    {k:'lumut',n:'Lumut',desc:'Olive stock, cream ribbon',c:{ground:'#565b3e',sheet:'#6c7152',ink:'#f1eedd',accent:'#f4f0de',gold:'#8a8e6c',pagefg:'#f1eedd',rib:'#e8e1c6',ribink:'#3f4429',dark:'1'}},
+    {k:'nila',n:'Nila',desc:'Navy stock, champagne ribbon',c:{ground:'#1c263a',sheet:'#2a364d',ink:'#e8eaf0',accent:'#f0f1f5',gold:'#4c5a74',pagefg:'#e8eaf0',rib:'#d9c8a0',ribink:'#1f2a40',dark:'1'}},
+    {k:'marun',n:'Marun',desc:'Oxblood stock, blush ribbon',c:{ground:'#481b21',sheet:'#5e262d',ink:'#f6e6e2',accent:'#f8ebe7',gold:'#7e3e45',pagefg:'#f6e6e2',rib:'#ead2c8',ribink:'#4f1e24',dark:'1'}},
   ]});
 
 })()}catch(e){console.error("family debos failed",e)}
@@ -5998,165 +5870,6 @@ FAMILY({key:'kalendar',name:'Kalendar',meaning:'Tear-off calendar',
 })()}catch(e){console.error("family kalendar failed",e)}
 
 
-/* ===== family: kaligrafi ===== */
-try{(()=>{
-/* kaligrafi (round 12, redrawn): the wedding du'a written out and illuminated the way a khat panel or a mushaf page is,
-   instead of a gold arch with a star sticker.
-   The text is the du'a said to a newly married couple:  بَارَكَ اللّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-   set in Amiri (naskh) with its harakat. The illumination is drawn in SVG as two layers, as an illuminator lays it:
-   a ground colour (lapis, green, rose...) and gold over it (foil texture through a mask): fine rules, a rumi vine band,
-   cartouches with pointed ends, the corner spaces round them (koltuk) filled with gold scrollwork on colour.
-   Three layouts, each in light paper and dark grounds:
-     lauh    a calligraphy panel: the first phrase large in a cartouche, the rest of the du'a in a small one under it,
-             inside a ruled border with a vine band; the names under the panel like a caption.
-     shamsa  a roundel: the first phrase in the middle, the rest of the du'a written round the ring on its colour band,
-             fine rays outside, a pendant above and below; the names under it.
-     jalur   a band across the page like a surah heading: the whole du'a in a long cartouche, a small marginal roundel
-             at its end; the names above, flush left, the date and venue below.
-   Cover: tap "Buka jemputan"; the wording fades and the illumination eases forward as the card opens.
-   Skin: paper cards ruled in gold, a strip of the vine band at the head of each, a small roundel over each heading. */
-const gF=v=>(+v).toFixed(2);
-const gP1='بَارَكَ اللّٰهُ لَكُمَا',gP2='وَبَارَكَ عَلَيْكُمَا',gP3='وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ';
-const gTR={ms:'Semoga Allah memberkati kamu berdua, melimpahkan keberkatan ke atas kamu berdua, dan menghimpunkan kamu berdua dalam kebaikan.',
-  en:'May Allah bless you both, send His blessings upon you, and bring you together in goodness.'};
-
-/* a three-lobed palmette, tip at -3.6 (pointing up), drawn filled */
-const gPalm=(x,y,s,rot)=>`<path transform="translate(${gF(x)} ${gF(y)}) rotate(${rot}) scale(${s})" d="M0 0C-1.3-1.2-.9-2.8 0-3.7C.9-2.8 1.3-1.2 0 0ZM0-.4C-1.7-.3-3-1.2-3.2-2.6-1.9-2.6-.8-1.7 0-.4ZM0-.4C1.7-.3 3-1.2 3.2-2.6 1.9-2.6.8-1.7 0-.4Z"/>`;
-/* a rumi vine from 0 to len along y=0: a wave with a palmette at each crest pointing outward and a dot in each hollow */
-function gVine(len,a,sw){const n=Math.max(2,Math.round(len/15)),p=len/n;let d='M0 0',ex='';
-  for(let i=0;i<n;i++){const x0=i*p,s=i%2?1:-1;d+=`C${gF(x0+p*.3)} ${gF(s*a*1.3)} ${gF(x0+p*.7)} ${gF(s*a*1.3)} ${gF(x0+p)} 0`;
-    ex+=gPalm(x0+p/2,s*a*.98,a*.2,s<0?0:180)+`<circle cx="${gF(x0+p/2)}" cy="${gF(-s*a*.55)}" r="${gF(a*.16)}"/>`;
-    ex+=`<path d="M${gF(x0+p*.72)} ${gF(s*a*.62)}q${gF(p*.05)} ${gF(-s*a*.5)} ${gF(p*.2)} ${gF(-s*a*.45)}" fill="none" stroke="#000" stroke-width="${gF(sw*.7)}"/>`}
-  return `<path d="${d}" fill="none" stroke="#000" stroke-width="${sw}"/>${ex}`}
-/* a small rosette: n lens-shaped petals round a dot, filled */
-const gRos=(x,y,r,n=8)=>K.ring(n,1,0,0).map(([,,a])=>{const d=a*180/Math.PI;return `<path transform="translate(${gF(x)} ${gF(y)}) rotate(${gF(d)})" d="M${gF(r*.22)} 0Q${gF(r*.6)} ${gF(r*.3)} ${gF(r)} 0Q${gF(r*.6)} ${gF(-r*.3)} ${gF(r*.22)} 0Z"/>`}).join('')+`<circle cx="${gF(x)}" cy="${gF(y)}" r="${gF(r*.14)}"/>`;
-/* a cartouche with pointed (ogee) ends */
-const gCart=(x0,y0,x1,y1,e)=>{const ym=(y0+y1)/2;return `M${x0+e} ${y0}H${x1-e}C${x1-e*.42} ${y0} ${x1-e*.52} ${ym} ${x1} ${ym}C${x1-e*.52} ${ym} ${x1-e*.42} ${y1} ${x1-e} ${y1}H${x0+e}C${x0+e*.42} ${y1} ${x0+e*.52} ${ym} ${x0} ${ym}C${x0+e*.52} ${ym} ${x0+e*.42} ${y0} ${x0+e} ${y0}Z`};
-/* the gold scrollwork tooled into the koltuk: curls and small flowers, as a pattern (lines only) */
-const gScrollPat=`<pattern id="sp" width="20" height="20" patternUnits="userSpaceOnUse"><g fill="none" stroke="#000" stroke-width=".6" stroke-linecap="round">
-  <path d="M0 10C3 10 4.5 5 9 5C12.5 5 13 9 10.5 9.6C8.6 10 8 8 9.4 7.4"/><path d="M20 10C17 10 15.5 15 11 15C7.5 15 7 11 9.5 10.4C11.4 10 12 12 10.6 12.6"/>
-  <path d="M9 5C10.5 3.2 12.6 2.6 14.6 3.2M11 15C9.5 16.8 7.4 17.4 5.4 16.8"/></g>
-  ${gRos(16.2,3.6,2.3,5)}${gRos(3.8,16.4,2.3,5)}<circle cx="2.4" cy="4" r=".6"/><circle cx="17.6" cy="16" r=".6"/></pattern>`;
-const gSvg=(vb,body)=>K.uri(`<svg ${NS} viewBox="${vb}">${body}</svg>`);
-
-/* ---------- lauh: the calligraphy panel (300 x 214) ---------- */
-const gLauh=(()=>{const c1=gCart(30,30,270,128,30),c2=gCart(54,138,246,184,20);
-  const field='M21.5 21.5H278.5V192.5H21.5Z';
-  const band='M5 5H295V209H5ZM17 17V197H283V17Z';
-  const vineH=gVine(258,3.1,.75),vineV=gVine(162,3.1,.75);
-  const vines=`<g transform="translate(21 11)">${vineH}</g><g transform="translate(21 203)">${vineH}</g><g transform="translate(11 26) rotate(90)">${vineV}</g><g transform="translate(289 26) rotate(90)">${vineV}</g>`;
-  const corners=[[11,11],[289,11],[11,203],[289,203]].map(([x,y])=>gRos(x,y,5.2)).join('');
-  const koltuk=`<mask id="k"><path d="${field}" fill="#fff"/><path d="${c1}" fill="#000" stroke="#000" stroke-width="7"/><path d="${c2}" fill="#000" stroke="#000" stroke-width="7"/></mask>`;
-  const lap=gSvg('0 0 300 214',`<defs>${koltuk}</defs><path d="${band}" fill-rule="evenodd"/><path d="${field}" mask="url(#k)"/>`);
-  const foil=gSvg('0 0 300 214',`<defs>${koltuk}${gScrollPat}</defs>
-    <g fill="none" stroke="#000"><rect x="1" y="1" width="298" height="212" stroke-width="1.4"/><rect x="4.6" y="4.6" width="290.8" height="204.8" stroke-width=".5"/>
-    <rect x="17.4" y="17.4" width="265.2" height="179.2" stroke-width=".5"/><rect x="20.2" y="20.2" width="259.6" height="173.6" stroke-width="1.1"/>
-    <path d="${c1}" stroke-width="1"/><path d="${gCart(35,34.5,265,123.5,27)}" stroke-width=".45"/><path d="${c2}" stroke-width="1"/><path d="${gCart(58.5,141.8,241.5,180.2,18)}" stroke-width=".45"/></g>
-    ${vines}${corners}<rect x="21.5" y="21.5" width="257" height="171" fill="url(#sp)" mask="url(#k)"/>
-    ${gRos(150,133.2,3.2,6)}${gRos(28.5,79,2.6,6)}${gRos(271.5,79,2.6,6)}`);
-  return {lap,foil}})();
-
-/* ---------- shamsa: the roundel (viewBox -150 -178 300 356) ---------- */
-const gSham=(()=>{let rays='';for(let i=0;i<144;i++){const a=i/144*Math.PI*2,r1=124,r2=i%2?139:148;rays+=`M${gF(Math.cos(a)*r1)} ${gF(Math.sin(a)*r1)}L${gF(Math.cos(a)*r2)} ${gF(Math.sin(a)*r2)}`}
-  const sc=K.scallop(24,113,6);
-  const ring=`<mask id="r"><path d="${sc}" fill="#fff"/><circle r="107.5" fill="#000"/>${K.ring(24,114.2,0,0,-Math.PI/2+Math.PI/24).map(([x,y])=>`<circle cx="${gF(x)}" cy="${gF(y)}" r="1.5" fill="#000"/>`).join('')}${K.ring(24,110,0,0,-Math.PI/2).map(([x,y])=>`<circle cx="${gF(x)}" cy="${gF(y)}" r=".7" fill="#000"/>`).join('')}</mask>`;
-  // the pendant (salbek) on the axis: a palmette-shaped drop
-  const drop=s=>`<g transform="scale(1 ${s})"><path d="M0-119C-9-124-14-132-11-141-8-149 0-152 0-166 0-152 8-149 11-141 14-132 9-124 0-119Z" fill="none" stroke="#000" stroke-width=".9"/>
-    <path d="M0-125C-5-128-7-133-5.5-138-4-142 0-144 0-152 0-144 4-142 5.5-138 7-133 5-128 0-125Z"/><circle cy="-170" r="2.4"/><path d="M0-172.5V-177" stroke="#000" stroke-width=".8"/></g>`;
-  const dropL=s=>`<g transform="scale(1 ${s})"><path d="M0-119C-9-124-14-132-11-141-8-149 0-152 0-166 0-152 8-149 11-141 14-132 9-124 0-119Z"/></g>`;
-  const lap=gSvg('-150 -178 300 356',`<path d="${rays}" stroke="#000" stroke-width=".55" fill="none"/><path d="M0 0m-104 0a104 104 0 1 0 208 0a104 104 0 1 0-208 0ZM0 0m-67 0a67 67 0 1 1 134 0a67 67 0 1 1-134 0Z" fill-rule="evenodd"/>${dropL(1)}${dropL(-1)}`);
-  const foil=gSvg('-150 -178 300 356',`<defs>${ring}</defs><path d="${sc}" mask="url(#r)"/>
-    <g fill="none" stroke="#000"><path d="${sc}" stroke-width=".6"/><circle r="104.6" stroke-width=".9"/><circle r="67.4" stroke-width=".9"/><circle r="63.8" stroke-width=".45"/></g>
-    ${K.ring(32,59.8,0,0).map(([x,y])=>`<circle cx="${gF(x)}" cy="${gF(y)}" r=".9"/>`).join('')}
-    ${gRos(-86,0,8,8)}${gRos(86,0,8,8)}${drop(1)}${drop(-1)}`);
-  return {lap,foil}})();
-let gUid=0;
-const gRing=()=>{const u='kgr'+(++gUid);return `<svg class="kg-rt" viewBox="-150 -178 300 356" aria-hidden="true"><defs><path id="${u}a" d="M-77.5 0A77.5 77.5 0 0 1 77.5 0"/><path id="${u}b" d="M-92 0A92 92 0 0 0 92 0"/></defs>
-  <text><textPath href="#${u}a" startOffset="50%" text-anchor="middle">${gP2}</textPath></text><text><textPath href="#${u}b" startOffset="50%" text-anchor="middle">${gP3}</textPath></text></svg>`};
-
-/* ---------- jalur: the band, like a surah heading (viewBox 0 0 334 124) ---------- */
-const gJal=(()=>{const c=gCart(20,18,290,106,34),field='M8.5 10.5H301.5V113.5H8.5Z';
-  const kol=`<mask id="k"><path d="${field}" fill="#fff"/><path d="${c}" fill="#000" stroke="#000" stroke-width="7"/><circle cx="310" cy="62" r="19" fill="#000"/></mask>`;
-  let rays='';for(let i=0;i<48;i++){const a=i/48*Math.PI*2,r1=17.5,r2=i%2?22:25;rays+=`M${gF(310+Math.cos(a)*r1)} ${gF(62+Math.sin(a)*r1)}L${gF(310+Math.cos(a)*r2)} ${gF(62+Math.sin(a)*r2)}`}
-  const lap=gSvg('0 0 334 124',`<defs>${kol}</defs><path d="${field}" mask="url(#k)"/><circle cx="310" cy="62" r="11"/><path d="${rays}" stroke="#000" stroke-width=".5" fill="none"/>`);
-  const foil=gSvg('0 0 334 124',`<defs>${kol}${gScrollPat}</defs>
-    <g fill="none" stroke="#000"><path d="M1 3H303M1 121H303" stroke-width="1.4"/><path d="M1 6.4H303M1 117.6H303" stroke-width=".5"/><path d="M8 10.4H302M8 113.6H302" stroke-width="1"/>
-    <path d="M8 10.4V113.6M302 10.4V113.6" stroke-width="1"/>
-    <path d="${c}" stroke-width="1"/><path d="${gCart(25,22.5,285,101.5,31)}" stroke-width=".45"/></g>
-    <rect x="8.5" y="10.5" width="293" height="103" fill="url(#sp)" mask="url(#k)"/>
-    <path d="${K.scallop(16,15.5,3.2,310,62)}M321.4 62A11.4 11.4 0 1 0 298.6 62A11.4 11.4 0 1 0 321.4 62Z" fill-rule="evenodd"/>
-    ${gRos(310,62,6.2,8)}<path d="M310 38.5V43M310 81V85.5" stroke="#000" stroke-width=".8"/><circle cx="310" cy="36.4" r="1.6"/><circle cx="310" cy="87.6" r="1.6"/>`);
-  return {lap,foil}})();
-const gArt={lauh:gLauh,shamsa:gSham,jalur:gJal};
-
-/* the small roundel over each heading of the skin, and the vine strip at the head of each card */
-const gHeadRos=gSvg('-20 -20 40 40',`<path d="${K.scallop(16,15.5,2.6)}" fill="none" stroke="#000" stroke-width=".8"/><circle r="12.6" fill="none" stroke="#000" stroke-width=".5"/>${gRos(0,0,10.6,8)}`);
-const gStrip=gSvg('0 0 150 12',`<path d="M0 .6H150M0 11.4H150" stroke="#000" stroke-width=".6"/><g transform="translate(0 6)">${gVine(150,2.6,.6)}</g>`);
-
-const gLay=th=>th.c.lay||'lauh';
-const gDark=c=>parseInt(c.ground.slice(1,3),16)<128;
-const gV=c=>`--pbl:${gDark(c)?'multiply':'soft-light'};--kgold:${c.gold};--klap:${c.lap};--kar:${c.ar||c.gold};--knm:${c.nm};--klab:${c.lab};--kros:${gHeadRos};--kstrip:${gStrip}`;
-const gArtHTML=(lay,inner)=>{const a=gArt[lay];return `<div class="kg-art kg-art-${lay}"><i class="kg-lap" style="--m:${a.lap}"></i><i class="kg-foil" style="--m:${a.foil}"></i>${inner}</div>`};
-const gAr=(cls,t)=>`<p class="kg-ar ${cls}" lang="ar" dir="rtl">${t}</p>`;
-const gWhen=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';
-  return `<p class="kg-date"><span>${esc(DAYS[o.lang][d.getDay()])}</span><b>${d.getDate()} ${esc(MONTHS[o.lang][d.getMonth()])} ${d.getFullYear()}</b></p>`};
-/* the names; long ones go on two lines and shrink to fit the measure (width in cqi of the card) */
-const gNames=(n1,n2,tagN,br)=>{const a=String(n1||''),b=String(n2||''),long=a.length+b.length>15,w=Math.max(a.length,b.length+2);
-  const st=long?` style="--kfs:${gF(Math.min(br?12.4:10.6,76/(.45*w)))}cqi"`:'';
-  return `<${tagN} class="kg-names${long?' kg-long':''}"${st}>${esc(a)}${br||long?'<br>':''}<i> &amp; </i>${esc(b)}</${tagN}>`};
-/* the three compositions; pg adds the reveal classes for the page */
-function gBody(o,L,lay,tagN,pg){const [n1,n2]=coverNames(o),r=k=>pg?` reveal${k?' d'+k:''}`:'';
-  const ven=o.venue?`<p class="kg-ven">${esc(o.venue)}</p>`:'',hj=o.hijri?`<p class="kg-hjc">${esc(o.hijri)}</p>`:'';
-  if(lay==='shamsa')return `<div class="kg-hd${r(0)}">${gArtHTML('shamsa',gRing()+gAr('kg-ar1',`بَارَكَ اللّٰهُ<br>لَكُمَا`))}</div>
-    <div class="kg-cap${r(1)}"><p class="kg-ev">${ev(o,L)}</p>${gNames(n1,n2,tagN)}<i class="kg-rule"></i>${gWhen(o)}${ven}</div>`;
-  if(lay==='jalur')return `<div class="kg-top${r(0)}"><p class="kg-ev">${ev(o,L)}</p>${gNames(n1,n2,tagN,1)}</div>
-    <div class="kg-hd${r(1)}">${gArtHTML('jalur',gAr('kg-ar1',gP1+' '+gP2)+gAr('kg-ar2',gP3))}</div>
-    <div class="kg-cap${r(2)}">${gWhen(o)}${hj}${ven}</div>`;
-  return `<div class="kg-hd${r(0)}">${gArtHTML('lauh',gAr('kg-ar1',gP1)+gAr('kg-ar2',gP2+' '+gP3))}</div>
-    <div class="kg-cap${r(1)}">${gNames(n1,n2,tagN)}<p class="kg-ev">${ev(o,L)}</p>${gWhen(o)}${hj}${ven}</div>`}
-
-FAMILY({key:'kaligrafi',name:'Kaligrafi',meaning:'Illuminated calligraphy',
-  custom:{mid:1},   // 'wording in the middle' centres the whole composition in the space above the guest line (CSS .cv-mid)
-  blurb:'The wedding du\'a written in naskh and illuminated in gold, as a panel, a roundel or a band.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1300,
-  page(o,th,L){const en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang),lay=gLay(th);
-    return `<section class="page pg-kaligrafi kg-${lay}${gDark(th.c)?' kg-dk':''}" style="${gV(th.c)}">
-      <div class="kg-fold"><i class="kg-fr"></i><div class="kg-front">${gBody(o,L,lay,'h1',true)}</div></div>
-      <div class="kg-more">
-        ${o.bismillah?'<p class="kg-bis" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
-        <i class="kg-mark"></i>
-        <p class="kg-tr">${en?gTR.en:gTR.ms}</p>
-        ${o.hijri?`<p class="kg-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="kg-tm">${tm}</p>`:''}
-        <a class="kg-btn" data-go="when" href="#">${en?'Event details':'Maklumat majlis'}</a></div></section>`},
-  cover(o,th,L,guest,tag,attr){const en=o.lang==='en',lay=gLay(th);
-    return `<div class="cover cv-kaligrafi kg-${lay}${gDark(th.c)?' kg-dk':''}" style="${gV(th.c)}"><i class="kg-fr"></i>
-      <div class="kg-txt">${gBody(o,L,lay,'p',false)}</div>
-      <div class="kg-foot">${guest?`<p class="kg-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="kg-open" ${attr}>${en?'Open invitation':'Buka jemputan'}</${tag}></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+gV(th.c);if(gDark(th.c))el.classList.add('kg-dk');const sc=$('.scroller',el),pg=$('.pg-kaligrafi',el);
-    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
-    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
-  // the fifteen ids the old family had, so published cards keep working; lay = which of the three layouts
-  themes:[
-    {k:'krim',n:'Krim Hijau',desc:'Cream paper, a calligraphy panel in green and gold',c:{lay:'lauh',show:1,ground:'#f2ebdc',sheet:'#fdfaf2',ink:'#25332b',accent:'#1f4a39',gold:'#a8823e',pagefg:'#25332b',lap:'#2c5a47',ar:'#163829',nm:'#1c3f31',lab:'#6b5730'}},
-    {k:'hijau',n:'Hijau Emas',desc:'Deep green, a calligraphy panel in gold',c:{lay:'lauh',show:1,ground:'#10352a',sheet:'#fbf8f0',ink:'#24302a',accent:'#174a3a',gold:'#d4b166',pagefg:'#eef0e4',lap:'#1f5c48',nm:'#f0dfb2',lab:'#d0b46e'}},
-    {k:'hitam',n:'Hitam Emas',desc:'Black, a gold roundel with the du\'a round its ring',c:{lay:'shamsa',show:1,ground:'#151413',sheet:'#faf6ec',ink:'#26221d',accent:'#4a3a1c',gold:'#d1b066',pagefg:'#efe7d6',lap:'#33405a',nm:'#eedaa8',lab:'#cdb27a'}},
-    {k:'mauve',n:'Mauve',desc:'Rose paper, a roundel in plum and gold',c:{lay:'shamsa',show:1,ground:'#f4ece8',sheet:'#fffbf8',ink:'#3a2229',accent:'#5e2337',gold:'#a8854a',pagefg:'#3a2229',lap:'#5e2a3c',ar:'#4a1626',nm:'#4f1a2c',lab:'#7a5a44'}},
-    {k:'dakwat',n:'Dakwat',desc:'Ivory paper, a band of black ink, gold and lapis',c:{lay:'jalur',show:1,ground:'#f5efe3',sheet:'#fffcf5',ink:'#211e1a',accent:'#211e1a',gold:'#a9853f',pagefg:'#211e1a',lap:'#2b4170',ar:'#14120f',nm:'#1c1916',lab:'#6b5531'}},
-    {k:'biru',n:'Biru Emas',desc:'Navy, a gold band across the page',c:{lay:'jalur',show:1,ground:'#16223e',sheet:'#fbf8f0',ink:'#232838',accent:'#1f3160',gold:'#d4b166',pagefg:'#eef0f5',lap:'#2c4680',nm:'#f1dfb2',lab:'#d2b670'}},
-    {k:'merah',n:'Merah Emas',desc:'Maroon, a gold roundel',c:{lay:'shamsa',ground:'#4c111b',sheet:'#fcf6ee',ink:'#33201f',accent:'#6a1a28',gold:'#d8b66c',pagefg:'#f5e8d4',lap:'#7a2836',nm:'#f3dfb0',lab:'#d9b87a'}},
-    {k:'pic',n:'Pic',desc:'Peach paper, a panel in terracotta and gold',c:{lay:'lauh',ground:'#f8eee4',sheet:'#fffbf6',ink:'#3c2a22',accent:'#8a3f26',gold:'#b08a4e',pagefg:'#3c2a22',lap:'#9a4b30',ar:'#4a2416',nm:'#6e2f1c',lab:'#7d6040'}},
-    {k:'kunyit',n:'Kunyit Nila',desc:'Indigo, a saffron-gold roundel',c:{lay:'shamsa',ground:'#1c2a49',sheet:'#fbf7ee',ink:'#262a36',accent:'#24365e',gold:'#e0b456',pagefg:'#f1eee6',lap:'#8e4426',nm:'#f2dca6',lab:'#dcb768'}},
-    {k:'lavender',n:'Arang',desc:'Charcoal, a pale gold band with violet',c:{lay:'jalur',ground:'#2b2a30',sheet:'#faf8fb',ink:'#2a2930',accent:'#433c63',gold:'#d3c6a2',pagefg:'#efedf2',lap:'#544a86',nm:'#ece3c8',lab:'#cfc3a2'}},
-    {k:'karang',n:'Teal',desc:'Deep teal, a calligraphy panel in gold',c:{lay:'lauh',ground:'#0c3c3d',sheet:'#fbf8f1',ink:'#223032',accent:'#0f5556',gold:'#dab679',pagefg:'#ecf1ee',lap:'#16625f',nm:'#f2dfb8',lab:'#d6b97c'}},
-    {k:'pandan',n:'Pandan',desc:'Pandan green, a calligraphy panel in gold',c:{lay:'lauh',ground:'#0d4a32',sheet:'#fbf8ef',ink:'#22302a',accent:'#0d4a32',gold:'#d6b45a',pagefg:'#eef1e6',lap:'#1c6446',nm:'#f1dea8',lab:'#d4b866'}},
-    {k:'fajar',n:'Fajar',desc:'Dawn plum, a calligraphy panel in rose gold',c:{lay:'lauh',ground:'#4a2238',sheet:'#fdf6f0',ink:'#35222b',accent:'#7a2f4c',gold:'#e0b27a',pagefg:'#f7e9e6',lap:'#6e3450',nm:'#f5dcc0',lab:'#e2b98a'}},
-    {k:'hujan',n:'Biru Hujan',desc:'Rain blue, a pale gold roundel',c:{lay:'shamsa',ground:'#26394d',sheet:'#f8f9fb',ink:'#25303c',accent:'#3a5570',gold:'#d2cab4',pagefg:'#eef2f6',lap:'#4a6680',nm:'#ece6d4',lab:'#cfc7b0'}},
-    {k:'kopi',n:'Kopi Susu',desc:'Coffee brown, a gold band across the page',c:{lay:'jalur',ground:'#3b2a22',sheet:'#fbf6ee',ink:'#33251e',accent:'#6b4a3a',gold:'#c9a26a',pagefg:'#f3ebe0',lap:'#6b4a3a',nm:'#f0dcb6',lab:'#cfae7c'}},
-  ]});
-
-})()}catch(e){console.error("family kaligrafi failed",e)}
-
-
 /* ===== family: kalkir ===== */
 try{(()=>{
 /* kalkir: a portrait envelope folded from 112gsm translucent vellum, sealed with wax. Inside, seen softly through the
@@ -7556,7 +7269,7 @@ const kHead=(o,L,n1,n2,lay,tagN,cls='')=>`${lay==='sepasang'?kPair:''}<p class="
   <div class="kmp-head${cls?' '+cls+' d1':''}"><${tagN} class="kmp-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</${tagN}></div>`;
 
 FAMILY({key:'kompang',name:'Kompang',meaning:'Wedding drum',
-  blurb:'Kompang drums in fine engraved line: a pair over your names, one large drum, or a row of five.',
+  blurb:'The wedding drum drawn in fine engraved line on plain paper: a pair raised over the names, one drum with the names on its skin, or a troupe of five under the date. The drums beat twice to open.',
   fonts:{d:"'EB Garamond', serif",s:"'Parisienne', cursive",b:"'EB Garamond', serif"},ms:1300,
   page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang),lay=kLay(th);
     return `<section class="page pg-kompang kmp-${lay}" style="${kV(th.c)}">
@@ -7582,13 +7295,13 @@ FAMILY({key:'kompang',name:'Kompang',meaning:'Wedding drum',
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   // same keys as before so published cards keep working; lay = which of the three layouts
   themes:[
-    {k:'nangka',n:'Nangka',desc:'Cream paper, a pair of drums in brown ink',c:{show:1,lay:'sepasang',ground:'#f7f0e1',sheet:'#fffcf4',ink:'#3a2a1c',accent:'#7c2a1f',gold:'#a67c3a',pagefg:'#3a2a1c',art:'#6b4524',nm:'#7a281d',lab:'#6e4f27',ln:'#a67c3a'}},
-    {k:'sage',n:'Sage',desc:'Sage paper, a troupe of five drums',c:{show:1,lay:'barisan',ground:'#e9eee1',sheet:'#fbfcf6',ink:'#2b3329',accent:'#334c2d',gold:'#8f7c46',pagefg:'#2b3329',art:'#3c5236',nm:'#2e4a2a',lab:'#4c5c3e',ln:'#8f7c46'}},
-    {k:'merbau',n:'Merbau',desc:'Mengkuang paper, one drum in merbau ink',c:{show:1,lay:'muka',ground:'#f1e7d6',sheet:'#fdf8ec',ink:'#33261b',accent:'#6a2c1c',gold:'#a07a38',pagefg:'#33261b',art:'#5a2e1a',nm:'#5e2a1a',lab:'#6c5032',ln:'#a07a38'}},
+    {k:'nangka',n:'Nangka',desc:'Cream paper, a pair of drums in brown ink',c:{lay:'sepasang',ground:'#f7f0e1',sheet:'#fffcf4',ink:'#3a2a1c',accent:'#7c2a1f',gold:'#a67c3a',pagefg:'#3a2a1c',art:'#6b4524',nm:'#7a281d',lab:'#6e4f27',ln:'#a67c3a'}},
+    {k:'sage',n:'Sage',desc:'Sage paper, a troupe of five drums',c:{lay:'barisan',ground:'#e9eee1',sheet:'#fbfcf6',ink:'#2b3329',accent:'#334c2d',gold:'#8f7c46',pagefg:'#2b3329',art:'#3c5236',nm:'#2e4a2a',lab:'#4c5c3e',ln:'#8f7c46'}},
+    {k:'merbau',n:'Merbau',desc:'Mengkuang paper, one drum in merbau ink',c:{lay:'muka',ground:'#f1e7d6',sheet:'#fdf8ec',ink:'#33261b',accent:'#6a2c1c',gold:'#a07a38',pagefg:'#33261b',art:'#5a2e1a',nm:'#5e2a1a',lab:'#6c5032',ln:'#a07a38'}},
     {k:'zamrud',n:'Zamrud',desc:'Ivory paper, a pair of drums in emerald ink',c:{lay:'sepasang',ground:'#f3f1e6',sheet:'#fdfcf4',ink:'#26302a',accent:'#1f5a44',gold:'#9c7f42',pagefg:'#26302a',art:'#1f4c3b',nm:'#1b4e3c',lab:'#465a45',ln:'#9c7f42'}},
-    {k:'marun',n:'Marun',desc:'Maroon, one drum in gold line',c:{show:1,lay:'muka',ground:'#4a1820',sheet:'#fbf3e6',ink:'#35221e',accent:'#7a1f2a',gold:'#c6a157',pagefg:'#f6e8dc',art:'#d4b06a',nm:'#f2d9a8',lab:'#dcb877',ln:'#c6a157'}},
-    {k:'lakar',n:'Merah Lakar',desc:'Deep green, a troupe of drums in gold',c:{show:1,lay:'barisan',ground:'#18302a',sheet:'#fbf5e8',ink:'#2d2420',accent:'#9a2620',gold:'#c4a055',pagefg:'#eef0e4',art:'#d2b064',nm:'#f0dcae',lab:'#d0b46a',ln:'#c4a055'}},
-    {k:'nila',n:'Nila',desc:'Indigo, a pair of drums in gold',c:{show:1,lay:'sepasang',ground:'#1c2846',sheet:'#fbf6ea',ink:'#252a38',accent:'#2b3f78',gold:'#c4a259',pagefg:'#eef0f5',art:'#d0b067',nm:'#efdcae',lab:'#d4b869',ln:'#c4a259'}},
+    {k:'marun',n:'Marun',desc:'Maroon, one drum in gold line',c:{lay:'muka',ground:'#4a1820',sheet:'#fbf3e6',ink:'#35221e',accent:'#7a1f2a',gold:'#c6a157',pagefg:'#f6e8dc',art:'#d4b06a',nm:'#f2d9a8',lab:'#dcb877',ln:'#c6a157'}},
+    {k:'lakar',n:'Merah Lakar',desc:'Deep green, a troupe of drums in gold',c:{lay:'barisan',ground:'#18302a',sheet:'#fbf5e8',ink:'#2d2420',accent:'#9a2620',gold:'#c4a055',pagefg:'#eef0e4',art:'#d2b064',nm:'#f0dcae',lab:'#d0b46a',ln:'#c4a055'}},
+    {k:'nila',n:'Nila',desc:'Indigo, a pair of drums in gold',c:{lay:'sepasang',ground:'#1c2846',sheet:'#fbf6ea',ink:'#252a38',accent:'#2b3f78',gold:'#c4a259',pagefg:'#eef0f5',art:'#d0b067',nm:'#efdcae',lab:'#d4b869',ln:'#c4a259'}},
     {k:'eboni',n:'Eboni',desc:'Black, one drum in gold line',c:{lay:'muka',ground:'#161514',sheet:'#f8f2e4',ink:'#24201b',accent:'#563a12',gold:'#c9a65a',pagefg:'#eee6d4',art:'#cfae66',nm:'#ecd6a2',lab:'#d0b068',ln:'#c9a65a'}},
   ]});
 
@@ -8574,139 +8287,87 @@ FAMILY({key:'lilin',name:'Cahaya Lilin',meaning:'By candlelight',
 
 /* ===== family: limar ===== */
 try{(()=>{
-/* limar (round 12, rewoven): the card is a length of Terengganu songket, and the wording sits in the cloth's own plain
-   field (tanah) between its woven borders. Nothing is pasted on: no panel, no slip, no pill.
-   Every gold motif is woven, not drawn: each shape is sampled row by row on the weft and laid down as short
-   supplementary-weft floats, tied down at staggered points, each float with a lit upper edge. So the pucuk rebung,
-   awan larat, tampuk manggis and bunga cengkih all have the stepped edges and thread lustre of real songket.
-   Three ways of laying out the cloth (th.c.lay), each in light and dark colourways:
-     kepala  the head panel: rows of pucuk rebung point in from head and foot, the names in the plain field between;
-             the open control is a woven band (jalur) across the foot.
-     kain    the full kain: a sparse half-drop of bunga tabur on the body, wording set flush left, a deep kaki border
-             (tampuk manggis, awan larat, tall pucuk rebung) across the foot, the open control woven in below it.
-     lipat   the cloth with one corner folded back, showing the reverse with its gold border turned on its side;
-             wording centred in the plain field. Opening unfolds the corner.
-   Skin: cream cards with a woven pucuk rebung hem, headings in italic under a small tampuk manggis. */
-const lmR=v=>Math.round(v*100)/100;
-const lmHex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const lmMix=(a,b,t)=>'#'+lmHex(a).map((v,i)=>Math.round(v+(lmHex(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
-
-/* weave a shape: fn(x,y) -> 0 ground | 1 gold thread | 2 silk accent thread. Rows of weft P px apart; floats are tied
-   down every L px, the ties staggered row to row. Returns an svg string w x h. */
-function lmWeave(fn,w,h,c,P=2,L=6){const base={1:'',2:''},hi={1:'',2:''},hh=1.45;
-  for(let j=0;j*P<h;j++){const y=j*P,yc=y+P/2,off=((j%2)*.5+(j%4>1?.25:0))*L;
-    const seg=(s,e,v)=>{base[v]+=`M${lmR(s)} ${y}H${lmR(e)}v${hh}H${lmR(s)}z`;if(e-s>1.2)hi[v]+=`M${lmR(s+.3)} ${y}H${lmR(e-.3)}v.55H${lmR(s+.3)}z`};
-    const emit=(a,b,v)=>{let s=a;for(let t=Math.ceil((a-off)/L)*L+off;t<b;t+=L){if(t-.4-s>.5)seg(s,t-.4,v);s=Math.max(s,t+.4)}if(b-s>.5)seg(s,b,v)};
-    let a=0,cur=0;for(let xi=0;xi<=w*2;xi++){const x=xi/2,v=x<w?fn(x+.25,yc):0;if(v!==cur){if(cur)emit(a,x,cur);a=x;cur=v}}}
-  return `<svg ${NS} viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><path fill="${c.g}" d="${base[1]}"/><path fill="${c.a2}" d="${base[2]}"/><path fill="${c.gh}" d="${hi[1]}"/><path fill="${c.a2h}" d="${hi[2]}"/></svg>`}
-
-/* the motifs, as shapes on the cloth */
-// pucuk rebung (bamboo shoot) pointing up in a w x H box: outline, a silk inner outline, a stem of lozenges and a lattice
-const lmTooth=(w,H)=>(x,y)=>{const c=w/2,dx=Math.abs(x-c),half=(c-1)*y/H,din=half-dx;
-  if(y>H-2.2)return 1;
-  if(din<0){const ex=Math.min(x,w-x);return ex/3+Math.abs(y-H+8)/4.4<1?2:0}
-  if(y<H*.1)return 1;
-  if(din<2.3)return 1;if(din<4.3)return 0;if(din<5.7)return H>40?2:1;if(din<7.5)return 0;
-  if(dx<4.4){if(y<H*.2)return 0;const k=(y-H*.2)/10,f=k-Math.floor(k);return dx/4.4+Math.abs(f-.5)*2.2<1?(Math.floor(k)%3===1?2:1):0}
-  if(dx<6.2)return 0;
-  const u=(dx+y)%8,v=((y-dx)%8+8)%8;return u<1.4||v<1.4?1:0};
-// awan larat (trailing cloud): a running wave with a curl over each crest
-const lmAwan=(w,h)=>(x,y)=>{const m=h/2,A=h*.2,yc=m+A*Math.sin(2*Math.PI*x/w);if(Math.abs(y-yc)<1.6)return 1;
-  for(const [cx,cy,s] of [[w*.25,m+A-h*.3,1],[w*.75,m-A+h*.3,-1]]){const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy);
-    if(r<1.3)return 2;if(Math.abs(r-3.7)<1.05&&!(dx*s>0&&dy*s>0))return 1}
-  return 0};
-// tampuk manggis (mangosteen calyx): four hollow lobes round a ringed centre, pointed sepals between
-const lmTampuk=(cx,cy,s)=>(x,y)=>{const X=(x-cx)/s,Y=(y-cy)/s,r=Math.hypot(X,Y),ax=Math.abs(X),ay=Math.abs(Y);
-  if(r<2)return 2;if(r<3)return 0;if(r<4.2)return 1;
-  const lo=(p,q)=>((p-7.3)/3.4)**2+(q/2.9)**2,li=(p,q)=>((p-7.6)/1.5)**2+(q/1)**2;
-  if(ax>=ay?lo(ax,Y)<1&&li(ax,Y)>=1:lo(ay,X)<1&&li(ay,X)>=1)return 1;
-  const u=Math.abs(X+Y)/1.414,v=Math.abs(X-Y)/1.414;if(Math.abs(u-7.8)/2.3+v/1.4<1||Math.abs(v-7.8)/2.3+u/1.4<1)return 2;
-  return 0};
-// bunga cengkih (clove flower): a stepped centre with four arms, silk buds at the tips
-const lmCengkih=(cx,cy,s)=>(x,y)=>{const X=Math.abs(x-cx)/s,Y=Math.abs(y-cy)/s;
-  if(X+Y<3)return 1;if(X+Y<4.3)return 0;
-  if((X<1.05&&Y<7.4)||(Y<1.25&&X<7.4))return 1;
-  if(X+Math.abs(Y-9.2)<2||Y+Math.abs(X-9.2)<2)return 2;
-  if(Math.abs(X-4.8)+Math.abs(Y-4.8)<1.7)return 1;return 0};
-// stack shapes into a band: parts = [y0, y1, fn(x, yLocal) or a code]
-const lmStack=parts=>(x,y)=>{for(const [a,b,f] of parts)if(y>=a&&y<b)return typeof f==='number'?f:f(x,y-a);return 0};
-const lmFlip=(fn,h)=>(x,y)=>fn(x,h-y);
-const lmDown=(w,H)=>lmFlip(lmTooth(w,H),H);
-
-/* the bands, per colourway (colours are baked into the svg, so cache by theme) */
-const lmCache={};
-function lmArt(th){const c=th.c;if(lmCache[th.id])return lmCache[th.id];
-  const col={g:c.g,gh:lmMix(c.g,'#ffffff',c.dark?.5:.32),a2:c.a2,a2h:lmMix(c.a2,'#ffffff',.35)};
-  const W=(fn,w,h)=>K.uri(lmWeave(fn,w,h,col));
-  // kepala: stripes, awan larat, stripe, pucuk rebung pointing in
-  const kepala=lmStack([[4,6,1],[8,10,2],[12,36,lmAwan(46,24)],[38,40,1],[42,136,lmDown(46,94)]]);
-  const kaki=lmStack([[0,2,1],[4,6,2],[8,10,1],[13,37,lmTampuk(26,12,.95)],[40,42,1],[44,68,lmAwan(52,24)],[70,72,1],[76,204,lmTooth(52,128)],[206,208,2],[210,212,1]]);
-  const lipT=lmStack([[4,6,1],[8,10,2],[12,36,lmAwan(46,24)],[38,40,1],[42,108,lmDown(46,66)]]);
-  const lipB=lmStack([[0,2,1],[4,6,2],[8,48,lmTooth(30,40)],[50,52,1]]);
-  const tabur=(x,y)=>lmTampuk(26,26,1.05)(x,y)||lmCengkih(78,78,1)(x,y)||lmCengkih(78,-26,1)(x,y)||lmTampuk(130,26,1.05)(x,y)||lmTampuk(-26,26,1.05)(x,y);
-  const rule=(x,y)=>Math.abs(x-80)<13?lmTampuk(80,11,.95)(x,y):(Math.abs(x-80)<17?0:(y>=6&&y<8?1:y>=14&&y<16?1:(y>=10&&y<12&&Math.abs(x-80)<60?2:0)));
-  const a={
-    kep:W(kepala,46,136),kepB:W(lmFlip(kepala,136),46,136),
-    kaki:W(kaki,52,212),selv:W(lmStack([[2,4,1],[6,8,2],[10,22,lmDown(26,12)]]),26,22),
-    tabur:W(tabur,104,104),
-    lipT:W(lipT,46,108),lipB:W(lipB,30,52),
-    rule:W(rule,160,22),
-    hem:W(lmStack([[0,2,1],[3,15,lmDown(24,12)]]),24,15),
-    mark:W(lmTampuk(13,13,1.05),26,26)};
-  return lmCache[th.id]=a}
-// slubs in the weft: noise stretched along the rows, as a faint darker streaking
-const LM_SLUB=K.uri(`<svg ${NS} width="300" height="300"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".005 .42" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 -.6"/></filter><rect width="300" height="300" filter="url(#n)"/></svg>`);
-const lmLay=th=>th.c.lay||'kepala';
-const lmV=th=>{const c=th.c,a=lmArt(th);
-  return `--cl:${c.cl};--lane:${c.lane};--fg:${c.fg};--sub:${c.sub};--nm:${c.nm};--tb:${c.tb||c.ground};--g:${c.g};--wl:${c.dark?.05:.18};--wd:${c.dark?.14:.05};--slo:${c.dark?.45:.16};`+
-    `--lk:${a.kep};--lkb:${a.kepB};--lkk:${a.kaki};--lsv:${a.selv};--ltb:${a.tabur};--llt:${a.lipT};--llb:${a.lipB};--lru:${a.rule};--lhm:${a.hem};--lmk:${a.mark};--lsl:${LM_SLUB}`};
-// the cloth and its woven structure for each layout
-const lmCloth=lay=>`<div class="lmr-cl"><i class="lmr-wv"></i>${lay==='kepala'?'<i class="lmr-b kt"></i><i class="lmr-b kb"></i>':lay==='kain'?'<i class="lmr-b sv"></i><i class="lmr-b tb"></i><i class="lmr-b kk"></i>':'<i class="lmr-b lt"></i><i class="lmr-b lb"></i>'}<i class="lmr-sh"></i></div>`;
-const lmFlap=lay=>lay==='lipat'?`<div class="lmr-flapw"><div class="lmr-flap"><div class="lmr-rev"><i class="lmr-wv"></i><i class="lmr-b lt"></i><i class="lmr-sh"></i></div><i class="lmr-crease"></i></div></div>`:'';
-const lmDay=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;return d&&!isNaN(d)?DAYS[o.lang][d.getDay()]:''};
-const lmDate=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return esc(fmtDate(o.date,o.lang));
-  return `<i>${esc(lmDay(o))}</i> ${d.getDate()} ${esc(MONTHS[o.lang][d.getMonth()])} ${d.getFullYear()}`};
-// each name on its own line, never wrapping: the longer name sets the size (Cormorant italic runs about .45em a letter)
-const lmWords=(o,L,n1,n2,tagN,rv)=>`<${tagN} class="lmr-n${rv?' reveal':''}" style="--nl:${Math.max(6,String(n1||'').length,String(n2||'').length)}"><b>${esc(n1)}</b><span>&amp;</span><b>${esc(n2)}</b></${tagN}>
-  <i class="lmr-rule${rv?' reveal d1':''}"></i><p class="lmr-ev${rv?' reveal d1':''}">${ev(o,L)}</p><p class="lmr-d${rv?' reveal d2':''}">${lmDate(o)}</p>`;
-
-FAMILY({key:'limar',name:'Limar',meaning:'Woven songket',
-  blurb:'A length of gold-woven songket with your names set in the plain field between its borders.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1300,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=lmLay(th),tm=timeRange(o.start,o.end,o.lang);
-    return `<section class="page pg-limar lmr-${lay}${th.c.dark?' lmr-dk':''}" style="${lmV(th)}">
-      <div class="lmr-fold">${lmCloth(lay)}
-        <div class="lmr-front">${lmWords(o,L,n1,n2,'h1',1)}
-          ${tm?`<p class="lmr-tm reveal d2">${tm}</p>`:''}
-          ${o.venue?`<p class="lmr-ven reveal d2">${esc(o.venue)}</p>`:''}${o.hijri?`<p class="lmr-hj reveal d2">${esc(o.hijri)}</p>`:''}
-          <a class="lmr-go reveal d2" data-go="when" href="#">${en?'Event details':'Maklumat majlis'}</a></div></div><div class="lmr-more"></div></section>`},
-  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=lmLay(th);
-    return `<div class="cover cv-limar lmr-${lay}${th.c.dark?' lmr-dk':''}" style="${lmV(th)}"><i class="lmr-table"></i>${lmCloth(lay)}${lmFlap(lay)}
-      <div class="lmr-txt">${lmWords(o,L,n1,n2,'p')}</div>
-      <div class="lmr-foot">${guest?`<p class="lmr-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}</div>
-      <${tag} class="lmr-open" ${attr}><span>${en?'Open invitation':'Buka jemputan'}</span></${tag}></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+lmV(th);el.classList.toggle('lmr-dk',!!th.c.dark);
-    const sc=$('.scroller',el),pg=$('.pg-limar',el),ph=$('.couple-ph.front',el),more=$('.lmr-more',el);if(ph&&more)more.append(ph);else if(more)more.remove();
-    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+/* limar: a length of Terengganu kain limar, weft-ikat silk whose motifs bleed softly along the weft, folded and pressed
+   flat on a table. The near end of the cloth is turned back over itself, so the kepala (head panel) lies on top: deeper
+   silk framed by fine gold weft stripes, the names set on it. A songket pucuk rebung border runs across the foot of the
+   cloth above a short fringe, and a cream silk selvedge label is stitched over it with the guest's name.
+   Cover: tap "Buka Jemputan" and the turned-back fold flips up and away. Page: the cloth laid out flat with a cream card on it.
+   Skin: ivory silk cards with an ikat selvedge strip along the top and a pucuk rebung rule under each heading. */
+const lmF=v=>(+v).toFixed(1);
+// a stepped lozenge (ikat motifs are built from steps, one per bundle of tied threads)
+const lmLoz=(cx,cy,R,step,fill)=>{let s='';for(let y=-R;y<R;y+=step){const w=Math.max(0,R-Math.abs(y+step/2))*.95;if(w>.4)s+=`<rect x="${lmF(cx-w)}" y="${lmF(cy+y)}" width="${lmF(w*2)}" height="${lmF(step-.35)}" fill="${fill}"/>`}return s};
+// weft bleed: noise that changes fast down the cloth and slowly across it, shifting each row of weft sideways
+const lmBleed=(id,sc)=>`<filter id="${id}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035 .55" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="${sc}" xChannelSelector="R" yChannelSelector="B"/><feGaussianBlur stdDeviation=".35 .05"/></filter>`;
+const lmTile=(inner,w,h,f=3.2)=>K.uri(`<svg ${NS} viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${lmBleed('b',f)}<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">${inner}</mask></defs><g filter="url(#b)"><rect width="${w}" height="${h}" fill="#fff" mask="url(#m)"/></g></svg>`);
+// main motif (ivory): lattice of hollow stepped lozenges with an arrow-tip (pucuk) between them
+const LM_W=44,LM_H=66;
+const lmMain=()=>{let s='';
+  const hollow=(cx,cy)=>lmLoz(cx,cy,17,3,'#fff')+lmLoz(cx,cy,12,3,'#000')+lmLoz(cx,cy,6,3,'#fff');
+  s+=hollow(22,33);[[0,0],[44,0],[0,66],[44,66]].forEach(([x,y])=>s+=hollow(x,y));
+  // small arrows on the side points
+  [[0,33,1],[44,33,-1]].forEach(([x,y,d])=>{s+=`<path d="M${x} ${y-4}l${d*4} 4-${d*4} 4z" fill="#fff"/>`});
+  return `<rect width="${LM_W}" height="${LM_H}" fill="#000"/>${s}`};
+// second motif (gold/secondary colour): small stepped cores and dots between the lozenges
+const lmSec=()=>`<rect width="${LM_W}" height="${LM_H}" fill="#000"/>${lmLoz(22,33,3.2,1.6,'#fff')}${[[22,0],[22,66],[0,33],[44,33]].map(([x,y])=>lmLoz(x,y,4.4,2.2,'#fff')).join('')}
+  <g fill="#fff">${[[11,16.5],[33,16.5],[11,49.5],[33,49.5]].map(([x,y])=>`<rect x="${x-1.6}" y="${y-.7}" width="3.2" height="1.4"/>`).join('')}</g>`;
+// songket border: pucuk rebung (bamboo shoot) triangles filled with a fine lattice, between gold weft stripes
+const lmRebung=(w,h,dir=1)=>{const n=7,tw=w/n;let tri='',lat='';
+  for(let i=0;i<n;i++){const x=i*tw,y0=dir>0?h*.86:h*.14,y1=dir>0?h*.14:h*.86;
+    tri+=`<path d="M${lmF(x+2)} ${lmF(y0)}L${lmF(x+tw/2)} ${lmF(y1)}L${lmF(x+tw-2)} ${lmF(y0)}" fill="none" stroke="#fff" stroke-width="1.3"/>`;
+    tri+=`<path d="M${lmF(x+6)} ${lmF(y0)}L${lmF(x+tw/2)} ${lmF(y1+(y0-y1)*.2)}L${lmF(x+tw-6)} ${lmF(y0)}" fill="none" stroke="#fff" stroke-width=".7"/>`;
+    for(let k=1;k<5;k++){const yy=y0+(y1-y0)*k/5.6,hw=(tw/2-4)*(1-k/5.6);lat+=`<path d="M${lmF(x+tw/2-hw)} ${lmF(yy)}h${lmF(hw*2)}" stroke="#fff" stroke-width=".55" stroke-dasharray="1.2 1.4"/>`}
+    tri+=`<path d="M${lmF(x+tw/2)} ${lmF(y1+(y0-y1)*.35)}l2.6 3.2-2.6 3.2-2.6-3.2z" fill="#fff"/>`;
+    if(i<n)tri+=`<path d="M${lmF(x+tw)} ${lmF(y1)}l2.2 2.8-2.2 2.8-2.2-2.8z" fill="#fff"/>`}
+  const st=[.03,.075,.925,.97].map(f=>`<rect x="0" y="${lmF(h*f-.6)}" width="${w}" height="1.2" fill="#fff"/>`).join('');
+  const dots=`<path d="M0 ${lmF(dir>0?h*.9:h*.1)}H${w}" stroke="#fff" stroke-width="1.2" stroke-dasharray="0 3.4" stroke-linecap="round"/>`;
+  return K.uri(`<svg ${NS} viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${st}${dots}${tri}<g fill="none">${lat}</g></svg>`)};
+// kepala frame: gold weft stripes around a plain centre, a scatter of small bunga tabur in the corners
+const lmKepala=()=>{const W=300,H=400;let s='';
+  const fr=(i,w)=>`<rect x="${i}" y="${i}" width="${W-2*i}" height="${H-2*i}" fill="none" stroke="#fff" stroke-width="${w}"/>`;
+  s+=fr(10,1.4)+fr(14,.6)+fr(26,.6)+fr(30,1.4);
+  s+=`<rect x="20" y="20" width="${W-40}" height="${H-40}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="0 4.5" stroke-linecap="round"/>`;
+  const fl=(x,y,r)=>K.ring(4,r,x,y,Math.PI/4).map(([px,py])=>`<path d="M${lmF(px)} ${lmF(py-r*.55)}l${lmF(r*.4)} ${lmF(r*.55)}-${lmF(r*.4)} ${lmF(r*.55)}-${lmF(r*.4)}-${lmF(r*.55)}z"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${lmF(r*.3)}"/>`;
+  [[52,54],[W-52,54],[52,H-54],[W-52,H-54]].forEach(([x,y])=>s+=`<g fill="#fff">${fl(x,y,8)}</g>`);
+  [[82,48],[48,84],[W-82,48],[W-48,84],[82,H-48],[48,H-84],[W-82,H-48],[W-48,H-84]].forEach(([x,y])=>s+=`<g fill="#fff">${fl(x,y,4)}</g>`);
+  // corner brackets inside the stripes
+  [[38,38,1,1],[W-38,38,-1,1],[38,H-38,1,-1],[W-38,H-38,-1,-1]].forEach(([x,y,a,b])=>s+=`<path d="M${x} ${y+b*26}V${y}H${x+a*26}" fill="none" stroke="#fff" stroke-width=".8"/>`);
+  return K.uri(`<svg ${NS} viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`)};
+// rule for the skin: a row of tiny rebung between two hairlines
+const LM_RULE=K.uri(`<svg ${NS} viewBox="0 0 160 16"><path d="M0 8H56M104 8H160" stroke="#000" stroke-width=".8"/>${[62,72,82,92].map(x=>`<path d="M${x} 13L${x+5} 3L${x+10} 13" fill="none" stroke="#000" stroke-width=".9"/>`).join('')}<circle cx="57" cy="8" r="1.3"/><circle cx="103" cy="8" r="1.3"/></svg>`);
+let lmCache=null;
+const lmVars=()=>lmCache||(lmCache=`--lm1:${lmTile(lmMain(),LM_W,LM_H)};--lm2:${lmTile(lmSec(),LM_W,LM_H,2.4)};--lmrb:${lmRebung(280,70,1)};--lmrt:${lmRebung(280,70,-1)};--lmk:${lmKepala()};--lmrule:${LM_RULE}`);
+const lmT=c=>`;--fg:${c.fg};--m2:${c.m2};--deep:${c.deep};--ik:${c.ik||c.sheet}`;
+const lmCloth=cls=>`<div class="lmr-cloth ${cls||''}"><i class="lmr-silk"></i><i class="lmr-ik"></i><i class="lmr-ik2"></i><i class="lmr-sheen"></i></div>`;
+FAMILY({key:'limar',name:'Limar',meaning:'Terengganu ikat silk',
+  blurb:'A folded length of Terengganu kain limar, its ikat motifs feathered along the weft, with the names set on the turned-back head panel and a songket border at its foot. The fold flips back to open.',
+  fonts:{d:"'Cinzel', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1300,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en';
+    return `<section class="page pg-limar" style="${lmVars()+lmT(th.c)}">${lmCloth('full')}<i class="lmr-pband top"></i><i class="lmr-pband bot"></i>
+      <div class="lmr-card reveal">
+        <p class="lmr-k kicker">${ev(o,L)}</p>
+        <h1 class="lmr-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
+        <i class="lmr-rule"></i>
+        <p class="lmr-date">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="lmr-hj">${esc(o.hijri)}</p>`:''}
+        ${o.venue?`<p class="lmr-ven">${esc(o.venue)}</p>`:''}
+        <div class="lmr-links"><a href="#" data-go="when">${en?'Event details':'Maklumat Majlis'}</a>${o.x_rsvp?`<a href="#" data-go="rsvp">${en?'Reply':'Sahkan Kehadiran'}</a>`:''}</div>
+      </div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
+    return `<div class="cover cv-limar" style="${lmVars()+lmT(th.c)}"><i class="lmr-table"></i>
+      <div class="lmr-body">${lmCloth()}<i class="lmr-band"></i><i class="lmr-fringe"></i>
+        <div class="lmr-sel">${guest?`<p class="lmr-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="lmr-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>
+      <div class="lmr-flapw"><div class="lmr-flap"><div class="lmr-face">${lmCloth()}<div class="lmr-panel"><i class="lmr-back"></i><i class="lmr-kep"></i></div><i class="lmr-fold"></i></div><div class="lmr-under">${lmCloth()}</div></div></div>
+      <div class="lmr-zone"><div class="lmr-txt"><p class="lmr-k">${ev(o,L)}</p><p class="lmr-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p><p class="lmr-d">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p></div></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+lmVars()+lmT(th.c);const sc=$('.scroller',el);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
-  // the same keys as before, so published cards keep working; lay = which of the three layouts
   themes:[
-    {k:'merah',n:'Merah',desc:'Red songket, the names between rows of gold pucuk rebung',c:{show:1,lay:'kepala',dark:1,ground:'#2a1214',sheet:'#fbf4e6',ink:'#35201c',accent:'#8a1a26',gold:'#b8893a',pagefg:'#f6e8cc',
-      cl:'#7d1622',lane:'#56101a',g:'#d8ad55',a2:'#efe0bf',fg:'#f7e9cc',sub:'#e8c98a',nm:'#f3dca6',tb:'#2a1214'}},
-    {k:'kunyit',n:'Kunyit',desc:'Pale turmeric songket, the names between rows of gold pucuk rebung',c:{show:1,lay:'kepala',ground:'#efe3c8',sheet:'#fffaf0',ink:'#3a2617',accent:'#7a2a1c',gold:'#a67a2c',pagefg:'#3a2617',
-      cl:'#f1e2bd',lane:'#7a2a1c',g:'#93661c',a2:'#9a3a2a',fg:'#3a2617',sub:'#7a2a1c',nm:'#6e2216',tb:'#d9c8a2'}},
-    {k:'zamrud',n:'Zamrud',desc:'Emerald songket, the names between rows of gold pucuk rebung',c:{lay:'kepala',dark:1,ground:'#0f2a20',sheet:'#f8f3e4',ink:'#1f2b24',accent:'#165a40',gold:'#b08a42',pagefg:'#eef0e2',
-      cl:'#14503a',lane:'#0c3527',g:'#d6b264',a2:'#ecdcb8',fg:'#f3ecd6',sub:'#dcc286',nm:'#f0dca8',tb:'#0f2a20'}},
-    {k:'ungu',n:'Ungu',desc:'Plum songket with scattered tabur and a deep gold foot',c:{show:1,lay:'kain',dark:1,ground:'#24122a',sheet:'#fbf5ee',ink:'#33232f',accent:'#5a2350',gold:'#b08a48',pagefg:'#f3e7ee',
-      cl:'#4a1d48',lane:'#2f1030',g:'#dab669',a2:'#e9b6c4',fg:'#f6eadf',sub:'#e4c58c',nm:'#f2dcae',tb:'#24122a'}},
-    {k:'jambu',n:'Jambu',desc:'Blush songket with scattered tabur and a gold foot',c:{show:1,lay:'kain',ground:'#f1dcd6',sheet:'#fff8f4',ink:'#42262b',accent:'#7d2a3e',gold:'#a47c3e',pagefg:'#42262b',
-      cl:'#efd3cc',lane:'#7d2a3e',g:'#946a28',a2:'#8e3a50',fg:'#42262b',sub:'#7d2a3e',nm:'#6f1f33',tb:'#e2c4bc'}},
-    {k:'nila',n:'Nila',desc:'Indigo songket with scattered tabur and a gold foot',c:{lay:'kain',dark:1,ground:'#121a33',sheet:'#f8f4e9',ink:'#1f2638',accent:'#26386c',gold:'#b08c48',pagefg:'#ebe8df',
-      cl:'#1e2c5a',lane:'#121c3e',g:'#d4b066',a2:'#e6dcc2',fg:'#f2ede0',sub:'#d8bf86',nm:'#efdcae',tb:'#121a33'}},
-    {k:'hitam',n:'Hitam',desc:'Black songket with one corner folded back',c:{show:1,lay:'lipat',dark:1,ground:'#3b332c',sheet:'#f6f0e2',ink:'#221e1a',accent:'#4a3a1e',gold:'#b08c48',pagefg:'#efe8d8',
-      cl:'#191716',lane:'#0d0c0b',g:'#d6b263',a2:'#b8463e',fg:'#f2ead6',sub:'#d6bb80',nm:'#efd9a4',tb:'#5a4d40'}},
-    {k:'teal',n:'Hijau Laut',desc:'Sea-glass songket with one corner folded back',c:{show:1,lay:'lipat',ground:'#d3e1da',sheet:'#fbfaf3',ink:'#1f3230',accent:'#1d5652',gold:'#9c7a3a',pagefg:'#1f3230',
-      cl:'#d2e3da',lane:'#1d5652',g:'#8c6a28',a2:'#2f6e66',fg:'#1f3230',sub:'#1d5652',nm:'#174a46',tb:'#8fa79c'}},
+    {k:'merah',n:'Merah Emas',desc:'Red limar with ivory ikat and a gold songket foot, on dark teak',c:{ground:'#2b1d17',sheet:'#f8efdc',ink:'#33221c',accent:'#9c1f2a',gold:'#d2a650',pagefg:'#f3e6cf',fg:'#fbf1de',m2:'#d2a650',deep:'#6e121c'}},
+    {k:'ungu',n:'Ungu Terung',desc:'Plum limar with ivory and rose ikat on dove grey',c:{ground:'#d9d3d6',sheet:'#fbf5ee',ink:'#33232f',accent:'#5e2350',gold:'#c3a05a',pagefg:'#33232f',fg:'#fbf1e8',m2:'#e39bb0',deep:'#3f1736'}},
+    {k:'teal',n:'Hijau Laut',desc:'Sea-teal limar with ivory and coral ikat on sand',c:{ground:'#e6dccb',sheet:'#fcf7ec',ink:'#1f3232',accent:'#1f6366',gold:'#c39a4c',pagefg:'#1f3232',fg:'#f8f2e4',m2:'#e88d6a',deep:'#134447'}},
+    {k:'kunyit',n:'Kunyit',desc:'Saffron limar with maroon ikat on cream linen',c:{ground:'#efe6d4',sheet:'#fff9ea',ink:'#3a2417',accent:'#d99a1e',gold:'#9b6a1c',pagefg:'#3a2417',fg:'#3d1d12',m2:'#7c1e22',deep:'#c07f10',ik:'#7c1e22'}},
+    {k:'zamrud',n:'Zamrud',desc:'Emerald limar with ivory and gold ikat on dark wood',c:{ground:'#1d2420',sheet:'#f6f0df',ink:'#1e2b23',accent:'#16573f',gold:'#d0a853',pagefg:'#ece5d2',fg:'#f8f1de',m2:'#d0a853',deep:'#0d3a29'}},
+    {k:'nila',n:'Nila',desc:'Indigo limar with ivory and gold ikat on slate',c:{ground:'#232a38',sheet:'#f6f2e7',ink:'#1f2638',accent:'#253a6e',gold:'#cfaa5c',pagefg:'#ebe6da',fg:'#f6f1e4',m2:'#cfaa5c',deep:'#17264d'}},
+    {k:'jambu',n:'Jambu',desc:'Rose limar with ivory and wine ikat on blush linen',c:{ground:'#f1e1dc',sheet:'#fff8f4',ink:'#42262b',accent:'#c0607a',gold:'#b88a52',pagefg:'#42262b',fg:'#fff6f2',m2:'#7d2238',deep:'#9b4560'}},
+    {k:'hitam',n:'Hitam',desc:'Black limar with gold and ivory ikat on charcoal',c:{ground:'#3a3633',sheet:'#f4eee0',ink:'#211d1a',accent:'#1a1716',gold:'#d4ad5c',pagefg:'#efe8d8',fg:'#f3e9d2',m2:'#d4ad5c',deep:'#0c0b0a',ik:'#d9cfb8'}},
   ]});
 
 })()}catch(e){console.error("family limar failed",e)}
@@ -14492,106 +14153,63 @@ FAMILY({key:'tingkap',name:'Tingkap',meaning:'The window',
 
 /* ===== family: tipografi ===== */
 try{(()=>{
-/* tipografi (round 12): a typographer's card. One type family, Bodoni Moda, used across its optical sizes, set on a
-   six-column grid with hairline rules and no ornament. The type is the whole design. Three layouts (th.c.lay):
-     poster   names-led: the names set as large as the measure allows, roman with an italic ampersand, over a ruled date line;
-     tarikh   date-led: the day and month split huge (19 above, 12 below), the names in italic beside a small boxed side note;
-     kolum    editorial: the two initials set as a type specimen between cap-height and baseline rules, then a ruled table.
-   Cover: tap "Buka jemputan" and the printed sheet is lifted off the pad.
-   Page: the counterpart of each cover (the date large under a names poster, the names large under a date cover,
-   a pull quote for the editorial page), then a ruled table and two text links.
-   Skin: one long printed page, numbered sections, hairlines only, square buttons. */
-needFont('Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700');
+/* tipografi: an editorial poster set in one typeface (Bodoni Moda), printed on cotton stock with a light letterpress bite.
+   Cover: the names set large, a single coloured ampersand, a hairline grid; tap "Buka Jemputan" and the sheet is lifted off the pad.
+   Page: the date set large beside the names, venue in italic, two text links. Skin: one long printed page, numbered sections, hairlines only. */
 const tyRoman=n=>{const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const [v,r] of m)while(n>=v){s+=r;n-=v}return s};
-const tyDate=o=>{const m=String(o.date||'').match(/^(\d{4})-(\d{2})-(\d{2})/),lg=o.lang==='en'?'en':'ms';
-  if(!m)return {day:'',dd:'',mm:'',yr:'',mon:'',wd:'',y:2026,mo:1};const d=new Date(+m[1],m[2]-1,+m[3]);
-  return {day:String(d.getDate()),dd:m[3],mm:m[2],yr:m[1],mon:MONTHS[lg][d.getMonth()],wd:DAYS[lg][d.getDay()],y:+m[1],mo:d.getMonth()+1}};
-// estimated set width (in em) of a name in Bodoni: capitals are wide, spaces narrow; roman runs about 8% wider than italic
-const tyEm=(t,k=1)=>k*[...String(t)].reduce((w,ch)=>w+(ch===' '?.26:/[MW]/.test(ch)?.95:/[A-Z]/.test(ch)?.7:/[mw]/.test(ch)?.78:/[ijlt.,']/.test(ch)?.3:.5),0);
-// names as large as the measure allows: budget = usable width in cqi, extra = em added to the second line, k = width factor
-const tySize=(o,max,budget,extra=0,k=1)=>{const [a,b]=coverNames(o);return Math.max(7,Math.min(max,budget/Math.max(2.4,tyEm(a,k),tyEm(b,k)+extra*k))).toFixed(1)+'cqi'};
-// poster: each line set to fill the measure on its own, as a wood-type poster is
-const tyFit=(t,extra)=>Math.max(7,Math.min(30,84/(tyEm(t,1.08)+extra)));
-// ...but neither line more than 1.4x the other, so a short name does not dwarf a long one
-const tyPair=(a,b)=>{let x=tyFit(a,0),y=tyFit(b,.62);x=Math.min(x,y*1.4);y=Math.min(y,x*1.4);return [x.toFixed(1),y.toFixed(1)]};
-const tyLay=th=>th.c.lay||'poster';
-const tyBar=(l,r,cls='')=>`<div class="ty-bar${cls}"><span>${l}</span><span>${r}</span></div>`;
-const tyBtn=(o,tag,attr)=>`<${tag} class="ty-open" ${attr}>${o.lang==='en'?'Open the invitation':'Buka jemputan'}<i>→</i></${tag}>`;
-const tyFoot=(o,L,guest,tag,attr)=>`<div class="ty-foot">${guest?`<p class="ty-to"><small>${L.dear}</small>${esc(guest)}</p>`:''}${tyBtn(o,tag,attr)}</div>`;
-const tyAmp=o=>o.lang==='en'?'and':'dan';
-// the ruled table: label in the first grid column, the entry across the rest
-const tyTable=(o,rows)=>`<dl class="ty-dl">${rows.filter(r=>r[1]).map(([k,v,x])=>`<div><dt>${k}</dt><dd>${v}${x?`<em>${x}</em>`:''}</dd></div>`).join('')}</dl>`;
-const tyRows=(o,L,full)=>{const en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang);
-  return [[en?'Date':'Tarikh',esc(fmtDate(o.date,o.lang)),full&&o.hijri?esc(o.hijri):''],[en?'Time':'Masa',full?tm:esc(fmtTime(o.start,o.lang))],[en?'Venue':'Tempat',esc(o.venue||''),full&&o.address?esc(o.address):'']]};
-
-FAMILY({key:'tipografi',name:'Tipografi',meaning:"Typographer's card",
-  blurb:'One Bodoni set three ways on a ruled grid: the names as a poster, the date split large, or an editorial page with a table.',
+// split the engine's long date into day, month and year so the day can be set large
+const tyDate=o=>{const f=fmtDate(o.date,o.lang),m=f.match(/(\d{1,2})\s+(\S+)\s+(\d{4})/),wd=f.split(',')[0];return m?{day:m[1],mon:m[2],yr:m[3],wd:wd===f?'':wd,full:f}:{day:'',mon:f,yr:'',wd:'',full:f}};
+// names are set as large as their length allows
+// estimated set width (in em) of a name in Bodoni italic: capitals are wide, spaces narrow
+const tyEm=t=>[...String(t)].reduce((w,ch)=>w+(ch===' '?.26:/[MW]/.test(ch)?.95:/[A-Z]/.test(ch)?.7:/[mw]/.test(ch)?.78:/[ijlt.,']/.test(ch)?.3:.5),0);
+// names are set as large as the measure allows: budget is the usable width in cqi, extra is em added to the second line
+const tySize=(o,max,budget,extra=0)=>{const [a,b]=coverNames(o);return Math.max(8,Math.min(max,budget/Math.max(2.4,tyEm(a),tyEm(b)+extra))).toFixed(1)+'cqi'};
+FAMILY({key:'tipografi',name:'Tipografi',meaning:'Editorial poster',
+  blurb:'An editorial poster set in a single Bodoni: the names large, one coloured ampersand, hairline rules and generous white space. The sheet lifts off to open.',
   fonts:{d:"'Bodoni Moda', serif",s:"'Bodoni Moda', serif",b:"'Bodoni Moda', serif"},ms:1300,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',d=tyDate(o),lay=tyLay(th);
-    const bis=o.bismillah?'<p class="ty-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':'';
-    let hero;
-    if(lay==='poster')hero=`<p class="ty-k kicker reveal">${ev(o,L)}</p>
-        <h1 class="ty-pn reveal d1" style="font-size:${tySize(o,15,80,1.2)}"><span>${esc(n1)}</span><span><i>&amp;</i>${esc(n2)}</span></h1>
-        <div class="ty-big reveal d2"><b>${esc(d.day)}</b><div><span>${esc(d.mon)} ${esc(d.yr)}</span>${d.wd?`<span>${esc(d.wd)}${o.start?`, ${esc(fmtTime(o.start,o.lang))}`:''}</span>`:''}</div></div>
-        ${o.venue?`<p class="ty-ven reveal d2">${esc(o.venue)}</p>`:''}`;
-    else if(lay==='tarikh')hero=`<p class="ty-k kicker reveal">${ev(o,L)}</p>
-        <h1 class="ty-pn ty-it reveal d1" style="font-size:${tySize(o,19,82,1)}"><span>${esc(n1)}</span><span><i>&amp;</i>${esc(n2)}</span></h1>
-        <div class="reveal d2">${tyTable(o,tyRows(o,L,1))}</div>`;
-    else hero=`<p class="ty-k kicker reveal">${ev(o,L)}</p>
-        <h1 class="ty-pn ty-line reveal d1" style="font-size:${tySize(o,11,80,1.4)}"><span>${esc(n1)}</span> <span><i>${tyAmp(o)}</i>${esc(n2)}</span></h1>
-        <blockquote class="ty-q reveal d2"><p>${en?'And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them.':'Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.'}</p><cite>Ar-Rum, 30:21</cite></blockquote>
-        <div class="reveal d2">${tyTable(o,tyRows(o,L,0))}</div>`;
-    return `<section class="page pg-tipografi2 ty-${lay}" style="--lp:${th.c.lp}"><div class="ty-paper"></div>
-      <div class="ty-pg">${tyBar(en?'Invitation':'Jemputan',tyRoman(d.y),' reveal')}${bis}${hero}
-        <nav class="ty-links reveal d3"><a data-go="when" href="#">${en?'Event details':'Butiran majlis'}<i>→</i></a>${o.x_rsvp?`<a data-go="rsvp" href="#">${en?'Reply (RSVP)':'Sahkan kehadiran'}<i>→</i></a>`:''}</nav>
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',d=tyDate(o);
+    return `<section class="page pg-tipografi2" style="--lp:${th.c.lp}"><div class="ty-paper"></div>
+      <div class="ty-pg reveal">
+        <div class="ty-bar"><span>${en?'Invitation':'Jemputan'}</span><span>${tyRoman(+d.yr||new Date(o.date).getFullYear()||2026)}</span></div>
+        <p class="ty-k kicker">${ev(o,L)}</p>
+        <h1 class="ty-pn" style="font-size:${tySize(o,17,74,1.5)}"><span>${esc(n1)}</span><span><i>&amp;</i>${esc(n2)}</span></h1>
+        <div class="ty-big"><b>${esc(d.day)}</b><div><span>${esc(d.mon)} ${esc(d.yr)}</span>${d.wd?`<span>${esc(d.wd)}</span>`:''}${o.start?`<span>${esc(fmtTime(o.start,o.lang))}</span>`:''}</div></div>
+        ${o.venue?`<p class="ty-ven">${esc(o.venue)}</p>`:''}
+        <nav class="ty-links"><a data-go="when" href="#">${en?'Event details':'Butiran Majlis'}<i>→</i></a>${o.x_rsvp?`<a data-go="rsvp" href="#">RSVP<i>→</i></a>`:''}</nav>
       </div></section>`},
-  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',d=tyDate(o),lay=tyLay(th);let body;
-    // long names leave no room beside the note: the names take the full measure and the note runs as one line under them
-    const pf=tyPair(n1,n2);
-    const wide=lay==='tarikh'&&52/Math.max(2.4,tyEm(n1),tyEm(n2)+1)<10.5;
-    if(lay==='tarikh')body=`${tyBar(ev(o,L),esc(d.yr))}
-      <div class="ty-dt" aria-label="${esc(fmtDate(o.date,o.lang))}"><b class="d">${esc(d.dd)}</b><span class="ty-dash"></span><b class="m">${esc(d.mm)}</b></div>
-      <div class="ty-row${wide?' ty-wide':''}">
-        <div class="ty-nmw"><p class="ty-nm ty-it" style="font-size:${wide?tySize(o,11,82,1):tySize(o,13.5,50,1)}"><span class="a">${esc(n1)}</span><span class="b"><i>&amp;</i>${esc(n2)}</span></p></div>
-        <div class="ty-note"><small>${esc(d.wd)}</small><b>${esc(d.day)} ${esc(d.mon)}</b>${o.start?`<span>${esc(fmtTime(o.start,o.lang))}</span>`:''}</div></div>
-      ${o.venue?`<p class="ty-vn"><small>${en?'Venue':'Tempat'}</small>${esc(o.venue)}</p>`:''}`;
-    else if(lay==='kolum'){const [i1,i2]=K.initials(o);body=`<div class="ty-mast"><span>N<sup>o</sup> ${esc(d.dd)}</span><span>${ev(o,L)}</span><span>${tyRoman(d.mo)} · ${tyRoman(d.y)}</span></div>
-      <div class="ty-plate"><span class="ty-gl" style="font-size:${Math.min(50,88/(tyEm(i1)+tyEm(i2)+.38)).toFixed(1)}cqi"><span class="i1">${esc(i1)}</span><i>&amp;</i><span class="i2">${esc(i2)}</span></span></div>
-      <p class="ty-nm ty-line" style="font-size:${tySize(o,10,78,1.6)}"><span class="a">${esc(n1)}</span> <span class="b"><i>${tyAmp(o)}</i>${esc(n2)}</span></p>
-      ${tyTable(o,tyRows(o,L,0))}`}
-    else body=`${tyBar(ev(o,L),`${esc(d.dd)}.${esc(d.mm)}.${esc(d.yr)}`)}
-      <p class="ty-lede">${en?'With joy, we invite you and your family to celebrate our wedding day.':'Dengan penuh kesyukuran, kami menjemput tuan dan puan sekeluarga meraikan hari bahagia kami.'}</p>
-      <div class="ty-hero"><p class="ty-nm"><span class="a" style="font-size:${pf[0]}cqi">${esc(n1)}</span><span class="b" style="font-size:${pf[1]}cqi"><i>&amp;</i>${esc(n2)}</span></p></div>
-      <div class="ty-meta"><div><small>${en?'Date':'Tarikh'}</small>${esc(d.wd)}${d.wd?', ':''}${esc(d.day)} ${esc(d.mon)} ${esc(d.yr)}</div><div><small>${en?'Time':'Masa'}</small>${esc(fmtTime(o.start,o.lang))}</div>${o.venue?`<div class="w"><small>${en?'Venue':'Tempat'}</small>${esc(o.venue)}</div>`:''}</div>`;
-    return `<div class="cover cv-tipografi2 ty-${lay}" style="--lp:${th.c.lp}"><div class="ty-sheet"><div class="ty-paper"></div>${body}${tyFoot(o,L,guest,tag,attr)}</div></div>`},
-  skin(el,o,th,L){const sc=$('.scroller',el);el.style.setProperty('--lp',th.c.lp);el.style.setProperty('--tyline',th.c.line);
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',d=tyDate(o);
+    return `<div class="cover cv-tipografi2" style="--lp:${th.c.lp}"><div class="ty-sheet"><div class="ty-paper"></div>
+      <div class="ty-bar"><span>${ev(o,L)}</span><span>${tyRoman(+d.yr||2026)}</span></div>
+      <div class="ty-names" style="font-size:${tySize(o,24,80)}"><span class="a">${esc(n1)}</span><span class="amp">&amp;</span><span class="b">${esc(n2)}</span></div>
+      <div class="ty-meta"><div><small>${en?'Date':'Tarikh'}</small>${esc(d.day)} ${esc(d.mon)} ${esc(d.yr)}</div><div><small>${en?'Time':'Masa'}</small>${esc(fmtTime(o.start,o.lang))}</div>${o.venue?`<div class="w"><small>${en?'Venue':'Tempat'}</small>${esc(o.venue)}</div>`:''}</div>
+      <div class="ty-foot">${guest?`<p class="ty-to"><small>${L.dear}</small>${esc(guest)}</p>`:''}<${tag} class="ty-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
+    </div></div>`},
+  skin(el,o,th,L){const sc=$('.scroller',el);el.style.setProperty('--lp',th.c.lp);
     K.secs(el).forEach((s,i)=>s.dataset.no=String(i+1).padStart(2,'0'));
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
-  // same keys as before so published cards keep working; lay = which of the three layouts, show = shown in the gallery
   themes:[
-    ['gading','Gading','Names poster in black ink on ivory.','poster','#f3eee4','#1a1816','#1a1816',0,1],
-    ['arang','Arang','Names poster in ivory on charcoal.','poster','#1f1e1c','#efe9df','#d9c7a6',1,1],
-    ['cili','Cili','Names poster with a chilli-red ampersand.','poster','#f6efe4','#1f1a17','#b3261e'],
-    ['mauve','Mauve','Names poster with a mauve ampersand.','poster','#f4ecec','#2a2024','#6e4a5a'],
-    ['fajar','Fajar','Names poster on dawn pink.','poster','#fdf3ec','#2a1e22','#a3465f'],
-    ['lavender','Lavender','Names poster on lilac white.','poster','#f6f4fa','#22202e','#6f62a8'],
-    ['marun','Marun','Names poster in maroon on blush.','poster','#f3e4e0','#2a1a1c','#6b1a2a'],
-    ['kobalt','Kobalt','The date split large, cobalt on white.','tarikh','#f7f7f4','#16182a','#2341a8',0,1],
-    ['zamrud','Zamrud','The date split large, gold on emerald.','tarikh','#0f3d2e','#eee9da','#d8b46a',1,1],
-    ['terakota','Terakota','The date split large, terracotta on sand.','tarikh','#f5ece2','#2a201b','#b5593b'],
-    ['kunyit','Kunyit','The date split large, turmeric on cream.','tarikh','#f7f0e1','#2a201b','#a24a22'],
-    ['pic','Pic','The date split large, peach-brown on cream.','tarikh','#fcf4ed','#2a201b','#b4603f'],
-    ['karang','Karang','The date split large, teal on coral white.','tarikh','#fcf5ef','#1d2626','#0f6b6b'],
-    ['pandan','Pandan','The date split large, pandan on cream.','tarikh','#f6f1e2','#1d2620','#0d4a32'],
-    ['zaitun','Zaitun','Editorial page in olive on putty.','kolum','#e6e3d6','#262a1c','#4a5630',0,1],
-    ['batu','Batu','Editorial page in ivory on dark stone.','kolum','#3f3a36','#f4efe6','#e2cfae',1,1],
-    ['sage','Sage','Editorial page in sage on chalk.','kolum','#f2f1ea','#262b22','#5c6b51'],
-    ['biru-lembut','Biru Lembut','Editorial page in dusty blue on white.','kolum','#f6f7f8','#1e2632','#4d6584'],
-    ['champagne','Champagne','Editorial page in cocoa on champagne.','kolum','#d6c4a1','#2a2018','#5e3f30'],
-    ['kopi','Kopi','Editorial page in coffee on latte.','kolum','#f7efe4','#2a201b','#6b4a3a'],
-    ['hujan','Hujan','Editorial page in rain blue on white.','kolum','#f4f6f8','#1e2632','#3a5570'],
-  ].map(([k,n,desc,lay,ground,ink,accent,dark,show])=>({k,n,desc,c:{lay,...(show?{show:1}:{}),ground,sheet:ground,ink,accent,gold:accent,pagefg:ink,cover:accent,dark:dark?1:0,
-    line:dark?'rgba(255,255,255,.2)':'rgba(30,25,20,.18)',lp:dark?'rgba(0,0,0,.28)':'rgba(255,255,255,.55)'}}))});
+    ['gading','Gading','Black ink on ivory cotton','#f3eee4','#1a1816','#1a1816'],
+    ['batu','Batu','Ivory ink on stone grey','#5f5751','#f4efe6','#ead9bd',1],
+    ['cili','Cili','Chilli-red ampersand on cream','#f6efe4','#1f1a17','#b3261e'],
+    ['zaitun','Zaitun','Olive ink on putty','#e6e3d6','#262a1c','#5d6b3a'],
+    ['kobalt','Kobalt','Cobalt ampersand on white','#f7f7f4','#16182a','#2341a8'],
+    ['arang','Arang','Ivory ink on charcoal','#232220','#efe9df','#d9c7a6',1],
+    ['terakota','Terakota','Terracotta ampersand on sand','#f5ece2','#2a201b','#b5593b'],
+    ['sage','Sage','Sage ampersand on chalk','#f2f1ea','#262b22','#6c7b60'],
+    ['biru-lembut','Biru Lembut','Dusty blue ampersand on white','#f6f7f8','#1e2632','#56708f'],
+    ['marun','Marun','Maroon ampersand on blush','#f3e4e0','#2a1a1c','#6b1a2a'],
+    ['champagne','Champagne','Cocoa ink on champagne','#d6c4a1','#2a2018','#6b4a3a'],
+    ['zamrud','Zamrud','Gold ink on emerald','#0f3d2e','#eee9da','#d8b46a',1],
+    ['mauve','Mauve','Mauve ampersand on pale rose','#f4ecec','#2a2024','#6e4a5a'],
+    ['pic','Pic','Peach-brown ampersand on cream','#fcf4ed','#2a201b','#b4603f'],
+    ['kunyit','Kunyit','Turmeric ampersand on cream','#f7f0e1','#2a201b','#a24a22'],
+    ['lavender','Lavender','Violet ampersand on lilac white','#f6f4fa','#22202e','#6f62a8'],
+    ['karang','Karang','Teal ampersand on coral white','#fcf5ef','#1d2626','#0f6b6b'],
+    ['pandan','Pandan','Pandan ampersand on cream','#f6f1e2','#1d2620','#0d4a32'],
+    ['kopi','Kopi','Coffee ampersand on latte','#f7efe4','#2a201b','#6b4a3a'],
+    ['hujan','Hujan','Rain-blue ampersand on white','#f4f6f8','#1e2632','#3a5570'],
+    ['fajar','Fajar','Rose ampersand on dawn pink','#fdf3ec','#2a1e22','#a3465f'],
+  ].map(([k,n,desc,ground,ink,accent,dark])=>({k,n,desc,c:{ground,sheet:ground,ink,accent,gold:accent,pagefg:ink,cover:accent,line:dark?'rgba(255,255,255,.22)':'rgba(30,25,20,.2)',lp:dark?'rgba(0,0,0,.3)':'rgba(255,255,255,.55)'}}))});
 
 })()}catch(e){console.error("family tipografi failed",e)}
 
@@ -15343,16 +14961,10 @@ FAMILY({key:'wayang',name:'Wayang Kulit',meaning:'Shadow-play puppet',
   const all=Object.entries(FAMILIES);all.forEach(([k])=>delete FAMILIES[k]);
   [...all.filter(([k])=>FIRST.includes(k)).sort((a,b)=>rank(a[0])-rank(b[0])),...all.filter(([k])=>!FIRST.includes(k))].forEach(([k,v])=>{FAMILIES[k]=v})})();
 THEMES.forEach(t=>{THEME[t.id]=t});
-/* the gallery cut to six families (2026-12-07, owner's call: the rest read as generated volume, not curation).
-   Every other family's code stays: THEME still holds every id, so a card or draft on a hidden design still renders and checks out,
-   but THEMES (the gallery, the editor's design list, the counts) only offers these six, and within them only the colourways
-   marked show:1 (each family's variants, light and dark) when the family marks any. */
-(()=>{const KEEP=['kompang','limar','bungatelur','kaligrafi','tipografi','debos'];
-  const marks=new Set(THEMES.filter(t=>KEEP.includes(t.fam)&&t.c&&t.c.show).map(t=>t.fam));
-  for(let i=THEMES.length;i--;){const t=THEMES[i];if(!KEEP.includes(t.fam)||(marks.has(t.fam)&&!(t.c&&t.c.show)))THEMES.splice(i,1)}
-  THEMES.sort((a,b)=>KEEP.indexOf(a.fam)-KEEP.indexOf(b.fam));
-  const all=Object.entries(FAMILIES);all.forEach(([k])=>delete FAMILIES[k]);
-  [...all.filter(([k])=>KEEP.includes(k)).sort((a,b)=>KEEP.indexOf(a[0])-KEEP.indexOf(b[0])),...all.filter(([k])=>!KEEP.includes(k))].forEach(([k,v])=>{FAMILIES[k]=v})})();
+/* round-11 designs taken out of the gallery (2026-12-05): their code stays and a card on one still renders by id,
+   but they are no longer offered (THEMES drives the gallery, the editor and the template check) */
+(()=>{const HIDE=['astrolab','pamor','saji','perahu','ufuk','guntingan','aura','fasad','sayong','mozek'];
+  for(let i=THEMES.length;i--;)if(HIDE.includes(THEMES[i].fam))THEMES.splice(i,1)})();
 /* needFont() fonts are loaded by src/app/fonts.ts */
 
 

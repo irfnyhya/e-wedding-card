@@ -75,7 +75,7 @@ const kHead=(o,L,n1,n2,lay,tagN,cls='')=>`${lay==='sepasang'?kPair:''}<p class="
   <div class="kmp-head${cls?' '+cls+' d1':''}"><${tagN} class="kmp-names">${esc(n1)}<i>&amp;</i>${esc(n2)}</${tagN}></div>`;
 
 FAMILY({key:'kompang',name:'Kompang',meaning:'Wedding drum',
-  blurb:'Kompang drums in fine engraved line: a pair over your names, one large drum, or a row of five.',
+  blurb:'The wedding drum drawn in fine engraved line on plain paper: a pair raised over the names, one drum with the names on its skin, or a troupe of five under the date. The drums beat twice to open.',
   fonts:{d:"'EB Garamond', serif",s:"'Parisienne', cursive",b:"'EB Garamond', serif"},ms:1300,
   page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang),lay=kLay(th);
     return `<section class="page pg-kompang kmp-${lay}" style="${kV(th.c)}">
@@ -101,12 +101,12 @@ FAMILY({key:'kompang',name:'Kompang',meaning:'Wedding drum',
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
   // same keys as before so published cards keep working; lay = which of the three layouts
   themes:[
-    {k:'nangka',n:'Nangka',desc:'Cream paper, a pair of drums in brown ink',c:{show:1,lay:'sepasang',ground:'#f7f0e1',sheet:'#fffcf4',ink:'#3a2a1c',accent:'#7c2a1f',gold:'#a67c3a',pagefg:'#3a2a1c',art:'#6b4524',nm:'#7a281d',lab:'#6e4f27',ln:'#a67c3a'}},
-    {k:'sage',n:'Sage',desc:'Sage paper, a troupe of five drums',c:{show:1,lay:'barisan',ground:'#e9eee1',sheet:'#fbfcf6',ink:'#2b3329',accent:'#334c2d',gold:'#8f7c46',pagefg:'#2b3329',art:'#3c5236',nm:'#2e4a2a',lab:'#4c5c3e',ln:'#8f7c46'}},
-    {k:'merbau',n:'Merbau',desc:'Mengkuang paper, one drum in merbau ink',c:{show:1,lay:'muka',ground:'#f1e7d6',sheet:'#fdf8ec',ink:'#33261b',accent:'#6a2c1c',gold:'#a07a38',pagefg:'#33261b',art:'#5a2e1a',nm:'#5e2a1a',lab:'#6c5032',ln:'#a07a38'}},
+    {k:'nangka',n:'Nangka',desc:'Cream paper, a pair of drums in brown ink',c:{lay:'sepasang',ground:'#f7f0e1',sheet:'#fffcf4',ink:'#3a2a1c',accent:'#7c2a1f',gold:'#a67c3a',pagefg:'#3a2a1c',art:'#6b4524',nm:'#7a281d',lab:'#6e4f27',ln:'#a67c3a'}},
+    {k:'sage',n:'Sage',desc:'Sage paper, a troupe of five drums',c:{lay:'barisan',ground:'#e9eee1',sheet:'#fbfcf6',ink:'#2b3329',accent:'#334c2d',gold:'#8f7c46',pagefg:'#2b3329',art:'#3c5236',nm:'#2e4a2a',lab:'#4c5c3e',ln:'#8f7c46'}},
+    {k:'merbau',n:'Merbau',desc:'Mengkuang paper, one drum in merbau ink',c:{lay:'muka',ground:'#f1e7d6',sheet:'#fdf8ec',ink:'#33261b',accent:'#6a2c1c',gold:'#a07a38',pagefg:'#33261b',art:'#5a2e1a',nm:'#5e2a1a',lab:'#6c5032',ln:'#a07a38'}},
     {k:'zamrud',n:'Zamrud',desc:'Ivory paper, a pair of drums in emerald ink',c:{lay:'sepasang',ground:'#f3f1e6',sheet:'#fdfcf4',ink:'#26302a',accent:'#1f5a44',gold:'#9c7f42',pagefg:'#26302a',art:'#1f4c3b',nm:'#1b4e3c',lab:'#465a45',ln:'#9c7f42'}},
-    {k:'marun',n:'Marun',desc:'Maroon, one drum in gold line',c:{show:1,lay:'muka',ground:'#4a1820',sheet:'#fbf3e6',ink:'#35221e',accent:'#7a1f2a',gold:'#c6a157',pagefg:'#f6e8dc',art:'#d4b06a',nm:'#f2d9a8',lab:'#dcb877',ln:'#c6a157'}},
-    {k:'lakar',n:'Merah Lakar',desc:'Deep green, a troupe of drums in gold',c:{show:1,lay:'barisan',ground:'#18302a',sheet:'#fbf5e8',ink:'#2d2420',accent:'#9a2620',gold:'#c4a055',pagefg:'#eef0e4',art:'#d2b064',nm:'#f0dcae',lab:'#d0b46a',ln:'#c4a055'}},
-    {k:'nila',n:'Nila',desc:'Indigo, a pair of drums in gold',c:{show:1,lay:'sepasang',ground:'#1c2846',sheet:'#fbf6ea',ink:'#252a38',accent:'#2b3f78',gold:'#c4a259',pagefg:'#eef0f5',art:'#d0b067',nm:'#efdcae',lab:'#d4b869',ln:'#c4a259'}},
+    {k:'marun',n:'Marun',desc:'Maroon, one drum in gold line',c:{lay:'muka',ground:'#4a1820',sheet:'#fbf3e6',ink:'#35221e',accent:'#7a1f2a',gold:'#c6a157',pagefg:'#f6e8dc',art:'#d4b06a',nm:'#f2d9a8',lab:'#dcb877',ln:'#c6a157'}},
+    {k:'lakar',n:'Merah Lakar',desc:'Deep green, a troupe of drums in gold',c:{lay:'barisan',ground:'#18302a',sheet:'#fbf5e8',ink:'#2d2420',accent:'#9a2620',gold:'#c4a055',pagefg:'#eef0e4',art:'#d2b064',nm:'#f0dcae',lab:'#d0b46a',ln:'#c4a055'}},
+    {k:'nila',n:'Nila',desc:'Indigo, a pair of drums in gold',c:{lay:'sepasang',ground:'#1c2846',sheet:'#fbf6ea',ink:'#252a38',accent:'#2b3f78',gold:'#c4a259',pagefg:'#eef0f5',art:'#d0b067',nm:'#efdcae',lab:'#d4b869',ln:'#c4a259'}},
     {k:'eboni',n:'Eboni',desc:'Black, one drum in gold line',c:{lay:'muka',ground:'#161514',sheet:'#f8f2e4',ink:'#24201b',accent:'#563a12',gold:'#c9a65a',pagefg:'#eee6d4',art:'#cfae66',nm:'#ecd6a2',lab:'#d0b068',ln:'#c9a65a'}},
   ]});

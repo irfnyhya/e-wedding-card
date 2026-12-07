@@ -3,19 +3,23 @@ import { useRef, useState } from 'react';
 import Mini from './Mini';
 import Invite from './Invite';
 import InviteOverlay from './InviteOverlay';
-import { dotColor, FAMILIES, Music, SAMPLE, THEMES, themeOf, type FamilyId } from '@/lib/invite/engine';
+import { A, dotColor, FAMILIES, Music, SAMPLE, THEMES, themeOf, type FamilyId } from '@/lib/invite/engine';
 
 const faceOf = (fam: FamilyId) => (fam === 'sampul' ? 'cover' : 'page');
 /** Families that have at least one colourway, in collection order. */
 export const families = () => (Object.entries(FAMILIES) as [FamilyId, (typeof FAMILIES)[FamilyId]][]).filter(([k]) => THEMES.some((t) => t.fam === k));
 
-/** Flat-lay of three real cards from the collection on a linen table. */
+/** Flat-lay of three real cards, a loose wax seal and a cut rose on a linen table. */
 export function HeroTable() {
   return (
     <div className="table" aria-label="Three Sanding cards on a table">
-      <Mini template="bungatelur-merah" face="page" style={{ width: '40%', left: '52%', top: '5%', transform: 'rotate(7deg)' }} />
-      <Mini template="tipografi-gading" face="cover" style={{ width: '42%', left: '6%', top: '9%', transform: 'rotate(-8deg)' }} />
-      <Mini template="kompang-nangka" face="page" style={{ width: '40%', left: '31%', top: '40%', transform: 'rotate(2deg)', zIndex: 2 }} />
+      <Mini template="mihrab-zamrud" face="page" style={{ width: '40%', left: '52%', top: '5%', transform: 'rotate(7deg)' }} />
+      <Mini template="sampul-gading" face="cover" style={{ width: '42%', left: '6%', top: '9%', transform: 'rotate(-8deg)' }} />
+      <Mini template="ukiran-sepia" face="page" style={{ width: '40%', left: '31%', top: '40%', transform: 'rotate(2deg)', zIndex: 2 }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="prop" src={`${A}flower-cabbage-rose.webp`} alt="" style={{ width: '38%', right: '-9%', bottom: '-6%', transform: 'rotate(-28deg)', zIndex: 3, filter: 'drop-shadow(0 10px 10px rgba(30,18,10,.35))' }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="prop" src={`${A}seal-merah.webp`} alt="" style={{ width: '15%', left: '9%', bottom: '8%', zIndex: 3, transform: 'rotate(18deg)', filter: 'drop-shadow(0 4px 4px rgba(30,18,10,.4))' }} />
     </div>
   );
 }
@@ -49,16 +53,16 @@ export function Families() {
         );
       })}
       {open && <InviteOverlay card={{ ...SAMPLE, template: open }} closeLabel="← Back" onClose={() => setOpen(null)} />}
-      <div className="fam-more"><a className="btn btn-primary" href="/designs">See all {families().length} designs →</a><span className="muted">Each in a few layouts and colours</span></div>
+      <div className="fam-more"><a className="btn btn-primary" href="/designs">See all {families().length} designs →</a><span className="muted">Thousands of choices in the full collection</span></div>
     </div>
   );
 }
 
 /** A working card in a phone, one tab per family. */
 export function Demo() {
-  const [fam, setFam] = useState<FamilyId>('kompang');
+  const [fam, setFam] = useState<FamilyId>('sampul');
   const screen = useRef<HTMLDivElement>(null);
-  const id = (THEMES.find((t) => t.fam === fam) || THEMES[0]).id;
+  const id = THEMES.find((t) => t.fam === fam)!.id;
   return (
     <div className="wrap demo">
       <div className="demo-copy">
