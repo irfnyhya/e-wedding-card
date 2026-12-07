@@ -228,7 +228,10 @@ export default function Dashboard({ orders: initial, initialId }: { orders: Dash
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {o.status === 'live'
-              ? <Link className="btn btn-primary btn-sm" href={`/${o.slug}`} target="_blank">Open card</Link>
+              ? <><Link className="btn btn-primary btn-sm" href={`/${o.slug}`} target="_blank">Open card</Link>
+                {/* the general invite (no guest name), so couples can send it again after the payment page */}
+                <a className="btn btn-ghost btn-sm" href={waShareUrl(shareText(o.content, `${SITE_URL}/${o.slug}`))} target="_blank" rel="noopener">WhatsApp</a>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigator.clipboard?.writeText(shareText(o.content, `${SITE_URL}/${o.slug}`)).then(() => flash('Message copied'), () => flash('Could not copy'))}>Copy message</button></>
               : !ro && <Link className="btn btn-primary btn-sm" href={`/checkout/${o.id}`}>Pay & publish</Link>}
             {!ro && <Link className="btn btn-ghost btn-sm" href={`/editor/${o.id}`}>Edit</Link>}
             {!ro && <button className="btn btn-danger btn-sm" onClick={() => setConfirmDel(true)}>Delete</button>}
@@ -319,7 +322,7 @@ export default function Dashboard({ orders: initial, initialId }: { orders: Dash
             {guests.length ? guests.map((g) => {
               const url = `${SITE_URL}/${o.slug}/${g.token}`;
               const text = shareText(o.content, url, g.name);
-              return <div className="order-item" style={{ cursor: 'default' }} key={g.id}><span className="t"><b>{g.name}</b><span>{displayLink(`${o.slug}/${g.token}`)}</span></span>
+              return <div className="order-item guest-row" style={{ cursor: 'default' }} key={g.id}><span className="t"><b>{g.name}</b><span>{displayLink(`${o.slug}/${g.token}`)}</span></span>
                 <Link className="btn btn-ghost btn-sm" href={`/${o.slug}/${g.token}`} target="_blank">Preview</Link>
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigator.clipboard?.writeText(text).then(() => flash('Message copied'), () => flash('Could not copy'))}>Copy</button>
                 <a className="btn btn-ghost btn-sm" href={waShareUrl(text)} target="_blank" rel="noopener">WhatsApp</a></div>;
@@ -341,7 +344,7 @@ export default function Dashboard({ orders: initial, initialId }: { orders: Dash
             </div>
           </div>}
           <div className="members">
-            {members.length ? members.map((m) => <div className="order-item" style={{ cursor: 'default' }} key={m.id}><span className="t"><b>{m.email}</b><span>{m.accepted_at ? `Joined ${when(m.accepted_at)}` : `Invited ${when(m.created_at)}, not opened yet`}</span></span>
+            {members.length ? members.map((m) => <div className="order-item guest-row" style={{ cursor: 'default' }} key={m.id}><span className="t"><b>{m.email}</b><span>{m.accepted_at ? `Joined ${when(m.accepted_at)}` : `Invited ${when(m.created_at)}, not opened yet`}</span></span>
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => invite(m.email)}>Resend</button>
               <button type="button" className="btn btn-danger btn-sm" onClick={() => removeMember(m)}>Remove</button></div>)
               : <p className="muted" style={{ fontSize: 13 }}>Nobody else has access yet.</p>}

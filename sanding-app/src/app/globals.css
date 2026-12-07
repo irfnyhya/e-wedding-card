@@ -17001,3 +17001,27 @@ details.more-opts>summary .muted{font-family:var(--f-body);font-size:12px}
 .trn-panel .trn-src{margin:4px 0 8px;padding:8px 12px;font-size:13px;font-style:italic;line-height:1.5;color:var(--muted);white-space:pre-line;background:var(--sunk);border-left:3px solid var(--line);border-radius:0 6px 6px 0}
 .trn-panel .trn-src::before{content:"Original";display:block;font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;opacity:.8}
 .trn-panel .trn-note{font-size:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;margin:0 0 12px}
+
+/* ---- App pages on phones (audit 2026-12-08). App UI only: nothing here targets the card (.inv). ---- */
+/* link fields had no box at all */
+input[type=url],input[type=search]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+/* the 1200px rule above came after the phone rules and kept the design picker at 4 columns on phones */
+@media (max-width:900px){.fam-pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.fam-pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* long checkbox labels wrapped under their box instead of beside it */
+label.check{flex-wrap:nowrap;align-items:flex-start}
+label.check input{margin-top:2px}
+.field label.check{text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg)}
+/* sign-in: three methods in one row */
+.pay-methods.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* colour dots: bigger tap area, same look */
+.dots button{position:relative}
+.dots button::after{content:"";position:absolute;inset:-5px}
+@media (max-width:560px){
+  .row-line{grid-template-columns:136px minmax(0,1fr) auto}
+  .guest-row{flex-wrap:wrap}
+  .guest-row .t{flex:1 0 100%}
+  .uploads .ph button{width:30px;height:30px}
+}
+/* iPhone zooms the page into any field under 16px; keep app fields at 16px on phones */
+@media (max-width:720px){:is(input:not([type=checkbox],[type=radio],[type=file],[type=color],[type=range]),select,textarea):not(.inv *){font-size:16px}}

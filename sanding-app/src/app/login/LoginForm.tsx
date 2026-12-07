@@ -37,7 +37,7 @@ export default function LoginForm({ next }: { next: string }) {
 
   return (
     <div className="card">
-      <div className="pay-methods" role="group" aria-label="Sign-in method">
+      <div className="pay-methods three" role="group" aria-label="Sign-in method">
         <button type="button" aria-pressed={mode === 'in'} onClick={() => setMode('in')}>Log in</button>
         <button type="button" aria-pressed={mode === 'up'} onClick={() => setMode('up')}>Create account</button>
         <button type="button" aria-pressed={mode === 'link'} onClick={() => setMode('link')}>Email link</button>

@@ -261,7 +261,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
           <form onSubmit={(e) => e.preventDefault()} autoComplete="off">
             {tab === 0 && <div className="panel on">
               <div className="section-title"><h3>Design</h3><span className="muted">{themeOf(c.template).desc}</span></div>
-              <p className="muted" style={{ fontSize: 13, margin: '-4px 0 14px' }}>Tap a design to see its colours. The phone on the right shows it exactly as guests will, so open it there to try the opening.</p>
+              <p className="muted" style={{ fontSize: 13, margin: '-4px 0 14px' }}>Tap a design to see its colours. The preview (the phone on the right, or the Preview button on a phone) shows it exactly as guests will, opening included.</p>
               <div className="fam-scroll"><div className="fam-pick">
                 {families().map(([k, f]) => {
                   const list = THEMES.filter((t) => t.fam === k);
@@ -394,7 +394,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
               <div className="section-title" style={{ marginTop: 18 }}><h3>Language</h3></div>
               <div className="fieldset">
                 <div className="field"><label htmlFor="f-lang">Card language</label><select id="f-lang" value={c.lang} onChange={(e) => set('lang', e.target.value as Card['lang'])}><option value="ms">Bahasa Melayu</option><option value="en">English</option></select>
-                  <label className="check" style={{ marginTop: 8 }}><input type="checkbox" checked={c.x_lang} onChange={(e) => set('x_lang', e.target.checked)} /> Let guests switch between BM and English</label><span className="hint">Your own wording stays as you wrote it.</span></div>
+                  <label className="check" style={{ marginTop: 8 }}><input type="checkbox" checked={c.x_lang} onChange={(e) => set('x_lang', e.target.checked)} /> <span>Let guests switch between BM and English</span></label><span className="hint">Your own wording stays as you wrote it.</span></div>
               </div>
               <div className="toggle-row"><Toggle label="Show Bismillah and doa" checked={c.bismillah} onChange={(v) => set('bismillah', v)} /><div className="body"><div className="top"><b>Show Bismillah and doa</b></div><p className="muted" style={{ fontSize: 13 }}>Adds the Bismillah at the top of the card and a short doa section near the end.</p></div></div>
               <div className="section-title"><h3>Sections</h3><span className="muted" style={{ fontSize: 12 }}>Untick to hide · type to rename</span></div>
@@ -428,9 +428,9 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                   <div className="field"><label htmlFor="f-dl">RSVP closes on</label><input type="date" id="f-dl" value={c.deadline} onChange={(e) => set('deadline', e.target.value)} /></div>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, ...dim(c.x_rsvp) }}>
-                  <label className="check"><input type="checkbox" checked={c.x_side} onChange={(e) => set('x_side', e.target.checked)} /> Ask guests which side they are from, groom’s or bride’s (for a combined majlis)</label>
-                  <label className="check"><input type="checkbox" checked={c.x_counter} onChange={(e) => set('x_counter', e.target.checked)} /> Show the live count of guests attending on the card {tag('Permata')}</label>
-                  <label className="check"><input type="checkbox" checked={c.x_epass} onChange={(e) => set('x_epass', e.target.checked)} /> Give each attending guest an e-pass with a QR code for check-in {tag('Diraja')}</label>
+                  <label className="check"><input type="checkbox" checked={c.x_side} onChange={(e) => set('x_side', e.target.checked)} /> <span>Ask guests which side they are from, groom’s or bride’s (for a combined majlis)</span></label>
+                  <label className="check"><input type="checkbox" checked={c.x_counter} onChange={(e) => set('x_counter', e.target.checked)} /> <span>Show the live count of guests attending on the card {tag('Permata')}</span></label>
+                  <label className="check"><input type="checkbox" checked={c.x_epass} onChange={(e) => set('x_epass', e.target.checked)} /> <span>Give each attending guest an e-pass with a QR code for check-in {tag('Diraja')}</span></label>
                 </div></div></div>
               <div className="toggle-row"><Toggle label="Ucapan" checked={c.x_wishes} onChange={(v) => set('x_wishes', v)} /><div className="body"><div className="top"><b>Ucapan (wishes wall)</b>{tag('Permata')}</div></div></div>
               <div className="toggle-row"><Toggle label="Background music" checked={c.x_music} onChange={(v) => { set('x_music', v); if (!v) { Music.stop(); setPlaying(false); } }} /><div className="body"><div className="top"><b>Background music</b>{tag('Asas')}</div>
