@@ -261,18 +261,6 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
           <form onSubmit={(e) => e.preventDefault()} autoComplete="off">
             {tab === 0 && <div className="panel on">
               <div className="section-title"><h3>Design</h3><span className="muted">{themeOf(c.template).desc}</span></div>
-              <div className="fieldset">
-                <div className="field"><label htmlFor="f-lang">Card language</label><select id="f-lang" value={c.lang} onChange={(e) => set('lang', e.target.value as Card['lang'])}><option value="ms">Bahasa Melayu</option><option value="en">English</option></select>
-                  <label className="check" style={{ marginTop: 8 }}><input type="checkbox" checked={c.x_lang} onChange={(e) => set('x_lang', e.target.checked)} /> Let guests switch between BM and English</label><span className="hint">Your own wording stays as you wrote it.</span></div>
-                <JawiField value={c.jawi} onChange={(v) => set('jawi', v)} names={coverNames(c)} flash={flash} />
-                <div className="field"><label>Your own monogram</label>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-                    {c.monoImg && <span aria-hidden="true" style={{ width: 56, height: 56, flex: 'none', background: 'var(--ink, #2a2420)', WebkitMask: `url(${c.monoImg}) center/contain no-repeat`, mask: `url(${c.monoImg}) center/contain no-repeat` }} />}
-                    <label className="btn btn-ghost btn-sm">{uploading === 'mono' ? 'Uploading…' : c.monoImg ? 'Change monogram' : 'Upload monogram'}<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp,application/pdf,.pdf" hidden disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'mono'); }} /></label>
-                    {c.monoImg && <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeMedia(c.monoImg, 'mono')}>Remove</button>}
-                  </div>
-                  <span className="hint">Have a monogram from your designer? Upload it as a PNG, SVG or PDF, at least {MONO_MIN_PX} px and up to {MONO_MAX_MB} MB. It replaces your initials everywhere the design shows a monogram, in one colour: the design&apos;s own.</span></div>
-              </div>
               <p className="muted" style={{ fontSize: 13, margin: '-4px 0 14px' }}>Tap a design to see its colours. The phone on the right shows it exactly as guests will, so open it there to try the opening.</p>
               <div className="fam-scroll"><div className="fam-pick">
                 {families().map(([k, f]) => {
@@ -302,14 +290,24 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                   <p>{!c.couplePhoto || isDemoPhoto ? 'It shows a sample photo now. Upload yours, a photo of you both.' : 'Using your couple photo. You can change it any time.'}</p>
                   <label className="btn btn-ghost btn-sm">{uploading === 'couple' ? 'Uploading…' : !c.couplePhoto || isDemoPhoto ? 'Upload your photo' : 'Change photo'}<input type="file" accept="image/*" hidden disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'couple'); }} /></label></div>
               </div>}
-              <div className="more-opts"><div className="section-title" style={{ marginTop: 6 }}><h3>More design options</h3></div>
-              <div className="toggle-row"><Toggle label="Show Bismillah and doa" checked={c.bismillah} onChange={(v) => set('bismillah', v)} /><div className="body"><div className="top"><b>Show Bismillah and doa</b></div><p className="muted" style={{ fontSize: 13 }}>Adds the Bismillah at the top of the card and a short doa section near the end.</p></div></div>
-              <div className="toggle-row"><Toggle label="Custom accent colour" checked={c.useAccent} onChange={(v) => set('useAccent', v)} /><div className="body"><div className="top"><b>Custom accent colour</b>{tag('Diraja')}</div><p className="muted" style={{ fontSize: 13 }}>Match the card to your wedding colours.</p>
-                <input type="color" aria-label="Accent colour" value={c.accent} onChange={(e) => set('accent', e.target.value)} style={{ width: 64, height: 36, border: '1px solid var(--line)', borderRadius: 8, background: 'none', ...dim(c.useAccent) }} /></div></div>
-              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Effect</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>A light layer that drifts over the card. Kept slow and sparse so it never fights the design.</p>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{Object.entries(EFFECTS).map(([k, f]) => <button key={k} type="button" className="chip" aria-pressed={(c.effect || 'none') === k} onClick={() => set('effect', k)}>{f.label}</button>)}</div></div></div>
+              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Use your own design</b><span className="tag brass">+RM{ADDON_OWN}</span></div><p className="muted" style={{ fontSize: 13 }}>Upload your own artwork as the front of the card. The opening animation, RSVP and every other feature still work. Portrait image, at least 1080 px tall.</p>
+                <div className="uploads">
+                  {c.ownDesign ? <div className="ph tall"><img src={c.ownDesign} alt="Your design" /><button type="button" aria-label="Remove your design" onClick={() => removeMedia(c.ownDesign, 'own')}>✕</button></div>
+                    : <label className="add" style={{ height: 150 }}>{uploading === 'own' ? 'Uploading…' : 'Upload design'}<input type="file" accept="image/*" disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'own'); }} /></label>}
+                </div></div></div>
+              <div className="section-title" style={{ marginTop: 18 }}><h3>Cover and monogram</h3></div>
+              <div className="fieldset">
+                <div className="field"><label>Your own monogram</label>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                    {c.monoImg && <span aria-hidden="true" style={{ width: 56, height: 56, flex: 'none', background: 'var(--ink, #2a2420)', WebkitMask: `url(${c.monoImg}) center/contain no-repeat`, mask: `url(${c.monoImg}) center/contain no-repeat` }} />}
+                    <label className="btn btn-ghost btn-sm">{uploading === 'mono' ? 'Uploading…' : c.monoImg ? 'Change monogram' : 'Upload monogram'}<input type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp,application/pdf,.pdf" hidden disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'mono'); }} /></label>
+                    {c.monoImg && <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeMedia(c.monoImg, 'mono')}>Remove</button>}
+                  </div>
+                  <span className="hint">Have a monogram from your designer? Upload it as a PNG, SVG or PDF, at least {MONO_MIN_PX} px and up to {MONO_MAX_MB} MB. It replaces your initials everywhere the design shows a monogram, in one colour: the design&apos;s own.</span></div>
+                <JawiField value={c.jawi} onChange={(v) => set('jawi', v)} names={coverNames(c)} flash={flash} />
+              </div>
               {(() => { const cf = themeOf(c.template).fam, ok = (k: 'font' | 'mono' | 'mid') => coverOk(cf, k); if (!ok('font') && !ok('mono') && !ok('mid')) return null; return (
-              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Cover</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>Change the font of your names, put your monogram on the opening, or move the wording to the middle. The monogram uses your initials, or the monogram image you uploaded in the Design step.</p>
+              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Cover</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>Change the font of your names, put your monogram on the opening, or move the wording to the middle. The monogram uses your initials, or the monogram image you uploaded above.</p>
                 <div className="fieldset">
                   {ok('font') && <div className="field"><label htmlFor="f-nf">Font for your names</label><select id="f-nf" value={c.nameFont} onChange={(e) => set('nameFont', e.target.value)}><option value="">The design&apos;s own</option><optgroup label="Script">{Object.entries(NAME_FONTS).filter(([, f]) => f[2] === 's').map(([k, [l, css]]) => <option key={k} value={k} style={{ fontFamily: css }}>{l}</option>)}</optgroup><optgroup label="Classic">{Object.entries(NAME_FONTS).filter(([, f]) => f[2] === 'r').map(([k, [l, css]]) => <option key={k} value={k} style={{ fontFamily: css }}>{l}</option>)}</optgroup></select></div>}
                   {ok('mono') && <div className="field"><label htmlFor="f-cs">On the cover</label><select id="f-cs" value={c.coverShow} onChange={(e) => set('coverShow', e.target.value as Card['coverShow'])}><option value="">Your names</option><option value="both">Monogram and names</option><option value="mono">Monogram only</option></select></div>}
@@ -318,18 +316,11 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                   {ok('mono') && !!c.coverShow && <div className="field"><label htmlFor="f-mr">Ring around the monogram</label><select id="f-mr" value={c.monoRing} onChange={(e) => set('monoRing', e.target.value as Card['monoRing'])}><option value="">Double ring</option><option value="thin">Thin ring</option><option value="bold">Bold ring</option><option value="none">No ring</option></select></div>}
                   {ok('mid') && <div className="field"><label htmlFor="f-cp">Wording position</label><select id="f-cp" value={c.coverPos} onChange={(e) => set('coverPos', e.target.value as Card['coverPos'])}><option value="">As designed</option><option value="mid">Centre</option></select></div>}
                 </div></div></div>); })()}
-              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Use your own design</b><span className="tag brass">+RM{ADDON_OWN}</span></div><p className="muted" style={{ fontSize: 13 }}>Upload your own artwork as the front of the card. The opening animation, RSVP and every other feature still work. Portrait image, at least 1080 px tall.</p>
-                <div className="uploads">
-                  {c.ownDesign ? <div className="ph tall"><img src={c.ownDesign} alt="Your design" /><button type="button" aria-label="Remove your design" onClick={() => removeMedia(c.ownDesign, 'own')}>✕</button></div>
-                    : <label className="add" style={{ height: 150 }}>{uploading === 'own' ? 'Uploading…' : 'Upload design'}<input type="file" accept="image/*" disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'own'); }} /></label>}
-                </div></div></div>
-              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>WhatsApp link preview</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>The picture shown when you share your link on WhatsApp, Telegram or Facebook. Landscape works best; it is cropped to 1200×630. Without one, your first gallery photo is used.</p>
-                <div className="og-prev">
-                  {c.ogImage ? <><img src={c.ogImage} alt="Link preview" /><button type="button" className="icon-btn" aria-label="Remove link preview image" onClick={() => removeMedia(c.ogImage, 'og')}>✕</button></>
-                    : <label className="add" style={{ height: '100%', width: '100%' }}>{uploading === 'og' ? 'Uploading…' : 'Upload preview image'}<input type="file" accept="image/*" disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'og'); }} /></label>}
-                </div></div></div>
-              <ShareMessageField c={c} set={(v) => set('shareMsg', v)} guest={sampleGuest(c)} link={`${SITE_URL}/${slug || 'nama-anda'}${c.x_guestlinks ? '/k7m2qx' : ''}`} />
-              </div>
+              <div className="section-title" style={{ marginTop: 18 }}><h3>Colour and effect</h3></div>
+              <div className="toggle-row"><Toggle label="Custom accent colour" checked={c.useAccent} onChange={(v) => set('useAccent', v)} /><div className="body"><div className="top"><b>Custom accent colour</b>{tag('Diraja')}</div><p className="muted" style={{ fontSize: 13 }}>Match the card to your wedding colours.</p>
+                <input type="color" aria-label="Accent colour" value={c.accent} onChange={(e) => set('accent', e.target.value)} style={{ width: 64, height: 36, border: '1px solid var(--line)', borderRadius: 8, background: 'none', ...dim(c.useAccent) }} /></div></div>
+              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Effect</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>A light layer that drifts over the card. Kept slow and sparse so it never fights the design.</p>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{Object.entries(EFFECTS).map(([k, f]) => <button key={k} type="button" className="chip" aria-pressed={(c.effect || 'none') === k} onClick={() => set('effect', k)}>{f.label}</button>)}</div></div></div>
             </div>}
 
             {tab === 1 && <div className="panel on">
@@ -400,6 +391,12 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
 
             {tab === 3 && <div className="panel on">
               <p className="muted">Choose what your card shows, rename the headings, and write in your own words. The phone shows every change.</p>
+              <div className="section-title" style={{ marginTop: 18 }}><h3>Language</h3></div>
+              <div className="fieldset">
+                <div className="field"><label htmlFor="f-lang">Card language</label><select id="f-lang" value={c.lang} onChange={(e) => set('lang', e.target.value as Card['lang'])}><option value="ms">Bahasa Melayu</option><option value="en">English</option></select>
+                  <label className="check" style={{ marginTop: 8 }}><input type="checkbox" checked={c.x_lang} onChange={(e) => set('x_lang', e.target.checked)} /> Let guests switch between BM and English</label><span className="hint">Your own wording stays as you wrote it.</span></div>
+              </div>
+              <div className="toggle-row"><Toggle label="Show Bismillah and doa" checked={c.bismillah} onChange={(v) => set('bismillah', v)} /><div className="body"><div className="top"><b>Show Bismillah and doa</b></div><p className="muted" style={{ fontSize: 13 }}>Adds the Bismillah at the top of the card and a short doa section near the end.</p></div></div>
               <div className="section-title"><h3>Sections</h3><span className="muted" style={{ fontSize: 12 }}>Untick to hide · type to rename</span></div>
               <div className="rows">{CARD_SECTIONS.map(([k, f]) => (
                 <label key={k} className="sec-row"><input type="checkbox" checked={!hidden.has(k)} onChange={(e) => { const h = new Set(hidden); if (e.target.checked) h.delete(k); else h.add(k); set('hideSecs', [...h]); }} />
@@ -506,6 +503,13 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                   ))}
                 </div></div></div>
               <div className="toggle-row"><Toggle label="Personal guest links" checked={c.x_guestlinks} onChange={(v) => set('x_guestlinks', v)} /><div className="body"><div className="top"><b>Personal guest links</b>{tag('Permata')}</div><p className="muted" style={{ fontSize: 13 }}>Put each guest&apos;s name on the cover of their own link.</p></div></div>
+              <div className="section-title" style={{ marginTop: 18 }}><h3>Sharing on WhatsApp</h3><span className="muted" style={{ fontSize: 12 }}>What guests see when you send the link</span></div>
+              <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>WhatsApp link preview</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>The picture shown when you share your link on WhatsApp, Telegram or Facebook. Landscape works best; it is cropped to 1200×630. Without one, your first gallery photo is used.</p>
+                <div className="og-prev">
+                  {c.ogImage ? <><img src={c.ogImage} alt="Link preview" /><button type="button" className="icon-btn" aria-label="Remove link preview image" onClick={() => removeMedia(c.ogImage, 'og')}>✕</button></>
+                    : <label className="add" style={{ height: '100%', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px dashed var(--muted)', cursor: 'pointer', color: 'var(--muted)', fontSize: 12 }}>{uploading === 'og' ? 'Uploading…' : 'Upload preview image'}<input type="file" accept="image/*" hidden disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'og'); }} /></label>}
+                </div></div></div>
+              <ShareMessageField c={c} set={(v) => set('shareMsg', v)} guest={sampleGuest(c)} link={`${SITE_URL}/${slug || 'nama-anda'}${c.x_guestlinks ? '/k7m2qx' : ''}`} />
             </div>}
 
             {tab === 5 && <div className="panel on">
