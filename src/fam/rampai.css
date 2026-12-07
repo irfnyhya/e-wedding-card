@@ -1,105 +1,100 @@
-/* ===== rampai: organza favour pouch ===== */
-.inv .cv-rampai,.inv .pg-rampai{background:radial-gradient(ellipse 90% 60% at 30% 18%,rgba(255,255,255,.28),transparent 70%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.18),transparent 60%),
-  linear-gradient(color-mix(in srgb,var(--ground) 70%,transparent),color-mix(in srgb,var(--ground) 70%,transparent)),url(assets/silk.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,normal,normal,soft-light,normal}
-.inv .cv-rampai{overflow:hidden;transition:opacity .5s 1s}
-.inv .rmp-scatter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* ===== rampai (redrawn): loose bunga rampai drawn flat as the composition; three layouts (tabur, kon, jalur) ===== */
+.inv .cv-rampai,.inv .pg-rampai,.fam-rampai .scroller{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:multiply}
+.inv .rmp-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
+.inv .rmp-drift{transform-origin:50% 45%;transform-box:view-box}
 
-/* the pouch, the card inside it and the bow */
-.inv .rmp-bag{position:absolute;left:6%;right:6%;top:2.5%;height:77%;filter:drop-shadow(0 14px 18px rgba(40,25,20,.22))}
-.inv .rmp-card{position:absolute;left:14%;right:14%;top:36%;bottom:4.5%;border-radius:2px;
-  background:linear-gradient(color-mix(in srgb,var(--sheet) 55%,transparent),color-mix(in srgb,var(--sheet) 55%,transparent)),url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:normal,multiply,normal;
-  box-shadow:0 1px 1px rgba(40,25,20,.12),0 8px 18px -8px rgba(40,25,20,.35)}
-.inv .rmp-rule{position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);pointer-events:none}
-.inv .rmp-rule::after{content:"";position:absolute;inset:3px;border:.5px solid color-mix(in srgb,var(--gold) 40%,transparent)}
-.inv .rmp-cn{position:absolute;width:26px;height:26px;pointer-events:none}
-.inv .rmp-cn svg{width:100%;height:100%;display:block}
-.inv .rmp-cn.tl{left:4px;top:4px}.inv .rmp-cn.tr{right:4px;top:4px;transform:scaleX(-1)}
-.inv .rmp-cn.bl{left:4px;bottom:4px;transform:scaleY(-1)}.inv .rmp-cn.br{right:4px;bottom:4px;transform:scale(-1)}
-.inv .rmp-inside{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
-.inv .rmp-pouch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;transform-origin:50% 0}
-.inv .rmp-tie{position:absolute;left:23%;right:23%;top:13.9%;z-index:3;pointer-events:none}
-.inv .rmp-tie svg,.inv .rmp-loose svg{width:100%;height:auto;display:block;overflow:visible}
+/* the wording */
+.inv .rmp-txt,.inv .rmp-low{position:absolute;z-index:2;display:flex;flex-direction:column;color:var(--rtx)}
+.inv .rmp-k{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.2;color:var(--rlab);margin:0;letter-spacing:0;text-transform:none}
+.inv .rmp-n{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:.98;color:var(--rnm);margin:0;display:flex;flex-direction:column;overflow-wrap:anywhere;letter-spacing:-.01em}
+.inv .rmp-n i{font-style:italic;font-weight:400;color:var(--rlab)}
+.inv .rmp-d{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:20px;line-height:1.3;margin:0;color:var(--rtx)}
+.inv .rmp-d i{font-style:italic;font-weight:400;color:var(--rlab)}
+.inv .rmp-v{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;line-height:1.3;margin:2px 0 0;color:var(--rtx)}
+.inv .rmp-sprig{display:block;width:60px;height:16px;margin:16px auto 14px;fill:var(--rln)}
 
-/* the printed text */
-.inv .rmp-text{position:absolute;left:7%;right:7%;top:50%;translate:0 -50%;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .rmp-k{font-family:"Cormorant Garamond",serif;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin:0;line-height:1.5}
-.inv .rmp-names{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(36px,11cqi,44px);line-height:1.02;color:var(--accent);margin:12px 0 4px;display:flex;flex-direction:column;align-items:center}
-.inv .rmp-names i{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.5em;color:var(--accent);line-height:1;margin:2px 0}
-.inv .rmp-knot{width:60px;height:16px;display:block;margin:4px auto 8px;stroke:var(--gold);fill:none}
-.inv .rmp-knot circle{fill:var(--gold)}
-.inv .rmp-date{font-family:"Cormorant Garamond",serif;font-size:14px;font-weight:600;letter-spacing:.3em;color:var(--ink);margin:0}
-.inv .rmp-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--ink);opacity:.8;margin:2px 0 0}
-.inv .rmp-bis{font-family:"Amiri",serif;font-size:17px;color:var(--accent);margin:0 0 10px}
+/* tabur: centred in the clearing, the names stacked large */
+.inv .rmp-tabur .rmp-txt{left:13%;right:13%;top:39.5%;translate:0 -50%;align-items:center;text-align:center}
+.inv .rmp-tabur .rmp-n{font-size:min(64px,17cqi,calc(680px / var(--nl)));align-items:center;margin:14px 0 0}
+.inv .rmp-tabur .rmp-n i{font-size:.5em;line-height:1.25}
+.inv .rmp-tabur .rmp-d i{margin-right:.3em}
+.inv .rmp-tabur .rmp-d i::after{content:","}
+/* kon: flush right above the spill, the names upright; the guest flush left below it */
+.inv .rmp-kon .rmp-txt{left:16%;right:8%;top:7.5%;align-items:flex-end;text-align:right}
+.inv .rmp-kon .rmp-n{font-size:min(62px,16.5cqi,calc(640px / var(--nl)));align-items:flex-end;margin:12px 0 18px}
+.inv .rmp-kon .rmp-n i{font-size:.56em;line-height:1.2}
+.inv .rmp-kon .rmp-d i{display:block}
+.inv .rmp-kon .rmp-d{padding-right:12px;border-right:1px solid var(--rln)}
+.inv .rmp-kon .rmp-v{padding-right:13px}
+/* jalur: the names on one line over the path of rampai, the date under it */
+.inv .rmp-jalur .rmp-txt{left:7%;right:7%;top:12%;align-items:center;text-align:center}
+.inv .rmp-jalur .rmp-n{display:block;font-size:min(48px,12.6cqi,calc(820px / (var(--nl) * 2 + 3)));font-style:italic;font-weight:500;margin:16px 0 0}
+.inv .rmp-jalur .rmp-n i{font-size:.72em;margin:0 .06em}
+.inv .rmp-jalur .rmp-k::after{content:"";display:block;width:1px;height:26px;margin:14px auto 0;background:var(--rln)}
+.inv .rmp-jalur .rmp-low{left:10%;right:10%;top:64%;align-items:center;text-align:center}
+.inv .rmp-jalur .rmp-d i{margin-right:.3em}
+.inv .rmp-jalur .rmp-d i::after{content:","}
 
-/* the guest tag and the button below the pouch */
-.inv .rmp-foot{position:absolute;left:0;right:0;bottom:3.4%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .35s,transform .5s}
-.inv .rmp-tag{position:relative;min-width:62%;max-width:80%;padding:9px 24px 9px 38px;box-sizing:border-box;text-align:center;rotate:-1.6deg;color:var(--ink);
-  background:linear-gradient(color-mix(in srgb,var(--sheet) 50%,transparent),color-mix(in srgb,var(--sheet) 50%,transparent)),url(assets/paper.jpg) 0 0/240px,var(--sheet);background-blend-mode:normal,multiply,normal;
-  clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);filter:drop-shadow(0 3px 4px rgba(40,25,20,.25))}
-.inv .rmp-tag::after{content:"";position:absolute;inset:4px 5px 4px 20px;border:.6px dashed color-mix(in srgb,var(--gold) 70%,transparent);pointer-events:none}
-.inv .rmp-eye{position:absolute;left:13px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--ground);box-shadow:inset 0 1px 2px rgba(0,0,0,.4),0 0 0 2px color-mix(in srgb,var(--gold) 70%,transparent)}
-.inv .rmp-tag small{display:block;font-family:"Cormorant Garamond",serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.inv .rmp-tag b{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:25px;line-height:1.2;color:var(--ink)}
-.inv .rmp-open{border:0;cursor:pointer;padding:13px 36px;border-radius:999px;white-space:nowrap;color:#fff;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--ribd) 88%,#fff),var(--ribd) 60%,color-mix(in srgb,var(--ribd) 80%,#000));
-  font-family:"Cormorant Garamond",serif;font-size:13px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;text-shadow:0 1px 1px rgba(0,0,0,.35);
-  box-shadow:0 8px 16px -8px var(--ribd),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12)}
-
-/* opening: the bow unties, the organza slips down off the card */
-.inv .rmp-tie{transition:transform .6s cubic-bezier(.5,0,.3,1),opacity .5s}
-.inv .cv-rampai .rmp-pouch{transition:transform 1.15s .2s cubic-bezier(.55,0,.35,1),opacity .6s .75s}
-.inv .cv-rampai .rmp-scatter{transition:opacity .6s .4s}
-.inv.opening .cv-rampai .rmp-tie{transform:translateY(-18%) scale(.7);opacity:0}
-.inv.opening .cv-rampai .rmp-pouch{transform:translateY(62%) scaleY(.55);opacity:0}
-.inv.opening .rmp-foot{opacity:0;transform:translateY(16px)}
+/* cover */
+.inv .cv-rampai{overflow:hidden;color:var(--rtx);transition:opacity .45s .9s}
+.inv .cv-rampai .rmp-txt,.inv .cv-rampai .rmp-low{transition:opacity .4s .25s}
+.inv .rmp-foot{position:absolute;left:10%;right:10%;bottom:4.5%;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;transition:opacity .35s}
+.inv .rmp-kon .rmp-foot{left:7%;right:40%;align-items:flex-start;text-align:left}
+.inv .rmp-to{margin:0;color:var(--rtx)}
+.inv .rmp-to small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--rlab)}
+.inv .rmp-to b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;line-height:1.2}
+.inv .rmp-open,.inv .rmp-btn{cursor:pointer;border:0;border-radius:1px;padding:13px 28px;white-space:nowrap;text-decoration:none;display:inline-block;background:var(--rnm);color:var(--ground);
+  font-family:"Cormorant Garamond",serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 0 0 3px var(--rnm),inset 0 0 0 4px color-mix(in srgb,var(--ground) 55%,transparent)}
+.inv .rmp-open:focus-visible,.inv .rmp-btn:focus-visible{outline:2px solid var(--rln);outline-offset:4px}
+.inv .cv-rampai .cv-mono{color:var(--rnm);margin:0 auto 10px}
+.inv .cv-rampai.rmp-kon .cv-mono{margin:10px 0 0 auto}
+.inv .cv-rampai .cv-mono{--mw:clamp(66px,19cqi,80px);width:calc(var(--mw)*min(var(--ms,1),1.4));font-size:calc(clamp(28px,8.4cqi,35px)*min(var(--ms,1),1.4)*var(--mfz,1))}
+.inv .cv-rampai .cv-mono.solo{--mw:clamp(104px,29cqi,124px);font-size:calc(clamp(44px,12.5cqi,54px)*min(var(--ms,1),1.4)*var(--mfz,1));margin-top:14px;margin-bottom:14px}
+.inv .cv-rampai.rmp-jalur .cv-mono{margin:12px auto 0}
+.inv .cv-rampai .rmp-txt:has(.cv-mono:not(.solo)) .rmp-n{font-size:min(50px,13.5cqi,calc(540px / var(--nl)))}
+.inv .cv-rampai.rmp-jalur .rmp-txt:has(.cv-mono:not(.solo)) .rmp-n{font-size:min(34px,9cqi,calc(600px / var(--nl)));margin-top:8px;line-height:1.08;text-wrap:balance}
+.inv .cv-rampai.rmp-jalur .rmp-txt:has(.cv-mono:not(.solo)){top:7%}
+.inv .cv-rampai.rmp-jalur .rmp-txt:has(.cv-mono:not(.solo)) .cv-mono{--mw:clamp(58px,16cqi,66px);font-size:calc(clamp(24px,7cqi,29px)*min(var(--ms,1),1.4)*var(--mfz,1))}
+.inv .cv-rampai.rmp-jalur .rmp-txt:has(.cv-mono) .rmp-k::after{height:14px;margin-top:8px}
+/* wording in the middle: tabur already sits in its clearing; kon and jalur keep clear of the rampai */
+.inv .cv-rampai.rmp-tabur .rmp-txt[style*="top: 50%"]{top:41%!important}
+.inv .cv-rampai.rmp-kon .rmp-txt[style*="top: 50%"]{top:30%!important}
+.inv .cv-rampai.rmp-jalur .rmp-txt[style*="top: 50%"]{top:27%!important}
+/* opening: the rampai drifts outward and fades, as if a hand swept it aside */
+.inv .cv-rampai .rmp-drift,.inv .cv-rampai .rmp-cone{transition:transform 1.2s cubic-bezier(.3,0,.2,1),opacity 1s ease-in .15s}
+.inv.opening .cv-rampai .rmp-drift{transform:scale(1.16) rotate(4deg);opacity:0}
+.inv.opening .cv-rampai .rmp-cone{transform:translate(30px,40px);opacity:0}
+.inv.opening .cv-rampai .rmp-txt,.inv.opening .cv-rampai .rmp-low,.inv.opening .rmp-foot{opacity:0;transition-delay:0s}
 .inv.opening .cv-rampai{opacity:0}
 
-/* page: the card out of its pouch on the cloth */
-.inv .pg-rampai{padding:0;justify-content:flex-start}
-.inv .rmp-empty{position:absolute;left:-26%;top:-5%;width:72%;aspect-ratio:300/420;rotate:-28deg;opacity:.95;pointer-events:none}
-.inv .rmp-loose{position:absolute;right:-6%;bottom:58px;width:52%;rotate:-14deg;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
-.inv .rmp-pcard{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:86px 22px 96px;width:calc(100% - 44px);box-sizing:border-box;z-index:2}
-.inv .rmp-body{position:relative;padding:38px 24px 32px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .pg-rampai .rmp-names{font-size:clamp(46px,14cqi,56px);margin:12px 0 2px}
-.inv .pg-rampai .rmp-date{font-size:13px}
-.inv .rmp-ph{margin:0 auto 16px;border:5px solid var(--sheet);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 8px 16px -8px rgba(0,0,0,.4)}
-.inv .rmp-row{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;margin:22px 0 4px;border-top:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-bottom:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
-.inv .rmp-row a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 3px;color:var(--ink);text-decoration:none;min-width:0}
-.inv .rmp-row a + a{border-left:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
-.inv .rmp-row small{font-family:"Cormorant Garamond",serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.inv .rmp-row b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.inv .rmp-pill{margin-top:22px;padding:12px 30px;border-radius:999px;color:#fff;text-decoration:none;white-space:nowrap;background:linear-gradient(180deg,color-mix(in srgb,var(--ribd) 88%,#fff),var(--ribd) 60%,color-mix(in srgb,var(--ribd) 80%,#000));
-  font-family:"Cormorant Garamond",serif;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 1px 1px rgba(0,0,0,.35);box-shadow:0 8px 16px -8px var(--ribd)}
+/* page: the same layout filling the first screen, then the photo and the details */
+.inv .pg-rampai{color:var(--rtx);padding:0 0 34px;justify-content:flex-start;overflow:hidden}
+.inv .rmp-fold{position:relative;width:100%;height:calc(var(--fh,760px) - 58px);min-height:560px;overflow:hidden}
+.inv .rmp-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 13% 8px;width:100%;color:var(--rtx)}
+.inv .rmp-more .couple-ph{margin:0 auto 22px;aspect-ratio:1;border-radius:50%;width:min(58%,210px);box-shadow:0 0 0 1px var(--rln),0 0 0 6px var(--ground),0 0 0 7px color-mix(in srgb,var(--rln) 60%,transparent)}
+.inv .rmp-more .rmp-sprig{margin:0 auto 10px}
+.inv .rmp-bis{font-family:"Amiri",serif;font-size:19px;color:var(--rnm);margin:0 0 12px}
+.inv .rmp-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;margin:0;color:var(--rtx)}
+.inv .rmp-tm{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:17px;margin:4px 0 0;color:var(--rlab)}
+.inv .rmp-btn{margin-top:22px}
 
-/* skin: cream cards with a strip of organza across the top and a little bow under each heading */
-.fam-rampai .scroller{background:radial-gradient(ellipse 90% 40% at 30% 0,rgba(255,255,255,.2),transparent 70%),linear-gradient(color-mix(in srgb,var(--ground) 70%,transparent),color-mix(in srgb,var(--ground) 70%,transparent)),url(assets/silk.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,normal,soft-light,normal}
-.fam-rampai.cardsecs .sec{position:relative;overflow:hidden;border-radius:2px;color:var(--ink);padding-top:44px;
-  background:linear-gradient(color-mix(in srgb,var(--sheet) 55%,transparent),color-mix(in srgb,var(--sheet) 55%,transparent)),url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:normal,multiply,normal;
-  box-shadow:inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--gold) 50%,transparent),0 14px 26px -14px rgba(40,25,20,.45)}
-.fam-rampai.cardsecs .sec::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;pointer-events:none;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--orgd) 30%,transparent) 0 .6px,transparent .6px 3px),
-  linear-gradient(180deg,color-mix(in srgb,var(--org) 85%,transparent),color-mix(in srgb,var(--org) 45%,transparent));
-  border-bottom:1px dashed color-mix(in srgb,var(--orgd) 60%,transparent)}
-.fam-rampai .sec h2{font-family:"Pinyon Script",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:36px;line-height:1.15;color:var(--accent);display:flex;flex-direction:column;align-items:center}
-.fam-rampai .sec h2 .rmp-knot{margin:2px auto 0}
+/* skin: paper cards with a few strips and petals tucked in the corner; italic headings over two crossed cempaka petals */
+.fam-rampai.cardsecs .sec{position:relative;background:url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:multiply;color:var(--ink);border-radius:1px;overflow:hidden;padding-top:42px;
+  box-shadow:inset 0 0 0 10px var(--sheet),inset 0 0 0 11px color-mix(in srgb,var(--gold) 45%,transparent),0 12px 24px -14px rgba(0,0,0,.4)}
+.fam-rampai.cardsecs .sec::before{content:"";position:absolute;right:0;top:0;width:150px;height:112px;pointer-events:none;background:var(--rcorner) right top/contain no-repeat;filter:drop-shadow(.4px 1px .7px rgba(0,0,0,.22))}
+.fam-rampai .sec h2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:32px;letter-spacing:0;text-transform:none;line-height:1.15;color:var(--accent)}
+.fam-rampai .sec h2::after{content:"";display:block;width:56px;height:14px;margin:8px auto 0;background:var(--gold);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -12 60 16'%3E%3Cpath d='M-2 2C-8 -1 -18 -1 -27 -6C-18 -6 -8 -4 -2 2ZM2 2C8 -1 18 -1 27 -6C18 -6 8 -4 2 2Z'/%3E%3Ccircle cx='0' cy='2' r='1.6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -12 60 16'%3E%3Cpath d='M-2 2C-8 -1 -18 -1 -27 -6C-18 -6 -8 -4 -2 2ZM2 2C8 -1 18 -1 27 -6C18 -6 8 -4 2 2Z'/%3E%3Ccircle cx='0' cy='2' r='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
+.fam-rampai .sec,.fam-rampai .sec p,.fam-rampai .info b{color:var(--ink)}
 .fam-rampai .info,.fam-rampai .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-rampai .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent)!important;padding:13px 6px!important}
+.fam-rampai .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:13px 6px!important}
 .fam-rampai .info > div:last-child{border-bottom:0!important}
-.fam-rampai .info span{color:var(--accent);letter-spacing:.2em}
-.fam-rampai .ibtn{border-radius:999px;border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent);background:transparent}
-.fam-rampai .seg button[aria-pressed="true"],.fam-rampai button.submit{font-weight:700;background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
-.fam-rampai button.submit{border-radius:999px}
+.fam-rampai .info span{font-family:"Cormorant Garamond",serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:16px!important;opacity:1!important;color:var(--accent)}
+.fam-rampai .ibtn{border-radius:1px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.fam-rampai .seg button[aria-pressed="true"],.fam-rampai button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
 .fam-rampai .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
 .fam-rampai .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .rmp-tie,.inv .rmp-pouch,.inv .rmp-foot,.inv .cv-rampai .rmp-scatter{transition:none}.inv .cv-rampai{transition:opacity .3s}}
-
-.fam-rampai .info span{opacity:1!important;font-size:12px!important}
-.fam-rampai .info span,.fam-rampai .sec .small,.fam-rampai .sec small{opacity:1!important}
-/* room for the couple's monogram: the card sits higher and larger in the pouch, the loose petals inside settle out of the way */
-.inv .cv-rampai:has(.cv-mono) .rmp-card{top:28.5%;bottom:3%;left:11%;right:11%}
-.inv .cv-rampai:has(.cv-mono) .rmp-inside{opacity:0}
-.inv .cv-rampai:has(.cv-mono) .rmp-names{font-size:clamp(30px,9cqi,36px);margin:6px 0 0}
-.inv .cv-rampai:has(.cv-mono) .rmp-knot{margin:2px auto 4px}
-.inv .cv-rampai .cv-mono{margin:12px auto 8px}
-.inv .rmp-pill{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
-.fam-rampai .count span,.fam-rampai .att span{font-size:12px!important;opacity:1!important}
+.fam-rampai .sec > .rule{display:none}
+.inv.fam-rampai.immersive .scroller > .page{transform:none;opacity:1}
+@media (prefers-reduced-motion: reduce){.inv .cv-rampai .rmp-drift,.inv .cv-rampai .rmp-cone{transition:opacity .3s}.inv.opening .cv-rampai .rmp-drift,.inv.opening .cv-rampai .rmp-cone{transform:none}.inv .cv-rampai{transition-duration:.3s}}

@@ -1,101 +1,143 @@
-/* ===== diorama: a tunnel book of hand-cut paper behind glass ===== */
-.inv .drm-in{position:absolute;left:5.5%;right:5.5%;top:4%;bottom:21%;overflow:hidden;border-radius:1px;background:var(--wall)}
-.inv .drm-wall{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 30% 20%,rgba(255,255,255,.14),transparent 70%),url(assets/paper.jpg) 0 0/260px,var(--wall);background-blend-mode:normal,multiply,normal}
-/* one sheet: the paper (pp) cut by its mask, and under it the same cut a hair higher in a paler tone: the lit cut face */
+/* ===== diorama (redrawn): a tunnel book of cut paper filling the card; three scenes (kampung, bulan, sawah) ===== */
+.inv .drm-wall{position:absolute;inset:0;background:radial-gradient(ellipse 90% 55% at 28% 12%,rgba(255,255,255,.16),transparent 70%),url(assets/paper.jpg) 0 0/260px,var(--wall);background-blend-mode:normal,multiply,normal}
+.inv .drm-dk .drm-wall{background:radial-gradient(ellipse 90% 55% at 28% 12%,rgba(255,255,255,.07),transparent 70%),url(assets/paper.jpg) 0 0/260px,var(--wall);background-blend-mode:normal,multiply,normal}
+/* one sheet: the paper (pp) cut by its mask, and under it the same cut a hair higher in a paler tone: the lit cut edge */
 .inv .drm-ly{position:absolute;inset:0;pointer-events:none}
 .inv .drm-ly > i{position:absolute;inset:0;-webkit-mask:var(--m) center bottom/cover no-repeat;mask:var(--m) center bottom/cover no-repeat}
-.inv .drm-ly .pp{background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 45%,rgba(0,0,0,.08)),url(assets/paper.jpg) 0 0/230px,var(--c);background-blend-mode:normal,multiply,normal}
-.inv .drm-ly .lt{transform:translate(-.6px,-1.1px);background:color-mix(in srgb,var(--c) 45%,#fff)}
-.inv .drm-ly.d1{--c:var(--t1);filter:drop-shadow(1.5px 2.5px 2px rgba(0,0,0,.16))}
-.inv .drm-ly.d2{--c:var(--t2);filter:drop-shadow(2px 3.5px 3px rgba(0,0,0,.2))}
-.inv .drm-ly.d3{--c:var(--t3);filter:drop-shadow(2.5px 4px 3.5px rgba(0,0,0,.24))}
-.inv .drm-ly.df{--c:var(--fl);filter:drop-shadow(1.5px 2.5px 2px rgba(0,0,0,.28))}
+.inv .drm-ly .pp{background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 45%,rgba(0,0,0,.07)),url(assets/paper.jpg) 0 0/230px,var(--c);background-blend-mode:normal,multiply,normal}
+.inv .drm-ly .lt{transform:translate(-.6px,-1.1px);background:color-mix(in srgb,var(--c) 50%,#fff)}
+.inv .drm-dk .drm-ly .lt{background:color-mix(in srgb,var(--c) 68%,#fff)}
+.inv .drm-ly.d0{--c:var(--sun);filter:drop-shadow(1px 2px 2px rgba(0,0,0,.12))}
+.inv .drm-ly.d0 .lt,.inv .drm-ly.dg .lt{display:none}
+.inv .drm-ly.dg{--c:var(--glow)}
+.inv .drm-ly.dg .pp{background:var(--glow)}
+.inv .drm-ly.d1{--c:var(--t1);filter:drop-shadow(1.5px 2.5px 2px rgba(0,0,0,.17))}
+.inv .drm-ly.d2{--c:var(--t2);filter:drop-shadow(2px 3.5px 3px rgba(0,0,0,.21))}
+.inv .drm-ly.d3{--c:var(--t3);filter:drop-shadow(2.5px 4px 3.5px rgba(0,0,0,.25))}
+.inv .drm-ly.df{--c:var(--fl);filter:drop-shadow(1.5px 2.5px 2px rgba(0,0,0,.3))}
 .inv .drm-ly.df .pp{background:url(assets/paper.jpg) 0 0/160px,var(--c);background-blend-mode:multiply}
-.inv .drm-ly.d4{--c:var(--t4);filter:drop-shadow(3px 5px 5px rgba(0,0,0,.3))}
-/* the inside walls of the box and a faint pane of glass */
+.inv .drm-ly.d4{--c:var(--t4);filter:drop-shadow(3px 5px 5px rgba(0,0,0,.32))}
+.inv .drm-dk .drm-ly.d1,.inv .drm-dk .drm-ly.d2{filter:drop-shadow(2px 3.5px 3px rgba(0,0,0,.4))}
+.inv .drm-dk .drm-ly.d3,.inv .drm-dk .drm-ly.d4{filter:drop-shadow(3px 5px 5px rgba(0,0,0,.5))}
+/* the walls of the box: a shade along the top and the sides, as if the card were the open face of a shallow box */
 .inv .drm-depth{position:absolute;inset:0;z-index:5;pointer-events:none;
-  background:linear-gradient(122deg,rgba(255,255,255,.16),rgba(255,255,255,0) 26%,rgba(255,255,255,0) 64%,rgba(255,255,255,.07) 71%,rgba(255,255,255,0) 77%);
-  box-shadow:inset 0 14px 16px -8px rgba(0,0,0,.4),inset 12px 0 14px -9px rgba(0,0,0,.3),inset -10px 0 14px -9px rgba(0,0,0,.22),inset 0 -6px 10px -6px rgba(0,0,0,.2)}
-.inv .drm-k{font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.3em;padding-left:.32em;text-transform:uppercase}
-.inv .drm-n,.inv .drm-names{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 30;font-weight:500;line-height:1;display:flex;flex-direction:column;align-items:center;overflow-wrap:anywhere;letter-spacing:-.01em}
-.inv .drm-n span,.inv .drm-names span{font-family:"Jost",sans-serif;font-style:normal;font-weight:400;font-size:.3em;letter-spacing:.3em;padding-left:.3em;line-height:2.1}
+  background:linear-gradient(122deg,rgba(255,255,255,.12),rgba(255,255,255,0) 24%);
+  box-shadow:inset 0 16px 18px -10px rgba(0,0,0,.32),inset 12px 0 16px -11px rgba(0,0,0,.24),inset -10px 0 16px -11px rgba(0,0,0,.18)}
 
-/* cover: the frame of the box is a deep mat of the same card */
-.inv .cv-diorama{background:var(--frame);overflow:hidden;transition:opacity .4s 1.05s}
-.inv .drm-frame{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.06)),url(assets/paper.jpg) 0 0/240px,var(--frame);background-blend-mode:normal,multiply,normal}
-.inv .drm-frame::after{content:"";position:absolute;left:calc(5.5% - 8px);right:calc(5.5% - 8px);top:calc(4% - 8px);bottom:calc(21% - 8px);border-radius:2px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(0,0,0,.16),inset 0 0 0 8px color-mix(in srgb,var(--frame) 86%,#000),inset 1px 1px 0 8px rgba(255,255,255,.22)}
-.inv .drm-txt{position:absolute;left:14%;right:14%;top:21.5%;z-index:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--txt);transition:opacity .4s .5s}
-.inv .drm-txt .drm-k{color:var(--txk);letter-spacing:.24em;padding-left:.24em}
-.inv .drm-n{font-size:clamp(40px,12.4cqi,50px);margin:16px 0 14px}
-.inv .drm-n span{color:var(--txk)}
-.inv .drm-d{font-family:"Jost",sans-serif;font-weight:400;font-size:14px;letter-spacing:.34em;padding-left:.34em;color:var(--txk)}
-.inv .drm-d::before{content:"";display:block;width:38px;height:1px;margin:0 auto 12px;background:currentColor;opacity:.6}
-.inv .cv-diorama .cv-mono{color:var(--txk)}
-.inv .drm-txt:has(.cv-mono) .drm-n{font-size:clamp(34px,10.6cqi,42px);margin:8px 0 10px}
-.inv .drm-txt .cv-mono{zoom:calc(.8 - (var(--ms,1) - 1)*.22);margin:12px auto 4px}
-.inv .drm-txt .cv-mono.solo{margin:16px auto 12px}
-.inv .drm-foot{position:absolute;left:0;right:0;top:80.5%;bottom:1.5%;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .35s}
-/* the guest's name on a small engraved brass plate screwed to the frame */
-.inv .drm-plaque{position:relative;padding:6px 24px 7px;min-width:52%;text-align:center;border-radius:1px;color:#17110a;
-  background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 40%,rgba(0,0,0,.14)),url(assets/foil.jpg) 0 0/160px,#ccae74;background-blend-mode:normal,overlay,normal;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 0 4px rgba(0,0,0,.06),inset 0 0 0 5px rgba(0,0,0,.18),1px 2px 3px rgba(0,0,0,.3)}
-.inv .drm-plaque::before,.inv .drm-plaque::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff4d6,#7f612a)}
-.inv .drm-plaque::before{left:8px}.inv .drm-plaque::after{right:8px}
-.inv .drm-plaque small{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.inv .drm-plaque b{display:block;font-family:"Bodoni Moda",serif;font-style:italic;font-weight:500;font-size:18px;line-height:1.3}
-.inv .drm-open,.inv .drm-pill{cursor:pointer;border:0;padding:12px 30px;border-radius:2px;color:var(--sheet);background:url(assets/paper.jpg) 0 0/160px,color-mix(in srgb,var(--accent) 90%,#000);background-blend-mode:multiply;
-  font-family:"Jost",sans-serif;font-weight:500;font-size:13px;letter-spacing:.28em;text-transform:uppercase;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 90%,#000),inset 0 0 0 4px rgba(255,255,255,.35),2px 4px 8px -2px rgba(0,0,0,.35)}
+/* the wording */
+.inv .drm-txt{position:absolute;z-index:0;display:flex;flex-direction:column;color:var(--txt)}
+.inv .drm-k{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:19px;line-height:1.2;color:var(--txk);margin:0;text-transform:none;letter-spacing:0}
+.inv .drm-n{font-family:"Bodoni Moda",serif;font-weight:500;font-variation-settings:"opsz" 40;line-height:1;display:flex;flex-direction:column;overflow-wrap:anywhere;letter-spacing:-.005em;margin:0;color:var(--txt)}
+.inv .drm-n i{font-style:italic;font-weight:400;color:var(--txk)}
+.inv .drm-d{font-family:"Jost",sans-serif;font-weight:400;font-size:15px;letter-spacing:.05em;line-height:1.35;margin:0;color:var(--txt)}
+.inv .drm-d i{font-family:"Bodoni Moda",serif;font-style:italic;letter-spacing:0;font-size:17px;color:var(--txk)}
+.inv .drm-v{font-family:"Jost",sans-serif;font-weight:400;font-size:14px;line-height:1.35;margin:4px 0 0;color:var(--txt);opacity:.88}
+
+/* kampung: flush left in the sky, the names large and upright, the day in italic over the date */
+.inv .drm-kampung .drm-txt{left:9%;right:12%;top:7%;align-items:flex-start;text-align:left}
+.inv .drm-kampung .drm-n{font-size:min(58px,15.5cqi,calc(560px / var(--nl)));margin:12px 0 16px;align-items:flex-start}
+.inv .drm-kampung .drm-n{display:block}.inv .drm-kampung .drm-n .a{display:block}
+.inv .drm-kampung .drm-n i{font-size:.62em;margin-right:.22em}
+.inv .drm-kampung .drm-d i{display:block}
+.inv .drm-kampung .drm-d{padding-left:12px;border-left:1px solid color-mix(in srgb,var(--txk) 55%,transparent)}
+.inv .drm-kampung .drm-v{padding-left:13px}
+/* bulan: centred on the moon, the names in italic */
+.inv .drm-bulan .drm-txt{left:19%;right:19%;top:42%;translate:0 -50%;align-items:center;text-align:center}
+.inv .drm-bulan .drm-n{font-style:italic;font-weight:400;font-size:min(46px,12.6cqi,calc(460px / var(--nl)));margin:8px 0 10px;align-items:center;line-height:1.02}
+.inv .drm-bulan .drm-n i{font-size:.56em;line-height:1.15}
+.inv .drm-bulan .drm-d{font-size:14px}
+.inv .drm-bulan .drm-d i{font-size:16px}
+.inv .drm-bulan .drm-v{font-size:13px;max-width:82%}
+/* sawah: the names in capitals in the sky, the event under them; the date printed on the middle terrace */
+.inv .drm-sawah .drm-txt{left:9%;right:9%;top:8%;align-items:center;text-align:center}
+.inv .drm-sawah .drm-n{font-size:min(44px,12cqi,calc(450px / var(--nl)));text-transform:uppercase;letter-spacing:.04em;font-weight:500;font-variation-settings:"opsz" 40;align-items:center;line-height:1.04;margin:0 0 12px}
+.inv .drm-sawah .drm-n i{text-transform:none;font-size:.62em;letter-spacing:0;line-height:1.2}
+.inv .drm-sawah .drm-k{font-size:20px}
+.inv .drm-sawah .drm-k::before{content:"";display:block;width:30px;height:1px;margin:0 auto 12px;background:currentColor;opacity:.55}
+.inv .drm-low{position:absolute;left:12%;right:12%;top:68.6%;height:11.8%;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.inv .drm-low .drm-d,.inv .drm-low .drm-v{color:var(--dtx);opacity:1}
+.inv .drm-low .drm-d{font-weight:500;font-size:15px}
+.inv .drm-low .drm-d i{color:var(--dtx);margin-right:.4em;font-weight:400}
+.inv .drm-low .drm-v{font-size:13.5px;margin-top:2px}
+
+/* cover */
+.inv .cv-diorama{background:var(--wall);overflow:hidden;transition:opacity .4s 1.05s}
+.inv .cv-diorama .drm-txt{transition:opacity .4s .3s}
+.inv .drm-foot{position:absolute;left:8%;right:8%;bottom:2.6%;z-index:6;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;transition:opacity .35s}
+.inv .drm-to{margin:0;color:var(--ftx)}
+.inv .drm-to small{display:block;font-family:"Bodoni Moda",serif;font-style:italic;font-size:15px;opacity:.92}
+.inv .drm-to b{display:block;font-family:"Jost",sans-serif;font-weight:500;font-size:17px;letter-spacing:.02em;line-height:1.25}
+/* the open control: a cream paper tag with a punched hole, cut with notched ends */
+.inv .drm-open,.inv .drm-pill{cursor:pointer;border:0;padding:0;background:none;filter:drop-shadow(1.5px 3px 2.5px rgba(0,0,0,.35));text-decoration:none;display:inline-block}
+.inv .drm-open span,.inv .drm-pill{display:block;position:relative;padding:11px 30px 11px 40px;color:color-mix(in srgb,var(--t4) 80%,#000);
+  background:radial-gradient(circle at 19px 50%,rgba(0,0,0,.28) 0 3.2px,transparent 3.6px),url(assets/paper.jpg) 0 0/160px,var(--fl);background-blend-mode:normal,multiply,normal;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 8px) 50%,100% 100%,12px 100%,0 50%);
+  font-family:"Jost",sans-serif;font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.inv .drm-open:focus-visible{outline:2px solid var(--ftx);outline-offset:4px}
+.inv .cv-diorama .cv-mono{color:var(--txk);margin:0 auto 10px}
+.inv .cv-diorama.drm-kampung .cv-mono{margin:12px 0 4px}
+.inv .cv-diorama .cv-mono{--mw:clamp(64px,18cqi,78px);width:calc(var(--mw)*min(var(--ms,1),1.4));font-size:calc(clamp(28px,8cqi,34px)*min(var(--ms,1),1.4)*var(--mfz,1))}
+.inv .cv-diorama .cv-mono.solo{--mw:clamp(100px,28cqi,120px);font-size:calc(clamp(42px,12cqi,52px)*min(var(--ms,1),1.4)*var(--mfz,1));margin-top:20px}
+.inv .cv-diorama.drm-kampung .drm-txt:has(.cv-mono:not(.solo)) .drm-n{font-size:min(46px,12.5cqi,calc(480px / var(--nl)));margin:8px 0 12px}
+.inv .cv-diorama.drm-sawah .drm-txt:has(.cv-mono:not(.solo)) .drm-n{font-size:min(36px,10cqi,calc(460px / var(--nl)))}
+.inv .cv-diorama.drm-bulan .drm-txt:has(.cv-mono) .cv-mono{--mw:clamp(52px,14cqi,60px);margin-bottom:4px}
+.inv .cv-diorama.drm-bulan .drm-txt:has(.cv-mono:not(.solo)) .drm-n{font-size:min(36px,10cqi,calc(400px / var(--nl)));margin:4px 0 6px}
+.inv .cv-diorama.drm-bulan .drm-txt:has(.cv-mono) .drm-v{display:none}
+.inv .cv-diorama.drm-bulan .drm-txt:has(.cv-mono.solo) .cv-mono{--mw:clamp(90px,24cqi,104px)}
+/* wording in the middle: kept in the sky (kampung, sawah) or on the moon (bulan) */
+.inv .cv-diorama.drm-kampung .drm-txt[style*="top: 50%"]{top:44%!important;translate:0 -100%!important}
+.inv .cv-diorama.drm-sawah .drm-txt[style*="top: 50%"]{top:43%!important;translate:0 -100%!important}
+.inv .cv-diorama.drm-bulan .drm-txt[style*="top: 50%"]{top:42%!important}
 /* opening: the sheets lift towards the guest one after another, front first, and the wall is left */
-.inv .cv-diorama .drm-ly{transition:transform 1s cubic-bezier(.5,0,.25,1),opacity .8s ease-in;transform-origin:50% 58%}
+.inv .cv-diorama .drm-ly{transition:transform 1s cubic-bezier(.5,0,.25,1),opacity .8s ease-in;transform-origin:50% 62%}
+.inv .cv-diorama .drm-low{transition:opacity .4s}
 .inv.opening .cv-diorama .d4{transform:scale(1.7);opacity:0}
-.inv.opening .cv-diorama .df{transform:scale(1.6);opacity:0;transition-delay:.08s}
-.inv.opening .cv-diorama .d3{transform:scale(1.55);opacity:0;transition-delay:.14s}
-.inv.opening .cv-diorama .d2{transform:scale(1.45);opacity:0;transition-delay:.22s}
-.inv.opening .cv-diorama .d1{transform:scale(1.35);opacity:0;transition-delay:.3s}
-.inv.opening .drm-txt,.inv.opening .drm-foot{opacity:0}
+.inv.opening .cv-diorama .df{transform:scale(1.6);opacity:0;transition-delay:.07s}
+.inv.opening .cv-diorama .d3{transform:scale(1.55);opacity:0;transition-delay:.13s}
+.inv.opening .cv-diorama .d2,.inv.opening .cv-diorama .dg{transform:scale(1.45);opacity:0;transition-delay:.2s}
+.inv.opening .cv-diorama .d1{transform:scale(1.35);opacity:0;transition-delay:.27s}
+.inv.opening .cv-diorama .d0{transform:scale(1.2);opacity:0;transition-delay:.33s}
+.inv.opening .cv-diorama .drm-txt,.inv.opening .cv-diorama .drm-low,.inv.opening .drm-foot{opacity:0;transition-delay:0s}
 .inv.opening .cv-diorama{opacity:0}
 
-/* page: a shallower box: the wall with the wording, the far hills, the ferns and the front sheet; it fits above the dock */
-.inv .pg-diorama{background:var(--frame);color:var(--txt);padding:16px 12px 76px;overflow:hidden;min-height:0!important;
-  background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.06)),url(assets/paper.jpg);background-size:auto,240px;background-blend-mode:normal,multiply}
-.inv .drm-pbox{position:relative;width:100%;max-width:380px;margin:0 auto;padding:9px;border-radius:2px;background:color-mix(in srgb,var(--frame) 86%,#000);box-shadow:0 0 0 1px rgba(255,255,255,.4),0 14px 24px -12px rgba(0,0,0,.45),inset 1px 1px 0 rgba(255,255,255,.22)}
-.inv .drm-pbox .drm-in{position:relative;inset:auto;min-height:min(600px,calc(100svh - 120px));display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:46px 0 0;
-  background:radial-gradient(ellipse 90% 50% at 30% 15%,rgba(255,255,255,.14),transparent 70%),url(assets/paper.jpg) 0 0/260px,var(--wall);background-blend-mode:normal,multiply,normal}
-.inv .drm-pt{position:relative;z-index:1;width:74%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--txt)}
-.inv .drm-pbox .drm-ly.pf{z-index:2}
-.inv .drm-pbox .drm-ly.d1{z-index:0}
-.inv .drm-pt .drm-k{color:var(--txk)}
-.inv .drm-names{font-size:clamp(40px,12cqi,50px);margin:14px 0 12px;color:var(--txt)}
-.inv .drm-names span{color:var(--txk)}
-.inv .drm-date{font-family:"Jost",sans-serif;font-weight:500;font-size:13px;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:var(--txk)}
-.inv .drm-date::before{content:"";display:block;width:38px;height:1px;margin:0 auto 12px;background:currentColor;opacity:.6}
-.inv .drm-hj,.inv .drm-ven{font-family:"Bodoni Moda",serif;font-style:italic;font-size:16px;margin-top:6px;line-height:1.3}
-.inv .drm-pt .couple-ph{margin-bottom:12px}
-.inv .drm-pill{position:relative;z-index:3;align-self:center;flex:0 0 auto;width:auto!important;margin-top:16px;text-decoration:none}
+/* page: the same scene, a sheet shallower, filling the first screen; then the photo and the details on the wall paper */
+.inv .pg-diorama{background:url(assets/paper.jpg) 0 0/260px,var(--wall);background-blend-mode:multiply;color:var(--mtx);padding:0 0 34px;justify-content:flex-start;overflow:hidden}
+.inv .drm-fold{position:relative;width:100%;height:calc(var(--fh,760px) - 58px);min-height:560px;overflow:hidden}
+.inv .drm-fold .drm-low .drm-d,.inv .drm-fold .drm-low .drm-v{opacity:1}
+.inv .drm-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 13% 8px;width:100%;color:var(--mtx)}
+.inv .drm-more .couple-ph{margin:0 auto 24px;aspect-ratio:1;border-radius:50%;width:min(58%,210px);box-shadow:0 0 0 6px var(--fl),3px 8px 14px -4px rgba(0,0,0,.35)}
+.inv .drm-bis{font-family:"Amiri",serif;font-size:19px;color:var(--mtk);margin:0 0 12px}
+.inv .drm-lf{display:block;width:14px;height:30px;margin:0 0 10px;background:var(--t3);-webkit-mask:var(--dleaf) center/contain no-repeat;mask:var(--dleaf) center/contain no-repeat;filter:drop-shadow(1px 1.5px 1px rgba(0,0,0,.25))}
+.inv .drm-hj{font-family:"Bodoni Moda",serif;font-style:italic;font-size:18px;margin:0;color:var(--mtx)}
+.inv .drm-tm{font-family:"Jost",sans-serif;font-weight:500;font-size:15px;letter-spacing:.06em;margin:6px 0 0;color:var(--mtk)}
+.inv .drm-pill{margin-top:22px;color:var(--ftx);background:radial-gradient(circle at 19px 50%,color-mix(in srgb,var(--ftx) 70%,transparent) 0 3.2px,transparent 3.6px),url(assets/paper.jpg) 0 0/160px,var(--t4);background-blend-mode:normal,multiply,normal;filter:drop-shadow(1.5px 3px 2.5px rgba(0,0,0,.3))}
+.inv .drm-ptm{position:absolute;left:0;right:0;bottom:4.5%;z-index:6;margin:0;text-align:center;font-family:"Jost",sans-serif;font-weight:500;font-size:15px;letter-spacing:.06em;color:var(--ftx)}
+.inv .pg-diorama.drm-bulan .drm-k{font-size:16px}
+.inv .pg-diorama.drm-bulan .drm-n{font-size:min(40px,11cqi,calc(440px / var(--nl)));margin:6px 0 8px}
+.inv .pg-diorama.drm-bulan .drm-d{font-size:13px}.inv .pg-diorama.drm-bulan .drm-v{font-size:12.5px}
 
-/* skin: cards of the wall paper, with two deckled hill sheets and a fern sprig along the foot */
+/* skin: cards of the sheet paper, with two deckled hill sheets along the foot */
 .fam-diorama .scroller{background:url(assets/paper.jpg) 0 0/240px,var(--frame);background-blend-mode:multiply}
 .fam-diorama.cardsecs .sec{position:relative;color:var(--ink);border-radius:2px;padding-bottom:50px!important;overflow:hidden;
   background:url(assets/paper.jpg) 0 0/240px,var(--sheet);background-blend-mode:multiply;
-  box-shadow:inset 0 0 0 7px color-mix(in srgb,var(--frame) 86%,#000),inset 0 12px 12px -4px rgba(0,0,0,.2),inset 10px 0 12px -7px rgba(0,0,0,.12),0 12px 22px -12px rgba(0,0,0,.4)}
-.fam-diorama.cardsecs .sec::before,.fam-diorama.cardsecs .sec::after{content:"";position:absolute;left:7px;right:7px;bottom:7px;height:30px;-webkit-mask:var(--dhill) 0 100%/180px 30px repeat-x;mask:var(--dhill) 0 100%/180px 30px repeat-x}
-.fam-diorama.cardsecs .sec::before{background:var(--t2);bottom:15px;-webkit-mask-position:70px 100%;mask-position:70px 100%;filter:drop-shadow(1.5px 2.5px 2px rgba(0,0,0,.18))}
+  box-shadow:inset 0 10px 12px -6px rgba(0,0,0,.16),inset 8px 0 12px -8px rgba(0,0,0,.1),0 12px 22px -12px rgba(0,0,0,.4)}
+.fam-diorama.cardsecs .sec::before,.fam-diorama.cardsecs .sec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;-webkit-mask:var(--dhill) 0 100%/180px 30px repeat-x;mask:var(--dhill) 0 100%/180px 30px repeat-x}
+.fam-diorama.cardsecs .sec::before{background:var(--t2);bottom:8px;-webkit-mask-position:70px 100%;mask-position:70px 100%;filter:drop-shadow(1.5px 2.5px 2px rgba(0,0,0,.18))}
 .fam-diorama.cardsecs .sec::after{background:var(--t4);height:24px;-webkit-mask-size:150px 24px;mask-size:150px 24px;filter:drop-shadow(2px 3px 3px rgba(0,0,0,.22))}
-.fam-diorama .sec h2{font-family:"Jost",sans-serif;font-weight:500;font-size:15px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;line-height:1.4;color:color-mix(in srgb,var(--accent) 92%,#000)}
-.fam-diorama .sec h2::before{content:"";display:block;width:14px;height:30px;margin:0 auto 8px;background:var(--t4);-webkit-mask:var(--dleaf) center/contain no-repeat;mask:var(--dleaf) center/contain no-repeat;filter:drop-shadow(1px 1.5px 1px rgba(0,0,0,.25))}
+.fam-diorama .sec h2{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:28px;letter-spacing:0;text-transform:none;line-height:1.2;color:color-mix(in srgb,var(--accent) 92%,#000)}
+.fam-diorama .sec h2::before{content:"";display:block;width:14px;height:30px;margin:0 auto 8px;background:var(--t3);-webkit-mask:var(--dleaf) center/contain no-repeat;mask:var(--dleaf) center/contain no-repeat;filter:drop-shadow(1px 1.5px 1px rgba(0,0,0,.25))}
 .fam-diorama .sec,.fam-diorama .sec p,.fam-diorama .info b{color:var(--ink)}
 .fam-diorama .info,.fam-diorama .info > div{border:0!important;background:none!important;box-shadow:none!important}
 .fam-diorama .info > div{border-bottom:1px solid color-mix(in srgb,var(--accent) 22%,transparent)!important;padding:13px 6px!important}
 .fam-diorama .info > div:last-child{border-bottom:0!important}
-.fam-diorama .info span{font-family:"Jost",sans-serif;font-weight:500;color:color-mix(in srgb,var(--accent) 90%,#000);letter-spacing:.2em}
-.fam-diorama .info b{font-family:"Bodoni Moda",serif;font-weight:500}
+.fam-diorama .info span{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:15px!important;opacity:1!important;color:color-mix(in srgb,var(--accent) 90%,#000)}
+.fam-diorama .info b{font-family:"Jost",sans-serif;font-weight:500}
 .fam-diorama .ibtn{color:color-mix(in srgb,var(--accent) 90%,#000);border-color:color-mix(in srgb,var(--accent) 40%,transparent);border-radius:2px;background:rgba(255,255,255,.4)}
 .fam-diorama form input,.fam-diorama form select,.fam-diorama form textarea{color:var(--ink);background:rgba(255,255,255,.6);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
 .fam-diorama .seg button[aria-pressed="true"],.fam-diorama button.submit{background:color-mix(in srgb,var(--accent) 90%,#000)!important;color:var(--sheet)!important;border-color:transparent!important}
 .fam-diorama button.submit{border-radius:2px}
 .fam-diorama .dock{background:color-mix(in srgb,var(--sheet) 96%,transparent);color:color-mix(in srgb,var(--accent) 90%,#000)}
 .fam-diorama .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .cv-diorama .drm-ly{transition:opacity .3s}.inv.opening .cv-diorama .drm-ly{transform:none}}
-
 .fam-diorama .sec > .rule{display:none}
+.inv.fam-diorama.immersive .scroller > .page{transform:none;opacity:1}
+@media (prefers-reduced-motion: reduce){.inv .cv-diorama .drm-ly{transition:opacity .3s}.inv.opening .cv-diorama .drm-ly{transform:none}.inv .cv-diorama,.inv .cv-diorama .drm-txt{transition-duration:.3s}}

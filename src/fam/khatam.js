@@ -1,78 +1,110 @@
-/* khatam (round 11c): a pale card bordered by a band of khatam-kari, the Persian and Malay-courts micro-mosaic of
-   bone, brass and dyed wood cut into rods, bundled and sliced into eight-point stars. The inlay is only the border:
-   a narrow strip of tiny stars between two brass strings, a star medallion at each corner and one larger khatam star
-   as a crest at the top. The middle is plain bone-coloured paper with the names in a round formal script.
-   Cover: the same bordered panel is the lid of a pencil box; tap "Buka Jemputan" and it slides off sideways.
-   Page: the first screen is the bordered card (kicker, names, date row, venue); photo, Hijri date, time and the
-   details button follow below on the same paper. Skin: cards edged along the top with a strip of star inlay. */
-needFont('Parisienne');
+/* khatam (round 12, redrawn): khatam-kari, the Persian micro-marquetry of bone, brass and dyed wood cut into tiny
+   triangles and set as eight-point stars. Here the inlay is the composition, built triangle by triangle in SVG:
+     bintang  one large star medallion: an octagon edged with a sawtooth of bone and wood, sixteen small stars round a
+              big star whose eight points are each cut into twenty-five triangles; the names below, centred.
+     medan    a field of inlay across the head of the card, stars on a square grid, that ends in a zigzag along the
+              star centres with a brass string and a small brass drop at each point; the wording below, flush left.
+   The ground is plain wood: pale maple, olive or rosewood on the light colourways, walnut, ebony or teak on the dark.
+   Cover: tap "Buka Jemputan"; the medallion turns an eighth (bintang) or the field lifts (medan), then the card fades.
+   Skin: wood-toned cards edged at the top with a strip of star inlay; headings in Gilda Display under a small star. */
+needFont('Gilda+Display');
 needFont('EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500');
 const ktF=v=>(+v).toFixed(2);
-// one eight-point star of khatam: points in alternating bone and brass, dyed lozenges round an inner star, a brass core
-const ktStar=(cx,cy,R,c)=>{const r=R*.54;let s='';
-  for(let i=0;i<8;i++){const a0=-Math.PI/2+i*Math.PI/4,a1=a0+Math.PI/8,am=a0-Math.PI/8;
-    const P=(a,rr)=>`${ktF(cx+Math.cos(a)*rr)} ${ktF(cy+Math.sin(a)*rr)}`;
-    s+=`<path d="M${P(am,r)}L${P(a0,R)}L${P(a1,r)}L${cx} ${cy}Z" fill="${i%2?c.gold:c.bone}"/>`;
-    s+=`<path d="M${P(a0,r*.98)}L${P(a1,r*.62)}L${P(a0+Math.PI/4,r*.98)}L${P(a1,r*1.02)}Z" fill="${c.dye}"/>`}
-  s+=`<path d="${K.star(8,r*.62,r*.36,cx,cy)}" fill="${c.bone}"/><circle cx="${cx}" cy="${cy}" r="${ktF(r*.2)}" fill="${c.gold}"/>`;
-  return s+`<path d="${K.star(8,R,r,cx,cy)}" fill="none" stroke="${c.dark}" stroke-width=".35"/>`};
-// one tile of the band: stars at the corners and the centre, small bone stars and brass triangles between, on dark wood
-const ktTile=(c)=>{const S=30,R=S*.34,h=S/2,m=S*.06;
-  const mini=(x,y)=>`<path d="${K.star(8,S*.085,S*.04,x,y)}" fill="${c.bone}"/>`;
-  const tri=(x,y,a)=>`<path d="M${ktF(x)} ${ktF(y)}m${ktF(Math.cos(a)*m)} ${ktF(Math.sin(a)*m)}l${ktF(Math.cos(a+2.4)*m*1.4)} ${ktF(Math.sin(a+2.4)*m*1.4)}l${ktF(Math.cos(a-1.57)*m*1.7)} ${ktF(Math.sin(a-1.57)*m*1.7)}z" fill="${c.gold}"/>`;
-  return `<svg ${NS} width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><rect width="${S}" height="${S}" fill="${c.dark}"/>
-    <path d="M0 0L${S} ${S}M${S} 0L0 ${S}" stroke="${c.gold}" stroke-width=".35" opacity=".6"/>
-    ${[[0,0],[S,0],[0,S],[S,S],[h,h]].map(([x,y])=>ktStar(x,y,R,c)).join('')}
-    ${[[h,0],[0,h],[S,h],[h,S]].map(([x,y])=>mini(x,y)+[0,1.57,3.14,4.71].map(a=>tri(x,y,a+.785)).join('')).join('')}</svg>`};
-// a corner medallion: a square of dark wood in a brass string, one star in it
-const ktCorner=(c)=>`<svg ${NS} viewBox="0 0 40 40"><rect x=".8" y=".8" width="38.4" height="38.4" fill="${c.dark}" stroke="${c.gold}" stroke-width="1.6"/><rect x="3.6" y="3.6" width="32.8" height="32.8" fill="none" stroke="${c.bone}" stroke-width=".6"/>${ktStar(20,20,14.5,c)}</svg>`;
-// the crest: one large khatam star in a brass ring, edged by a ring of tiny bone stars
-const ktCrest=(c)=>`<svg ${NS} viewBox="-50 -50 100 100"><circle r="47" fill="${c.dark}" stroke="${c.gold}" stroke-width="2"/><circle r="42.5" fill="none" stroke="${c.bone}" stroke-width=".7"/>
-  ${K.ring(16,38.5,0,0).map(([x,y])=>`<path d="${K.star(8,2.6,1.3,x,y)}" fill="${c.bone}"/>`).join('')}<circle r="34" fill="none" stroke="${c.gold}" stroke-width=".9"/>${ktStar(0,0,31,c)}</svg>`;
-// wood grain: stretched fractal noise, grey, laid over the wood colour
-const KT_GRAIN=K.uri(`<svg ${NS} width="300" height="300"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".2 .007" numOctaves="3" seed="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter><rect width="300" height="300" filter="url(#g)"/></svg>`);
-// a small star (mask) and a strip of star inlay (mask) for the date row and the skin
-const KT_STAR=K.uri(`<svg ${NS} viewBox="-20 -20 40 40"><path d="${K.star(8,19,10.5)}"/></svg>`);
-const KT_STRIP=K.uri(`<svg ${NS} viewBox="0 0 20 12"><path d="${K.star(8,5.4,3)}" transform="translate(10 6)"/><path d="M0 6l2-2 2 2-2 2z M16 6l2-2 2 2-2 2z"/><path d="M0 .6H20M0 11.4H20" stroke="#000" stroke-width=".8"/></svg>`);
-const ktC={};
-const ktVars=(th)=>{const c=th.c,k=th.id||'x';const u=ktC[k]||(ktC[k]={t:K.uri(ktTile(c)),n:K.uri(ktCorner(c)),r:K.uri(ktCrest(c))});
-  return `--dark:${c.dark};--wood:${c.wood};--lab:${c.lab};--bone:${c.bone};--grain:${KT_GRAIN};--kstar:${KT_STAR};--kstrip:${KT_STRIP};--kttile:${u.t};--ktcorner:${u.n};--ktcrest:${u.r}`};
-const ktWhen=(o)=>{const d=new Date((o.date||'')+'T00:00:00');if(isNaN(d))return '';const l=o.lang==='en'?'en':'ms';
-  return `<div class="ktm-when"><span>${DAYS[l][d.getDay()]}</span><i></i><b>${d.getDate()}</b><i></i><span>${MONTHS[l][d.getMonth()]} ${d.getFullYear()}</span></div>`};
-const ktTime=(o)=>o.start?fmtTime(o.start,o.lang)+(o.end?' – '+fmtTime(o.end,o.lang):''):'';
-const ktBorder=`<i class="ktm-band"></i><i class="ktm-str"></i><i class="ktm-c c1"></i><i class="ktm-c c2"></i><i class="ktm-c c3"></i><i class="ktm-c c4"></i><i class="ktm-crest"></i>`;
-FAMILY({key:'khatam',name:'Khatam',meaning:'Marquetry border',
-  blurb:'A pale card bordered by a fine band of khatam inlay, tiny eight-point stars of bone, brass and dyed wood, with a star medallion in each corner and the names in a formal script. The panel slides off sideways like a pencil-box lid.',
-  fonts:{d:"'EB Garamond', serif",s:"'Parisienne', cursive",b:"'EB Garamond', serif"},ms:1200,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=ktTime(o);
-    return `<section class="page pg-khatam" style="${ktVars(th)}">
-      <div class="ktm-hero">${ktBorder}
-        <p class="ktm-k kicker reveal">${ev(o,L)}</p>
-        <h1 class="ktm-names reveal">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
-        <div class="reveal d2">${ktWhen(o)}</div>
-        ${o.venue?`<p class="ktm-ven reveal d2">${esc(o.venue)}</p>`:''}</div>
-      <div class="ktm-more"><i class="ktm-strip"></i>
-        ${o.hijri?`<p class="ktm-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="ktm-tm">${esc(tm)}</p>`:''}
-        <a class="ktm-pill" href="#" data-go="${o.x_rsvp?'rsvp':'when'}">${o.x_rsvp?(en?'Kindly reply':'Sahkan Kehadiran'):(en?'Event details':'Maklumat Majlis')}</a></div></section>`},
-  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
-    return `<div class="cover cv-khatam" style="${ktVars(th)}"><i class="ktm-inside"></i>
-      <div class="ktm-lid"><i class="ktm-wood"></i><i class="ktm-panel"></i>${ktBorder}
-        <div class="ktm-txt"><p class="ktm-k">${ev(o,L)}</p><p class="ktm-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p><p class="ktm-d">${esc(fmtDate(o.date,o.lang))}</p></div>
-        <div class="ktm-guest">${guest?`<p class="ktm-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="ktm-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
-      </div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+ktVars(th);const sc=$('.scroller',el);
-    // the first screen is one phone screen tall, its border ending above the dock; the photo goes below it
-    const fit=()=>{const h=sc?sc.clientHeight:0,d=$('.dock',el)?.offsetHeight||0;if(h>300){el.style.setProperty('--ktfold',h+'px');el.style.setProperty('--ktdock',d+'px')}};
-    fit();requestAnimationFrame(fit);if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
-    const ph=$('.pg-khatam .couple-ph.front',el),more=$('.pg-khatam .ktm-more',el);if(ph&&more)more.insertBefore(ph,more.children[1]||null);
+const ktP=(x,y)=>ktF(x)+' '+ktF(y);
+const ktA=Math.PI/180;
+/* cut a triangle into n*n smaller ones; the up triangles alternate bone and brass by row, the down ones are wood or dye */
+function ktCut(acc,P0,P1,P2,n,dn){const pt=(i,j)=>[P0[0]+(P1[0]-P0[0])*i/n+(P2[0]-P0[0])*j/n,P0[1]+(P1[1]-P0[1])*i/n+(P2[1]-P0[1])*j/n];
+  const tri=(a,b,c)=>`M${ktP(...a)}L${ktP(...b)}L${ktP(...c)}Z`;
+  for(let i=0;i<n;i++)for(let j=0;i+j<n;j++){acc[(i+j)%2?'g':'b']+=tri(pt(i,j),pt(i+1,j),pt(i,j+1));
+    if(i+j<n-1)acc[dn]+=tri(pt(i+1,j),pt(i+1,j+1),pt(i,j+1))}}
+/* one eight-point star at cx,cy: every point cut into n*n triangles, an inner octagon of dyed lozenges round a bone star */
+function ktStar(acc,cx,cy,R,n){const r=R*.53;
+  for(let k=0;k<8;k++){const a=(-90+45*k)*ktA,l=a-22.5*ktA,q=a+22.5*ktA;
+    ktCut(acc,[cx+R*Math.cos(a),cy+R*Math.sin(a)],[cx+r*Math.cos(l),cy+r*Math.sin(l)],[cx+r*Math.cos(q),cy+r*Math.sin(q)],n,k%2?'d':'w');
+    // the inner octagon: a lozenge from the centre to each inner corner
+    const m=r*.55;acc[k%2?'d':'g']+=`M${ktP(cx,cy)}L${ktP(cx+m*Math.cos(l),cy+m*Math.sin(l))}L${ktP(cx+r*Math.cos(a)*.96,cy+r*Math.sin(a)*.96)}L${ktP(cx+m*Math.cos(q),cy+m*Math.sin(q))}Z`}
+  acc.b+=`M${K.star(8,r*.36,r*.18,cx,cy).slice(1)}`;
+  acc.s+=`M${K.star(8,R,r,cx,cy).slice(1)}`}
+const ktEmpty=()=>({b:'',g:'',d:'',w:'',s:''});
+const ktPaint=acc=>`<path class="kw" d="${acc.w}"/><path class="kd" d="${acc.d}"/><path class="kg" d="${acc.g}"/><path class="kb" d="${acc.b}"/><path class="ks" d="${acc.s}"/>`;
+/* the medallion, viewBox -100..100 */
+const KT_MED=(()=>{const acc=ktEmpty(),oct=r=>K.ring(8,r,0,0,-Math.PI/2+Math.PI/8).map(([x,y],i)=>(i?'L':'M')+ktP(x,y)).join('')+'Z';
+  ktStar(acc,0,0,62,5);
+  // sixteen small stars: eight in the notches between the big points, eight further out on the diagonals of the octagon
+  K.ring(8,64,0,0,-Math.PI/2+Math.PI/8).forEach(([x,y])=>ktStar(acc,x,y,12,2));
+  K.ring(8,80,0,0,-Math.PI/2).forEach(([x,y])=>ktStar(acc,x,y,8.5,2));
+  // the sawtooth edge: along each side of the octagon, triangles alternately bone and wood between two brass strings
+  const V=K.ring(8,96,0,0,-Math.PI/2+Math.PI/8),W=K.ring(8,90,0,0,-Math.PI/2+Math.PI/8);let saw='',sawd='';
+  for(let s=0;s<8;s++){const a=V[s],b=V[(s+1)%8],c=W[s],d=W[(s+1)%8],m=12;
+    for(let t=0;t<m;t++){const o0=[a[0]+(b[0]-a[0])*t/m,a[1]+(b[1]-a[1])*t/m],o1=[a[0]+(b[0]-a[0])*(t+1)/m,a[1]+(b[1]-a[1])*(t+1)/m],
+      i0=[c[0]+(d[0]-c[0])*t/m,c[1]+(d[1]-c[1])*t/m],i1=[c[0]+(d[0]-c[0])*(t+1)/m,c[1]+(d[1]-c[1])*(t+1)/m],im=[(i0[0]+i1[0])/2,(i0[1]+i1[1])/2],om=[(o0[0]+o1[0])/2,(o0[1]+o1[1])/2];
+      saw+=`M${ktP(...o0)}L${ktP(...o1)}L${ktP(...im)}Z`;sawd+=`M${ktP(...i0)}L${ktP(...om)}L${ktP(...i1)}Z`}}
+  return `<svg class="kht-art kht-med" viewBox="-101 -101 202 202" aria-hidden="true"><g class="kht-turn">
+    <path class="kf" d="${oct(97)}"/><path class="kw" d="${sawd}"/><path class="kb" d="${saw}"/>
+    <path class="kl" d="${oct(97)}" stroke-width="1.6"/><path class="kl" d="${oct(89.6)}" stroke-width="1.1"/><path class="kl" d="${oct(86.6)}" stroke-width=".45"/>
+    ${ktPaint(acc)}<circle class="kg" r="3.2"/></g></svg>`})();
+/* the field: one tile of 40 (a big star at the centre, small stars at the corners and edges), repeated as a pattern */
+const ktTile=(()=>{const acc=ktEmpty();ktStar(acc,20,20,17.5,3);[[0,0],[40,0],[0,40],[40,40]].forEach(([x,y])=>ktStar(acc,x,y,8.5,2));
+  [[20,0],[0,20],[40,20],[20,40]].forEach(([x,y])=>{acc.g+=`M${ktP(x,y-4.2)}L${ktP(x+4.2,y)}L${ktP(x,y+4.2)}L${ktP(x-4.2,y)}Z`;acc.b+=`M${ktP(x,y-1.6)}L${ktP(x+1.6,y)}L${ktP(x,y+1.6)}L${ktP(x-1.6,y)}Z`});
+  return `<path class="kl" d="M0 0L40 40M40 0L0 40" stroke-width=".35" opacity=".55"/>`+ktPaint(acc)})();
+let ktN=0;
+const ktField=()=>{const id='ktf'+(++ktN),zig=dy=>{let d='';for(let x=-30;x<=450;x+=30){const k=Math.round((x+30)/30),y=(k%2?252:226)+dy;d+=(d?'L':'M')+x+' '+y}return d};
+  const drops=[...Array(8)].map((_,k)=>{const x=60*k;return `<path class="kg" d="M${x} 261l3 4.5-3 4.5-3-4.5Z"/>`}).join('');
+  return `<svg class="kht-art kht-field" viewBox="0 0 400 276" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>
+    <pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="translate(-30 -24) scale(1.5)"><rect class="kf" width="40" height="40"/>${ktTile}</pattern>
+    <clipPath id="${id}c"><path d="${zig(0)}L420 -10L-20 -10Z"/></clipPath></defs>
+    <g class="kht-lift"><rect x="-20" y="-10" width="440" height="280" fill="url(#${id})" clip-path="url(#${id}c)"/>
+    <path class="kl" d="${zig(0)}" stroke-width="1.6"/><path class="kl" d="${zig(5)}" stroke-width=".6"/>${drops}</g></svg>`};
+// a small star (mask) for headings and the date, and a strip of inlay for the skin (built per colourway)
+const KT_STAR=K.uri(`<svg ${NS} viewBox="-20 -20 40 40"><path d="${K.star(8,19,10.5)}"/><circle r="4" fill="#fff"/></svg>`);
+const ktStripC={};
+const ktStrip=c=>ktStripC[c.wd+c.bone]||(ktStripC[c.wd+c.bone]=K.uri(`<svg ${NS} viewBox="0 0 40 16"><rect width="40" height="16" fill="${c.wd}"/><g transform="translate(0 -12)">${ktTile.replace(/class="kw"/g,`fill="${c.wd}"`).replace(/class="kd"/g,`fill="${c.dye}"`).replace(/class="kg"/g,`fill="${c.brass}"`).replace(/class="kb"/g,`fill="${c.bone}"`).replace(/class="ks"/g,`fill="none" stroke="${c.wd}" stroke-width=".4"`).replace(/class="kl"/g,`fill="none" stroke="${c.brass}"`)}</g><path d="M0 .6H40M0 15.4H40" stroke="${c.brass}" stroke-width="1.2"/></svg>`));
+// wood grain: stretched fractal noise, grey, laid softly over the ground
+const KT_GRAIN=K.uri(`<svg ${NS} width="1200" height="300"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".012 .32" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter><rect width="1200" height="300" filter="url(#g)"/></svg>`);
+const ktLay=th=>th.c.lay||'bintang';
+const ktDark=c=>parseInt(c.ground.slice(1,3),16)<128;
+const ktV=c=>`--pbl:${ktDark(c)?'multiply':'soft-light'};--kwd:${c.wd};--kdye:${c.dye};--kbr:${c.brass};--kbone:${c.bone};--knm:${c.nm};--klab:${c.lab};--kstar:${KT_STAR};--kstrip:${ktStrip(c)};--kgrain:${KT_GRAIN}`;
+const ktWhen=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';
+  return `<div class="kht-when"><span>${esc(DAYS[o.lang][d.getDay()])}</span><i></i><b>${d.getDate()} ${esc(MONTHS[o.lang][d.getMonth()])} ${d.getFullYear()}</b></div>`};
+const ktArt=lay=>lay==='medan'?ktField():`<div class="kht-medw">${KT_MED}</div>`;
+// long names step the size down so they stay within two lines each
+const ktLen=(a,b)=>{const m=Math.max(String(a||'').length,String(b||'').length);return m>18?' kht-xlong':m>11?' kht-long':''};
+const ktNames=(n1,n2,tagN,cls='')=>`<${tagN} class="kht-names${cls}${ktLen(n1,n2)}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tagN}>`;
+
+FAMILY({key:'khatam',name:'Khatam',meaning:'Star marquetry',
+  blurb:'Khatam inlay of bone, brass and dyed wood, cut into tiny triangles: one star medallion, or a field of stars.',
+  fonts:{d:"'Gilda Display', serif",s:"'Gilda Display', serif",b:"'EB Garamond', serif"},ms:1300,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang),lay=ktLay(th);
+    return `<section class="page pg-khatam kht-lay-${lay}" style="${ktV(th.c)}">
+      <div class="kht-fold">${ktArt(lay)}
+        <div class="kht-front">
+          <p class="kht-k kicker reveal">${ev(o,L)}</p>
+          ${ktNames(n1,n2,'h1',' reveal d1')}
+          <div class="reveal d2">${ktWhen(o)}</div>
+          ${o.venue?`<p class="kht-ven reveal d2">${esc(o.venue)}</p>`:''}
+        </div></div>
+      <div class="kht-more">
+        ${o.bismillah?'<p class="kht-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
+        <i class="kht-star"></i>
+        ${o.hijri?`<p class="kht-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="kht-tm">${tm}</p>`:''}
+        <a class="kht-btn" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=ktLay(th);
+    return `<div class="cover cv-khatam kht-lay-${lay}" style="${ktV(th.c)}">${ktArt(lay)}
+      <div class="kht-txt"><p class="kht-k">${ev(o,L)}</p>${ktNames(n1,n2,'p')}${ktWhen(o)}</div>
+      <div class="kht-foot">${guest?`<p class="kht-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="kht-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+ktV(th.c);const sc=$('.scroller',el),pg=$('.pg-khatam',el);
+    const ph=$('.couple-ph.front',el),more=$('.kht-more',el);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // same keys as before so published cards keep working. lay: bintang (one medallion) or medan (a field of stars).
+  // wd = the inlay's wood, dye = the dyed pieces, brass = the strings and brass pieces, bone = the bone pieces
   themes:[
-    {k:'zaitun',n:'Zaitun',desc:'Ivory card, olive-wood border with bone, brass and sage stars',c:{ground:'#e7e9dd',sheet:'#fbfaf3',ink:'#2b2e22',accent:'#3d5634',lab:'#4f5a38',gold:'#b8954a',pagefg:'#2b2e22',wood:'#8a7a4c',dark:'#5e5634',bone:'#f6f0dc',dye:'#7d8a4a'}},
-    {k:'kenari',n:'Kenari',desc:'Cream card, walnut border with bone, brass and green stars',c:{ground:'#efe6d6',sheet:'#fcf8ef',ink:'#2e2219',accent:'#5a3520',lab:'#64432a',gold:'#bf964a',pagefg:'#2e2219',wood:'#6a4a30',dark:'#4a3020',bone:'#f4ead2',dye:'#3f6b4a'}},
-    {k:'sena',n:'Sena',desc:'Blush card, rosewood border with bone, brass and blue stars',c:{ground:'#f2e4df',sheet:'#fdf7f4',ink:'#341d1a',accent:'#7a2b2c',lab:'#743a36',gold:'#c39a4e',pagefg:'#341d1a',wood:'#7a3a32',dark:'#57221d',bone:'#f6e9dc',dye:'#2c4a78'}},
-    {k:'madu',n:'Madu',desc:'Champagne card, honey-maple border with bone, brass and cherry',c:{ground:'#f3ead9',sheet:'#fdf8ee',ink:'#3a2a16',accent:'#7e3a22',lab:'#74461e',gold:'#b8862e',pagefg:'#3a2a16',wood:'#b88544',dark:'#8a5a2a',bone:'#fbf3df',dye:'#9a3d2a'}},
-    {k:'merah',n:'Merah',desc:'Ivory card, red-lacquer border with bone, brass and green',c:{ground:'#f1e6dc',sheet:'#fdf8f2',ink:'#3a1716',accent:'#7c1f1c',lab:'#6e2a24',gold:'#c39646',pagefg:'#3a1716',wood:'#7c1f1c',dark:'#5e1614',bone:'#f6ead6',dye:'#2f6a4e'}},
-    {k:'nila',n:'Nila',desc:'Indigo card, bone and brass star border',c:{ground:'#111a2d',sheet:'#18233b',ink:'#ece6d6',accent:'#e6c886',lab:'#d6cdb6',gold:'#d0a854',pagefg:'#ebe5d6',wood:'#1f2f50',dark:'#0d1526',bone:'#ede5d0',dye:'#3a6ea6'}},
-    {k:'eboni',n:'Eboni',desc:'Ebony card, brass and bone stars with a red dyed piece',c:{ground:'#141110',sheet:'#1e1a17',ink:'#eee5d2',accent:'#e2c178',lab:'#d4c8ae',gold:'#d0a650',pagefg:'#ede4d2',wood:'#2a2420',dark:'#0e0c0b',bone:'#ece2c9',dye:'#9a302a'}},
-    {k:'jati',n:'Jati',desc:'Dark teak card, bone, brass and green stars',c:{ground:'#241910',sheet:'#33251a',ink:'#f3e8cf',accent:'#ecc87c',lab:'#e0cfa8',gold:'#cfa24c',pagefg:'#f1e6d0',wood:'#9a6a37',dark:'#4e3218',bone:'#f3e8cf',dye:'#2f6a4e'}},
+    {k:'zaitun',n:'Zaitun',desc:'Pale olive wood, one star medallion in walnut, bone and brass.',c:{show:1,lay:'bintang',ground:'#e9e4d2',sheet:'#f8f4e8',ink:'#2b2e22',accent:'#44502c',gold:'#a8863e',pagefg:'#2b2e22',wd:'#4a4228',dye:'#6f7d40',brass:'#b8954a',bone:'#f6f0dc',nm:'#3a4424',lab:'#5e5a36'}},
+    {k:'kenari',n:'Kenari',desc:'Pale maple, a field of walnut and bone stars.',c:{show:1,lay:'medan',ground:'#efe5d3',sheet:'#fcf7ed',ink:'#2e2219',accent:'#5a3520',gold:'#a88440',pagefg:'#2e2219',wd:'#4a3020',dye:'#3f6b4a',brass:'#bf964a',bone:'#f4ead2',nm:'#4e2e1a',lab:'#6e4f30'}},
+    {k:'sena',n:'Sena',desc:'Pale rosewood, a field of stars with blue pieces.',c:{lay:'medan',ground:'#f1e3dc',sheet:'#fdf7f4',ink:'#341d1a',accent:'#7a2b2c',gold:'#a8804a',pagefg:'#341d1a',wd:'#57221d',dye:'#2c4a78',brass:'#c39a4e',bone:'#f6e9dc',nm:'#62221f',lab:'#7a4a40'}},
+    {k:'madu',n:'Madu',desc:'Honey maple, one medallion with cherry pieces.',c:{lay:'bintang',ground:'#f1e4cc',sheet:'#fdf8ee',ink:'#3a2a16',accent:'#7e3a22',gold:'#a8782a',pagefg:'#3a2a16',wd:'#6a4220',dye:'#9a3d2a',brass:'#b8862e',bone:'#fbf3df',nm:'#6a3218',lab:'#7a5428'}},
+    {k:'merah',n:'Merah',desc:'Ivory wood, one medallion with red and green pieces.',c:{lay:'bintang',ground:'#f1e6dc',sheet:'#fdf8f2',ink:'#3a1716',accent:'#7c1f1c',gold:'#a8803e',pagefg:'#3a1716',wd:'#5e1614',dye:'#2f6a4e',brass:'#c39646',bone:'#f6ead6',nm:'#6e1a18',lab:'#7a3a30'}},
+    {k:'nila',n:'Nila',desc:'Indigo-stained wood, a field of bone and brass stars.',c:{show:1,lay:'medan',ground:'#16203a',sheet:'#f6f0e2',ink:'#252a38',accent:'#2b3f78',gold:'#c4a259',pagefg:'#ebe5d6',wd:'#0d1526',dye:'#3a6ea6',brass:'#d0a854',bone:'#ede5d0',nm:'#efdcae',lab:'#d4c08a'}},
+    {k:'eboni',n:'Eboni',desc:'Ebony, one medallion in bone and brass with red pieces.',c:{show:1,lay:'bintang',ground:'#1a1614',sheet:'#f6efe2',ink:'#24201b',accent:'#5a2a1a',gold:'#c9a65a',pagefg:'#eee5d2',wd:'#0e0c0b',dye:'#9a302a',brass:'#d0a650',bone:'#ece2c9',nm:'#ecd6a2',lab:'#cdb88a'}},
+    {k:'jati',n:'Jati',desc:'Dark teak, a field of bone, brass and green stars.',c:{show:1,lay:'medan',ground:'#2c1e12',sheet:'#f8f1e2',ink:'#2d2218',accent:'#6a4020',gold:'#c9a050',pagefg:'#f1e6d0',wd:'#1c120a',dye:'#2f6a4e',brass:'#cfa24c',bone:'#f3e8cf',nm:'#f0d9a6',lab:'#d8bf8a'}},
   ]});

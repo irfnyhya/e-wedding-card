@@ -1,117 +1,111 @@
-/* awan (round 11c): Awan Larat. Pale paper carved at its four corners with awan larat (scrolling cloud-vines), each
-   vine in lacquer edged with gold leaf, curling round a plain lobed medallion with a pointed crown and foot. The
-   medallion holds the kicker, the names in Parisienne, the date on one line and the venue, all else in Cormorant
-   Garamond; on the cover the guest and the open control sit on the paper below it. Dark lacquer colourways stay as
-   alternates. Opening: the carved panel lifts away upwards (1.3 s).
-   Skin: paper or lacquer cards with a beaded gilt edge, headings in script over two little cloud scrolls. */
+/* awan (round 13, redrawn): Awan Larat, the continuous scrolling cloud-vine of Malay woodcarving and songket.
+   One stem runs in a slow wave and never breaks; in every bay of the wave a branch springs from it and winds into a
+   spiral, and from each spiral a smaller counter-curl springs the other way, with a pointed leaf at the fork.
+   Each stem is drawn as a carved ribbon: a body of lacquer, a fine gilt edge and an incised groove down its middle
+   (two masks: the body in --abody, the lines in --aline). Two layouts, each light and dark:
+     jalur    the scroll runs straight across the card in two bands, a deep one at the head and a narrow one under the
+              names, bleeding off both edges as if the carving went on;
+     bingkai  the scroll runs right round the card as its frame, one closed line turning the four corners, the wording
+              inside it.
+   Type: the names in Parisienne, the rest in Cormorant Garamond; the event title in italic.
+   Opening: the carving draws back as the wording fades (the scroll scales up a little and fades, 1.2 s).
+   Skin: sheet cards edged with a fine gilt rule, each heading over a short length of the scroll. */
 needFont('Parisienne');
-const f1=n=>n.toFixed(1);
-// a scroll: a spiral curling inward from (x,y), dir = 1 clockwise, -1 anti
-const awSpiral=(x,y,R,a0,dir,turns=1.55)=>{let d='',k=.34;for(let i=0;i<=40;i++){const t=i/40*turns*Math.PI*2,r=R*Math.exp(-k*t),a=a0+dir*t;
-  d+=(i?'L':'M')+f1(x+Math.cos(a)*r)+' '+f1(y+Math.sin(a)*r)}return d};
-// a leaf: a curved, pointed blade from (x,y) at angle a
-const awLeaf=(x,y,a,L,W,bend=1)=>{const c=Math.cos(a),s=Math.sin(a),px=-s*bend,py=c*bend,tx=x+c*L,ty=y+s*L;
-  return `M${f1(x)} ${f1(y)}C${f1(x+c*L*.3+px*W*1.4)} ${f1(y+s*L*.3+py*W*1.4)} ${f1(x+c*L*.8+px*W*.9)} ${f1(y+s*L*.8+py*W*.9)} ${f1(tx)} ${f1(ty)}C${f1(x+c*L*.7+px*W*.1)} ${f1(y+s*L*.7+py*W*.1)} ${f1(x+c*L*.3)} ${f1(y+s*L*.3)} ${f1(x)} ${f1(y)}Z`};
-// the left half of the carving; the right half is its mirror. Each entry: scroll centre, radius, start angle, turn
-const AW_SC=[[66,64,34,-2.6,1],[150,34,24,0,-1],[44,160,30,-1.2,-1],[118,128,20,1.4,1],[52,262,36,-2.2,1],[40,372,30,1,-1],[112,404,20,-.8,1],[58,486,36,-2.8,-1],[150,520,26,3.4,1],[176,96,16,2.2,-1]];
-const awCarve=()=>{let vine='',sp='',lf='';
-  // the main vine: a wandering stem joining the scroll heads
-  const pts=AW_SC.slice(0,9);vine+=`M${pts[0][0]+pts[0][2]} ${pts[0][1]}`;
-  vine=`M196 10C150 8 110 20 ${f1(66+34)} 54C70 80 30 110 ${44+28} 150C90 190 20 220 ${52+34} 250C96 300 18 330 ${40+26} 362C86 380 120 380 112 404C100 440 30 450 ${58+34} 478C110 500 120 520 150 520C168 520 186 540 196 548`;
-  AW_SC.forEach(([x,y,R,a,d],i)=>{sp+=`<path d="${awSpiral(x,y,R,a,d)}"/>`;
-    const ao=a+(d>0?-.9:.9);lf+=`<path d="${awLeaf(x+Math.cos(a)*R,y+Math.sin(a)*R,ao,R*1.05,R*.32,d)}"/>`;
-    lf+=`<path d="${awLeaf(x+Math.cos(a+d*2.2)*R*.55,y+Math.sin(a+d*2.2)*R*.55,a+d*2.9,R*.8,R*.26,-d)}"/>`;
-    const sa=a+Math.PI*.85*d,sx=x+Math.cos(sa)*R*1.35,sy=y+Math.sin(sa)*R*1.35;sp+=`<path d="${awSpiral(sx,sy,R*.5,sa+Math.PI,-d,1.3)}"/>`;
-    lf+=`<path d="${awLeaf(sx,sy,sa+d*.6,R*.9,R*.28,d)}"/>`});
-  // little tendrils off the vine
-  const tend=[[92,96,.4,1],[70,206,-.3,-1],[96,320,.5,1],[78,440,-.5,-1],[130,500,.9,1]];
-  tend.forEach(([x,y,a,d])=>{sp+=`<path d="${awSpiral(x+Math.cos(a)*22,y+Math.sin(a)*22,11,a+Math.PI,d,1.2)}"/>`;lf+=`<path d="${awLeaf(x,y,a,24,6,d)}"/>`});
-  return {vine,sp,lf}};
-const AWC=awCarve();
-// the plain medallion: a lobed oval with a pointed crown and foot (in a 390 x 676 box)
-const awMedal=(cx=195,cy=272,rx=134,ry=182)=>{let d='';const n=192;for(let i=0;i<n;i++){const t=i/n*Math.PI*2-Math.PI/2,lob=1+.014*Math.cos(t*18);
-    const pinch=Math.pow(Math.abs(Math.sin(t)),8)*.07;const x=cx+Math.cos(t)*rx*lob*(1-pinch),y=cy+Math.sin(t)*ry*lob*(1+pinch);
-    d+=(i?'L':'M')+f1(x)+' '+f1(y)}return d+'Z'};
-/* the carved panel on pale paper: awan larat cut in the four spandrels round a plain lobed medallion, each vine in
-   lacquer edged with gold leaf, a gilt rule and a beaded edge round the card. H: the panel height (390 wide);
-   cy / ry: the medallion's centre and half-height */
-const awPanel=(c,H,cy,ry,rx,cls)=>{const u=c.ground.slice(1)+H,M=awMedal(195,cy,rx,ry),C=AWC,sy=f1(cy/338),
-    // the top-left quarter of the carving, mirrored into all four corners about the medallion's centre
-    mir=g=>[`scale(1 ${sy})`,`translate(390 0) scale(-1 ${sy})`,`translate(0 ${2*cy}) scale(1 -${sy})`,`translate(390 ${2*cy}) scale(-1 -${sy})`].map(t=>`<g transform="${t}"><g clip-path="url(#awQ${u})">${g}</g></g>`).join('');
-  // where the lower carving ends above the card's foot, a gilt rail closes it off
-  const B=Math.min(H-18,Math.round(2*cy-18*cy/338)),rail=B<H-40;
-  const G=c.lt?[c.gd,c.gm,c.gold,c.gm,c.gd]:[c.gd,c.gl,c.gm,c.gl,c.gd];
-  const carving=`<path d="${C.vine}" fill="none"/>${C.sp}`;
-  return `<svg class="awn-svg ${cls||''}" ${NS} viewBox="0 0 390 ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-    <linearGradient id="awG${u}" x1="0" y1="0" x2="1" y2="1">${G.map((g,i)=>`<stop offset="${i/4}" stop-color="${g}"/>`).join('')}</linearGradient>
-    <clipPath id="awQ${u}"><rect width="196" height="338"/></clipPath>
-    <filter id="awSh${u}" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx=".6" dy="1.2" stdDeviation=".8" flood-color="#000" flood-opacity="${c.lt?'.22':'.5'}"/></filter>
-    <clipPath id="awF${u}"><path d="M18 18H372V${B}H18Z${M}" clip-rule="evenodd"/></clipPath></defs>
-    <g clip-path="url(#awF${u})" filter="url(#awSh${u})">
-      ${mir(`<g fill="none" stroke="url(#awG${u})" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">${carving}</g><g fill="url(#awG${u})" stroke="url(#awG${u})" stroke-width="2.2">${C.lf}</g>`)}
-      ${mir(`<g fill="none" stroke="${c.lac}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${carving}</g><g fill="${c.lac}">${C.lf}</g>`)}
-    </g>
-    <path d="M18 18H372V${H-18}H18Z" fill="none" stroke="url(#awG${u})" stroke-width="1.4"/>
-    ${rail?`<path d="M18 ${B}H372" stroke="${c.gm}" stroke-width="1.4"/><path d="M18 ${B+5}H372" stroke="${c.gm}" stroke-dasharray=".1 5" stroke-linecap="round" stroke-width="2.4"/>`:''}
-    <path d="M10 10H380V${H-10}H10Z" fill="none" stroke="url(#awG${u})" stroke-dasharray=".1 5" stroke-linecap="round" stroke-width="2.6"/>
-    <path d="${M}" fill="none" stroke="url(#awG${u})" stroke-width="2.2"/>
-    <path d="${awMedal(195,cy,rx-7,ry-7)}" fill="none" stroke="${c.lac}" stroke-width=".8" stroke-opacity=".75"/>
-  </svg>`};
-const awNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="awn-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`};
-const awPair=c=>`<svg class="awn-pair" viewBox="0 0 110 20" aria-hidden="true"><g fill="none" stroke="${c.gold}" stroke-width="1" stroke-linecap="round"><path d="${awSpiral(40,10,8,0,-1,1.2)}"/><path d="${awSpiral(70,10,8,Math.PI,1,1.2)}"/><path d="M48 10H62M4 10H32M78 10H106"/></g><circle cx="55" cy="10" r="2" fill="${c.gold}"/></svg>`;
-const awV=['lac','lacd','gl','gm','gd'];
-const awVars=c=>awV.map(k=>`--${k}:${c[k]}`).join(';');
-// the date on one line between two carved scrolls: Sabtu, 19 Disember 2026
-const awDate=o=>`<div class="awn-date">${esc(fmtDate(o.date,o.lang))}</div>`;
+needFont('Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600');
+const aF=n=>(+n).toFixed(1);
+/* a log spiral in (u,v) from P round centre C; dir +1 clockwise; `turns` turns, the radius shrinking to q of the start */
+const awSpir=(pu,pv,cu,cv,dir,turns,q)=>{const a0=Math.atan2(pv-cv,pu-cu),r0=Math.hypot(pu-cu,pv-cv),T=turns*2*Math.PI,k=-Math.log(q)/T,n=Math.ceil(T*r0/5+30),pts=[];
+  for(let i=0;i<=n;i++){const t=T*i/n,r=r0*Math.exp(-k*t),a=a0+dir*t;pts.push([cu+Math.cos(a)*r,cv+Math.sin(a)*r])}return pts};
+/* a curl from (u,v) heading th: curvature grows from k0 to k1 over length L */
+const awCurl=(u,v,th,L,k0,k1,dir)=>{const pts=[[u,v]],n=Math.ceil(L/1.2),ds=L/n,r=Math.log(k1/k0);
+  for(let i=0;i<n;i++){th+=dir*k0*Math.exp(r*(i+.5)/n)*ds;u+=Math.cos(th)*ds;v+=Math.sin(th)*ds;pts.push([u,v])}return pts};
+const awAng=(p,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)];return Math.atan2(b[1]-a[1],b[0]-a[0])};
+/* a carved ribbon along xy points, half-width h0 tapering to h1: outline, groove, and the knob at its end */
+const awRib=(p,h0,h1,knob=1)=>{const L=[],R=[],n=p.length-1;p.forEach(([x,y],i)=>{const th=awAng(p,i),h=h0+(h1-h0)*i/n,nx=-Math.sin(th),ny=Math.cos(th);L.push([x+nx*h,y+ny*h]);R.push([x-nx*h,y-ny*h])});
+  const pt=q=>aF(q[0])+' '+aF(q[1]),e=p[n];
+  return {d:'M'+L.map(pt).join('L')+'L'+R.reverse().map(pt).join('L')+'Z',g:n>8?'M'+p.slice(3,n-3).map(pt).join('L'):'',k:knob?`<circle cx="${aF(e[0])}" cy="${aF(e[1])}" r="${aF(Math.max(h1*1.5,1.1))}"/>`:''}};
+/* a pointed leaf at (x,y) along angle a */
+const awLeaf=(x,y,a,L,W)=>{const c=Math.cos(a),s=Math.sin(a),px=-s,py=c,mx=x+c*L*.42,my=y+s*L*.42,tx=x+c*L,ty=y+s*L;
+  return `M${aF(x)} ${aF(y)}Q${aF(mx+px*W)} ${aF(my+py*W)} ${aF(tx)} ${aF(ty)}Q${aF(mx-px*W*.3)} ${aF(my-py*W*.3)} ${aF(x)} ${aF(y)}Z`};
+/* the running scroll over u in [u0,u1], wavelength lam, amplitude A, mapped to xy by map(u,v).
+   Returns the two masks' contents: body (fills) and line (edges, grooves, knobs, leaves). */
+function awScroll(u0,u1,lam,A,h,map,o={}){const S1=o.s1??.3,C1=o.c1??.1,TU=o.tu??1.55,Q=o.q??.13,sub=o.sub??1;
+  const stemAt=u=>A*Math.cos(2*Math.PI*u/lam),rib=[],lv=[];
+  const toXY=p=>p.map(([u,v])=>map(u,v));
+  {const p=[];for(let u=u0;u<=u1+.01;u+=1.5)p.push([u,stemAt(u)]);rib.push(awRib(toXY(p),h,h,0))}
+  for(let i=Math.floor(u0/lam)-1;i*lam<=u1+lam;i++){const b=i*lam;
+    for(const [sx,cu,cv,d] of [[S1,.5,C1,1],[S1+.5,1,-C1,-1]]){const su=b+sx*lam,sp=awSpir(su,stemAt(su),b+cu*lam,A*cv,d,TU,Q);
+      if(Math.max(...sp.map(q=>q[0]))<u0-lam*.1||Math.min(...sp.map(q=>q[0]))>u1+lam*.1)continue;
+      rib.push(awRib(toXY(sp),h*.86,h*.24));
+      if(sub){const j=Math.round(sp.length*(o.sj??.2)),[bu,bv]=sp[j],c=awCurl(bu,bv,awAng(sp,j),lam*(o.sl??.32),.02,.5,-d);rib.push(awRib(toXY(c),h*.58,h*.2))}
+      // the pointed leaf at the fork, pointing on along the stem on the outer side
+      {const [x0,y0]=map(su,stemAt(su)),[x1,y1]=map(su+3,stemAt(su+3)),a=Math.atan2(y1-y0,x1-x0)-d*.55;if(o.leaf!==0)lv.push(awLeaf(x0,y0,a,h*4,h*.9))}}}
+  const D=rib.map(r=>r.d).join('');
+  return {body:`<path d="${D}${lv.join('')}"/>`,
+    line:`<g fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round"><path d="${D}" stroke-width="${aF(Math.max(.6,h*.2))}"/>${h>=3?`<path d="${rib.map(r=>r.g).join('')}" stroke-width="${aF(h*.1)}"/>`:''}</g><path d="${lv.join('')}"/>${rib.map(r=>r.k).join('')}`}}
+const awMasks=(vb,s)=>({b:K.uri(`<svg ${NS} viewBox="${vb}"><g fill="#000">${s.body}</g></svg>`),l:K.uri(`<svg ${NS} viewBox="${vb}">${s.line}</svg>`)});
+/* jalur: a straight band, one wavelength per tile (the tile repeats across, the joins fall on the crests) */
+const awBand=(lam,A,h,H,o)=>({...awMasks(`0 ${-H/2} ${lam} ${H}`,awScroll(0,lam,lam,A,h,(u,v)=>[u,v],o)),w:lam,h:H});
+const awTop=awBand(230,30,3.4,150,{c1:.12,tu:1.6}),awMid=awBand(150,14,2,74,{c1:.1,tu:1.5,sl:.3,leaf:0}),awSmall=awBand(100,9,1.6,52,{tu:1.45,sl:.3,leaf:0,sub:0});
+/* bingkai: the scroll round a rounded rectangle 390 x 760, inset m, corner radius R; u runs clockwise from the top-left
+   straight, v is measured inward */
+const awFrame=(()=>{const W=390,H=760,m=34,R=58,sx=W-2*m-2*R,sy=H-2*m-2*R,q=Math.PI*R/2,P=2*sx+2*sy+4*q;
+  const seg=[['l',m+R,m,1,0,sx],['a',W-m-R,m+R,-Math.PI/2,q],['l',W-m,m+R,0,1,sy],['a',W-m-R,H-m-R,0,q],['l',W-m-R,H-m,-1,0,sx],['a',m+R,H-m-R,Math.PI/2,q],['l',m,H-m-R,0,-1,sy],['a',m+R,m+R,Math.PI,q]];
+  const map=(u,v)=>{u=((u%P)+P)%P;for(const s of seg){const len=s[0]==='l'?s[5]:s[4];if(u<=len+1e-6){
+      if(s[0]==='l'){const [,x,y,dx,dy]=s;return [x+dx*u-dy*v,y+dy*u+dx*v]}
+      const [,cx,cy,a0]=s,a=a0+u/R;return [cx+Math.cos(a)*(R-v),cy+Math.sin(a)*(R-v)]}
+    u-=len}return [m,m]};
+  const lam=P/Math.round(P/150);
+  return awMasks(`0 0 ${W} ${H}`,awScroll(0,P,lam,10,2.2,map,{c1:.1,tu:1.5,q:.14,sl:.3,leaf:0}))})();
+const awLay=th=>th.c.lay||'jalur';
+const awDark=c=>parseInt(c.ground.slice(1,3),16)<110;
+const awV=c=>`--pbl:${awDark(c)?'multiply':'soft-light'};--abody:${c.body};--aline:${c.line};--anm:${c.nm};--alab:${c.lab};--aln:${c.line};
+  --atb:${awTop.b};--atl:${awTop.l};--atw:${awTop.w}px;--amb:${awMid.b};--aml:${awMid.l};--amw:${awMid.w}px;--asb:${awSmall.b};--asl:${awSmall.l};--asw:${awSmall.w}px`.replace(/\n\s*/g,'');
+const awFr=`<i class="awn-fr" style="--fb:${awFrame.b};--fl:${awFrame.l}"></i>`;
+const awNames=(o,tagN,cls='')=>{const [n1,n2]=coverNames(o),nl=Math.max(String(n1||'').length,String(n2||'').length,5);
+  return `<${tagN} class="awn-names${cls}" style="--nl:${nl}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tagN}>`};
+const awWhen=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';
+  return `<p class="awn-when"><span>${esc(DAYS[o.lang][d.getDay()])}</span><b>${d.getDate()} ${esc(MONTHS[o.lang][d.getMonth()])} ${d.getFullYear()}</b></p>`};
+const awBody=(o,L,lay,tagN,page)=>{const r=page?' reveal d2':'';
+  return `<p class="awn-k${page?' kicker reveal':''}">${ev(o,L)}</p>${awNames(o,tagN,page?' reveal d1':'')}
+    <div class="awn-rest${r}">${lay==='jalur'?'<i class="awn-band mid"></i>':'<i class="awn-band small"></i>'}${awWhen(o)}${page&&o.venue?`<p class="awn-ven">${esc(o.venue)}</p>`:''}</div>`};
 
-FAMILY({key:'awan',name:'Awan Larat',meaning:'Carved cloud panel',
-  blurb:'Pale paper carved at its corners with gilt awan larat, cloud-vines curling round a plain lobed medallion that holds the names; the carved panel lifts away to open the card.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Parisienne', cursive",b:"'Cormorant Garamond', serif"},ms:1400,
-  page(o,th,L){const c=th.c,en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
-    return `<section class="page pg-awan${c.lt?' awn-lt':''}" style="${awVars(c)}">
-      <div class="awn-hero">${awPanel(c,720,360,318,158)}
-        <div class="awn-pbody reveal">
-          <p class="awn-k kicker">${ev(o,L)}</p>
-          ${awNames(o,'h1')}
-          ${awPair(c)}
-          ${awDate(o)}
-          ${o.venue?`<p class="awn-ven">${esc(o.venue)}</p>`:''}
-        </div></div>
+FAMILY({key:'awan',name:'Awan Larat',meaning:'Scrolling cloud-vine',
+  blurb:'One unbroken awan larat scroll, carved and gilt, running across the card or right round it.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Parisienne', cursive",b:"'Cormorant Garamond', serif"},ms:1200,
+  page(o,th,L){const en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang),lay=awLay(th);
+    return `<section class="page pg-awan awn-${lay}" style="${awV(th.c)}">
+      <div class="awn-fold">${lay==='bingkai'?awFr:'<i class="awn-band top"></i>'}<div class="awn-front">${awBody(o,L,lay,'h1',1)}</div></div>
       <div class="awn-more">
-        ${o.bismillah?`<p class="awn-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>`:''}
-        ${o.hijri?`<p class="awn-hj">${esc(o.hijri)}</p>`:''}${t?`<p class="awn-tm"><small>${en?'Time':'Masa'}</small>${esc(t)}</p>`:''}
-        ${o.x_rsvp?`<a class="awn-pill" data-go="rsvp" href="#">${en?'Kindly reply':'Sahkan Kehadiran'}</a>`:`<a class="awn-pill" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a>`}
-      </div>
-    </section>`},
-  cover(o,th,L,guest,tag,attr){const c=th.c,en=o.lang==='en';
-    return `<div class="cover cv-awan${c.lt?' awn-lt':''}" style="${awVars(c)}">
-      <div class="awn-slide">${awPanel(c,720,292,244,156)}
-        <div class="awn-text"><p class="awn-k">${ev(o,L)}</p>${awNames(o,'p')}${awPair(c)}${awDate(o)}</div>
-        <div class="awn-foot">${guest?`<p class="awn-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="awn-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
-      </div>
-    </div>`},
-  skin(el,o,th,L){K.cards(el);awV.forEach(k=>el.style.setProperty('--'+k,th.c[k]));if(th.c.lt)el.classList.add('awn-light');
-    const pg=$('.pg-awan',el),sc=$('.scroller',el);
-    // the couple photo goes below the first screen, above the Hijri date and the time
-    const ph=pg&&$('.couple-ph.front',pg),more=pg&&$('.awn-more',pg);if(ph&&more){ph.classList.add('awn-ph');more.insertBefore(ph,more.firstElementChild)}
-    // and it sits after the front page, so it stays clear when the front page fades while scrolling
-    if(more)pg.after(more);
-    // the first screen is the visible card above the dock
-    const hero=pg&&$('.awn-hero',pg),dock=$('.dock',el);
-    const fit=()=>{if(hero&&sc&&sc.clientHeight>300)hero.style.minHeight=(sc.clientHeight-(dock?dock.offsetHeight:0))+'px'};fit();requestAnimationFrame(fit);
-    if(typeof ResizeObserver!=='undefined'&&sc)new ResizeObserver(fit).observe(sc);
-    $$('.sheet > .sec h2',el).forEach(h=>{if(!h.querySelector('.awn-pair'))h.insertAdjacentHTML('beforeend',awPair(th.c))});
-    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.go;
-      if(k==='loc'){$('[data-dock="loc"]',el)?.click();return}
-      const s=$(`[data-s="${k}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
-  /* lac: the carving's lacquer; gl / gm / gd: the gold leaf that edges it */
+        ${o.bismillah?'<p class="awn-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
+        <i class="awn-band small"></i>
+        ${o.hijri?`<p class="awn-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="awn-tm">${tm}</p>`:''}
+        <a class="awn-btn" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const en=o.lang==='en',lay=awLay(th);
+    return `<div class="cover cv-awan awn-${lay}" style="${awV(th.c)}">${lay==='bingkai'?awFr:'<i class="awn-band top"></i>'}
+      <div class="awn-txt">${awBody(o,L,lay,'p',0)}</div>
+      <div class="awn-foot">${guest?`<p class="awn-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="awn-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+awV(th.c);if(awDark(th.c))el.classList.add('awn-dk');
+    const sc=$('.scroller',el),pg=$('.pg-awan',el);
+    const ph=$('.couple-ph.front',el),more=$('.awn-more',el);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  /* lay: layout. body: the carving's lacquer; line: its gilt edge and groove; nm: names; lab: small type */
   themes:[
-    {k:'krim',n:'Krim Emas',desc:'Red lacquer and gold leaf carved on cream',c:{ground:'#f5eddc',sheet:'#fbf6ea',ink:'#3a2c18',accent:'#7a2318',gold:'#a37c2c',pagefg:'#3a2c18',lt:1,lac:'#9a2a1e',lacd:'#5a140e',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e'}},
-    {k:'merah',n:'Merah Sepuh',desc:'Red lacquer and gold leaf carved on blush',c:{ground:'#f7e7e2',sheet:'#fdf6f3',ink:'#3e1f1a',accent:'#8a1f1c',gold:'#a8793a',pagefg:'#3e1f1a',lt:1,lac:'#a3241f',lacd:'#5c100d',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e'}},
-    {k:'hijau',n:'Hijau Pucuk',desc:'Green lacquer and gold leaf carved on sage',c:{ground:'#e8eee2',sheet:'#f7faf3',ink:'#22301f',accent:'#2c4a2a',gold:'#957330',pagefg:'#22301f',lt:1,lac:'#4f7a52',lacd:'#2a4a2c',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e'}},
-    {k:'nila',n:'Nila',desc:'Indigo lacquer and gold leaf carved on powder blue',c:{ground:'#e7edf5',sheet:'#f6f8fc',ink:'#1d2638',accent:'#25366a',gold:'#977a3a',pagefg:'#1d2638',lt:1,lac:'#2f4a8a',lacd:'#16244a',gl:'#f6dc94',gm:'#b88b38',gd:'#5a3c0e'}},
-    {k:'hitam',n:'Hitam',desc:'Black lacquer, gold leaf',c:{ground:'#141210',sheet:'#1d1a17',ink:'#f1e7d4',accent:'#ebca82',gold:'#c9a050',pagefg:'#f1e7d4',lac:'#3d3630',lacd:'#080706',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10'}},
-    {k:'marun',n:'Marun',desc:'Maroon lacquer, gold leaf',c:{ground:'#3a0d16',sheet:'#52121f',ink:'#f6e6d6',accent:'#efcd88',gold:'#d0a656',pagefg:'#f6e6d6',lac:'#8a2a3e',lacd:'#2a0610',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10'}},
-    {k:'laut',n:'Laut',desc:'Teal lacquer, gold leaf',c:{ground:'#0f2f33',sheet:'#1a4a4d',ink:'#eef1e6',accent:'#f6dea0',gold:'#cfa65a',pagefg:'#eef1e6',lac:'#2f7a7b',lacd:'#0b2a2c',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10'}},
-    {k:'perang',n:'Perang',desc:'Brown timber, gold leaf',c:{ground:'#2a190e',sheet:'#5a3620',ink:'#f5e8d2',accent:'#f0cf8c',gold:'#d2a85a',pagefg:'#f5e8d2',lac:'#8e5a33',lacd:'#2e1a0c',gl:'#fbe6a4',gm:'#cfa04a',gd:'#5e3f10'}},
+    {k:'krim',n:'Krim Emas',desc:'Red lacquer scroll with gilt edges across cream paper.',c:{show:1,lay:'jalur',ground:'#f5eddc',sheet:'#fcf7ec',ink:'#3a2c18',accent:'#7a2318',gold:'#a37c2c',pagefg:'#3a2c18',
+      body:'#c9584a',line:'#7a2014',nm:'#7a2318',lab:'#8a5a30'}},
+    {k:'merah',n:'Merah Sepuh',desc:'A red and gold scroll framing blush paper.',c:{show:1,lay:'bingkai',ground:'#f7e8e2',sheet:'#fdf6f3',ink:'#3e1f1a',accent:'#8a1f1c',gold:'#a8793a',pagefg:'#3e1f1a',
+      body:'#e3a79b',line:'#8f2a1e',nm:'#86201c',lab:'#8a4a3a'}},
+    {k:'hijau',n:'Hijau Pucuk',desc:'Green scroll with gilt edges across sage paper.',c:{lay:'jalur',ground:'#e9eee2',sheet:'#f7faf3',ink:'#22301f',accent:'#2c4a2a',gold:'#957330',pagefg:'#22301f',
+      body:'#9dbb98',line:'#2f5530',nm:'#2a4a28',lab:'#5a6a40'}},
+    {k:'nila',n:'Nila',desc:'An indigo scroll framing powder-blue paper.',c:{show:1,lay:'bingkai',ground:'#e8eef5',sheet:'#f6f8fc',ink:'#1d2638',accent:'#25366a',gold:'#977a3a',pagefg:'#1d2638',
+      body:'#a7b8da',line:'#263f7e',nm:'#25366a',lab:'#4f5f80'}},
+    {k:'hitam',n:'Hitam',desc:'A gold scroll framing black lacquer.',c:{show:1,lay:'bingkai',ground:'#141210',sheet:'#f8f2e4',ink:'#24201b',accent:'#6a4a14',gold:'#c9a050',pagefg:'#f1e7d4',
+      body:'#5a4423',line:'#e0bc6c',nm:'#efd59c',lab:'#cfb27a'}},
+    {k:'marun',n:'Marun',desc:'Gold scroll across maroon lacquer.',c:{show:1,lay:'jalur',ground:'#3a0d16',sheet:'#fbf2e6',ink:'#35221e',accent:'#7a1f2a',gold:'#d0a656',pagefg:'#f6e6d6',
+      body:'#7a2a33',line:'#e6c378',nm:'#f2d7a2',lab:'#ddbb85'}},
+    {k:'laut',n:'Laut',desc:'A gold scroll framing deep teal.',c:{lay:'bingkai',ground:'#0f2f33',sheet:'#f6f4ea',ink:'#1f2f2f',accent:'#1d5a5c',gold:'#cfa65a',pagefg:'#eef1e6',
+      body:'#245a5c',line:'#e3c27a',nm:'#f2dcaa',lab:'#d3bd8a'}},
+    {k:'perang',n:'Perang',desc:'Gold scroll across brown timber.',c:{lay:'jalur',ground:'#2a190e',sheet:'#fbf3e6',ink:'#33241a',accent:'#6a3a1c',gold:'#d2a85a',pagefg:'#f5e8d2',
+      body:'#6e4527',line:'#e6c27c',nm:'#f0d3a0',lab:'#d6b886'}},
   ]});

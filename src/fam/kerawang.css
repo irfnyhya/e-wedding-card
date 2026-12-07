@@ -1,98 +1,106 @@
-/* ===== kerawang (round 11): Kelantan cutwork voile over a silk lining ===== */
-/* the silk lining: dyed silk with a soft diagonal sheen */
-.inv .krw-silk{position:absolute;inset:0;background:
-  linear-gradient(118deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.2) 30%,rgba(255,255,255,0) 44%,rgba(0,0,0,.16) 62%,rgba(255,255,255,.12) 78%,rgba(0,0,0,.1) 96%),
-  url(assets/silk.jpg) 0 0/220px,var(--ln,var(--accent));background-blend-mode:normal,soft-light,normal;background-size:220% 220%,220px,auto;animation:krwSheen 16s ease-in-out infinite alternate}
-@keyframes krwSheen{from{background-position:0 0,0 0,0 0}to{background-position:100% 60%,0 0,0 0}}
-/* the voile: fine cotton, a touch sheer so the lining tints it */
-.inv .krw-voile{position:absolute;inset:0;-webkit-mask-image:var(--km),var(--kr);mask-image:var(--km),var(--kr);-webkit-mask-composite:source-out;mask-composite:subtract;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:.97;
-  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(0,0,0,.05) 80%),url(assets/linen.jpg) 0 0/150px,var(--sheet);background-blend-mode:normal,soft-light,normal}
-/* raised satin-stitch edges round every hole, embroidered stems and running stitch */
-.inv .krw-st{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.inv .krw-st .krw-edge{fill:none;stroke:color-mix(in srgb,var(--sheet) 70%,#fff);stroke-width:1.15}
-.inv .krw-st .krw-edge-s{fill:none;stroke:rgba(40,25,20,.38);stroke-width:1.5;transform:translate(.5px,.7px)}
-.inv .krw-st .krw-emb{fill:none;stroke:color-mix(in srgb,var(--sheet) 82%,var(--ink));stroke-width:1.3;stroke-linecap:round;filter:drop-shadow(.4px .6px 0 rgba(255,255,255,.9))}
-.inv .krw-st .krw-run{fill:none;stroke:color-mix(in srgb,var(--sheet) 70%,var(--ink));stroke-width:.8;stroke-dasharray:3 2.4;stroke-linecap:round}
-.inv .krw-st .krw-bind{fill:none;stroke:var(--gold);stroke-width:1.1;opacity:.9}
-.inv .krw-k{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12px;letter-spacing:.3em;text-transform:uppercase;padding-left:.3em}
-.inv .krw-names{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.02;color:var(--nm);display:flex;flex-direction:column;align-items:center}
-.inv .krw-names span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.4em;line-height:1.5;color:var(--gold)}
-.inv .krw-date{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em}
-.inv .krw-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;margin-top:4px}
-.inv .krw-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;opacity:.85}
+/* ===== kerawang (round 12): cut-work cotton over a lining; two layouts (leher, birai) ===== */
+/* the cloth: cotton with the work cut out of it, lying a hair above the lining */
+.inv .krw-cl{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 .8px .8px rgba(0,0,0,.4)) drop-shadow(0 3px 5px rgba(0,0,0,.16))}
+.inv .krw-cloth{position:absolute;inset:0;background:url(assets/linen.jpg) 0 0/180px,var(--cloth);background-blend-mode:soft-light}
+.inv .krw-leher .krw-cloth{-webkit-mask:var(--km) 50% 0/122cqi auto no-repeat,linear-gradient(#000,#000) 0 calc(122cqi*236/390 - 1px)/100% 100% no-repeat;
+  mask:var(--km) 50% 0/122cqi auto no-repeat,linear-gradient(#000,#000) 0 calc(122cqi*236/390 - 1px)/100% 100% no-repeat}
+.inv .krw-birai .krw-cloth{-webkit-mask:var(--km) 0 0/33.333cqi auto no-repeat,linear-gradient(#000,#000) calc(33.333cqi - 1px) 0/100% 100% no-repeat;
+  mask:var(--km) 0 0/33.333cqi auto no-repeat,linear-gradient(#000,#000) calc(33.333cqi - 1px) 0/100% 100% no-repeat}
+/* the stitching: buttonhole round every cut, satin stems, running stitch, the bars of the drawn-thread ladders */
+.inv .krw-st{position:absolute;left:0;top:0;width:100cqi;height:auto;overflow:visible;pointer-events:none;filter:drop-shadow(0 .6px .4px rgba(40,25,20,.45))}
+.inv .krw-birai .krw-st{width:33.333cqi}
+.inv .krw-leher .krw-st{width:122cqi;left:calc(50% - 61cqi)}
+.inv .krw-st .krw-bh{fill:none;stroke:var(--thr);stroke-width:2.2;stroke-dasharray:.5 .55}
+.inv .krw-st .krw-bc{fill:none;stroke:color-mix(in srgb,var(--thr) 70%,var(--ground));stroke-width:.7}
+.inv .krw-st .krw-lad{fill:none;stroke:var(--thr);stroke-width:.45;opacity:.8}
+.inv .krw-st .krw-sat path{fill:none;stroke:var(--thr);stroke-width:2.1;stroke-dasharray:.7 .38;stroke-linecap:butt}
+.inv .krw-st .krw-run{fill:none;stroke:var(--thr);stroke-width:.8;stroke-dasharray:2.8 2.2;stroke-linecap:round}
+
+/* type: the names in Pinyon Script, everything else in Cormorant Garamond */
+.inv .krw-names{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(48px,14.5cqi,60px);line-height:1.08;color:var(--knm);margin:0;display:flex;flex-direction:column;align-items:center}
+.inv .krw-names i{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.38em;line-height:1.2;color:var(--klb)}
+.inv .krw-ev,.inv .pg-kerawang .krw-ev.kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(18px,5.4cqi,21px);line-height:1.15;letter-spacing:.01em;text-transform:none;margin:0;padding:0}
+.inv .krw-date{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:19px;line-height:1.3;color:var(--kfg);margin:16px 0 0;font-variant-numeric:lining-nums}
+.inv .krw-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;line-height:1.35;color:var(--klb);margin:4px 0 0}
+.inv .krw-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--kfg);margin:0}
+.inv .krw-tm{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:16px;letter-spacing:.05em;color:var(--klb);margin:6px 0 0}
+.inv .krw-bis{font-family:"Amiri",serif;font-size:19px;color:var(--knm);margin:0 0 14px}
+.inv .krw-fl{display:block;width:30px;height:30px;margin:0 0 14px;background:var(--ground);-webkit-mask:var(--kflower) center/contain no-repeat;mask:var(--kflower) center/contain no-repeat;
+  filter:drop-shadow(0 0 .6px var(--thr))}
+
+/* leher: the event title in the neck opening, on the lining; the names on the cloth below the yoke */
+.inv .krw-leher .krw-ev{position:absolute;z-index:2;left:30%;right:30%;top:calc(122cqi*36/390);text-align:center;color:var(--pagefg)}
+.inv .krw-leher .krw-txt,.inv .krw-leher .krw-front{text-align:center;align-items:center}
+/* birai: flush left beside the cut edge */
+.inv .krw-birai .krw-names{align-items:flex-start;line-height:1.02}
+.inv .krw-birai .krw-names i{margin-left:1em}
+.inv .krw-birai .krw-ev,.inv .pg-kerawang.krw-birai .krw-ev.kicker{color:var(--klb);margin-top:18px}
+.inv .krw-birai .krw-date{margin-top:4px}
 
 /* cover */
-.inv .cv-kerawang{background:var(--ln,var(--accent));overflow:hidden;transition:opacity .45s 1.05s}
-.inv .krw-panel{position:absolute;inset:0;filter:drop-shadow(0 1px 1.2px rgba(20,10,10,.3)) drop-shadow(0 8px 10px rgba(20,10,10,.16));
-  transform-origin:50% 0;transition:transform 1.25s cubic-bezier(.55,0,.25,1)}
-.inv .krw-txt{position:absolute;left:19%;right:19%;top:32%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--nm)}
-.inv .krw-txt .krw-k{color:var(--ink);opacity:.85}
-.inv .krw-txt .krw-names{font-size:clamp(50px,15.5cqi,62px);margin:14px 0 12px}
-.inv .krw-txt .krw-date{color:var(--ink);padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold) 60%,transparent)}
-.inv .krw-txt .krw-ven{color:var(--ink)}
-.inv .krw-foot{position:absolute;left:0;right:0;bottom:4.5%;display:flex;flex-direction:column;align-items:center;gap:13px;color:var(--lt);text-align:center;transition:opacity .35s}
-.inv .krw-to small{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12px;letter-spacing:.24em;text-transform:uppercase;}
-.inv .krw-to b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:28px;line-height:1.35}
-/* the open control: a voile-covered tab with running stitch round it */
-.inv .krw-open{border:0;cursor:pointer;padding:14px 38px;border-radius:999px;color:var(--nm);white-space:nowrap;
-  background:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,0) 50%),url(assets/linen.jpg) 0 0/120px,var(--sheet);background-blend-mode:normal,soft-light,normal;
-  font-family:"Cormorant Garamond",serif;font-size:12.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
-  box-shadow:0 10px 22px -8px rgba(0,0,0,.45),inset 0 0 0 4px var(--sheet),inset 0 0 0 5px color-mix(in srgb,var(--nm) 30%,transparent)}
-/* monogram room: the rosette steps aside and the wording moves up */
-.inv .cv-kerawang .cv-mono{color:var(--nm)}
-.inv .cv-kerawang:has(.cv-mono) .krw-voile{-webkit-mask-image:var(--km);mask-image:var(--km)}
-.inv .cv-kerawang:has(.cv-mono) .krw-ros{display:none}
-.inv .cv-kerawang:has(.cv-mono) .krw-txt{top:9.5%}
-.inv .cv-kerawang:has(.cv-mono) .krw-txt .krw-k{order:-1}
-/* opening: the cutwork lifts up off the lining */
-.inv.opening .krw-panel{transform:translateY(-104%) scale(1.03)}
-.inv.opening .krw-foot{opacity:0}
+.inv .cv-kerawang{overflow:hidden;background:url(assets/silk.jpg) 0 0/220px,var(--ground);background-blend-mode:soft-light;transition:opacity .5s .75s}
+.inv .krw-lift{position:absolute;inset:0;transform-origin:50% 40%;transition:transform 1.2s cubic-bezier(.3,0,.2,1),opacity .85s .3s}
+.inv .krw-txt{position:absolute;z-index:2;display:flex;flex-direction:column}
+.inv .krw-leher .krw-txt{top:calc(122cqi*250/390);left:9%;right:9%}
+.inv .krw-birai .krw-txt{top:23%;left:calc(33.333cqi + 6cqi);right:6%;align-items:flex-start;text-align:left}
+.inv .krw-foot{position:absolute;z-index:2;left:9%;right:9%;bottom:7%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .krw-birai .krw-foot{left:calc(33.333cqi + 6cqi);right:5%;align-items:flex-start;text-align:left}
+.inv .krw-to{margin:0 0 16px;color:var(--kfg)}
+.inv .krw-to small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--klb)}
+.inv .krw-to b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:23px;line-height:1.2;margin-top:2px}
+.inv .krw-open,.inv .krw-pill{border:0;cursor:pointer;padding:14px 28px;border-radius:0;white-space:nowrap;text-decoration:none;background:var(--knm);color:var(--cloth);
+  font-family:"Cormorant Garamond",serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;
+  outline:1px dashed color-mix(in srgb,var(--cloth) 80%,transparent);outline-offset:-5px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.inv .krw-open:focus-visible,.inv .krw-pill:focus-visible{outline:2px solid var(--knm);outline-offset:4px}
+/* the opening: the cloth lifts toward you and fades, then the lining */
+.inv.opening .cv-kerawang .krw-lift{transform:scale(1.07);opacity:0}
 .inv.opening .cv-kerawang{opacity:0}
 
-/* page: the lining with a smaller cutwork yoke card */
-.inv .pg-kerawang{background:var(--ln,var(--accent));padding:14px 0 76px;gap:0;overflow:hidden;justify-content:flex-start}
-.inv .pg-kerawang > :not(.krw-silk){position:relative;z-index:2}
-.inv .krw-yoke{position:relative;width:min(88%,350px);aspect-ratio:330/640;filter:drop-shadow(0 2px 2px rgba(20,10,10,.25)) drop-shadow(0 14px 18px rgba(20,10,10,.25))}
-.inv .krw-ytxt{position:absolute;left:16%;right:16%;top:24%;bottom:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
-.inv .krw-ytxt .krw-names{font-size:clamp(46px,14cqi,56px);margin:10px 0 12px}
-.inv .krw-ytxt .krw-date{font-size:12px;letter-spacing:.24em;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--gold) 60%,transparent)}
-.inv .krw-ytxt .krw-ven{font-size:16px}
-.inv .krw-ytxt .couple-ph{width:min(34%,120px);margin-bottom:8px}
-.inv .krw-ytxt:has(.couple-ph){top:21%;bottom:16%}
-.inv .krw-ytxt:has(.couple-ph) .krw-names{font-size:clamp(40px,12cqi,48px);margin:6px 0 8px}
-.inv .krw-pill{position:absolute;left:50%;bottom:-2px;translate:-50% 0;white-space:nowrap;padding:13px 30px;min-height:46px;box-sizing:border-box;border-radius:999px;text-decoration:none;color:var(--nm);
-  background:url(assets/linen.jpg) 0 0/120px,var(--sheet);background-blend-mode:soft-light,normal;
-  font-family:"Cormorant Garamond",serif;font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
-  box-shadow:0 8px 18px -6px rgba(0,0,0,.4),inset 0 0 0 4px var(--sheet),inset 0 0 0 5px color-mix(in srgb,var(--nm) 30%,transparent)}
+/* page: the same cloth for the first screen, then the photo and details on plain cloth */
+.inv .pg-kerawang{background:url(assets/linen.jpg) 0 0/180px,var(--cloth);background-blend-mode:soft-light;color:var(--kfg);justify-content:flex-start;padding:0 0 30px}
+.inv .krw-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - 64px);display:flex;flex-direction:column;overflow:hidden;background:url(assets/silk.jpg) 0 0/220px,var(--ground);background-blend-mode:soft-light}
+.inv .krw-front{position:relative;z-index:1;display:flex;flex-direction:column}
+.inv .krw-leher .krw-front{margin:calc(122cqi*250/390) 9% 40px}
+.inv .krw-birai .krw-front{align-items:flex-start;text-align:left;padding:calc(var(--fh,760px)*.2) 6% 40px calc(33.333cqi + 6cqi)}
+.inv .krw-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 13% 8px;width:100%}
+.inv .krw-more .couple-ph{margin:0 auto 26px;width:min(62%,220px);border-radius:0;box-shadow:0 0 0 5px var(--cloth),0 0 0 6.5px var(--thr),0 0 0 7.5px color-mix(in srgb,var(--kfg) 30%,transparent),0 12px 22px -10px rgba(0,0,0,.35)}
+.inv .krw-pill{margin-top:24px;display:inline-block}
 
-/* skin: voile cards over the silk, a scalloped eyelet hem, headings under a cut clove flower */
-.fam-kerawang .scroller{background:linear-gradient(118deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.14) 40%,rgba(0,0,0,.12) 70%),url(assets/silk.jpg) 0 0/220px,var(--ln,var(--accent));background-blend-mode:normal,soft-light,normal}
-.fam-kerawang.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;padding:40px 26px 50px!important;
-  background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%),url(assets/linen.jpg) 0 0/150px,var(--sheet);background-blend-mode:normal,soft-light,normal;
-  -webkit-mask:radial-gradient(circle 2.2px,transparent 2px,#000 2.4px) 0 calc(100% - 22px)/14px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 30px) no-repeat,linear-gradient(#000,#000) 0 calc(100% - 16px)/100% 1px no-repeat,radial-gradient(circle 10px at 50% 0,#000 9.6px,transparent 10px) 0 100%/20px 22px repeat-x,linear-gradient(#000,#000) 0 calc(100% - 12px)/100% 20px no-repeat;
-  mask:radial-gradient(circle 2.2px,transparent 2px,#000 2.4px) 0 calc(100% - 22px)/14px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 30px) no-repeat,linear-gradient(#000,#000) 0 calc(100% - 16px)/100% 1px no-repeat,radial-gradient(circle 10px at 50% 0,#000 9.6px,transparent 10px) 0 100%/20px 22px repeat-x,linear-gradient(#000,#000) 0 calc(100% - 12px)/100% 20px no-repeat;
-  box-shadow:inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--sheet) 70%,var(--ink))}
-.fam-kerawang.cardsecs .sec::after{content:"";position:absolute;left:14px;right:14px;top:14px;bottom:44px;border:1px dashed color-mix(in srgb,var(--sheet) 62%,var(--ink));pointer-events:none}
-.fam-kerawang .sec h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;letter-spacing:.36em;text-transform:uppercase;color:var(--nm);padding-left:.36em}
-.fam-kerawang .sec h2::before{content:"";display:block;width:30px;height:30px;margin:0 auto 12px;background:var(--accent);-webkit-mask:var(--krwclove) center/contain no-repeat;mask:var(--krwclove) center/contain no-repeat;
-  filter:drop-shadow(.5px .7px 0 rgba(255,255,255,.8))}
-.fam-kerawang .sec,.fam-kerawang .sec p,.fam-kerawang .info b{color:var(--ink)}
+/* skin: cotton cards edged with a row of eyelets, the lining showing through */
+.fam-kerawang .scroller{background:url(assets/silk.jpg) 0 0/220px,var(--ground);background-blend-mode:soft-light}
+.fam-kerawang.cardsecs .sec{background:url(assets/linen.jpg) 0 0/180px,var(--sheet);background-blend-mode:soft-light;color:var(--ink);border-radius:0;padding-top:52px;padding-bottom:40px;
+  box-shadow:0 1px 1.5px rgba(0,0,0,.25),0 12px 26px -16px rgba(0,0,0,.4)}
+.fam-kerawang.cardsecs .sec::before{content:"";position:absolute;left:8px;right:8px;top:12px;height:9px;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,var(--ground) 0 1.9px,color-mix(in srgb,var(--accent) 55%,var(--sheet)) 2.2px 3px,transparent 3.3px) 50% 0/12px 9px repeat-x}
+.fam-kerawang.cardsecs .sec::after{content:"";position:absolute;left:12px;right:12px;top:28px;height:0;border-top:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);pointer-events:none}
+.fam-kerawang .sec h2{font-family:"Pinyon Script",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:38px;color:var(--accent)}
+.fam-kerawang .sec h2::before{content:"";display:block;width:24px;height:24px;margin:0 auto 6px;background:var(--ground);-webkit-mask:var(--kflower) center/contain no-repeat;mask:var(--kflower) center/contain no-repeat}
 .fam-kerawang .info,.fam-kerawang .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-kerawang .info > div{border-bottom:1px dashed color-mix(in srgb,var(--sheet) 55%,var(--ink))!important;padding:13px 6px!important}
+.fam-kerawang .info > div{border-bottom:1px dashed color-mix(in srgb,var(--accent) 35%,transparent)!important;padding:13px 6px!important}
 .fam-kerawang .info > div:last-child{border-bottom:0!important}
-.fam-kerawang .info span{color:var(--nm);font-weight:600;letter-spacing:.2em}
-.fam-kerawang .count b{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--nm)}
-.fam-kerawang .ibtn{border-radius:999px;color:var(--nm);background:transparent;border-color:color-mix(in srgb,var(--nm) 40%,transparent)}
-.fam-kerawang form input,.fam-kerawang form select,.fam-kerawang form textarea{color:var(--ink);background:rgba(255,255,255,.55);border-color:color-mix(in srgb,var(--nm) 35%,transparent)}
-.fam-kerawang .seg button{border-radius:999px!important;color:var(--ink)}
-.fam-kerawang .seg button[aria-pressed="true"],.fam-kerawang button.submit{background:var(--nm)!important;border-color:var(--nm)!important;color:var(--sheet)!important;border-radius:999px}
-.fam-kerawang .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent);backdrop-filter:blur(6px)}
-.fam-kerawang .dock svg{color:var(--nm)}
-.fam-kerawang .foot{color:var(--lt)}
-@media (prefers-reduced-motion: reduce){.inv .krw-silk{animation:none}.inv .krw-panel{transition:none}}
-
-/* detail labels: full strength and 12px for legibility */
-.fam-kerawang .info span{opacity:1;font-size:12px}
-/* lead fix: the front-page kicker and the cover's guest line read on the light colourways */
-.inv .krw-ytxt .krw-k{color:color-mix(in srgb,var(--accent) 45%,var(--ink))!important;opacity:1!important}
-.inv .krw-to small{opacity:1!important}
+.fam-kerawang .info span{color:var(--accent);font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;letter-spacing:.02em;font-size:14px!important;opacity:1!important;text-transform:none!important}
+.fam-kerawang .ibtn{border-radius:0;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.fam-kerawang .seg button[aria-pressed="true"],.fam-kerawang button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-kerawang .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-kerawang .foot{color:var(--pagefg)}
+.fam-kerawang .count span{font-size:12px!important;opacity:1!important}
+.fam-kerawang .sec div>span{font-size:12px!important}
+.fam-kerawang .att span{opacity:.85!important}
+@media (prefers-reduced-motion: reduce){.inv .cv-kerawang,.inv .krw-lift{transition:opacity .4s}.inv.opening .cv-kerawang .krw-lift{transform:none}}
+/* the photo and details live below the first screen, so only the first screen fades as guests read on */
+.inv.fam-kerawang.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-kerawang.immersive .krw-fold{opacity:var(--fade,1)}
+/* cover monogram */
+.inv .cv-kerawang .cv-mono{--mw:clamp(60px,17cqi,74px);width:calc(var(--mw)*min(var(--ms,1),1.4));font-size:calc(clamp(28px,8cqi,34px)*min(var(--ms,1),1.4)*var(--mfz,1));margin:0 auto 10px;color:var(--knm)}
+.inv .cv-kerawang .cv-mono.solo{--mw:clamp(96px,28cqi,116px);font-size:calc(clamp(42px,12cqi,52px)*min(var(--ms,1),1.4)*var(--mfz,1));margin:10px auto 14px}
+.inv .krw-birai .krw-txt .cv-mono{margin-left:0}
+.inv .krw-txt:has(.cv-mono:not(.solo)) .krw-names{font-size:clamp(42px,12.5cqi,52px)}
+.inv .krw-leher .krw-txt:has(.cv-mono){top:calc(122cqi*240/390)}
+/* wording in the middle */
+.inv .cv-kerawang .krw-txt[style*="top: 50%"]{translate:0 -50% !important}
+.inv .cv-kerawang.krw-leher .krw-txt[style*="top: 50%"]{top:calc(50% + 6cqi) !important}
+/* long names: shrink the script to keep each name on one line, down to a floor */
+.inv .krw-leher .krw-names{font-size:min(clamp(48px,14.5cqi,60px),max(36px,calc(80cqi/(var(--nl)*.54))))}
+.inv .krw-birai .krw-names{font-size:min(clamp(48px,14.5cqi,60px),max(32px,calc(54cqi/(var(--nl)*.54))))}
+.inv .krw-txt:has(.cv-mono:not(.solo)) .krw-names{font-size:min(clamp(42px,12.5cqi,52px),max(32px,calc(54cqi/(var(--nl)*.54))))}
+.inv .krw-names{text-wrap:balance}

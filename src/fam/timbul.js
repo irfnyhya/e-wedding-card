@@ -1,98 +1,106 @@
-/* timbul: a thick cotton card, blind-embossed white on white: a raised floral border heavy at two corners and an oval cameo,
-   lit from the upper left so the relief shows only as light and shadow. Names letterpressed in one ink colour.
-   Cover: tap "Buka Jemputan"; the card tilts in the light (a sheen runs across it) and lifts towards you.
-   Page: the same card, larger, with a small cameo for the monogram (or the couple's photo). Skin: cotton cards with a blind-embossed rule. */
-// ---- relief drawing: a greyscale height map (white = high, black = groove), turned into light and shade by a lighting filter
-const tbF=n=>n.toFixed(1);
-const tbLeaf=(x,y,a,l,w)=>`<g transform="translate(${tbF(x)} ${tbF(y)}) rotate(${tbF(a)})"><path d="M0 0C${tbF(l*.3)} ${tbF(-w)} ${tbF(l*.72)} ${tbF(-w*.8)} ${tbF(l)} 0C${tbF(l*.72)} ${tbF(w*.8)} ${tbF(l*.3)} ${tbF(w)} 0 0Z" fill="#e8e8e8"/>
-  <path d="M${tbF(l*.1)} 0L${tbF(l*.86)} 0" stroke="#111" stroke-width=".6"/>${[.3,.5,.68].map(t=>`<path d="M${tbF(l*t)} 0l${tbF(l*.12)} ${tbF(-w*.55)}M${tbF(l*t)} 0l${tbF(l*.12)} ${tbF(w*.55)}" stroke="#555" stroke-width=".35"/>`).join('')}</g>`;
-// a garden rose: two rings of overlapping petals, each outlined by a groove, a tight centre
-const tbRose=(x,y,r,rot=0)=>{let s='';const ring=(n,d,pr,fill,off)=>{for(let i=0;i<n;i++){const a=rot+off+i/n*Math.PI*2;s+=`<circle cx="${tbF(x+Math.cos(a)*d)}" cy="${tbF(y+Math.sin(a)*d)}" r="${tbF(pr)}" fill="${fill}" stroke="#222" stroke-width=".7"/>`}};
-  ring(6,r*.52,r*.5,'#c8c8c8',0);ring(5,r*.3,r*.34,'#e6e6e6',.4);
-  s+=`<circle cx="${tbF(x)}" cy="${tbF(y)}" r="${tbF(r*.24)}" fill="#fff" stroke="#222" stroke-width=".6"/><path d="M${tbF(x-r*.12)} ${tbF(y)}a${tbF(r*.12)} ${tbF(r*.12)} 0 1 1 ${tbF(r*.12)} ${tbF(r*.1)}" fill="none" stroke="#222" stroke-width=".5"/>`;return s};
-// a five-petal blossom
-const tbBloom=(x,y,r,rot=0)=>{let s='';for(let i=0;i<5;i++){const a=rot+i/5*360;s+=`<ellipse cx="${tbF(x)}" cy="${tbF(y-r*.52)}" rx="${tbF(r*.34)}" ry="${tbF(r*.52)}" transform="rotate(${tbF(a)} ${tbF(x)} ${tbF(y)})" fill="#ececec" stroke="#222" stroke-width=".55"/>`}
-  return s+`<circle cx="${tbF(x)}" cy="${tbF(y)}" r="${tbF(r*.2)}" fill="#fff"/>`};
-const tbBud=(x,y,a,l)=>`<g transform="translate(${tbF(x)} ${tbF(y)}) rotate(${tbF(a)})"><path d="M0 0L${tbF(l*.5)} 0" stroke="#fff" stroke-width="1"/><path d="M${tbF(l*.45)} 0C${tbF(l*.6)} ${tbF(-l*.22)} ${tbF(l)} ${tbF(-l*.16)} ${tbF(l)} 0C${tbF(l)} ${tbF(l*.16)} ${tbF(l*.6)} ${tbF(l*.22)} ${tbF(l*.45)} 0Z" fill="#e0e0e0" stroke="#222" stroke-width=".45"/></g>`;
-// the heavy corner garland; local origin is the inside corner, x runs along the top edge, y down the side
-function tbCorner(seed){const R=rng(seed);let s='';
-  s+=`<path d="M12 30C56 14 110 28 176 12" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M30 12C14 56 28 110 12 176" fill="none" stroke="#fff" stroke-width="1.8"/>
-    <path d="M58 30C82 46 96 44 112 58" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M30 58C46 82 44 96 58 112" fill="none" stroke="#fff" stroke-width="1.2"/>`;
-  [[62,20,-30],[78,26,28],[104,22,-24],[128,22,24],[152,16,-18],[166,14,22]].forEach(([x,y,a],i)=>{s+=tbLeaf(x,y,a,15-i*1.4,5.2-i*.5)});
-  [[20,62,120],[26,78,62],[22,104,114],[22,128,66],[16,152,108],[14,166,68]].forEach(([x,y,a],i)=>{s+=tbLeaf(x,y,a,15-i*1.4,5.2-i*.5)});
-  s+=tbLeaf(64,52,35,17,6)+tbLeaf(52,64,55,17,6)+tbLeaf(98,50,40,12,4.2)+tbLeaf(50,98,50,12,4.2)+tbLeaf(112,60,20,10,3.6)+tbLeaf(60,112,70,10,3.6);
-  s+=tbBloom(70,44,7,15)+tbBloom(44,70,7,40);
-  s+=tbRose(36,36,24,.3)+tbRose(92,30,12,1.1)+tbRose(30,92,12,2.2)+tbBloom(116,40,6,0)+tbBloom(40,116,6,20)+tbBloom(140,30,4.5,10)+tbBloom(30,140,4.5,30);
-  s+=tbBud(170,13,-10,11)+tbBud(13,170,100,11)+tbBud(120,58,30,9)+tbBud(58,120,60,9);
-  for(let i=0;i<10;i++){const x=70+R()*80,y=34+R()*12;s+=i%2?`<circle cx="${tbF(y)}" cy="${tbF(x)}" r="1.5" fill="#fff"/>`:`<circle cx="${tbF(x)}" cy="${tbF(y)}" r="1.5" fill="#fff"/>`}
-  return s}
-// the light corner: a single leafy twig
-const tbTwig=()=>`<path d="M8 8C26 22 40 30 62 34" fill="none" stroke="#fff" stroke-width="1.2"/>${tbLeaf(22,18,-40,11,4)+tbLeaf(32,26,60,11,4)+tbLeaf(44,30,-20,10,3.6)+tbLeaf(52,34,50,9,3.2)}${tbBloom(64,35,4.6,8)}`;
-// oval cameo: a raised plateau, a rolled rim, a ring of beads, a small rose crest above and crossed sprigs below
-function tbCameo(cx,cy,rx,ry,crest=true){let s=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#585858"/><ellipse cx="${cx}" cy="${cy}" rx="${rx+3}" ry="${ry+3}" fill="none" stroke="#fff" stroke-width="2.6"/>
-  <ellipse cx="${cx}" cy="${cy}" rx="${rx-4}" ry="${ry-4}" fill="none" stroke="#9a9a9a" stroke-width=".6"/>`;
-  const n=Math.round(Math.PI*(rx+ry)/4.6);for(let i=0;i<n;i++){const a=i/n*Math.PI*2;s+=`<circle cx="${tbF(cx+Math.cos(a)*(rx+8.5))}" cy="${tbF(cy+Math.sin(a)*(ry+8.5))}" r="1.25" fill="#fff"/>`}
-  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx+13}" ry="${ry+13}" fill="none" stroke="#bdbdbd" stroke-width=".6"/>`;
-  if(crest){const y=cy-ry-13;s+=tbLeaf(cx-6,y+1,200,15,5)+tbLeaf(cx+6,y+1,-20,15,5)+tbLeaf(cx-14,y+5,170,11,3.8)+tbLeaf(cx+14,y+5,10,11,3.8)+tbBloom(cx,y,8,0)}
-  const yb=cy+ry+13;s+=`<path d="M${cx-46} ${yb-14}Q${cx-20} ${yb+6} ${cx+4} ${yb+2}M${cx+46} ${yb-14}Q${cx+20} ${yb+6} ${cx-4} ${yb+2}" fill="none" stroke="#fff" stroke-width="1.2"/>`;
-  [[-40,-9,150],[-30,-3,165],[-20,1,175],[40,-9,30],[30,-3,15],[20,1,5]].forEach(([dx,dy,a],i)=>{s+=tbLeaf(cx+dx,yb+dy,a+(i%2?28:-28),10,3.6)});
-  s+=tbBloom(cx,yb+2,5.5,18);return s}
-function tbRelief(W,H,cam,uid,c,k=1){const m=13;
-  const sh=c.shade.replace('#','').match(/../g).map(h=>parseInt(h,16)/255);
-  const art=`<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="#d0d0d0" stroke-width="1"/><rect x="${m+4.5}" y="${m+4.5}" width="${W-2*m-9}" height="${H-2*m-9}" fill="none" stroke="#7a7a7a" stroke-width=".5"/>
-    <g transform="translate(${m+4} ${m+4}) scale(${k})">${tbCorner(uid*3+1)}</g><g transform="translate(${W-m-4} ${H-m-4}) rotate(180) scale(${k})">${tbCorner(uid*3+2)}</g>
-    <g transform="translate(${W-m-4} ${m+4}) rotate(90)">${tbTwig()}</g><g transform="translate(${m+4} ${H-m-4}) rotate(-90)">${tbTwig()}</g>
-    ${tbCameo(cam[0],cam[1],cam[2],cam[3],cam[4]!==false)}`;
-  return `<svg class="tb-relief" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" ${NS}><defs>
-    <filter id="tbe${uid}" x="0" y="0" width="${W}" height="${H}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="h"/>
-      <feGaussianBlur in="h" stdDeviation="1.25" result="hb"/>
-      <feDiffuseLighting in="hb" surfaceScale="2.6" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="30"/></feDiffuseLighting>
-      <feColorMatrix in="d" result="sh" values="0 0 0 0 ${sh[0].toFixed(3)}  0 0 0 0 ${sh[1].toFixed(3)}  0 0 0 0 ${sh[2].toFixed(3)}  -1.0 0 0 0 .5"/>
-      <feColorMatrix in="d" result="hi" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 0 0 0 -.75"/>
-      <feMerge><feMergeNode in="sh"/><feMergeNode in="hi"/></feMerge></filter></defs>
-    <g filter="url(#tbe${uid})">${art}</g></svg>`}
-// a small embossed sprig for section headings (used as a background image)
-function tbSprig(c){const sh=c.shade.replace('#','').match(/../g).map(h=>parseInt(h,16)/255);
-  const art=`<path d="M8 15C40 9 80 9 112 15" fill="none" stroke="#fff" stroke-width="1.1"/>${tbLeaf(30,12,-160,10,3.4)+tbLeaf(38,13,160,10,3.4)+tbLeaf(90,12,-20,10,3.4)+tbLeaf(82,13,20,10,3.4)+tbBloom(60,11.5,6.5,0)+tbBud(18,14,195,8)+tbBud(102,14,-15,8)}`;
-  return `<svg viewBox="0 0 120 26" width="120" height="26" ${NS}><defs><filter id="s" x="0" y="0" width="120" height="26" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-    <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"/><feGaussianBlur stdDeviation=".8"/><feDiffuseLighting surfaceScale="2.3" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="30"/></feDiffuseLighting>
-    <feColorMatrix in="d" result="a" values="0 0 0 0 ${sh[0].toFixed(3)}  0 0 0 0 ${sh[1].toFixed(3)}  0 0 0 0 ${sh[2].toFixed(3)}  -1.0 0 0 0 .5"/><feColorMatrix in="d" result="b" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 0 0 0 -.75"/>
-    <feMerge><feMergeNode in="a"/><feMergeNode in="b"/></feMerge></filter></defs><g filter="url(#s)">${art}</g></svg>`}
+/* timbul (redone): raised relief, the opposite of Debos. Everything here stands up off the paper and is lit from the top:
+   its upper slopes catch the light, its lower slopes turn away and it throws a small soft shadow down onto the sheet.
+   The names are always in raised ink (thermography): a glossy ink that swells as it is heated, with a bright edge on top.
+   Three layouts:
+     bintang  a blind-embossed eight-point star rosette, white on white, above the names;
+     cap      no blind relief: the names in large raised script, a raised-ink double rule round the edge and a small
+              bunga tanjung printed in raised ink above them;
+     bunga    one large bunga tanjung blind-embossed off the upper right corner, the wording flush left below it.
+   Cover: tap, the sheet lifts toward the light and fades (1.1 s).
+   Skin: raised cards casting a soft shadow, headings in raised ink over a small raised flower. */
 let tbN=0;
-const tbMono=o=>{const j=monoJ(o);if(j)return `<span class="tb-jw">${monoJH(o,j)}</span>`;const [a,b]=K.initials(o);return `${esc(a)}<i>&amp;</i>${esc(b)}`};
-FAMILY({key:'timbul',name:'Timbul',meaning:'Blind embossed',
-  blurb:'A thick cotton card blind-embossed white on white: a raised floral border and an oval cameo that show only in the light, the names letterpressed in one ink. The card tilts in the light and lifts.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1450,
-  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',u=++tbN;
-    return `<section class="page pg-timbul" style="--shade:${th.c.shade}"><div class="tb-ground"></div>
-      <div class="tb-pwrap reveal"><div class="tb-card tb-pcard">${tbRelief(300,470,[150,104,46,56],u,th.c,.86)}
-        <div class="tb-mono"><span>${tbMono(o)}</span></div>
-        <div class="tb-ptxt">${o.bismillah?'<p class="tb-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
-          <p class="tb-k kicker">${ev(o,L)}</p>
-          <h1 class="tb-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
-          <p class="tb-date">${esc(fmtDate(o.date,o.lang))}</p>${o.hijri?`<p class="tb-hj">${esc(o.hijri)}</p>`:''}
-          ${o.venue?`<p class="tb-ven">${esc(o.venue)}</p>`:''}</div></div></div>
-      <a class="tb-pill reveal d2" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></section>`},
-  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',u=++tbN;
-    return `<div class="cover cv-timbul" style="--shade:${th.c.shade}"><div class="tb-ground"></div>
-      <div class="tb-stage"><div class="tb-card">${tbRelief(300,420,[150,196,84,112],u,th.c)}<i class="tb-sheen"></i>
-        <div class="tb-ctxt"><p class="tb-k">${ev(o,L)}</p><p class="tb-cn">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>
-          <p class="tb-cd">${esc(fmtShort(o.date)).replace(/\./g,' · ')}</p>${o.venue?`<p class="tb-cv">${esc(o.venue)}</p>`:''}</div></div></div>
-      <div class="tb-foot">${guest?`<p class="tb-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="tb-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.setProperty('--tbsprig',K.uri(tbSprig(th.c)));el.style.setProperty('--shade',th.c.shade);
-    // with a couple photo, the photo sits in the cameo instead of the monogram
-    const pg=$('.pg-timbul',el),ph=pg&&$('.couple-ph.front',pg),img=ph&&$('img',ph);
-    if(img){const mono=$('.tb-mono',pg);img.removeAttribute('style');img.className='tb-photo';mono.classList.add('has-photo');mono.replaceChildren(img);ph.remove()}
-    const sc=$('.scroller',el);
+const tbF=n=>(+n).toFixed(1);
+const tbLay=th=>th.c.lay||'bintang';
+const tbRGB=h=>h.replace('#','').match(/../g).map(x=>(parseInt(x,16)/255).toFixed(3));
+/* the relief filter: the drawn shape's alpha is the height. b rounds it (small = crisp, large = domed), s = how high.
+   Diffuse light from the top at 30 degrees: flat paper reads 0.5, so shade = slopes darker than that, light = brighter.
+   ink=1 keeps the drawn colour (raised ink) and puts the gloss on it; ink=0 is blind (paper only). */
+function tbFx(id,c,b,s,ink){const [hr,hg,hb]=tbRGB(c.hl),[sr,sg,sb]=tbRGB(c.sh),k=c.dk?1.25:1;
+  return `<filter id="${id}" x="-15%" y="-15%" width="130%" height="140%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="${b}" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="${s}" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="270" elevation="30"/></feDiffuseLighting>
+    <feColorMatrix in="d" result="sh" values="0 0 0 0 ${sr}  0 0 0 0 ${sg}  0 0 0 0 ${sb}  ${tbF(-1.5*k)} 0 0 0 ${tbF(.72*k)}"/>
+    <feColorMatrix in="d" result="hi" values="0 0 0 0 ${hr}  0 0 0 0 ${hg}  0 0 0 0 ${hb}  ${ink?2.6:2.1} 0 0 0 ${ink?-1.36:-1.1}"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="${tbF(b*1.4+.6)}"/><feOffset dy="${tbF(s*.45+.6)}"/>
+    <feComponentTransfer result="cast"><feFuncA type="linear" slope="${c.dk?.55:.22}"/></feComponentTransfer>
+    ${ink?`<feComposite in="sh" in2="SourceAlpha" operator="in" result="sh"/><feComposite in="hi" in2="SourceAlpha" operator="in" result="hi"/>`:''}
+    <feMerge><feMergeNode in="cast"/>${ink?'<feMergeNode in="SourceGraphic"/>':''}<feMergeNode in="sh"/><feMergeNode in="hi"/></feMerge></filter>`}
+/* bunga tanjung: a star of narrow pointed petals in two whorls, each petal split down the middle by a groove */
+function tbTanjung(cx,cy,R,n=12,rot=0){let s='';const half=(a,len,w,side)=>{const ca=Math.cos(a),sa=Math.sin(a),px=-sa,py=ca,g=Math.max(.7,w*.06)*side,
+    P=(t,o)=>[cx+ca*len*t+px*(o+g),cy+sa*len*t+py*(o+g)].map(tbF).join(' ');
+    return `<path d="M${P(.16,0)}C${P(.4,w*.62*side)} ${P(.72,w*.5*side)} ${P(1,0)}Z"/>`};
+  for(let i=0;i<n;i++){const a=rot+i/n*Math.PI*2;s+=half(a,R,R*.22,1)+half(a,R,R*.22,-1)}
+  for(let i=0;i<n;i++){const a=rot+(i+.5)/n*Math.PI*2;s+=half(a,R*.62,R*.16,1)+half(a,R*.62,R*.16,-1)}
+  return s}
+const tbDisc=(cx,cy,R,n=14)=>`<circle cx="${tbF(cx)}" cy="${tbF(cy)}" r="${tbF(R*.14)}"/>`+K.ring(n,R*.21,cx,cy).map(([x,y])=>`<circle cx="${tbF(x)}" cy="${tbF(y)}" r="${tbF(R*.028)}"/>`).join('');
+/* a long leaf in two halves either side of a groove, from (x,y) at angle a */
+const tbLeaf=(x,y,a,l,w)=>{const ca=Math.cos(a),sa=Math.sin(a),px=-sa,py=ca,P=(t,o)=>[x+ca*l*t+px*o,y+sa*l*t+py*o].map(tbF).join(' ');
+  return [1,-1].map(sd=>`<path d="M${P(0,sd*1.2)}C${P(.3,sd*w*.62)} ${P(.7,sd*w*.48)} ${P(1,0)}L${P(.98,sd*1)}C${P(.7,sd*1.2)} ${P(.3,sd*1.2)} ${P(.02,sd*1.2)}Z"/>`).join('')};
+
+/* bintang: the rosette, viewBox -110..110 */
+function tbRosette(c,u){const fa='tbA'+u,fb='tbB'+u;
+  const beads=K.ring(72,100.5,0,0).map(([x,y])=>`<circle cx="${tbF(x)}" cy="${tbF(y)}" r="1.5"/>`).join('');
+  const tips=K.ring(8,90,0,0,-Math.PI/2).map(([x,y])=>`<circle cx="${tbF(x)}" cy="${tbF(y)}" r="2.6"/>`).join('');
+  let petals='';for(let i=0;i<8;i++){const a=i*45;petals+=`<ellipse cx="0" cy="-28" rx="8.5" ry="18" transform="rotate(${a})"/><ellipse cx="0" cy="-49" rx="4" ry="7" transform="rotate(${a+22.5})"/><path d="M0 -66C6 -72 6 -80 0 -84C-6 -80 -6 -72 0 -66Z" transform="rotate(${a+22.5})"/>`}
+  return `<svg class="tb-art tb-a-bintang" ${NS} viewBox="-112 -112 224 224" aria-hidden="true"><defs>${tbFx(fa,c,.8,2.6,0)}${tbFx(fb,c,2.4,5,0)}</defs>
+    <g filter="url(#${fa})" fill="#000"><g fill="none" stroke="#000"><circle r="105" stroke-width="2.6"/><circle r="96" stroke-width="1.1"/>
+      <path d="${K.star(8,86,66,0,0)}" stroke-width="2.4" stroke-linejoin="round"/><path d="${K.star(8,60,46,0,0)}" stroke-width="1.1" stroke-linejoin="round"/><circle r="40" stroke-width=".9"/></g>${beads}${tips}</g>
+    <g filter="url(#${fb})" fill="#000">${petals}<circle r="9.5"/></g></svg>`}
+/* bunga: one large tanjung off the upper right, two leaves and a stem; viewBox 390 x 760 */
+function tbBunga(c,u){const fa='tbA'+u,fb='tbB'+u,cx=322,cy=150;
+  return `<svg class="tb-art tb-a-bunga" ${NS} viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${tbFx(fa,c,.8,2.6,0)}${tbFx(fb,c,2.2,5.5,0)}</defs>
+    <g filter="url(#${fb})" fill="#000">${tbLeaf(cx-40,cy+44,2.55,168,42)}${tbLeaf(cx-16,cy+66,2.08,150,36)}${tbTanjung(cx,cy,150,12,-.12)}<circle cx="${cx}" cy="${cy}" r="26"/></g>
+    <g filter="url(#${fa})" fill="#000">${K.ring(18,36,cx,cy).map(([x,y])=>`<circle cx="${tbF(x)}" cy="${tbF(y)}" r="2.6"/>`).join('')}
+      <path d="M${cx-30} ${cy+56}C${cx-60} ${cy+120} ${cx-70} ${cy+170} ${cx-60} ${cy+232}" fill="none" stroke="#000" stroke-width="2.2"/>
+      ${tbTanjung(cx-60,cy+232,20,8,.3)}<circle cx="${cx-60}" cy="${cy+232}" r="3.6"/></g></svg>`}
+/* cap: a small tanjung printed in raised ink */
+const tbMark=(u)=>`<svg class="tb-mark" ${NS} viewBox="-40 -40 80 80" aria-hidden="true"><g fill="currentColor" filter="url(#tbI${u})">${tbTanjung(0,0,36,10,-Math.PI/2)}<circle r="5.5"/></g></svg>`;
+
+const tbNames=(o,tag,u,cls='')=>{const [n1,n2]=coverNames(o);return `<${tag} class="tb-n${cls}" style="filter:url(#tbI${u})"><span>${esc(n1)}</span> <i>&amp;</i> <span>${esc(n2)}</span></${tag}>`};
+const tbV=c=>`--tbink:${c.nm};--tblab:${c.lab}`;
+function tbBody(o,th,L,u,pg){const c=th.c,lay=tbLay(th),en=o.lang==='en',rv=s=>pg?` reveal${s?' '+s:''}`:'';
+  const defs=`<svg class="tb-defs" width="0" height="0" aria-hidden="true"><defs>${tbFx('tbI'+u,c,.7,1.7,1)}</defs></svg>`;
+  const N=tbNames(o,pg?'h1':'p',u,pg?' reveal':'');
+  const when=`<p class="tb-dt">${esc(fmtDate(o.date,o.lang))}</p>${o.venue?`<p class="tb-ven">${esc(o.venue)}</p>`:''}`;
+  const art=lay==='bintang'?tbRosette(c,u):lay==='bunga'?tbBunga(c,u):`<i class="tb-frame" style="filter:url(#tbI${u})"></i>`;
+  const txt=lay==='cap'?`<div class="tb-txt">${tbMark(u)}<p class="tb-ev${rv()}">${ev(o,L)}</p>${N}<div class="tb-when${rv('d2')}">${when}</div></div>`
+    :lay==='bunga'?`<div class="tb-txt"><p class="tb-ev${rv()}">${ev(o,L)}</p>${N}<div class="tb-when${rv('d2')}">${when}</div></div>`
+    :`<div class="tb-txt">${N}<p class="tb-ev${rv('d1')}">${ev(o,L)}</p><div class="tb-when${rv('d2')}">${when}</div></div>`;
+  return defs+art+txt}
+
+FAMILY({key:'timbul',name:'Timbul',meaning:'Raised relief',
+  blurb:'Raised relief lit from the top: a blind-embossed rosette or flower, and the names in glossy raised ink.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1150,
+  page(o,th,L){const c=th.c,lay=tbLay(th),en=o.lang==='en',u=++tbN,tm=timeRange(o.start,o.end,o.lang);
+    return `<section class="page pg-timbul tb-${lay}${c.dk?' tb-dk':''}" style="${tbV(c)}">
+      <div class="tb-fold">${tbBody(o,th,L,u,1)}</div>
+      <div class="tb-more">
+        ${o.bismillah?'<p class="tb-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
+        <dl class="tb-leg">
+          <div><dt>${en?'Date':'Tarikh'}</dt><dd>${esc(fmtDate(o.date,o.lang))}${o.hijri?`<small>${esc(o.hijri)}</small>`:''}</dd></div>
+          ${tm?`<div><dt>${en?'Time':'Masa'}</dt><dd>${tm}</dd></div>`:''}
+          ${o.venue?`<div><dt>${en?'Venue':'Tempat'}</dt><dd>${esc(o.venue)}${o.address?`<small>${esc(o.address)}</small>`:''}</dd></div>`:''}
+        </dl>
+        <a class="tb-go" data-go="when" href="#">${en?'Event details':'Maklumat majlis'}</a></div></section>`},
+  // wording in the middle is laid out here per layout (the rosette shrinks, the flower stays in its corner)
+  custom:{mid:1},
+  cover(o,th,L,guest,tag,attr){const c=th.c,lay=tbLay(th),en=o.lang==='en',u=++tbN;
+    return `<div class="cover cv-timbul tb-${lay}${c.dk?' tb-dk':''}${o.coverPos==='mid'?' tb-mid':''}" style="${tbV(c)}"><div class="tb-lift">
+      ${tbBody(o,th,L,u,0)}
+      <div class="tb-foot">${guest?`<p class="tb-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="tb-open" ${attr}>${en?'Open invitation':'Buka jemputan'}</${tag}></div></div></div>`},
+  skin(el,o,th,L){K.cards(el);const c=th.c;el.classList.toggle('tb-dark',!!c.dk);el.style.cssText+=';'+tbV(c);
+    const sc=$('.scroller',el),pg=$('.pg-timbul',el);
+    const ph=pg&&$('.couple-ph.front',pg),more=pg&&$('.tb-more',pg);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg&&sc.clientHeight>240)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();setTimeout(fit,900);if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // same keys as before; lay = which layout. nm = raised ink of the names, lab = small wording, hl/sh = the light and shade of the relief
   themes:[
-    {k:'putih',n:'Putih',desc:'White cotton, black ink',c:{ground:'#e4e2dd',sheet:'#fbfaf7',ink:'#3a3a3c',accent:'#2b2b2f',gold:'#9c9a96',pagefg:'#2b2b2f',shade:'#3c3a38'}},
-    {k:'sage',n:'Sage',desc:'Ivory cotton, sage ink',c:{ground:'#e3dfd3',sheet:'#fbf8ef',ink:'#3d4238',accent:'#55654c',gold:'#a3a68f',pagefg:'#3d4238',shade:'#45402f'}},
-    {k:'marun',n:'Marun',desc:'Cream cotton, burgundy ink',c:{ground:'#e4d9c7',sheet:'#f9f2e5',ink:'#442a2c',accent:'#6e2433',gold:'#b5a089',pagefg:'#442a2c',shade:'#4d3a28'}},
-    {k:'nila',n:'Nila',desc:'Pale grey cotton, navy ink',c:{ground:'#d6d8d9',sheet:'#efefed',ink:'#2b3242',accent:'#23304f',gold:'#9aa0ab',pagefg:'#23304f',shade:'#2e3540'}},
-    {k:'jambu',n:'Jambu',desc:'Blush cotton, rose ink',c:{ground:'#e6d3cc',sheet:'#f8ebe5',ink:'#4a3034',accent:'#984b5a',gold:'#c4a29c',pagefg:'#4a3034',shade:'#5a3a36'}},
-    {k:'zaitun',n:'Zaitun',desc:'Stone cotton, olive ink',c:{ground:'#d9d3c6',sheet:'#efeadf',ink:'#3b3a2a',accent:'#58582c',gold:'#aaa58a',pagefg:'#3b3a2a',shade:'#454030'}},
-    {k:'biru',n:'Biru',desc:'Dusty blue paper, navy ink',c:{ground:'#a9b8c6',sheet:'#c9d5df',ink:'#1f2c3d',accent:'#1d2f4c',gold:'#7f93a8',pagefg:'#1d2f4c',shade:'#24344a'}},
-    {k:'lumut',n:'Lumut',desc:'Sage paper, forest ink',c:{ground:'#a9b39d',sheet:'#cad1bf',ink:'#26301f',accent:'#28361f',gold:'#8a967c',pagefg:'#26301f',shade:'#2b3524'}},
+    {k:'putih',n:'Putih',desc:'White cotton, an embossed star rosette, black raised ink',c:{lay:'bintang',show:1,ground:'#f2f0eb',sheet:'#f8f7f3',ink:'#2e2d2c',accent:'#2b2b2f',gold:'#8f8a80',pagefg:'#2e2d2c',nm:'#26262a',lab:'#5d5a55',hl:'#ffffff',sh:'#5f5a50'}},
+    {k:'sage',n:'Sage',desc:'Sage cotton, an embossed tanjung flower, forest raised ink',c:{lay:'bunga',show:1,ground:'#e3e8da',sheet:'#eef1e8',ink:'#2c3628',accent:'#2f4329',gold:'#7d8a6c',pagefg:'#2c3628',nm:'#2c4226',lab:'#56634c',hl:'#ffffff',sh:'#56614b'}},
+    {k:'marun',n:'Marun',desc:'Oxblood stock, the names in raised gold script',c:{lay:'cap',show:1,dk:1,ground:'#4a1820',sheet:'#55212a',ink:'#f5e6dc',accent:'#ecd29a',gold:'#d8b46e',pagefg:'#f5e6dc',nm:'#e6c27c',lab:'#e3c9b6',hl:'#fff1cc',sh:'#1a0508'}},
+    {k:'nila',n:'Nila',desc:'Navy stock, an embossed star rosette, champagne raised ink',c:{lay:'bintang',show:1,dk:1,ground:'#1e2a44',sheet:'#253250',ink:'#e8e8ee',accent:'#ead9b4',gold:'#b9a57c',pagefg:'#e8e8ee',nm:'#ecd9ae',lab:'#c3c8d8',hl:'#7f8fb8',sh:'#060a14'}},
+    {k:'jambu',n:'Jambu',desc:'Blush stock, the names in raised berry script',c:{lay:'cap',show:1,ground:'#f4e4de',sheet:'#f9eeea',ink:'#4a2a30',accent:'#8a3346',gold:'#b87a86',pagefg:'#4a2a30',nm:'#8c2f45',lab:'#7a5058',hl:'#ffffff',sh:'#7c5552'}},
+    {k:'zaitun',n:'Zaitun',desc:'Stone stock, the names in raised olive script',c:{lay:'cap',ground:'#ebe7d9',sheet:'#f3f0e5',ink:'#3b3a2a',accent:'#4f5226',gold:'#9a9566',pagefg:'#3b3a2a',nm:'#4c4f20',lab:'#686545',hl:'#ffffff',sh:'#6a6450'}},
+    {k:'biru',n:'Biru',desc:'Dusty blue stock, an embossed star rosette, navy raised ink',c:{lay:'bintang',ground:'#dde5ec',sheet:'#e8eef3',ink:'#1f2c3d',accent:'#1d2f4c',gold:'#7f93a8',pagefg:'#1f2c3d',nm:'#1b2d4c',lab:'#4a5b70',hl:'#ffffff',sh:'#4b5c72'}},
+    {k:'lumut',n:'Lumut',desc:'Moss stock, an embossed tanjung flower, cream raised ink',c:{lay:'bunga',show:1,dk:1,ground:'#28321f',sheet:'#303b26',ink:'#ece6c8',accent:'#efe5bd',gold:'#b8ad7c',pagefg:'#ece6c8',nm:'#efe3b4',lab:'#c9c4a2',hl:'#76866a',sh:'#0b0f07'}},
   ]});

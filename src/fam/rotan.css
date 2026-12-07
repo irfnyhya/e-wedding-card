@@ -1,93 +1,153 @@
-/* ===== rotan (round 11c): a pale card framed in bent rattan, cane fans in the corners ===== */
-/* the frame, shared by the cover and the page: --rti inset, --rtb bottom inset */
-.inv .rtn-rod{position:absolute;z-index:2;left:var(--rti);right:var(--rti);top:var(--rti);bottom:var(--rtb);border:6px solid var(--cane);border-radius:24px;pointer-events:none;
-  box-shadow:0 0 0 1px var(--cdk),inset 0 0 0 1px var(--cdk),0 3px 4px -1px rgba(0,0,0,.22),inset 0 3px 4px -2px rgba(0,0,0,.18)}
-.inv .rtn-rod::before{content:"";position:absolute;inset:-4.6px;border-radius:22px;border:1.3px solid color-mix(in srgb,var(--cane) 40%,#fff);opacity:.85}
-.inv .rtn-rod::after{content:"";position:absolute;inset:-2.2px;border-radius:20px;border:1px solid color-mix(in srgb,var(--cdk) 35%,transparent)}
-.inv .rtn-fan{position:absolute;z-index:1;width:min(21cqi,84px);aspect-ratio:1;box-sizing:border-box;pointer-events:none;
-  left:calc(var(--rti) + 5px);top:calc(var(--rti) + 5px);border-radius:20px 0 100% 0;border-right:4px solid var(--cane);border-bottom:4px solid var(--cane);
-  background:var(--rweb) 0 0/28px 28px;filter:drop-shadow(.8px .8px 0 var(--cdk)) drop-shadow(0 0 .5px var(--cdk))}
-.inv .rtn-fan.f2{left:auto;right:calc(var(--rti) + 5px);scale:-1 1}
-.inv .rtn-fan.f3{top:auto;bottom:calc(var(--rtb) + 5px);scale:1 -1}
-.inv .rtn-fan.f4{left:auto;top:auto;right:calc(var(--rti) + 5px);bottom:calc(var(--rtb) + 5px);scale:-1 -1}
-.inv .rtn-w{position:absolute;z-index:3;width:13px;height:10px;pointer-events:none;border-radius:2px;
-  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--cane) 70%,#fff) 0 1.7px,color-mix(in srgb,var(--cdk) 70%,transparent) 1.7px 2.3px);box-shadow:0 0 0 .6px var(--cdk)}
-.inv .rtn-w.t1,.inv .rtn-w.t2{top:calc(var(--rti) - 2px)}.inv .rtn-w.b1,.inv .rtn-w.b2{bottom:calc(var(--rtb) - 2px)}
-.inv .rtn-w.t1,.inv .rtn-w.b1{left:calc(var(--rti) + 30px)}.inv .rtn-w.t2,.inv .rtn-w.b2{right:calc(var(--rti) + 30px)}
-.inv .rtn-w.l1,.inv .rtn-w.l2,.inv .rtn-w.r1,.inv .rtn-w.r2{width:10px;height:13px;background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--cane) 70%,#fff) 0 1.7px,color-mix(in srgb,var(--cdk) 70%,transparent) 1.7px 2.3px)}
-.inv .rtn-w.l1,.inv .rtn-w.l2{left:calc(var(--rti) - 2px)}.inv .rtn-w.r1,.inv .rtn-w.r2{right:calc(var(--rti) - 2px)}
-.inv .rtn-w.l1,.inv .rtn-w.r1{top:calc(var(--rti) + 30px)}.inv .rtn-w.l2,.inv .rtn-w.r2{bottom:calc(var(--rtb) + 30px)}
-/* type */
-.inv .rtn-k{font-family:"EB Garamond",serif;font-weight:500;font-size:12.5px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;line-height:1.5;color:var(--lab);margin:0}
-.inv .rtn-names{font-family:"Alex Brush",cursive;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none;line-height:1.05;color:var(--accent);margin:0;display:flex;flex-direction:column;align-items:center;overflow-wrap:anywhere}
-.inv .rtn-names i{font-family:"EB Garamond",serif;font-style:italic;font-size:.4em;line-height:1.3;color:var(--lab)}
-.inv .rtn-bis{font-family:"Amiri",serif;font-size:18px;color:var(--accent);margin:0 0 14px;position:relative;z-index:4}
+/* ===== rotan (round 12): rattan in fine line; three layouts (kerusi, pintu, gelung) ===== */
+/* drawn rods: a line-coloured band, the cane inside, a node mark every so often */
+.inv .rtn-rods,.inv .rtn-cn svg,.inv .rtn-head svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.inv .rtn-rods path,.inv .rtn-cn path,.inv .rtn-head path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:butt}
+.inv .cv-rotan .r0,.inv .pg-rotan .r0{stroke:var(--rln);stroke-width:6.6}
+.inv .cv-rotan .r1,.inv .pg-rotan .r1{stroke:var(--rfl);stroke-width:4.4}
+.inv .cv-rotan .r2,.inv .pg-rotan .r2{stroke:var(--rln);stroke-width:4.4;stroke-dasharray:.8 46;opacity:.6}
+.inv .cv-rotan .r2.lp,.inv .pg-rotan .r2.lp{stroke-dasharray:.8 23}
+.inv .cv-rotan .hl,.inv .pg-rotan .hl{fill:none;stroke:var(--rln);stroke-width:.7;opacity:.55}
+.inv .cv-rotan .wr rect,.inv .pg-rotan .wr rect{fill:var(--rfl);stroke:var(--rln);stroke-width:1}
+.inv .cv-rotan .wr path,.inv .pg-rotan .wr path{stroke:var(--rln);stroke-width:.75}
+/* straight rods in CSS, the same band: line, cane, line, with nodes */
+.inv .rtn-st,.inv .rtn-hr,.inv .rtn-vr{position:absolute;pointer-events:none;box-sizing:border-box;background:repeating-linear-gradient(90deg,transparent 0 46px,color-mix(in srgb,var(--rln) 60%,transparent) 46px 47px),var(--rfl);border:1.1px solid var(--rln);border-left:0;border-right:0}
+.inv .rtn-st.l,.inv .rtn-st.r,.inv .rtn-vr{background:repeating-linear-gradient(180deg,transparent 0 46px,color-mix(in srgb,var(--rln) 60%,transparent) 46px 47px),var(--rfl);border:1.1px solid var(--rln);border-top:0;border-bottom:0}
+/* a binding: cane wrapped round a joint */
+.inv .rtn-bd{position:absolute;width:9px;height:12px;translate:-50% -50%;box-sizing:border-box;border:1px solid var(--rln);border-radius:2px;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(90deg,var(--rfl) 0 1.1px,var(--rln) 1.1px 1.8px)}
+.inv .rtn-bd.v{width:12px;height:9px;background:repeating-linear-gradient(180deg,var(--rfl) 0 1.1px,var(--rln) 1.1px 1.8px)}
+.inv .rtn-web{position:absolute;inset:0;pointer-events:none;background:var(--rweb) 0 0/22px 22px}
 
-/* cover: the framed panel on the wall */
-.inv .cv-rotan{overflow:hidden;background:var(--ground);transition:opacity .45s .9s}
-.inv .rtn-wall{position:absolute;inset:0;background:radial-gradient(ellipse 120% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.2)),url(assets/linen.jpg) 0 0/280px,var(--ground);background-blend-mode:normal,soft-light,normal}
-.inv .rtn-door{position:absolute;inset:0;--rti:16px;--rtb:16px;transform-origin:50% 0;transition:transform 1.25s cubic-bezier(.55,0,.2,1),opacity .5s .7s;color:var(--ink)}
-.inv .rtn-paper{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 50%,rgba(0,0,0,.03)),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal}
-.inv .rtn-txt{position:absolute;z-index:4;left:13%;right:13%;top:24%;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .rtn-txt .rtn-names{font-size:clamp(56px,17.5cqi,68px);margin:16px 0 16px}
-.inv .rtn-date{font-family:"EB Garamond",serif;font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;color:var(--lab);margin:0}
-.inv .cv-rotan .cv-mono{color:var(--accent);margin-top:14px;margin-bottom:8px}
-.inv .rtn-txt:has(.cv-mono){top:15%}
-.inv .rtn-txt:has(.cv-mono:not(.solo)) .rtn-names{font-size:clamp(46px,14cqi,56px);margin:8px 0 10px}
-.inv .rtn-guest{position:absolute;z-index:4;left:13%;right:13%;bottom:11%;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.inv .rtn-to{margin:0}
-.inv .rtn-to small{display:block;font-family:"EB Garamond",serif;font-weight:500;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--lab)}
-.inv .rtn-to b{display:block;font-family:"EB Garamond",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.3;color:var(--ink);margin-top:2px}
-.inv .rtn-open,.inv .rtn-pill{border:0;cursor:pointer;padding:12px 28px;border-radius:999px;white-space:nowrap;text-decoration:none;background:var(--accent);color:var(--sheet);
-  font-family:"EB Garamond",serif;font-weight:500;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;
-  box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--cane),0 0 0 6px var(--cdk),0 8px 14px -8px rgba(0,0,0,.4)}
-/* opening: the framed panel swings up on its top edge */
-.inv .cv-rotan{perspective:1100px}
-.inv.opening .cv-rotan .rtn-door{transform:rotateX(78deg);opacity:0}
+/* type: the event title in italic, the names in brush script, the rest in EB Garamond */
+.inv .rtn-k,.inv .pg-rotan .rtn-k.kicker{font-family:"EB Garamond",serif;font-style:italic;font-weight:400;font-size:18px;line-height:1.25;letter-spacing:.01em;text-transform:none;color:var(--rlab);margin:0}
+.inv .rtn-names{font-family:"Alex Brush",cursive;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none;--rfs:clamp(46px,14.5cqi,56px);--rav:72cqi;font-size:min(var(--rfs),calc(var(--rav)/(var(--rnl,6)*.54)));line-height:1.02;color:var(--rnm);margin:10px 0 14px;display:flex;flex-direction:column;align-items:center;overflow-wrap:anywhere}
+.inv .rtn-names span{white-space:nowrap}
+.inv .rtn-names i{font-family:"EB Garamond",serif;font-style:italic;font-size:.36em;line-height:1.1;color:var(--rlab);margin:2px 0}
+.inv .rtn-when{margin:0;font-family:"EB Garamond",serif;color:var(--pagefg);display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.inv .rtn-when i{font-style:italic;font-size:16px;color:var(--rlab)}
+.inv .rtn-when span{font-size:17px;font-weight:500;letter-spacing:.04em;font-variant-numeric:lining-nums}
+.inv .rtn-ven{font-family:"EB Garamond",serif;font-size:16.5px;line-height:1.35;margin:12px 0 0;color:var(--pagefg)}
+.inv .rtn-txt{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .45s .3s}
+
+/* ---- kerusi: the caned chair back, the names in the open medallion ---- */
+.inv .rtn-chair{position:absolute;left:7%;right:7%;top:4%;bottom:23%;pointer-events:none;transition:transform 1.2s cubic-bezier(.4,0,.2,1),opacity .6s .55s}
+.inv .rtn-chair .rtn-web{-webkit-mask:var(--rkmask) 0 0/100% 100% no-repeat;mask:var(--rkmask) 0 0/100% 100% no-repeat}
+.inv .rtn-chair .rtn-bd.s{z-index:1}
+/* the medallion centre sits at 4% + 48% of the chair's 73% = 39% */
+.inv .rtn-kerusi .rtn-txt{left:23%;right:23%;top:39%;translate:0 -50%}
+.inv .rtn-kerusi .rtn-names{--rav:54cqi; --rfs:clamp(40px,12cqi,48px);margin:6px 0 8px}
+.inv .rtn-kerusi .rtn-k{font-size:16px}
+.inv .rtn-kerusi .rtn-when i,.inv .rtn-kerusi .rtn-when span{font-size:15px}
+
+/* ---- pintu: the cane door ---- */
+.inv .rtn-door{position:absolute;inset:0;pointer-events:none;--ah:33%;transition:transform 1.2s cubic-bezier(.4,0,.2,1),opacity .6s .55s}
+.inv .rtn-st.t,.inv .rtn-st.b{left:14px;right:14px;height:7px}.inv .rtn-st.t{top:14px}.inv .rtn-st.b{bottom:14px}
+.inv .rtn-st.l,.inv .rtn-st.r{top:14px;bottom:14px;width:7px}.inv .rtn-st.l{left:14px}.inv .rtn-st.r{right:14px}
+.inv .rtn-cj{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;box-sizing:border-box;border:1px solid var(--rln);border-radius:2px;background:repeating-linear-gradient(45deg,var(--rfl) 0 1.3px,var(--rln) 1.3px 2px)}
+.inv .rtn-cj.tl{left:17.5px;top:17.5px}.inv .rtn-cj.tr{left:calc(100% - 17.5px);top:17.5px}.inv .rtn-cj.bl{left:17.5px;top:calc(100% - 17.5px)}.inv .rtn-cj.br{left:calc(100% - 17.5px);top:calc(100% - 17.5px)}
+.inv .rtn-arch{position:absolute;left:36px;right:36px;top:36px;height:var(--ah)}
+.inv .rtn-arch .rtn-web{-webkit-mask:var(--rpmask) 0 0/100% 100% no-repeat;mask:var(--rpmask) 0 0/100% 100% no-repeat}
+/* the crossbar runs from stile to stile: 18.5px past the arch on each side */
+.inv .rtn-arch .rtn-xb{left:-18.5px;width:calc(100% + 37px)}
+.inv .rtn-port{position:absolute;left:50%;top:56%;width:66px;height:66px;translate:-50% -50%;border-radius:50%;background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--rpbl);
+  box-shadow:0 0 0 1px var(--rln),0 0 0 5.4px var(--rfl),0 0 0 6.5px var(--rln);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"EB Garamond",serif;color:var(--rnm)}
+.inv .rtn-port b{font-weight:500;font-size:27px;line-height:1;font-variant-numeric:lining-nums}
+.inv .rtn-port small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--rlab);margin-top:2px;padding-left:.16em}
+.inv .rtn-pn{position:absolute;left:36px;right:36px;top:calc(36px + var(--ah) + 18px);bottom:36px;border:1px solid color-mix(in srgb,var(--rln) 50%,transparent)}
+.inv .rtn-pn::after{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--rln) 22%,transparent)}
+.inv .rtn-pintu .rtn-txt{left:56px;right:48px;top:calc(36px + 33% + 50px);align-items:flex-start;text-align:left}
+.inv .rtn-pintu .rtn-names{--rav:68cqi;align-items:flex-start;margin:8px 0 14px}
+.inv .rtn-pintu .rtn-names i{margin:2px 0 2px .8em}
+.inv .rtn-pintu .rtn-when{align-items:flex-start}
+
+/* ---- gelung: one rod round the card, curled into bound loops ---- */
+.inv .rtn-loops{position:absolute;inset:0;pointer-events:none;transition:transform 1.2s cubic-bezier(.4,0,.2,1),opacity .6s .55s}
+.inv .rtn-hr{left:129px;right:129px;height:7px}.inv .rtn-hr.t{top:19.9px}.inv .rtn-hr.b{bottom:19.9px}
+.inv .rtn-vr{top:129px;bottom:129px;width:7px}.inv .rtn-vr.l{left:19.9px}.inv .rtn-vr.r{right:19.9px}
+.inv .rtn-cn{position:absolute;width:130px;height:130px}
+.inv .rtn-cn.tl{left:0;top:0}.inv .rtn-cn.tr{right:0;top:0;scale:-1 1}.inv .rtn-cn.bl{left:0;bottom:0;scale:1 -1}.inv .rtn-cn.br{right:0;bottom:0;scale:-1 -1}
+.inv .rtn-head{position:absolute;left:50%;top:0;width:208px;height:104px;margin-left:-104px}
+.inv .rtn-head.b{top:auto;bottom:0;scale:1 -1}
+.inv .rtn-head .rtn-web{inset:auto;left:70.2px;top:23.4px;width:67.6px;height:67.6px;border-radius:50%;background-position:center}
+.inv .rtn-gelung .rtn-txt{left:10%;right:10%;top:18%}
+.inv .rtn-gelung .rtn-names{--rav:76cqi; --rfs:clamp(50px,15.5cqi,60px);margin:12px 0 16px}
+.inv .rtn-gelung .rtn-names::after{content:"";order:9;display:block;width:64px;height:7px;margin:18px auto 0;box-sizing:border-box;background:var(--rfl);border:1.1px solid var(--rln);border-left:0;border-right:0}
+
+/* ---- cover ---- */
+.inv .cv-rotan{overflow:hidden;background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--rpbl,soft-light);color:var(--pagefg);transition:opacity .45s .85s}
+.inv .rtn-foot{position:absolute;z-index:3;left:10%;right:10%;bottom:5.5%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .45s .3s}
+.inv .cv-rotan.rtn-gelung .rtn-foot{bottom:16%}
+.inv .cv-rotan.rtn-pintu .rtn-foot{left:56px;right:48px;bottom:62px;align-items:flex-start;text-align:left}
+.inv .rtn-to{margin:0 0 16px;color:var(--pagefg)}
+.inv .rtn-to small{display:block;font-family:"EB Garamond",serif;font-style:italic;font-size:15.5px;color:var(--rlab)}
+.inv .rtn-to b{display:block;font-family:"EB Garamond",serif;font-weight:500;font-size:21px;line-height:1.25;margin-top:2px}
+.inv .rtn-open,.inv .rtn-btn{border:1px solid var(--rnm);cursor:pointer;padding:12px 28px;border-radius:3px;white-space:nowrap;text-decoration:none;background:var(--rnm);color:var(--ground);
+  font-family:"EB Garamond",serif;font-weight:500;font-size:14.5px;letter-spacing:.13em;text-transform:uppercase;
+  box-shadow:0 0 0 3px var(--ground),0 0 0 4px var(--rln),0 0 0 7px var(--rfl),0 0 0 8px var(--rln)}
+.inv .rtn-open:focus-visible,.inv .rtn-btn:focus-visible{outline:2px solid var(--rln);outline-offset:10px}
+/* monogram */
+.inv .cv-rotan .cv-mono{color:var(--rnm);--mw:clamp(60px,17cqi,72px);width:calc(var(--mw)*min(var(--ms,1),1.4));font-size:calc(clamp(28px,8cqi,34px)*min(var(--ms,1),1.4)*var(--mfz,1));margin:4px auto 6px}
+.inv .cv-rotan .cv-mono.solo{--mw:clamp(96px,28cqi,116px);font-size:calc(clamp(42px,12cqi,50px)*min(var(--ms,1),1.4)*var(--mfz,1));margin:10px auto 12px}
+.inv .cv-rotan.rtn-pintu .cv-mono{margin-left:0}
+.inv .cv-rotan .rtn-txt:has(.cv-mono:not(.solo)) .rtn-names{ --rfs:clamp(36px,10.5cqi,42px);margin:4px 0 8px}
+.inv .cv-rotan.rtn-gelung .rtn-txt:has(.cv-mono:not(.solo)) .rtn-names{ --rfs:clamp(42px,12.5cqi,50px)}
+.inv .cv-rotan.rtn-kerusi .rtn-txt:has(.cv-mono) .rtn-k{display:none}
+/* wording in the middle: the medallion and the door panel fix where the wording sits; gelung moves it to the middle */
+.inv .cv-rotan.rtn-kerusi .rtn-txt[style*="top: 50%"]{top:39%!important}
+.inv .cv-rotan.rtn-pintu .rtn-txt[style*="top: 50%"]{top:calc(36px + 33% + 50px)!important;translate:none!important}
+.inv .cv-rotan.rtn-gelung .rtn-txt[style*="top: 50%"]{top:46%!important}
+/* the opening: the rattan lifts a little and fades, then the card goes */
+.inv.opening .cv-rotan .rtn-chair,.inv.opening .cv-rotan .rtn-door,.inv.opening .cv-rotan .rtn-loops{transform:translateY(-3%) scale(1.04);opacity:0}
+.inv.opening .cv-rotan .rtn-txt,.inv.opening .cv-rotan .rtn-foot{opacity:0}
 .inv.opening .cv-rotan{opacity:0}
 
-/* page: the first screen is the framed card; the rest follows on the same paper */
-.inv .pg-rotan{background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 50%),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;color:var(--ink);padding:0;justify-content:flex-start}
-.inv .rtn-hero{position:relative;width:100%;box-sizing:border-box;min-height:var(--rtfold,100svh);--rti:14px;--rtb:calc(var(--rtdock,58px) + 14px);
-  padding:60px 13% calc(var(--rtdock,58px) + 46px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.inv.thumb .pg-rotan{height:100%}
-.inv.thumb .rtn-hero{min-height:100%;--rtb:14px;padding-bottom:56px}
-.inv .rtn-hero > p,.inv .rtn-hero > h1,.inv .rtn-hero > div{position:relative;z-index:4}
-.inv .rtn-hero .rtn-names{font-size:clamp(58px,18cqi,70px);margin:18px 0 22px}
-.inv .rtn-when{display:flex;align-items:center;justify-content:center;color:var(--lab)}
-.inv .rtn-when span{font-family:"EB Garamond",serif;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:0 14px}
-.inv .rtn-when b{font-family:"EB Garamond",serif;font-weight:500;font-size:46px;line-height:1;font-variant-numeric:lining-nums;color:var(--accent);padding:0 16px;border-left:1.5px solid var(--cane);border-right:1.5px solid var(--cane)}
-.inv .rtn-ven{font-family:"EB Garamond",serif;font-style:italic;font-size:19px;line-height:1.35;margin:20px 0 0;color:var(--ink)}
-.inv .rtn-more{width:100%;box-sizing:border-box;padding:36px 13% 46px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.inv .rtn-strip{display:block;width:150px;height:14px;margin:0 0 16px;background:var(--rweb) 0 0/28px 28px;border-top:2px solid var(--cane);border-bottom:2px solid var(--cane);box-shadow:0 -1px 0 var(--cdk),0 1px 0 var(--cdk);border-radius:2px}
-.inv .rtn-more .couple-ph.front{width:min(56%,210px);margin:0 auto 14px;box-shadow:0 0 0 2px var(--cdk),0 0 0 6px var(--cane),0 0 0 7px var(--cdk),0 14px 24px -10px rgba(0,0,0,.35)}
-.inv .rtn-hj{font-family:"EB Garamond",serif;font-style:italic;font-size:17px;margin:0;color:var(--ink)}
-.inv .rtn-tm{font-family:"EB Garamond",serif;font-weight:500;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--lab)}
-.inv .rtn-pill{margin-top:20px;display:inline-block}
+/* ---- page: the first screen repeats the layout, then the photo and details ---- */
+.inv .pg-rotan{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--rpbl,soft-light);color:var(--pagefg);justify-content:flex-start;padding:0 0 30px}
+.inv .rtn-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:560px;overflow:hidden}
+.inv.thumb .rtn-fold{height:100%;min-height:0}
+.inv .pg-rotan .rtn-chair{bottom:4%}
+.inv .pg-rotan.rtn-kerusi .rtn-txt{top:48.5%}
+.inv .pg-rotan.rtn-kerusi .rtn-ven{font-size:15px;margin-top:8px}
+.inv .pg-rotan.rtn-kerusi .rtn-k.kicker{font-size:15px}
+.inv .pg-rotan.rtn-kerusi .rtn-names{margin:4px 0 8px}
+.inv .pg-rotan.rtn-pintu .rtn-door{--ah:36%}
+.inv .pg-rotan.rtn-pintu .rtn-txt{top:calc(36px + 36% + 54px)}
+.inv .pg-rotan.rtn-gelung .rtn-txt{top:50%;translate:0 -46%}
+.inv .rtn-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 13% 8px;width:100%;box-sizing:border-box}
+.inv .rtn-more .couple-ph{margin:0 auto 26px;aspect-ratio:1;border-radius:50%;width:min(58%,210px);box-shadow:0 0 0 1px var(--rln),0 0 0 6px var(--rfl),0 0 0 7px var(--rln),0 14px 24px -12px rgba(0,0,0,.35)}
+.inv .rtn-bis{font-family:"Amiri",serif;font-size:19px;color:var(--rnm);margin:0 0 14px}
+.inv .rtn-ring{display:block;width:34px;height:34px;margin:0 0 14px;border-radius:50%;background:var(--rweb) 0 0/12px 12px;box-shadow:0 0 0 1px var(--rln),0 0 0 4.5px var(--rfl),0 0 0 5.5px var(--rln)}
+.inv .rtn-hj{font-family:"EB Garamond",serif;font-style:italic;font-size:18px;margin:0;color:var(--pagefg)}
+.inv .rtn-tm{font-family:"EB Garamond",serif;font-weight:500;font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:8px 0 0;color:var(--rlab)}
+.inv .rtn-btn{margin-top:26px;display:inline-block}
 
-/* skin: cards on the paper colour with a strip of cane webbing across the top */
-.fam-rotan .scroller{background:radial-gradient(ellipse 120% 80% at 50% 40%,transparent 50%,rgba(0,0,0,.12)),url(assets/linen.jpg) 0 0/280px,var(--ground);background-blend-mode:normal,soft-light,normal}
-.fam-rotan.cardsecs .sec{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 50%),url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:normal,multiply,normal;color:var(--ink);border-radius:18px;
-  padding-top:56px!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--cdk) 30%,transparent),0 16px 26px -16px rgba(0,0,0,.4)}
-.fam-rotan.cardsecs .sec::before{content:"";position:absolute;left:18px;right:18px;top:14px;height:18px;background:var(--rweb) 0 0/28px 28px;border-top:2px solid var(--cane);border-bottom:2px solid var(--cane);box-shadow:0 -1px 0 var(--cdk),0 1px 0 var(--cdk);border-radius:3px}
-.fam-rotan .sec h2{font-family:"Alex Brush",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:40px;line-height:1.2;color:var(--accent)}
+/* ---- skin: paper cards edged with a thin rod, each heading under a small caned ring ---- */
+.fam-rotan .scroller{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--rpbl,soft-light)}
+.fam-rotan.cardsecs .sec{background:var(--sheet);color:var(--ink);border-radius:3px;padding-top:44px;padding-bottom:40px;
+  box-shadow:inset 0 0 0 10px var(--sheet),inset 0 0 0 11px color-mix(in srgb,var(--gold) 75%,transparent),inset 0 0 0 14px color-mix(in srgb,var(--gold) 16%,var(--sheet)),inset 0 0 0 15px color-mix(in srgb,var(--gold) 75%,transparent),0 12px 26px -16px rgba(0,0,0,.4)}
+.fam-rotan .sec h2{font-family:"Alex Brush",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:38px;line-height:1.2;color:var(--accent)}
+.fam-rotan .sec h2::before{content:"";display:block;width:26px;height:26px;margin:0 auto 12px;border-radius:50%;background:var(--rweb) 0 0/10px 10px;box-shadow:0 0 0 1px var(--rln),0 0 0 4px var(--rfl),0 0 0 5px var(--rln)}
 .fam-rotan .sec,.fam-rotan .sec p,.fam-rotan .info b{color:var(--ink)}
 .fam-rotan .info,.fam-rotan .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-rotan .info > div{border-bottom:1px solid color-mix(in srgb,var(--cdk) 22%,transparent)!important;padding:13px 6px!important}
+.fam-rotan .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:13px 6px!important}
 .fam-rotan .info > div:last-child{border-bottom:0!important}
-.fam-rotan .info span{color:var(--lab);font-family:"EB Garamond",serif;font-weight:500;letter-spacing:.14em;font-size:12px!important;opacity:1!important}
-.fam-rotan .count span{color:var(--lab);font-size:12px!important;opacity:1!important}
+.fam-rotan .info span{color:var(--accent);font-family:"EB Garamond",serif;letter-spacing:.1em;font-size:12.5px!important;opacity:1!important}
 .fam-rotan .count b{color:var(--accent)}
+.fam-rotan .count span{font-size:12px!important;opacity:1!important}
 .fam-rotan .sec div>span{font-size:12px!important}
 .fam-rotan .att span{opacity:.85!important}
-.fam-rotan .ibtn{border-radius:999px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
-.fam-rotan form input,.fam-rotan form select,.fam-rotan form textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--sheet));border-color:color-mix(in srgb,var(--cdk) 35%,transparent)}
-.fam-rotan .seg button{border-radius:999px;color:var(--ink);border-color:color-mix(in srgb,var(--cdk) 35%,transparent)}
+.fam-rotan .ibtn{border-radius:3px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.fam-rotan form input,.fam-rotan form select,.fam-rotan form textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,var(--sheet));border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-rotan .seg button{border-radius:3px;color:var(--ink);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
 .fam-rotan .seg button[aria-pressed="true"],.fam-rotan button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
-.fam-rotan button.submit{border-radius:999px}
+.fam-rotan button.submit{border-radius:3px}
 .fam-rotan .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
 .fam-rotan .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .rtn-door{transition:none}.inv .cv-rotan{transition:opacity .4s}}
-/* the engine fades and drifts the front page while reading down; here the page runs on below the first screen, so only the first screen fades */
-.inv.immersive .scroller > .pg-rotan{transform:none;opacity:1}
-.inv.immersive .pg-rotan .rtn-hero{opacity:var(--fade,1)}
+@media (prefers-reduced-motion: reduce){.inv .cv-rotan,.inv .rtn-txt,.inv .rtn-foot,.inv .rtn-chair,.inv .rtn-door,.inv .rtn-loops{transition:none}.inv.opening .cv-rotan .rtn-chair,.inv.opening .cv-rotan .rtn-door,.inv.opening .cv-rotan .rtn-loops{transform:none}}
+/* the photo and details live below the first screen, so only the first screen fades as guests read on */
+.inv.fam-rotan.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-rotan.immersive .rtn-fold{opacity:var(--fade,1)}
+/* monogram with the names: the medallion and the door panel are fixed in size, so the wording tightens */
+.inv .cv-rotan.rtn-kerusi .rtn-txt:has(.cv-mono:not(.solo)) .cv-mono,.inv .cv-rotan.rtn-pintu .rtn-txt:has(.cv-mono:not(.solo)) .cv-mono{--mw:clamp(48px,13cqi,54px);font-size:calc(clamp(22px,6cqi,25px)*min(var(--ms,1),1.3)*var(--mfz,1));width:calc(var(--mw)*min(var(--ms,1),1.3));margin-bottom:2px}
+.inv .cv-rotan.rtn-kerusi .rtn-txt:has(.cv-mono:not(.solo)) .rtn-names,.inv .cv-rotan.rtn-pintu .rtn-txt:has(.cv-mono:not(.solo)) .rtn-names{ --rfs:clamp(32px,9.5cqi,38px);margin:2px 0 6px}
+.inv .cv-rotan.rtn-kerusi .rtn-txt:has(.cv-mono) .rtn-when i,.inv .cv-rotan.rtn-pintu .rtn-txt:has(.cv-mono:not(.solo)) .rtn-when i,.inv .cv-rotan.rtn-pintu .rtn-txt:has(.cv-mono:not(.solo)) .rtn-k{display:none}

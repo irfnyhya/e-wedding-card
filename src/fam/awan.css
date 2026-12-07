@@ -1,85 +1,94 @@
-/* ===== awan (round 11c): pale paper carved at the corners with gilt awan larat round a plain medallion ===== */
-.inv .cv-awan{overflow:hidden;background:transparent;transition:opacity .5s .95s}
-.inv .awn-slide,.inv .pg-awan{background:linear-gradient(color-mix(in srgb,var(--ground) 84%,transparent),color-mix(in srgb,var(--ground) 84%,transparent)),url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
-.inv .cv-awan:not(.awn-lt) .awn-slide,.inv .pg-awan:not(.awn-lt){background:linear-gradient(color-mix(in srgb,var(--ground) 86%,transparent),color-mix(in srgb,var(--ground) 86%,transparent)),url(assets/linen.jpg) 0 0/260px,var(--ground);background-blend-mode:normal,soft-light,normal}
-.inv .awn-slide{position:absolute;inset:0;z-index:2}
-.inv .awn-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+/* ===== awan (round 13): one unbroken awan larat scroll, carved and gilt; two layouts (jalur, bingkai) ===== */
+/* the carving: a lacquer body and a gilt line, each a mask */
+.inv .awn-band,.inv .awn-fr{display:block;position:relative;pointer-events:none;flex:none}
+.inv .awn-band::before,.inv .awn-band::after,.inv .awn-fr::before,.inv .awn-fr::after{content:"";position:absolute;inset:0}
+.inv .awn-band::before,.inv .awn-fr::before{background:var(--abody)}
+.inv .awn-band::after,.inv .awn-fr::after{background:var(--aline)}
+.inv .awn-band.top{position:absolute;left:0;right:0;top:14px;height:150px}
+.inv .awn-band.top::before{-webkit-mask:var(--atb) center 0/var(--atw) 150px repeat-x;mask:var(--atb) center 0/var(--atw) 150px repeat-x}
+.inv .awn-band.top::after{-webkit-mask:var(--atl) center 0/var(--atw) 150px repeat-x;mask:var(--atl) center 0/var(--atw) 150px repeat-x}
+.inv .awn-band.mid{width:calc(100% / .82);margin:6px 0 8px;height:74px}
+.inv .awn-band.mid::before{-webkit-mask:var(--amb) center 0/var(--amw) 74px repeat-x;mask:var(--amb) center 0/var(--amw) 74px repeat-x}
+.inv .awn-band.mid::after{-webkit-mask:var(--aml) center 0/var(--amw) 74px repeat-x;mask:var(--aml) center 0/var(--amw) 74px repeat-x}
+.inv .awn-band.small{width:168px;height:52px;margin:4px auto 6px}
+.inv .awn-band.small::before{-webkit-mask:var(--asb) center 0/var(--asw) 52px repeat-x;mask:var(--asb) center 0/var(--asw) 52px repeat-x}
+.inv .awn-band.small::after{-webkit-mask:var(--asl) center 0/var(--asw) 52px repeat-x;mask:var(--asl) center 0/var(--asw) 52px repeat-x}
+.inv .awn-fr{position:absolute;inset:0;z-index:1}
+.inv .awn-fr::before{-webkit-mask:var(--fb) center/100% 100% no-repeat;mask:var(--fb) center/100% 100% no-repeat}
+.inv .awn-fr::after{-webkit-mask:var(--fl) center/100% 100% no-repeat;mask:var(--fl) center/100% 100% no-repeat}
 
-/* type in the medallion */
-.inv .awn-k{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin:0}
-.inv .awn-names{font-family:"Parisienne",cursive;font-style:normal;font-weight:400;font-size:clamp(48px,15.4cqi,64px);line-height:1.1;letter-spacing:0;text-transform:none;color:var(--accent);margin:16px 0 6px;
-  display:flex;flex-direction:column;align-items:center}
-.inv .awn-names span{display:block;padding:0 .1em}
-.inv .awn-names i{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:.5em;line-height:1.05;color:var(--ink)}
-.inv .awn-pair{width:110px;height:20px;display:block;margin:4px auto 10px}
-.inv .awn-date{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:19px;line-height:1.3;letter-spacing:.02em;color:var(--ink)}
-.inv .awn-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.4;color:var(--ink);margin:10px 0 0;max-width:13em}
-.inv .awn-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:18px;color:var(--ink);margin:0 0 10px}
-.inv .awn-tm{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:18px;line-height:1.35;color:var(--ink);margin:0}
-.inv .awn-tm small{display:block;font-weight:600;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:4px}
-.inv .awn-bis{font-family:"Amiri",serif;font-size:20px;color:var(--accent);margin:0 0 12px}
+/* type */
+.inv .awn-k,.inv .pg-awan .awn-k.kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:20px;line-height:1.2;letter-spacing:.01em;text-transform:none;color:var(--alab);margin:0}
+.inv .awn-names{font-family:"Parisienne",cursive;font-weight:400;font-size:max(32px,min(clamp(46px,14cqi,56px),calc(560px / var(--nl,6))));line-height:1.1;color:var(--anm);
+  margin:8px 0 4px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .awn-names span{display:block}
+.inv .awn-names i{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.55em;line-height:1;color:var(--alab);margin:0 0 2px}
+.inv .awn-rest{display:flex;flex-direction:column;align-items:center;width:100%}
+.inv .awn-when{display:flex;flex-direction:column;align-items:center;margin:0;color:var(--pagefg);font-family:"Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.inv .awn-when span{font-style:italic;font-size:18px;color:var(--alab)}
+.inv .awn-when b{font-weight:600;font-size:21px;letter-spacing:.02em}
+.inv .awn-ven{font-family:"Cormorant Garamond",serif;font-size:18px;line-height:1.35;color:var(--pagefg);margin:8px 0 0}
+.inv .awn-bingkai .awn-names{font-size:max(28px,min(clamp(40px,12cqi,50px),calc(400px / var(--nl,6))))}
 
-/* cover: the wording centred in the medallion, the guest and the open control on the paper below it */
-.inv .awn-text{position:absolute;left:19%;right:19%;top:40.6%;translate:0 -50%;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .awn-foot{position:absolute;left:12%;right:12%;bottom:4.6%;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px}
-.inv .awn-to{margin:0;text-align:center;color:var(--ink)}
-.inv .awn-to small{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase}
-.inv .awn-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.25;color:var(--accent)}
-.inv .awn-open{cursor:pointer;padding:12px 30px;min-height:46px;box-sizing:border-box;border-radius:999px;white-space:nowrap;color:var(--accent);background:color-mix(in srgb,var(--ground) 70%,#fff 30%);
-  border:1px solid var(--gm);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--ground) 70%,#fff 30%),inset 0 0 0 3.8px color-mix(in srgb,var(--gm) 70%,transparent),0 8px 16px -10px rgba(0,0,0,.4);
-  font-family:"Cormorant Garamond",serif;font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
-.inv .cv-awan:not(.awn-lt) .awn-open{background:color-mix(in srgb,var(--ground) 85%,#000);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--ground) 85%,#000),inset 0 0 0 3.8px color-mix(in srgb,var(--gm) 70%,transparent),0 8px 16px -10px #000}
-
-/* room for a monogram in the medallion: the names step down a size */
-.inv .cv-awan .cv-mono{color:var(--accent);zoom:calc(.84 - (var(--ms,1) - 1)*.1);margin:10px auto 6px}
-.inv .cv-awan:has(.cv-mono) .awn-names{font-size:clamp(38px,11cqi,44px);margin:4px 0 0}
-.inv .cv-awan:has(.cv-mono) .awn-pair{margin:2px auto 6px}
-/* the medallion is the middle of this cover: wording asked for "in the middle" stays centred on it */
-.inv .cv-awan .awn-text[style*="top: 50%"]{top:40.6%!important}
-
-/* opening: the carved panel lifts away upwards */
-.inv .awn-slide{transition:transform 1.3s cubic-bezier(.6,0,.25,1)}
-.inv.opening .awn-slide{transform:translateY(-102%)}
+/* cover */
+.inv .cv-awan{overflow:hidden;background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--pbl,soft-light);color:var(--pagefg);transition:opacity .5s .7s}
+.inv .awn-txt{position:absolute;left:9%;right:9%;top:27%;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2}
+.inv .cv-awan.awn-bingkai .awn-txt{left:19%;right:19%;top:17%}
+.inv .awn-foot{position:absolute;left:14%;right:14%;bottom:6%;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .cv-awan.awn-bingkai .awn-foot{bottom:10.5%}
+.inv .awn-to{margin:0 0 14px;color:var(--pagefg)}
+.inv .awn-to small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:var(--alab)}
+.inv .awn-to b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;margin-top:1px}
+.inv .awn-open,.inv .awn-btn{cursor:pointer;white-space:nowrap;text-decoration:none;padding:12px 28px;border:1px solid var(--aln);border-radius:999px;background:var(--aln);color:var(--ground);
+  font-family:"Cormorant Garamond",serif;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.inv .awn-open:focus-visible,.inv .awn-btn:focus-visible{outline:2px solid var(--aln);outline-offset:4px}
+/* the opening: the carving draws back and fades, the wording goes with it */
+.inv .cv-awan .awn-band.top,.inv .cv-awan .awn-fr{transition:transform 1.1s cubic-bezier(.4,0,.2,1),opacity .9s .25s}
+.inv.opening .cv-awan .awn-band.top{transform:translateY(-12%) scale(1.06);opacity:0}
+.inv.opening .cv-awan .awn-fr{transform:scale(1.08);opacity:0}
+.inv.opening .cv-awan .awn-txt,.inv.opening .cv-awan .awn-foot{opacity:0;transition:opacity .45s .3s}
 .inv.opening .cv-awan{opacity:0}
+/* cover options */
+.inv .cv-awan .cv-mono{color:var(--anm);--mw:clamp(64px,18cqi,78px);width:calc(var(--mw)*min(var(--ms,1),1.4));font-size:calc(clamp(28px,8cqi,34px)*min(var(--ms,1),1.4)*var(--mfz,1));margin:4px auto 6px}
+.inv .cv-awan .cv-mono.solo{--mw:clamp(96px,28cqi,116px);font-size:calc(clamp(42px,12cqi,50px)*min(var(--ms,1),1.4)*var(--mfz,1));margin:10px auto}
+.inv .cv-awan.awn-jalur .awn-txt:has(.cv-mono){top:23%}
+.inv .cv-awan .awn-txt:has(.cv-mono:not(.solo)) .awn-names{font-size:max(30px,min(clamp(38px,11cqi,46px),calc(440px / var(--nl,6))))}
+.inv .cv-awan .awn-txt:has(.cv-mono) .awn-band.mid{height:60px;margin:2px 0 4px}
+.inv .cv-awan .awn-txt[style*="top: 50%"]{translate:0 -50% !important}
+.inv .cv-awan.awn-jalur .awn-txt[style*="top: 50%"]{translate:0 -42% !important}
+.inv .cv-awan .awn-txt:has(.cv-n) .awn-names{line-height:1.2}
 
-/* page: the first screen inside the carved medallion; photo, Hijri date, time and button below it */
-.inv .pg-awan{padding:0;justify-content:flex-start;color:var(--ink)}
-.inv .awn-hero{position:relative;width:100%;min-height:680px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:60px 0}
-.inv .awn-pbody{position:relative;z-index:2;padding:0 17cqi;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .awn-more{position:relative;z-index:2;background:linear-gradient(color-mix(in srgb,var(--ground) 86%,transparent),color-mix(in srgb,var(--ground) 86%,transparent)),url(assets/linen.jpg) 0 0/260px,var(--ground);background-blend-mode:normal,soft-light,normal;padding:34px 13cqi 104px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .awn-ph{width:min(62%,200px);margin:0 auto 22px;border:2px solid var(--gm);box-shadow:0 0 0 4px var(--ground),0 0 0 5px color-mix(in srgb,var(--gm) 60%,transparent)}
-.inv .awn-pill{margin-top:26px;padding:12px 30px;min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;white-space:nowrap;text-decoration:none;color:var(--accent);
-  border:1px solid var(--gm);box-shadow:inset 0 0 0 3px var(--ground),inset 0 0 0 3.8px color-mix(in srgb,var(--gm) 70%,transparent);font-family:"Cormorant Garamond",serif;font-size:13.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+/* page */
+.inv .pg-awan{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--pbl,soft-light);color:var(--pagefg);justify-content:flex-start;padding:0 0 30px}
+.inv .awn-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:170px 9% 44px;overflow:hidden}
+.inv .awn-bingkai .awn-fold{padding:70px 19% 70px}
+.inv .awn-front{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;position:relative;z-index:2}
+.inv .awn-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 13% 8px;width:100%}
+.inv .awn-more .couple-ph{margin:0 auto 22px;aspect-ratio:1;border-radius:50%;width:min(58%,210px);box-shadow:0 0 0 1px var(--aln),0 0 0 6px var(--ground),0 0 0 7px color-mix(in srgb,var(--aln) 50%,transparent),0 14px 24px -12px rgba(0,0,0,.35)}
+.inv .awn-bis{font-family:"Amiri",serif;font-size:19px;color:var(--anm);margin:0 0 8px}
+.inv .awn-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;margin:0;color:var(--pagefg)}
+.inv .awn-tm{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:8px 0 0;color:var(--alab)}
+.inv .awn-btn{margin-top:22px;display:inline-block}
 
-/* skin: paper or lacquer cards with a beaded gilt edge */
-.fam-awan .scroller{background:linear-gradient(color-mix(in srgb,var(--ground) 84%,transparent),color-mix(in srgb,var(--ground) 84%,transparent)),url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
-.fam-awan:not(.awn-light) .scroller{background:linear-gradient(color-mix(in srgb,var(--ground) 86%,transparent),color-mix(in srgb,var(--ground) 86%,transparent)),url(assets/linen.jpg) 0 0/260px,var(--ground);background-blend-mode:normal,soft-light,normal}
-.fam-awan.cardsecs .sec{position:relative;border-radius:2px;color:var(--ink);background:var(--sheet);
-  box-shadow:inset 0 0 0 8px var(--sheet),inset 0 0 0 9px var(--gm),inset 0 0 0 12px var(--sheet),inset 0 0 0 12.6px color-mix(in srgb,var(--lac) 55%,transparent),0 14px 24px -16px rgba(0,0,0,.4)}
-.fam-awan.cardsecs .sec::before{content:"";position:absolute;inset:3px;border:2.5px dotted color-mix(in srgb,var(--gm) 85%,transparent);pointer-events:none}
-.fam-awan .sec h2{font-family:"Parisienne",cursive;font-weight:400;letter-spacing:0;font-size:34px;line-height:1.15;text-transform:none;color:var(--accent);display:flex;flex-direction:column;align-items:center;gap:4px}
-.fam-awan .sec h2 .awn-pair{margin:0}
-.fam-awan .sec,.fam-awan .sec p,.fam-awan .info b{color:var(--ink);font-family:"Cormorant Garamond",serif}
-.fam-awan .sec p{font-size:17px;line-height:1.55}
+/* skin: sheet cards with a fine gilt rule; each heading over a short length of the scroll */
+.fam-awan .scroller{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--pbl,soft-light)}
+.fam-awan.cardsecs .sec{background:var(--sheet);color:var(--ink);border-radius:18px;padding-top:28px;padding-bottom:36px;
+  box-shadow:inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--gold) 55%,transparent),0 12px 26px -16px rgba(0,0,0,.4)}
+.fam-awan .sec h2{font-family:"Parisienne",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:36px;color:var(--accent)}
+.fam-awan .sec h2::after{content:"";display:block;width:168px;height:40px;margin:2px auto 0;background:var(--accent);
+  -webkit-mask:var(--asl) center/calc(var(--asw)*40/52) 40px repeat-x;mask:var(--asl) center/calc(var(--asw)*40/52) 40px repeat-x}
 .fam-awan .info,.fam-awan .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-awan .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent)!important;padding:13px 6px!important}
+.fam-awan .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:13px 6px!important}
 .fam-awan .info > div:last-child{border-bottom:0!important}
-.fam-awan .info span{color:var(--accent);letter-spacing:.2em;font-weight:600;opacity:1!important;font-size:12.5px!important}
-.fam-awan .info b{font-size:17px;font-weight:600}
-.fam-awan .sec .small,.fam-awan .sec small,.fam-awan .sec div > span{opacity:1!important}
-.fam-awan .count span,.fam-awan .att span{font-size:12px!important;opacity:1!important}
-.fam-awan .ibtn{border-radius:999px;color:var(--accent);border-color:color-mix(in srgb,var(--gold) 60%,transparent);background:transparent;font-family:"Cormorant Garamond",serif;font-weight:600}
-.fam-awan input,.fam-awan select,.fam-awan textarea{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
-.fam-awan input::placeholder,.fam-awan textarea::placeholder{color:color-mix(in srgb,var(--ink) 65%,transparent)}
-.fam-awan select option{color:#222;background:#fff}
-.fam-awan .seg button{color:var(--ink);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
-.fam-awan .seg button[aria-pressed="true"],.fam-awan button.submit{font-weight:700;color:var(--sheet)!important;background:var(--accent)!important;border-color:var(--accent)!important}
-.fam-awan:not(.awn-light) .seg button[aria-pressed="true"],.fam-awan:not(.awn-light) button.submit{color:color-mix(in srgb,var(--gd) 50%,#000)!important;background:linear-gradient(100deg,var(--gm),var(--gl) 40%,var(--gm))!important;border-color:var(--gm)!important}
-.fam-awan button.submit{border-radius:999px}
+.fam-awan .info span{color:var(--accent);font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.02em;font-size:15px!important;opacity:1!important;text-transform:none!important}
+.fam-awan .ibtn{border-radius:999px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.fam-awan .seg button[aria-pressed="true"],.fam-awan button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
 .fam-awan .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
 .fam-awan .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .awn-slide{transition:none}.inv.opening .awn-slide{transform:none}.inv .cv-awan{transition:opacity .3s}}
-.fam-awan .ibtn.solid{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
-.fam-awan form label{opacity:1!important;color:var(--ink)!important}
-.fam-awan.awn-light .awn-more,.inv .pg-awan.awn-lt .awn-more{background:linear-gradient(color-mix(in srgb,var(--ground) 84%,transparent),color-mix(in srgb,var(--ground) 84%,transparent)),url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
-.fam-awan .wl-t span{opacity:1!important;color:var(--ink)!important}
+.fam-awan .count span{font-size:12px!important;opacity:1!important}
+.fam-awan .sec div>span{font-size:12px!important}
+.fam-awan .att span{opacity:.85!important}
+.fam-awan ::selection{background:color-mix(in srgb,var(--gold) 45%,transparent)}
+@media (prefers-reduced-motion: reduce){.inv .cv-awan,.inv .cv-awan .awn-band.top,.inv .cv-awan .awn-fr,.inv.opening .cv-awan .awn-txt,.inv.opening .cv-awan .awn-foot{transition:none}.inv.opening .cv-awan .awn-band.top,.inv.opening .cv-awan .awn-fr{transform:none}}
+.inv.fam-awan.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-awan.immersive .awn-fold{opacity:var(--fade,1)}

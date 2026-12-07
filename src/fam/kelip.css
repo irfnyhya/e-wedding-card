@@ -1,99 +1,131 @@
-/* ===== kelip (round 11c): pale dawn paper framed by a mangrove river; fireflies as gold dots ===== */
-.inv .klp-sky{position:absolute;inset:0;background:var(--ground)}
-.inv .klp-sky::after{content:"";position:absolute;inset:0;background:url(assets/paper.jpg) 0 0/320px;mix-blend-mode:multiply;opacity:var(--papo,.4)}
-.inv .klp-crest,.inv .klp-band{display:block;width:100%}
-.inv .klp-crest{position:absolute;left:0;right:0;top:0;height:auto;pointer-events:none}
-.inv :is(.klp-crest,.klp-band) .t{fill:var(--tree)}
-.inv :is(.klp-crest,.klp-band) .t.l{fill:none;stroke:var(--tree);stroke-width:3.2;stroke-linecap:round}
-.inv :is(.klp-crest,.klp-band) .t2{fill:var(--far)}
-.inv :is(.klp-crest,.klp-band) .klp-water{fill:var(--water)}
-.inv :is(.klp-crest,.klp-band) .f{fill:none;stroke:var(--fo);stroke-width:.85;stroke-linecap:round;stroke-linejoin:round}
-.inv :is(.klp-crest,.klp-band) .f.h{stroke-width:.55}
-.inv :is(.klp-crest,.klp-band) .f.s{stroke-width:.6}
-.inv :is(.klp-crest,.klp-band) .f.r{stroke-width:.55;opacity:.55}
-.inv .klp-band .klp-refl{opacity:.55}
-.inv .klp-band .klp-refl .f{display:none}
-.inv :is(.klp-crest,.klp-band) .klp-flies .d{fill:var(--fly)}
-.inv :is(.klp-crest,.klp-band) .klp-flies .g{fill:var(--glow);opacity:var(--glo,.4)}
-.inv :is(.klp-crest,.klp-band) .klp-flies .rf{fill:none;stroke:var(--fly);stroke-width:.7;opacity:.6}
-.inv .klp-frame{position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);pointer-events:none}
-.inv .klp-frame::after{content:"";position:absolute;inset:4px;border:.5px solid color-mix(in srgb,var(--gold) 40%,transparent)}
-/* type: Parisienne names, Cormorant Garamond for the rest */
-.inv .klp-nm{display:block;font-family:"Parisienne",cursive;font-weight:400;color:var(--accent);padding:0 .12em}
-.inv .klp-amp{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:.5em;line-height:1.2;color:var(--gold)}
-.inv .klp-k{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--lab);margin:0;padding-left:.34em}
+/* ===== kelip (round 12): the mangrove river at night, fireflies in the berembang trees; three scenes (tebing, pohon, sungai) ===== */
+/* the scene: silhouette with a hairline rim, ruled water, rippled reflection, points of light */
+.inv .klp-scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:block;pointer-events:none}
+.inv .klp-scene .wat{fill:var(--klwat)}
+.inv .klp-scene .wl{fill:none;stroke:var(--klln);stroke-width:.5;opacity:.45}
+.inv .klp-scene>.far{fill:var(--klfar)}
+.inv .klp-scene .rim{fill:none;stroke:var(--klln);stroke-width:calc(var(--klrimw)*2px);stroke-linejoin:round}
+.inv .klp-scene .sil{fill:var(--klsil)}
+.inv .klp-scene .hat{fill:none;stroke:var(--klln);stroke-width:.45;opacity:.42}
+.inv .klp-scene .str{fill:none;stroke:var(--klsil);stroke-width:.7;stroke-linecap:round}
+.inv .klp-scene .root{fill:none;stroke:var(--klln);stroke-width:.6;stroke-linecap:round;opacity:.9}
+.inv .klp-scene .ref{fill:var(--klsil);opacity:.55}
+.inv .klp-scene .klp-fl{fill:var(--klfly)}
+.inv .klp-scene .klp-fl .h{opacity:.16}
+.inv .klp-scene .dash{fill:none;stroke:var(--klfly);stroke-width:.8;stroke-linecap:round;opacity:.55}
+/* the fireflies blink together, slowly, as they do on the river */
+@keyframes klpBlink{0%,100%{opacity:1}45%{opacity:1}60%{opacity:.25}80%{opacity:.9}}
+.inv .cv-kelip .klp-fl{animation:klpBlink 3.2s ease-in-out infinite}
+.inv .cv-kelip .klp-fl.b{animation-delay:-.35s}
+
+/* type: the event title in Caslon italic, the names in Caslon Display, everything else in Caslon Text */
+.inv .klp-k,.inv .pg-kelip .klp-k.kicker{text-transform:none;font-family:"Libre Caslon Text",serif;font-style:italic;font-weight:400;font-size:16px;line-height:1.3;letter-spacing:.01em;color:var(--kllab);margin:0;display:flex;align-items:center;gap:10px}
+.inv .klp-k::after{content:"";width:34px;height:1px;background:color-mix(in srgb,var(--klfly) 80%,transparent)}
+.inv .klp-names{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:clamp(46px,14.5cqi,58px);line-height:1;letter-spacing:-.005em;margin:16px 0 18px;color:var(--klnm);display:flex;flex-direction:column;align-items:inherit}
+.inv .klp-names i{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:.4em;line-height:1;color:var(--klfly);margin:8px 0 6px}
+.inv .klp-when{margin:0;font-family:"Libre Caslon Text",serif;color:var(--pagefg);display:flex;flex-direction:column;align-items:inherit;gap:3px}
+.inv .klp-when i{font-size:15px;color:var(--kllab)}
+.inv .klp-when span{font-size:18px;letter-spacing:.02em;white-space:nowrap}
+.inv .klp-ven{font-family:"Libre Caslon Text",serif;font-size:15px;line-height:1.45;margin:12px 0 0;color:var(--pagefg);max-width:30ch}
+
 /* cover */
-.inv .cv-kelip{background:var(--ground);overflow:hidden;transition:opacity .5s 1.05s}
-.inv .klp-scrim{position:absolute;inset:0;transition:transform 1.3s .15s cubic-bezier(.55,0,.3,1)}
-.inv .klp-cband{position:absolute;left:0;right:0;bottom:0;height:33%}
-.inv .klp-cband .klp-band{height:100%}
-.inv .klp-flies{animation:klpSync 4.6s ease-in-out infinite}
-@keyframes klpSync{0%,100%{opacity:.7}50%{opacity:1}}
-.inv .klp-txt{position:absolute;left:13%;right:13%;top:13%;z-index:3;text-align:center;transition:opacity .45s}
-.inv .klp-n{font-size:clamp(50px,16cqi,64px);line-height:1.08;margin:22px 0 16px}
-.inv .klp-d{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:15px;letter-spacing:.14em;color:var(--ink);margin:0}
-.inv .klp-d::before,.inv .klp-d::after{content:"";display:inline-block;width:22px;height:1px;background:var(--gold);vertical-align:middle;margin:0 10px;opacity:.8}
-.inv .klp-foot{position:absolute;left:13%;right:13%;bottom:31%;z-index:2;text-align:center;color:var(--ink)}
-.inv .klp-to{margin:0 0 14px}
-.inv .klp-to small{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--lab)}
-.inv .klp-to b{display:block;font-family:"Parisienne",cursive;font-weight:400;font-size:30px;line-height:1.25;margin-top:4px;color:var(--accent)}
-.inv .klp-open{cursor:pointer;display:inline-block;padding:11px 26px;border:0;background:color-mix(in srgb,var(--ground) 70%,transparent);color:var(--accent);
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 80%,transparent),inset 0 0 0 4px var(--sheet),inset 0 0 0 4.6px color-mix(in srgb,var(--gold) 45%,transparent);
-  font-family:"Cormorant Garamond",serif;font-weight:700;font-size:14px;letter-spacing:.24em;text-transform:uppercase}
-.inv.opening .klp-txt{opacity:0}
-.inv.opening .klp-scrim{transform:translateY(-102%)}
+.inv .cv-kelip,.inv .klp-fold{background:linear-gradient(180deg,var(--klsky),var(--ground) var(--klhz,70%))}
+.inv .klp-tebing{--klhz:62%}.inv .klp-sungai{--klhz:42%}.inv .klp-pohon{--klhz:92%}
+.inv .cv-kelip{overflow:hidden;color:var(--pagefg);transition:opacity .55s .75s}
+.inv .klp-txt{position:absolute;z-index:2;display:flex;flex-direction:column;transition:opacity .45s}
+.inv .klp-foot{position:absolute;z-index:2;left:10%;right:10%;bottom:5.5%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .45s}
+.inv .klp-to{margin:0 0 14px;color:var(--pagefg)}
+.inv .klp-to small{display:block;font-family:"Libre Caslon Text",serif;font-style:italic;font-size:14px;color:var(--kllab)}
+.inv .klp-to b{display:block;font-family:"Libre Caslon Text",serif;font-weight:400;font-size:20px;margin-top:3px}
+.inv .klp-open,.inv .klp-btn{cursor:pointer;display:inline-block;padding:12px 26px 12px;border-radius:0;white-space:nowrap;text-decoration:none;background:var(--ground);color:var(--klnm);
+  border:1px solid color-mix(in srgb,var(--klnm) 70%,transparent);font-family:"Libre Caslon Text",serif;font-style:italic;font-weight:400;font-size:16px;letter-spacing:.02em;
+  box-shadow:inset 0 0 0 3px var(--ground),inset 0 0 0 4px color-mix(in srgb,var(--klfly) 55%,transparent)}
+.inv .klp-open:focus-visible,.inv .klp-btn:focus-visible{outline:1px solid var(--klfly);outline-offset:5px}
+
+/* tebing: centred wording in the sky, the far bank across the lower half, the button on the water */
+.inv .klp-tebing .klp-scene{height:56%}
+.inv .cv-kelip.klp-tebing .klp-txt{left:8%;right:8%;top:8%;align-items:center;text-align:center}
+.inv .klp-tebing .klp-k{justify-content:center}
+.inv .klp-tebing .klp-k::before{content:"";width:34px;height:1px;background:color-mix(in srgb,var(--klfly) 80%,transparent)}
+/* pohon: one tree over the head of the card, the wording flush left under it */
+.inv .cv-kelip.klp-pohon .klp-txt{left:9%;right:22%;top:44%;align-items:flex-start;text-align:left}
+.inv .cv-kelip.klp-pohon .klp-foot{left:9%;right:9%;align-items:flex-start;text-align:left;bottom:4.5%}
+.inv .klp-pohon .klp-names{align-items:flex-start;margin:12px 0 16px}
+.inv .klp-pohon .klp-names i{margin:6px 0 4px .2em}
+.inv .klp-pohon .klp-when{flex-direction:row;align-items:baseline;gap:8px}
+/* sungai: the names in the sky over the horizon, the date and button on the water */
+.inv .cv-kelip.klp-sungai .klp-txt{left:8%;right:8%;top:7%;align-items:center;text-align:center}
+.inv .klp-sungai .klp-k{justify-content:center}
+.inv .klp-sungai .klp-k::before{content:"";width:34px;height:1px;background:color-mix(in srgb,var(--klfly) 80%,transparent)}
+.inv .klp-sungai .klp-names{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.18em;font-size:clamp(40px,12.5cqi,50px);line-height:1.08;margin:12px 0 0}
+.inv .klp-sungai .klp-names i{margin:0 .1em}
+.inv .cv-kelip.klp-sungai .klp-foot .klp-when{margin:0 0 20px}
+.inv .klp-sungai .klp-when{align-items:center}
+
+.inv .cv-kelip .cv-mono{color:var(--klnm);margin:2px auto 8px;--mw:clamp(64px,18cqi,78px);width:calc(var(--mw)*min(var(--ms,1),1.4));font-size:calc(clamp(28px,8cqi,34px)*min(var(--ms,1),1.4)*var(--mfz,1))}
+.inv .cv-kelip .cv-mono.solo{--mw:clamp(96px,28cqi,116px);font-size:calc(clamp(42px,12cqi,50px)*min(var(--ms,1),1.4)*var(--mfz,1));margin:16px auto 12px}
+.inv .cv-kelip.klp-pohon .cv-mono{margin:6px 0 4px}
+.inv .klp-txt:has(.cv-mono:not(.solo)) .klp-names{font-size:clamp(38px,11.5cqi,46px);margin:6px 0 12px}
+.inv .klp-sungai .klp-txt:has(.cv-mono:not(.solo)) .klp-names{font-size:clamp(34px,10cqi,42px)}
+.inv .klp-txt[style*="top: 50%"]{translate:0 -60% !important}
+
+/* the opening: the wording fades, the river sinks a little, the cover fades */
+.inv.opening .cv-kelip .klp-txt,.inv.opening .cv-kelip .klp-foot{opacity:0}
+.inv .cv-kelip .klp-scene{transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+.inv.opening .cv-kelip .klp-scene{transform:translateY(5%)}
 .inv.opening .cv-kelip{opacity:0}
 
-/* page: one screen framed like the cover, the photo and details below it */
-.inv .pg-kelip{background:var(--ground);color:var(--ink);justify-content:flex-start;align-items:stretch;padding:0;overflow:hidden}
-.inv .klp-first{position:relative;width:100%;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:100px 13% 220px;box-sizing:border-box;z-index:1}
-.inv .klp-first > .klp-frame{bottom:66px}
-.inv .klp-river{position:absolute;left:0;right:0;bottom:0;height:230px;z-index:0}
-.inv .klp-river .klp-band{height:230px}
-.inv .klp-top{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .klp-names{font-size:clamp(50px,16cqi,64px);line-height:1.08;margin:20px 0 18px;font-weight:400}
-.inv .klp-row{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--ink);font-family:"Cormorant Garamond",serif}
-.inv .klp-row span{min-width:84px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--gold) 70%,transparent);border-bottom:1px solid color-mix(in srgb,var(--gold) 70%,transparent);font-size:14px;font-weight:600;letter-spacing:.08em}
-.inv .klp-row b{font-weight:500;font-size:40px;line-height:1;color:var(--accent)}
-.inv .klp-ven{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px;line-height:1.4;margin:18px 0 0;color:var(--ink)}
-.fam-kelip .sec.klp-lead{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:34px!important}
-.fam-kelip .sec.klp-lead::after{display:none}
-.fam-kelip .couple-ph.klp-ph{width:min(56%,200px);margin:0 auto 18px;box-shadow:0 0 0 5px var(--sheet),0 0 0 6px color-mix(in srgb,var(--gold) 65%,transparent)}
-.inv .klp-orn{display:block;width:130px;height:30px;background:var(--line);-webkit-mask:var(--klorn) center/contain no-repeat;mask:var(--klorn) center/contain no-repeat}
-.inv .klp-hj,.fam-kelip .sec p.klp-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:18px;margin:12px 0 0;color:var(--ink)}
-.inv .klp-time,.fam-kelip .sec p.klp-time{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px;margin:10px 0 0;color:var(--ink)}
-.fam-kelip .klp-time small{display:block;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--lab);margin-bottom:2px}
-.inv .klp-pill{margin-top:22px;padding:12px 26px;text-decoration:none;color:var(--accent);background:var(--sheet);
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 80%,transparent),inset 0 0 0 4px var(--sheet),inset 0 0 0 4.6px color-mix(in srgb,var(--gold) 45%,transparent);
-  font-family:"Cormorant Garamond",serif;font-weight:700;font-size:14px;letter-spacing:.22em;text-transform:uppercase}
+/* page: the scene as the first screen, then the photo and the details */
+.inv .pg-kelip{background:var(--ground);color:var(--pagefg);justify-content:flex-start;padding:0 0 30px}
+.inv .klp-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - 64px);overflow:hidden}
+.inv .pg-kelip .klp-txt{position:absolute}
+.inv .pg-kelip.klp-tebing .klp-txt{left:8%;right:8%;top:9%;align-items:center;text-align:center}
+.inv .pg-kelip.klp-pohon .klp-txt{left:9%;right:20%;top:45%;align-items:flex-start;text-align:left}
+.inv .pg-kelip.klp-sungai .klp-txt{left:8%;right:8%;top:9%;align-items:center;text-align:center}
+.inv .pg-kelip .klp-txt>div{display:flex;flex-direction:column;align-items:inherit}
+.inv .klp-low{position:absolute;left:10%;right:10%;bottom:9%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .klp-tebing .klp-ven{margin-top:10px}
+.inv .klp-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 13% 8px;width:100%}
+.inv .klp-more .couple-ph{margin:0 auto 26px;aspect-ratio:4/5;border-radius:0;width:min(62%,220px);box-shadow:0 0 0 1px color-mix(in srgb,var(--klln) 80%,transparent),0 0 0 6px var(--ground),0 0 0 7px color-mix(in srgb,var(--klfly) 50%,transparent)}
+.inv .klp-bis{font-family:"Amiri",serif;font-size:19px;color:var(--klnm);margin:0 0 14px}
+.inv .klp-dots{display:block;width:40px;height:12px;margin:0 0 12px;background:var(--klfly);-webkit-mask:var(--kldots) center/contain no-repeat;mask:var(--kldots) center/contain no-repeat}
+.inv .klp-hj{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:16px;margin:0;color:var(--pagefg)}
+.inv .klp-tm{font-family:"Libre Caslon Text",serif;font-size:15px;margin:8px 0 0;color:var(--kllab)}
+.inv .klp-btn{margin-top:24px}
 
-/* skin: paper cards with a fine double rule, spaced capitals over a leaf-mass ornament, a water ruling at the foot */
-.fam-kelip .scroller{background:url(assets/paper.jpg) 0 0/320px,var(--ground);background-blend-mode:multiply}
-.fam-kelip.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;padding-bottom:46px!important;overflow:hidden;background:linear-gradient(color-mix(in srgb,var(--sheet) 55%,transparent),color-mix(in srgb,var(--sheet) 55%,transparent)),url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:normal,multiply;
-  box-shadow:inset 0 0 0 8px var(--sheet),inset 0 0 0 9px color-mix(in srgb,var(--gold) 55%,transparent),inset 0 0 0 12px var(--sheet),inset 0 0 0 12.6px color-mix(in srgb,var(--gold) 32%,transparent),0 12px 24px -16px rgba(0,0,0,.35)}
-.fam-kelip.cardsecs .sec::after{content:"";position:absolute;left:24px;right:24px;bottom:20px;height:14px;background:var(--line);opacity:.5;-webkit-mask:var(--klrule) 0 0/100% 14px no-repeat;mask:var(--klrule) 0 0/100% 14px no-repeat}
-.fam-kelip .sec h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:16px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
-.fam-kelip .sec h2::after{content:"";display:block;width:120px;height:28px;margin:8px auto 0;background:var(--line);-webkit-mask:var(--klorn) center/contain no-repeat;mask:var(--klorn) center/contain no-repeat}
-.fam-kelip .sec,.fam-kelip .sec p,.fam-kelip .info b{color:var(--ink)}
+/* skin: cards with a sliver of the tree line along the foot, Caslon italic headings under three points of light */
+.fam-kelip .scroller{background:var(--ground)}
+.fam-kelip.cardsecs .sec{background:var(--sheet);color:var(--ink);border-radius:0;padding-top:36px;padding-bottom:52px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--klln) 35%,transparent),0 14px 28px -18px rgba(0,0,0,.45)}
+.fam-kelip.cardsecs .sec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;pointer-events:none;background:color-mix(in srgb,var(--klsil) 80%,var(--sheet));
+  -webkit-mask:var(--klstrip) 0 100%/100% 100% no-repeat;mask:var(--klstrip) 0 100%/100% 100% no-repeat}
+.fam-kelip .sec h2{font-family:"Libre Caslon Text",serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:28px;color:var(--accent)}
+.fam-kelip .sec h2::before{content:"";display:block;width:40px;height:12px;margin:0 auto 10px;background:var(--klfly);-webkit-mask:var(--kldots) center/contain no-repeat;mask:var(--kldots) center/contain no-repeat}
 .fam-kelip .info,.fam-kelip .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-kelip .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 28%,transparent)!important;padding:13px 6px!important}
+.fam-kelip .info > div{border-bottom:1px solid color-mix(in srgb,var(--klln) 40%,transparent)!important;padding:13px 6px!important}
 .fam-kelip .info > div:last-child{border-bottom:0!important}
-.fam-kelip .info span{letter-spacing:.18em}
-.fam-kelip .ibtn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);border-radius:0;background:transparent}
-.fam-kelip form input,.fam-kelip form select,.fam-kelip form textarea{color:var(--ink);background:color-mix(in srgb,var(--sheet) 85%,var(--ink) 4%);border-color:color-mix(in srgb,var(--gold) 50%,transparent);border-radius:0}
-.fam-kelip form ::placeholder{color:color-mix(in srgb,var(--ink) 62%,transparent)}
-.fam-kelip form select option{background:var(--sheet);color:var(--ink)}
-.fam-kelip .seg button{border-radius:0;color:var(--ink);border-color:color-mix(in srgb,var(--gold) 50%,transparent);background:transparent}
-.fam-kelip .seg button[aria-pressed="true"],.fam-kelip button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:transparent!important;border-radius:0!important}
-.fam-kelip .dock{background:color-mix(in srgb,var(--ground) 94%,transparent);color:var(--accent)}
+.fam-kelip .info span{color:var(--accent);font-family:"Libre Caslon Text",serif;font-style:italic;letter-spacing:.02em;font-size:13px!important;opacity:1!important;text-transform:none!important}
+.fam-kelip .ibtn{border-radius:0;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.fam-kelip .seg button[aria-pressed="true"],.fam-kelip button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-kelip .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
 .fam-kelip .foot{color:var(--pagefg)}
-.fam-kelip .info span,.fam-kelip .count span{opacity:1!important;color:var(--lab)}
-@media (prefers-reduced-motion: reduce){.inv .klp-flies{animation:none;opacity:1}.inv .klp-scrim{transition:none}}
-/* with a monogram the wording moves up a little (the monogram is capped, the names drop a size) */
-.inv .klp-txt:has(.cv-mono){top:9%;--msc:min(var(--ms,1),1)}
-.inv .klp-txt .cv-mono{margin:14px auto 0;color:var(--accent)}
-.inv .klp-txt .cv-mono:not(.solo){--mw:clamp(64px,19cqi,78px);width:calc(var(--mw)*var(--msc));font-size:calc(clamp(28px,8.5cqi,34px)*var(--msc)*var(--mfz,1))}
-.inv .klp-txt .cv-mono.solo{--mw:clamp(96px,30cqi,120px);width:calc(var(--mw)*var(--msc));font-size:calc(clamp(42px,13cqi,54px)*var(--msc)*var(--mfz,1))}
-.inv .klp-txt .cv-mono .mono-img{width:calc(var(--mw)*var(--msc)*var(--mk));height:calc(var(--mw)*var(--msc)*var(--mk))}
-.inv.mono-noring .klp-txt .cv-mono{width:auto}
-.inv .klp-txt:has(.cv-mono:not(.solo)) .klp-n{font-size:clamp(44px,13.5cqi,54px);margin:8px 0 12px}
+.fam-kelip .count span{font-size:12px!important;opacity:1!important}
+.fam-kelip .sec div>span{font-size:12px!important}
+.fam-kelip .att span{opacity:.85!important}
+.fam-kelip ::selection{background:color-mix(in srgb,var(--klfly) 40%,transparent)}
+.inv.fam-kelip.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-kelip.immersive .klp-fold{opacity:var(--fade,1)}
+@media (prefers-reduced-motion: reduce){.inv .cv-kelip,.inv .klp-txt,.inv .klp-foot,.inv .cv-kelip .klp-scene{transition:none}.inv .cv-kelip .klp-fl{animation:none}.inv.opening .cv-kelip .klp-scene{transform:none}}
+/* the rule under each heading: three hairlines of water, shortening */
+.fam-kelip .sec .rule{display:block;width:70px;height:7px;margin:6px auto 4px;color:var(--klln);opacity:.7;
+  background:linear-gradient(currentColor,currentColor) 50% 0/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 30% 3px/56% 1px no-repeat,linear-gradient(currentColor,currentColor) 62% 6px/26% 1px no-repeat}
+.fam-kelip .sec .rule::before,.fam-kelip .sec .rule::after,.fam-kelip .sec .rule i{display:none}
+/* pohon with a monogram: start the wording higher so the date clears the guest line */
+.inv .cv-kelip.klp-pohon .klp-txt:has(.cv-mono){top:37%}
+/* the guest line sits on the water's edge on the light scenes: a soft halo of the ground keeps it clean */
+.inv .cv-kelip .klp-to small,.inv .cv-kelip .klp-to b{text-shadow:0 0 6px var(--ground),0 0 3px var(--ground),0 0 1px var(--ground)}
+/* pohon: the wording hangs from just above the guest line, so long names grow up into the open sky under the crown */
+.inv .cv-kelip.klp-pohon .klp-txt{top:auto;bottom:calc(4.5% + 150px)}
+.inv .cv-kelip.klp-pohon .klp-txt:has(.cv-mono){top:auto}
+.inv .klp-pohon .klp-names.klp-long{font-size:clamp(38px,11cqi,44px);line-height:1.02}
+.inv .klp-tebing .klp-names.klp-long{font-size:clamp(40px,12cqi,48px)}

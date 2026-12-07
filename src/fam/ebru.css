@@ -1,95 +1,129 @@
-/* ===== ebru (round 11c): a pale card edged in marbled paper ===== */
+/* ===== ebru (round 12): marbled paper drawn on the bath; three sheets (tarak, sisi, akkase) ===== */
 .inv .cv-ebru,.inv .pg-ebru,.fam-ebru .sec{font-variant-numeric:lining-nums}
-.inv .ebr-rule{display:block;width:132px;height:18px;margin:0 auto;color:var(--edge)}
-.inv .ebr-k{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;line-height:1.5;color:var(--lab);margin:0}
-.inv .ebr-n,.inv .ebr-names{font-family:"Mrs Saint Delafield",cursive;font-weight:400;font-style:normal;line-height:1.06;letter-spacing:0;text-transform:none;display:flex;flex-direction:column;align-items:center;color:var(--accent);overflow-wrap:anywhere;margin:0}
-.inv .ebr-n span,.inv .ebr-names span{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:.4em;line-height:1.2;margin:-.1em 0 .05em;color:var(--lab)}
-/* the corner sprays of marbled flowers */
-.inv .ebr-spray{position:absolute;z-index:1;width:min(42cqi,172px);aspect-ratio:1;background:var(--ebsp) center/contain no-repeat;pointer-events:none}
-.inv .ebr-spray.tl{left:6px;top:6px}
-.inv .ebr-spray.br{right:6px;bottom:6px;rotate:180deg}
+.inv .ebr-bath{position:absolute;display:block;pointer-events:none}
 
-/* cover: a cream deckled card on the marbled sheet, of which only a margin shows */
-.inv .cv-ebru{background:var(--ground);overflow:hidden;transition:opacity .4s 1.05s}
-.inv .ebr-sheet{position:absolute;inset:0;background:url(assets/paper.jpg) 0 0/260px,var(--ebm) center/cover no-repeat,var(--ground);background-blend-mode:multiply,normal,normal}
-.inv .ebr-card{position:absolute;inset:4.2% 5.6%;z-index:2;color:var(--ink);transform-origin:0 0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25)) drop-shadow(0 10px 14px rgba(0,0,0,.22))}
-.inv .ebr-paper{position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.03)),url(assets/paper.jpg) 0 0/230px,var(--sheet);background-blend-mode:normal,multiply,normal;
-  -webkit-mask:url(assets/deckle.png) center/100% 100% no-repeat;mask:url(assets/deckle.png) center/100% 100% no-repeat}
-.inv .ebr-line{position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--edge) 75%,transparent);box-shadow:inset 0 0 0 3px var(--sheet),inset 0 0 0 3.7px color-mix(in srgb,var(--edge) 50%,transparent);pointer-events:none}
-.inv .cv-ebru .ebr-spray{width:min(42cqi,172px)}
-.inv .cv-ebru .ebr-spray.tl{left:2px;top:2px}.inv .cv-ebru .ebr-spray.br{right:2px;bottom:2px}
-.inv .ebr-txt{position:absolute;left:11%;right:11%;top:21%;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .ebr-txt .ebr-rule{margin:10px auto 6px}
-.inv .ebr-n{font-size:clamp(56px,18cqi,70px);margin:4px 0 12px}
-.inv .ebr-d{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--lab);margin:0;line-height:1.5}
-.inv .cv-ebru .cv-mono{color:var(--accent);margin-top:12px}
-.inv .ebr-txt:has(.cv-mono:not(.solo)) .ebr-n{font-size:clamp(46px,14cqi,56px)}
-.inv .ebr-txt:has(.cv-mono){top:13%}
-.inv .ebr-txt:has(.cv-mono) .ebr-rule{display:none}
-.inv .ebr-txt:has(.cv-mono:not(.solo)) .ebr-n{margin:2px 0 8px}
-.inv .ebr-guest{position:absolute;left:12%;right:12%;bottom:12%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.inv .ebr-to{margin:0}
-.inv .ebr-to small{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--lab)}
-.inv .ebr-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.3;color:var(--ink);margin-top:2px}
-.inv .ebr-open,.inv .ebr-pill{cursor:pointer;padding:12px 30px;border-radius:999px;border:3px solid transparent;color:var(--accent);text-decoration:none;
-  background:linear-gradient(var(--sheet),var(--sheet)) padding-box,var(--ebs) center/cover border-box;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--edge) 60%,transparent),0 6px 12px -6px rgba(0,0,0,.3)}
-/* opening: the card's free corner lifts, then the whole card peels away off the sheet */
-@keyframes ebrPeel{0%{transform:none}38%{transform:perspective(1100px) rotateX(14deg) rotateY(-18deg) rotateZ(2deg)}100%{transform:perspective(1100px) translate(-30%,-125%) rotateX(24deg) rotateY(-30deg) rotateZ(-14deg)}}
-.inv.opening .ebr-card{animation:ebrPeel 1.3s cubic-bezier(.5,0,.3,1) forwards}
+/* type: everything in Cormorant; the event title in roman small with a hairline, the names large in italic */
+.inv .ebr-k,.inv .pg-ebru .ebr-k.kicker{font-family:"Cormorant Garamond",serif;font-weight:600;font-style:normal;font-size:17px;letter-spacing:.02em;text-transform:none;line-height:1.3;color:var(--lab);margin:0;
+  display:flex;align-items:center;gap:10px}
+.inv .ebr-k::before,.inv .ebr-k::after{content:"";width:30px;height:1px;background:var(--edge)}
+.inv .ebr-n{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(50px,15.5cqi,62px);line-height:.98;letter-spacing:-.01em;color:var(--ebnm);margin:14px 0 16px;
+  display:flex;flex-direction:column;align-items:inherit;text-transform:none}
+.inv .ebr-n i{font-style:italic;font-weight:400;font-size:.52em;line-height:1;color:var(--edge);margin:4px 0 6px}
+.inv .ebr-n.ebr-long{font-size:clamp(40px,12cqi,48px)}
+.inv .ebr-d{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:20px;line-height:1.3;color:var(--ink);margin:0;white-space:nowrap}
+.inv .ebr-ven{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:17px;line-height:1.4;color:var(--ink);margin:6px 0 0;max-width:28ch}
+.inv .ebr-to{margin:0 0 14px}
+.inv .ebr-to small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:15px;color:var(--lab)}
+.inv .ebr-to b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;line-height:1.25;color:var(--ink);margin-top:1px}
+/* the button: a paper label with a marbled border */
+.inv .ebr-open,.inv .ebr-pill{cursor:pointer;display:inline-block;white-space:nowrap;text-decoration:none;padding:11px 28px;border-radius:0;border:4px solid transparent;color:var(--ebnm);
+  background:linear-gradient(var(--sheet),var(--sheet)) padding-box,var(--ebs) center/cover border-box;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:18px;letter-spacing:.01em;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--edge) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--edge) 55%,transparent)}
+.inv .ebr-open:focus-visible,.inv .ebr-pill:focus-visible{outline:1px solid var(--edge);outline-offset:4px}
+
+/* cover */
+.inv .cv-ebru{background:var(--sheet);color:var(--ink);overflow:hidden;transition:opacity .5s .7s}
+.inv .ebr-lift{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.45,0,.2,1)}
+.inv .ebr-txt{position:absolute;z-index:2;display:flex;flex-direction:column;transition:opacity .45s}
+.inv .ebr-foot{position:absolute;z-index:2;display:flex;flex-direction:column;transition:opacity .45s}
+.inv .ebr-foot-strip{position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--ebs) center/cover;box-shadow:0 -1px 0 color-mix(in srgb,var(--edge) 70%,transparent)}
+
+/* tarak: the combed sheet across the head, cut clean on a hairline; the wording centred below */
+.inv .ebr-tarak .ebr-bath{left:0;top:0;width:100%;height:41%;border-bottom:1px solid var(--edge);box-shadow:0 3px 0 -2px var(--sheet),0 4px 0 -2px color-mix(in srgb,var(--edge) 55%,transparent)}
+.inv .cv-ebru.ebr-tarak .ebr-txt{left:7%;right:7%;top:calc(41% + 26px);align-items:center;text-align:center}
+.inv .ebr-tarak .ebr-n{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.2em;font-size:clamp(44px,13cqi,54px);line-height:1.05;margin:12px 0 12px}
+.inv .ebr-tarak .ebr-n i{margin:0}
+.inv .ebr-tarak .ebr-n.ebr-long{font-size:clamp(38px,11cqi,44px)}
+.inv .cv-ebru.ebr-tarak .ebr-foot{left:8%;right:8%;bottom:calc(12px + 5%);align-items:center;text-align:center}
+
+/* sisi: the wave-combed spine down the left, the wording flush left beside it */
+.inv .ebr-sisi .ebr-bath{left:0;top:0;bottom:0;height:100%;width:31%;border-right:1px solid var(--edge);box-shadow:3px 0 0 -2px var(--sheet),4px 0 0 -2px color-mix(in srgb,var(--edge) 55%,transparent)}
+.inv .cv-ebru.ebr-sisi .ebr-txt{left:calc(31% + 22px);right:6%;top:13%;align-items:flex-start;text-align:left}
+.inv .ebr-sisi .ebr-k::before{display:none}
+.inv .ebr-sisi .ebr-n{font-size:clamp(46px,14cqi,56px);margin:16px 0 16px}
+.inv .ebr-sisi .ebr-n.ebr-long{font-size:clamp(36px,10.5cqi,42px)}
+.inv .ebr-sisi .ebr-n i{margin:2px 0 4px .1em}
+.inv .ebr-sisi .ebr-d{white-space:normal}
+.inv .cv-ebru.ebr-sisi .ebr-foot{left:calc(31% + 22px);right:6%;bottom:6%;align-items:flex-start;text-align:left}
+
+/* akkase: stone marbling over the card, the medallion left clean; the wording in the medallion, the button on the stone */
+.inv .ebr-akkase .ebr-bath{inset:0;width:100%;height:100%}
+.inv .cv-ebru.ebr-akkase .ebr-txt{left:17%;right:17%;top:50%;translate:0 -58%;align-items:center;text-align:center}
+.inv .ebr-akkase .ebr-k{font-size:15.5px}
+.inv .ebr-akkase .ebr-k::before,.inv .ebr-akkase .ebr-k::after{width:18px}
+.inv .ebr-akkase .ebr-n{font-size:clamp(42px,12.5cqi,50px)}
+.inv .ebr-akkase .ebr-n.ebr-long{font-size:clamp(32px,9.4cqi,38px)}
+.inv .ebr-akkase .ebr-d{font-size:18px}
+.inv .ebr-akkase .ebr-txt .ebr-to{margin:18px 0 0}
+.inv .ebr-akkase .ebr-txt .ebr-to b{font-size:19px}
+.inv .cv-ebru.ebr-akkase .ebr-foot{left:8%;right:8%;bottom:4.2%;align-items:center}
+.inv .ebr-akkase .ebr-open{box-shadow:0 0 0 1px color-mix(in srgb,var(--edge) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--edge) 55%,transparent),0 6px 14px -6px rgba(0,0,0,.45)}
+
+/* cover options */
+.inv .cv-ebru .cv-mono{color:var(--ebnm);margin:8px auto 2px;--mw:clamp(62px,17cqi,74px);width:calc(var(--mw)*min(var(--ms,1),1.4));font-size:calc(clamp(26px,7.6cqi,32px)*min(var(--ms,1),1.4)*var(--mfz,1))}
+.inv .cv-ebru .cv-mono.solo{--mw:clamp(92px,26cqi,110px);font-size:calc(clamp(40px,11.5cqi,48px)*min(var(--ms,1),1.4)*var(--mfz,1));margin:14px auto 12px}
+.inv .ebr-sisi .cv-mono,.inv .ebr-sisi .cv-mono.solo{margin-left:0;margin-right:0}
+.inv .ebr-txt:has(.cv-mono:not(.solo)) .ebr-n{font-size:clamp(36px,10.5cqi,44px);margin:6px 0 10px}
+.inv .ebr-txt:has(.cv-mono:not(.solo)) .ebr-n.ebr-long{font-size:clamp(30px,9cqi,36px)}
+.inv .cv-ebru.ebr-tarak .ebr-txt:has(.cv-mono){top:calc(41% + 14px)}
+.inv .cv-ebru.ebr-sisi .ebr-txt:has(.cv-mono){top:9%}
+.inv .cv-ebru.ebr-tarak .ebr-txt[style*="top: 50%"],.inv .cv-ebru.ebr-sisi .ebr-txt[style*="top: 50%"]{translate:0 -50% !important}
+
+/* the opening: the wording fades, then the sheet is lifted off the bath */
+.inv.opening .cv-ebru .ebr-txt,.inv.opening .cv-ebru .ebr-foot{opacity:0}
+.inv.opening .cv-ebru .ebr-lift{transform:translateY(-7%)}
 .inv.opening .cv-ebru{opacity:0}
 
-/* page: the first screen is the card, framed by a margin of marbling; the rest follows on the same paper */
-.inv .pg-ebru{background:linear-gradient(160deg,rgba(255,255,255,.16),transparent 40%),url(assets/paper.jpg) 0 0/230px,var(--sheet);background-blend-mode:normal,multiply,normal;color:var(--ink);padding:0;justify-content:flex-start}
-.inv .ebr-hero{position:relative;width:100%;box-sizing:border-box;min-height:var(--ebfold,100svh);padding:56px 13% calc(var(--ebdock,58px) + 44px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.inv.thumb .pg-ebru{height:100%}
-.inv.thumb .ebr-hero{min-height:100%;padding-bottom:56px}
-.inv .ebr-frame{position:absolute;left:0;right:0;top:0;bottom:var(--ebdock,58px);padding:11px;background:var(--ebm) center/cover;pointer-events:none;
-  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000)}
-.inv.thumb .ebr-frame{bottom:0}
-.inv .ebr-hair{position:absolute;left:19px;right:19px;top:19px;bottom:calc(var(--ebdock,58px) + 19px);border:1px solid color-mix(in srgb,var(--edge) 70%,transparent);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 3.7px color-mix(in srgb,var(--edge) 45%,transparent);pointer-events:none}
-.inv.thumb .ebr-hair{bottom:19px}
-.inv .pg-ebru .ebr-spray.tl{left:13px;top:13px}
-.inv .pg-ebru .ebr-spray.br{right:13px;bottom:calc(var(--ebdock,58px) + 13px)}
-.inv.thumb .pg-ebru .ebr-spray.br{bottom:13px}
-.inv .ebr-hero > p,.inv .ebr-hero > h1,.inv .ebr-hero > div{position:relative;z-index:2}
-.inv .ebr-names{font-size:clamp(58px,18.5cqi,72px);margin:18px 0 22px}
-.inv .ebr-when{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--lab)}
-.inv .ebr-when span{min-width:84px;padding:6px 2px;white-space:nowrap;border-top:1px solid color-mix(in srgb,var(--edge) 75%,transparent);border-bottom:1px solid color-mix(in srgb,var(--edge) 75%,transparent);
-  font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
-.inv .ebr-when b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:48px;line-height:1;font-variant-numeric:lining-nums;color:var(--accent)}
-.inv .ebr-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:20px;line-height:1.35;margin:20px 0 0;color:var(--ink)}
-.inv .ebr-more{width:100%;box-sizing:border-box;padding:38px 13% 46px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.inv .ebr-more .ebr-rule{margin-bottom:12px}
-.inv .ebr-more .couple-ph.front{width:min(56%,210px);margin:0 auto 14px;box-shadow:0 0 0 1px var(--edge),0 0 0 5px var(--sheet),0 0 0 6px color-mix(in srgb,var(--edge) 55%,transparent)}
-.inv .ebr-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:18px;margin:0;color:var(--ink)}
-.inv .ebr-tm{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--lab)}
-.inv .ebr-pill{margin-top:16px;display:inline-block}
+/* page: the same sheet as the first screen, then the photo and the details below on the paper */
+.inv .pg-ebru{background:var(--sheet);color:var(--ink);padding:0 0 30px;justify-content:flex-start}
+.inv .ebr-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - var(--ebdock,64px));overflow:hidden}
+.inv.thumb .ebr-fold{min-height:100%;height:100%}
+.inv .pg-ebru .ebr-txt{position:absolute}
+.inv .pg-ebru .ebr-txt>div{display:flex;flex-direction:column;align-items:inherit}
+.inv .pg-ebru.ebr-tarak .ebr-txt{left:7%;right:7%;top:calc(41% + 30px);align-items:center;text-align:center}
+.inv .pg-ebru.ebr-sisi .ebr-txt{left:calc(31% + 22px);right:6%;top:14%;align-items:flex-start;text-align:left}
+.inv .pg-ebru.ebr-akkase .ebr-txt{left:17%;right:17%;top:50%;translate:0 -52%;align-items:center;text-align:center}
+.inv .pg-ebru.ebr-akkase .ebr-ven{font-size:16px}
+.inv .ebr-more{width:100%;box-sizing:border-box;padding:34px 12% 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.inv .ebr-more .couple-ph.front{width:min(56%,210px);margin:0 auto 16px;box-shadow:0 0 0 1px var(--edge),0 0 0 5px var(--sheet),0 0 0 6px color-mix(in srgb,var(--edge) 55%,transparent)}
+.inv .ebr-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:19px;margin:0;color:var(--ink)}
+.inv .ebr-tm{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:17px;margin:0;color:var(--lab)}
+.inv .ebr-pill{margin-top:16px}
 
-/* skin: cards on the paper colour with a marbled fore-edge, script headings over a tulip rule */
-.fam-ebru .scroller{background:linear-gradient(color-mix(in srgb,var(--ground) 88%,transparent),color-mix(in srgb,var(--ground) 88%,transparent)),var(--ebm) center top/100% auto repeat-y,var(--ground)}
-.fam-ebru.cardsecs .sec{position:relative;color:var(--ink);border-radius:1px;padding-left:32px!important;padding-right:24px!important;
-  background:linear-gradient(160deg,rgba(255,255,255,.3),transparent 40%),url(assets/paper.jpg) 0 0/230px,var(--sheet);background-blend-mode:normal,multiply,normal;
-  box-shadow:0 1px 1px rgba(0,0,0,.18),0 12px 20px -12px rgba(0,0,0,.35)}
-.fam-ebru.cardsecs .sec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--ebs) center/120px auto;box-shadow:inset -1px 0 0 rgba(0,0,0,.15)}
-.fam-ebru.cardsecs .sec::after{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--edge) 60%,transparent)}
-.fam-ebru .sec h2{font-family:"Mrs Saint Delafield",cursive;font-weight:400;font-size:46px;letter-spacing:0;text-transform:none;line-height:1.1;color:var(--accent)}
-.fam-ebru .sec h2::after{content:"";display:block;width:120px;height:16px;margin:4px auto 0;background:var(--edge);-webkit-mask:var(--ebrule) center/contain no-repeat;mask:var(--ebrule) center/contain no-repeat}
+/* skin: paper cards with a marbled fore-edge, italic headings over a hairline */
+.fam-ebru .scroller{background:var(--ground)}
+.fam-ebru.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;padding-left:30px!important;padding-right:22px!important;background:var(--sheet);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--edge) 35%,transparent),0 12px 20px -14px rgba(0,0,0,.35)}
+.fam-ebru.cardsecs .sec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:var(--ebs) center/160px 100%;box-shadow:1px 0 0 var(--edge)}
+.fam-ebru .sec h2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:34px;letter-spacing:0;text-transform:none;line-height:1.1;color:var(--ebnm)}
+.fam-ebru .sec h2::after{content:"";display:block;width:64px;height:1px;margin:10px auto 0;background:var(--edge)}
 .fam-ebru .sec,.fam-ebru .sec p,.fam-ebru .info b{color:var(--ink)}
 .fam-ebru .info,.fam-ebru .info > div{border:0!important;background:none!important;box-shadow:none!important}
 .fam-ebru .info > div{border-bottom:1px solid color-mix(in srgb,var(--edge) 40%,transparent)!important;padding:13px 6px!important}
 .fam-ebru .info > div:last-child{border-bottom:0!important}
-.fam-ebru .info span{font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--lab);letter-spacing:.14em;font-size:12px!important;opacity:1!important}
+.fam-ebru .info span{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:var(--lab);letter-spacing:0;text-transform:none;font-size:15px!important;opacity:1!important}
 .fam-ebru .count span{color:var(--lab);opacity:1!important;font-size:12px!important}
-.fam-ebru .count b{color:var(--accent)}
-.fam-ebru .ibtn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent);border-radius:999px;background:transparent}
-.fam-ebru form input,.fam-ebru form select,.fam-ebru form textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--sheet));border-color:color-mix(in srgb,var(--edge) 60%,transparent)}
-.fam-ebru .seg button{border-radius:999px;color:var(--ink);border-color:color-mix(in srgb,var(--edge) 60%,transparent)}
-.fam-ebru .seg button[aria-pressed="true"],.fam-ebru button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:transparent!important}
-.fam-ebru button.submit{border-radius:999px}
-.fam-ebru .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-ebru .count b{color:var(--ebnm)}
+.fam-ebru .ibtn{color:var(--ebnm);border-color:color-mix(in srgb,var(--edge) 70%,transparent);border-radius:0;background:transparent}
+.fam-ebru form input,.fam-ebru form select,.fam-ebru form textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--sheet));border-color:color-mix(in srgb,var(--edge) 60%,transparent);border-radius:0}
+.fam-ebru .seg button{border-radius:0;color:var(--ink);border-color:color-mix(in srgb,var(--edge) 60%,transparent)}
+.fam-ebru .seg button[aria-pressed="true"],.fam-ebru button.submit{background:var(--ebnm)!important;color:var(--sheet)!important;border-color:transparent!important}
+.fam-ebru button.submit{border-radius:0}
+.fam-ebru .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--ebnm);backdrop-filter:blur(6px)}
 .fam-ebru .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv.opening .ebr-card{animation:none}.inv .cv-ebru{transition:opacity .4s}}
-/* the engine fades and drifts the front page while reading down; here the page runs on below the first screen, so only the first screen fades */
+@media (prefers-reduced-motion: reduce){.inv .cv-ebru .ebr-lift{transition:none}.inv.opening .cv-ebru .ebr-lift{transform:none}.inv .cv-ebru{transition:opacity .4s}}
+/* the engine fades and drifts the front page while reading down; only the first screen fades here */
 .inv.immersive .scroller > .pg-ebru{transform:none;opacity:1}
-.inv.immersive .pg-ebru .ebr-hero{opacity:var(--fade,1)}
+.inv.immersive .pg-ebru .ebr-fold{opacity:var(--fade,1)}
+/* tarak: the names stacked, filling the paper under the sheet */
+.inv .ebr-tarak .ebr-n{flex-direction:column;align-items:center;font-size:clamp(50px,15cqi,60px);line-height:.98;margin:14px 0 14px}
+.inv .ebr-tarak .ebr-n i{margin:2px 0 4px}
+.inv .ebr-tarak .ebr-n.ebr-long{font-size:clamp(40px,11.5cqi,46px)}
+.inv .ebr-sisi .ebr-n{font-size:clamp(52px,15.5cqi,62px);margin:22px 0 22px}
+.inv .cv-ebru.ebr-sisi .ebr-txt{top:15%}
+.inv .cv-ebru.ebr-sisi .ebr-txt{top:41%;translate:0 -50%}
+.inv .cv-ebru.ebr-sisi .ebr-txt:has(.cv-mono){top:41%}
+.inv .ebr-sisi .ebr-n.ebr-long{font-size:clamp(31px,8.8cqi,35px);line-height:1.04}
+/* wording in the middle: on tarak the middle of the paper is already where the wording sits, under the sheet */
+.inv .cv-ebru.ebr-tarak .ebr-txt[style*="top: 50%"]{top:calc(41% + 22px)!important;translate:none!important}
+.inv .pg-ebru.ebr-sisi .ebr-txt{top:44%;translate:0 -50%}

@@ -1,136 +1,156 @@
-/* bungaemas (round 11c): Bunga Emas. Pale silk inside a fine gilt double rule; the royal tribute tree, a tiered tree of
-   beaten-gold leaves and flowers in a footed pot, stands small as the crest, and a spray cut from the same gold fills
-   each corner. The middle is plain silk: the kicker, the names in Pinyon Script, a day | date | month row and the
-   venue, all else in Cormorant Garamond. Dark velvet colourways stay as alternates.
-   Opening: the leaves catch the light and the crest tree parts down the stem into two halves (1.4 s).
-   Skin: silk or velvet cards with a double gold rule, a small gold blossom over each heading. */
-const bgeP=(x,y,a,L,W)=>{const c=Math.cos(a),s=Math.sin(a),px=-s,py=c,f=n=>n.toFixed(1);
-  const tx=x+c*L,ty=y+s*L,mx=x+c*L*.5,my=y+s*L*.5;
-  return [`M${f(x)} ${f(y)}Q${f(mx+px*W)} ${f(my+py*W)} ${f(tx)} ${f(ty)}Q${f(mx-px*W)} ${f(my-py*W)} ${f(x)} ${f(y)}Z`,`M${f(x)} ${f(y)}L${f(x+c*L*.86)} ${f(y+s*L*.86)}`]};
-// a rosette of n round petals
-const bgeFl=(x,y,r,n,rot=0)=>{let p='';for(let i=0;i<n;i++){const a=rot+i/n*Math.PI*2,cx=x+Math.cos(a)*r*.58,cy=y+Math.sin(a)*r*.58;
-  p+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(r*.5).toFixed(1)}" ry="${(r*.3).toFixed(1)}" transform="rotate(${(a*180/Math.PI).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`}
-  return {p,c:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*.3).toFixed(1)}"/>`}};
-// the tree as shapes: leaves (back and front), flowers and the stem, then the pot
-const bgeShapes=()=>{const R=rng(19);let back='',leaf='',ribs='',fl='',flc='',br='';
-  for(let i=0;i<9;i++){const y=56+i*25,s=16+i*11.4;
-    for(const d of[-1,1]){const x0=120,x3=120+d*s,y3=y-9-i*.6,c1x=120+d*s*.35,c1y=y+5,c2x=120+d*s*.78,c2y=y-1;
-      br+=`<path d="M${x0} ${y}C${c1x.toFixed(1)} ${c1y} ${c2x.toFixed(1)} ${c2y} ${x3.toFixed(1)} ${y3.toFixed(1)}"/>`;
-      const pt=t=>{const u=1-t;return[u*u*u*x0+3*u*u*t*c1x+3*u*t*t*c2x+t*t*t*x3,u*u*u*y+3*u*u*t*c1y+3*u*t*t*c2y+t*t*t*y3]};
-      [.16,.3,.44,.58,.72,.86].forEach((t,j)=>{const [lx,ly]=pt(t),L=10+i*.9-t*2,up=j%2===0;
-        const a=d>0?(up?-1.05:.55):(up?Math.PI+1.05:Math.PI-.55),[pp,rb]=bgeP(lx,ly,a+(R()-.5)*.25,L,L*.36);
-        if(j%3===1){back+=`<path d="${pp}"/>`}else{leaf+=`<path d="${pp}"/>`;ribs+=`<path d="${rb}"/>`}});
-      // a hanging leaf under the tip and the flower on the tip
-      const [hp,hr]=bgeP(x3-d*2,y3+2,d>0?1.25:Math.PI-1.25,9+i*.7,3.6+i*.2);leaf+=`<path d="${hp}"/>`;ribs+=`<path d="${hr}"/>`;const [h2,r2]=bgeP(x3-d*5,y3+3,d>0?1.75:Math.PI-1.75,8+i*.5,3.2);back+=`<path d="${h2}"/>`;
-      const F=bgeFl(x3,y3,6.4+i*.45,i%2?6:8,R()*1.5);fl+=F.p;flc+=F.c;
-      if(i>1){const [mx,my]=pt(.52),G=bgeFl(mx,my-7,4+i*.22,6,R());fl+=G.p;flc+=G.c}if(i>4){const [mx,my]=pt(.3),G=bgeFl(mx,my+6,3.4+i*.15,5,R());fl+=G.p;flc+=G.c}}}
-  // the crown: a large flower and a bud
-  const T=bgeFl(120,32,13,10,.2);fl+=T.p;flc+=T.c;
-  const bud=`<path d="M120 4C126 12 127 18 120 24C113 18 114 12 120 4Z"/>`;
-  const stem=`<path d="M118.2 298L119.1 40H120.9L121.8 298Z"/>`;
-  const pot=`<path d="M80 290H160L157 296H83Z"/><path d="M85 296H155C153 312 146 322 132 326H108C94 322 87 312 85 296Z"/><path d="M106 326H134L137 332H103Z"/><path d="M94 332H146V336H94Z"/><path d="M84 336H156V341H84Z"/>`;
-  return {back,leaf,ribs,fl,flc,br,bud,stem,pot}};
-const BGE=bgeShapes();
-const bgeTree=(c,cls)=>{const u=c.ground.slice(1),S=BGE;
-  const solid=`<g>${S.back}${S.leaf}${S.fl}${S.flc}${S.bud}${S.pot}</g><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">${S.br}</g>${S.stem}`;
-  return `<svg class="bge-svg ${cls||''}" ${NS} viewBox="0 0 240 344" aria-hidden="true"><defs>
-    <linearGradient id="bgeG${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.gd}"/><stop offset=".22" stop-color="${c.gl}"/><stop offset=".4" stop-color="${c.gm}"/><stop offset=".58" stop-color="${c.gl}"/><stop offset=".8" stop-color="${c.gm}"/><stop offset="1" stop-color="${c.gd}"/></linearGradient>
-    <pattern id="bgeF${u}" patternUnits="userSpaceOnUse" width="240" height="344"><rect width="240" height="344" fill="url(#bgeG${u})"/><image href="assets/foil.jpg" width="200" height="200" opacity=".5" style="mix-blend-mode:overlay"/><image href="assets/foil.jpg" y="200" width="200" height="200" opacity=".5" style="mix-blend-mode:overlay"/><image href="assets/foil.jpg" x="200" width="200" height="200" opacity=".5" style="mix-blend-mode:overlay"/><image href="assets/foil.jpg" x="200" y="200" width="200" height="200" opacity=".5" style="mix-blend-mode:overlay"/></pattern>
-    <linearGradient id="bgeSh${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <mask id="bgeM${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="344"><g fill="#fff">${solid}</g></mask>
-    <filter id="bgeDs${u}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter></defs>
-    <g filter="url(#bgeDs${u})">
-      <g fill="url(#bgeF${u})" stroke="${c.gd}" stroke-width=".5">
-        <g opacity=".78">${S.back}</g>
-        <g fill="none" stroke="url(#bgeF${u})" stroke-width="2.2" stroke-linecap="round">${S.br}</g>
-        <g fill="none" stroke="${c.gd}" stroke-width=".4" stroke-opacity=".7" transform="translate(0 1.1)">${S.br}</g>
-        ${S.stem}${S.leaf}${S.fl}${S.bud}${S.pot}
-      </g>
-      <g fill="none" stroke="${c.gd}" stroke-width=".45" stroke-opacity=".9">${S.ribs}</g>
-      <g fill="${c.gd}">${S.flc}</g><g fill="${c.gl}" transform="translate(-.5 -.6)" opacity=".9">${S.flc.replace(/r="([\d.]+)"/g,(m,r)=>`r="${(r*.4).toFixed(1)}"`)}</g>
-      <g fill="none" stroke="${c.gd}" stroke-width=".5" stroke-opacity=".8"><path d="M88 300H152M90 306H150M94 313H146"/><path d="M98 300V306M104 300V306M110 300V306M116 300V306M122 300V306M128 300V306M134 300V306M140 300V306" stroke-width=".35"/></g>
-      <g fill="none" stroke="${c.gl}" stroke-width=".4" stroke-opacity=".7"><path d="M86 290.6H158M85 336.6H155"/></g>
-    </g>
-    <g mask="url(#bgeM${u})"><rect class="bge-sheen" x="-120" y="0" width="90" height="344" fill="url(#bgeSh${u})" style="mix-blend-mode:overlay"/></g>
-  </svg>`};
-// the fine gilt frame ruled round the cover and the plate
-const bgeRose=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="${c.gold}">${bgeFl(12,12,9,8).p}</g><circle cx="12" cy="12" r="2.4" fill="${c.ground}"/><circle cx="12" cy="12" r="1.3" fill="${c.gold}"/></svg>`;
-/* a corner spray cut from the same beaten gold: two branches leave the corner, one up the side and one along the edge,
-   leaves alternating along them and a blossom at each tip (in a 150 x 150 box, the corner at bottom left) */
-const BGS=(()=>{const R=rng(7);let leaf='',ribs='',fl='',flc='',st='';
-  const q=(p,t)=>{const u=1-t;return [u*u*p[0]+2*u*t*p[2]+t*t*p[4],u*u*p[1]+2*u*t*p[3]+t*t*p[5],2*u*(p[2]-p[0])+2*t*(p[4]-p[2]),2*u*(p[3]-p[1])+2*t*(p[5]-p[3])]};
-  [[14,136,30,80,16,12,1],[14,136,80,120,142,134,1],[14,136,34,104,60,84,0]].forEach((p,b)=>{st+=`<path d="M${p[0]} ${p[1]}Q${p[2]} ${p[3]} ${p[4]} ${p[5]}"/>`;
-    const n=p[6]?9:4;for(let k=0;k<n;k++){const t=.14+k*(.8/n),[x,y,tx,ty]=q(p,t),a=Math.atan2(ty,tx),sd=k%2?1:-1,L=(p[6]?18:14)-k*1.1;
-      const [pp,rb]=bgeP(x,y,a+sd*(.7+(R()-.5)*.25),L,L*.38);leaf+=`<path d="${pp}"/>`;ribs+=`<path d="${rb}"/>`}
-    const [x,y,tx,ty]=q(p,1),F=bgeFl(x,y,p[6]?8:9,8,R());fl+=F.p;flc+=F.c;
-    if(p[6]){const [mx,my]=q(p,.55),G=bgeFl(mx+(b?3:9),my+(b?-9:3),5.4,6,R());fl+=G.p;flc+=G.c;
-      const [hp,hr]=bgeP(x,y,Math.atan2(ty,tx)+.5,11,4);leaf+=`<path d="${hp}"/>`;ribs+=`<path d="${hr}"/>`}});
-  const C=bgeFl(18,132,11,10,.3);fl+=C.p;flc+=C.c;
-  return {leaf,ribs,fl,flc,st}})();
-const bgeSpray=(c,k)=>{const u=c.ground.slice(1)+k,S=BGS;
-  return `<svg class="bge-spray ${k}" ${NS} viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="bgeSG${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.gm}"/><stop offset=".3" stop-color="${c.gl}"/><stop offset=".55" stop-color="${c.gm}"/><stop offset="1" stop-color="${c.gd}"/></linearGradient></defs>
-    <g fill="none" stroke="url(#bgeSG${u})" stroke-width="1.6" stroke-linecap="round">${S.st}</g>
-    <g fill="url(#bgeSG${u})" stroke="${c.gd}" stroke-width=".4">${S.leaf}${S.fl}</g>
-    <g fill="none" stroke="${c.gd}" stroke-width=".4" stroke-opacity=".8">${S.ribs}</g><g fill="${c.gd}">${S.flc}</g></svg>`};
-// the gilt double rule with a spray in each corner
-const bgeFrame=c=>`<i class="bge-rule"></i>${['tl','tr','bl','br'].map(k=>bgeSpray(c,k)).join('')}`;
-const bgeNames=(o,tag)=>{const [n1,n2]=coverNames(o);return `<${tag} class="bge-names"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`};
-const bgeV=['gl','gm','gd'];
-const bgeVars=c=>bgeV.map(k=>`--${k}:${c[k]}`).join(';');
-const bgeMon={ms:['Jan','Feb','Mac','Apr','Mei','Jun','Julai','Ogos','Sep','Okt','Nov','Dis'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
-// one date row: day | the date | month and year, divided by gilt hairlines
-const bgeDate=o=>{const d=new Date(o.date+'T00:00:00');if(isNaN(d))return `<p class="bge-dl">${esc(fmtDate(o.date,o.lang))}</p>`;
-  return `<div class="bge-date"><span>${DAYS[o.lang][d.getDay()]}</span><b>${d.getDate()}</b><span>${bgeMon[o.lang][d.getMonth()]} ${d.getFullYear()}</span></div>`};
-const bgeSprig=c=>`<svg class="bge-sprig" viewBox="0 0 120 16" aria-hidden="true"><path d="M4 8H46M74 8H116" stroke="${c.gold}" stroke-width=".7"/><g fill="${c.gold}"><path d="${bgeP(50,8,Math.PI-.45,10,3.4)[0]}"/><path d="${bgeP(70,8,.45,10,3.4)[0]}"/><path d="${bgeP(50,8,Math.PI+.45,10,3.4)[0]}"/><path d="${bgeP(70,8,-.45,10,3.4)[0]}"/>${bgeFl(60,8,6,8).p}</g><circle cx="60" cy="8" r="1.7" fill="${c.ground}"/></svg>`;
+/* bungaemas (round 13, redrawn): Bunga Emas, the tiered tree of beaten gold and silver leaves that Malay states sent
+   to the royal court. The tree is not a picture on the card; it is the card:
+     tingkat   one tree is the spine of the card: its crown at the head, its tiers of gold leaf set between the lines of
+               wording as the rules, and its footed vessel at the foot. The wording sits where the stem would be.
+     pasangan  the tribute pair, bunga emas and bunga perak: a slender gold tree and a slender silver tree stand the
+               full height of the card on either side, and the wording stands between them.
+   Every leaf is drawn in fine line (an outline, a midrib, a faint body) and cut out of foil: a gold or silver gradient
+   with assets/foil.jpg laid over it. Light and dark colourways for each layout.
+   Type: the names in Pinyon Script, the rest in Cormorant Garamond, the event title in italic (no spaced caps).
+   Opening: the foil catches a band of light from top to bottom, then the cover fades (1.3 s).
+   Skin: plain sheet cards with a fine metal rule; each heading in italic under one tier of gold leaves. */
+needFont('Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600');
+const bF=n=>(+n).toFixed(1);
+/* a leaf from (x,y) pointing at angle a, length L, half-width W: outline, faint body, midrib */
+const bgeLeaf=(x,y,a,L,W)=>{const c=Math.cos(a),s=Math.sin(a),px=-s,py=c,tx=x+c*L,ty=y+s*L,mx=x+c*L*.45,my=y+s*L*.45;
+  return {d:`M${bF(x)} ${bF(y)}Q${bF(mx+px*W*1.6)} ${bF(my+py*W*1.6)} ${bF(tx)} ${bF(ty)}Q${bF(mx-px*W*1.6)} ${bF(my-py*W*1.6)} ${bF(x)} ${bF(y)}Z`,
+    r:`M${bF(x)} ${bF(y)}L${bF(x+c*L*.8)} ${bF(y+s*L*.8)}`}};
+/* a small six-petalled flower */
+const bgeFlower=(x,y,r)=>{let p='';for(let i=0;i<6;i++){const a=i/6*Math.PI*2-Math.PI/2,cx=x+Math.cos(a)*r*.55,cy=y+Math.sin(a)*r*.55;
+  p+=`<ellipse cx="${bF(cx)}" cy="${bF(cy)}" rx="${bF(r*.48)}" ry="${bF(r*.26)}" transform="rotate(${bF(a*180/Math.PI)} ${bF(cx)} ${bF(cy)})"/>`}
+  return {p,c:`<circle cx="${bF(x)}" cy="${bF(y)}" r="${bF(r*.24)}"/>`}};
+/* one tier at (cx,y): a wire drooping out to each side with leaves along it and a flower at its tip, a shorter wire
+   rising inside it, two leaves hanging on threads, and the collar on the stem. w half-width, dr droop, L leaf length.
+   Returns the parts so the caller can draw all the bodies, then all the lines. */
+const bgeTierParts=(cx,y,w,dr,L,sw=1,low=1)=>{let wires='',leaves='',ribs='',fl='',flc='',th='';
+  const bez=(p0,p1,p2,t)=>[(1-t)*(1-t)*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]];
+  const tan=(p0,p1,p2,t)=>Math.atan2(2*(1-t)*(p1[1]-p0[1])+2*t*(p2[1]-p1[1]),2*(1-t)*(p1[0]-p0[0])+2*t*(p2[0]-p1[0]));
+  for(const d of[-1,1]){
+    // the main wire
+    const A=[cx,y],B=[cx+d*w*.52,y-dr*.4],C=[cx+d*w,y+dr];wires+=`M${bF(A[0])} ${bF(A[1])}Q${bF(B[0])} ${bF(B[1])} ${bF(C[0])} ${bF(C[1])}`;
+    const n=Math.max(3,Math.round(w/(L*.46)));
+    for(let i=1;i<=n;i++){const t=.1+.84*i/(n+.4),[x,yy]=bez(A,B,C,t),th0=tan(A,B,C,t),s=(i%2?1:-1)*d,len=L*(1.05-.38*t);
+      const lf=bgeLeaf(x,yy,th0+s*.78,len,len*.25);leaves+=lf.d;ribs+=lf.r}
+    const f=bgeFlower(C[0],C[1],L*.5);fl+=f.p;flc+=f.c;
+    // the inner wire, rising, with smaller leaves and a bud
+    const A2=[cx,y-L*.15],B2=[cx+d*w*.26,y-dr*1.25],C2=[cx+d*w*.6,y-dr*.55];wires+=`M${bF(A2[0])} ${bF(A2[1])}Q${bF(B2[0])} ${bF(B2[1])} ${bF(C2[0])} ${bF(C2[1])}`;
+    const n2=Math.max(2,Math.round(w*.6/(L*.55)));
+    for(let i=1;i<=n2;i++){const t=.18+.8*i/(n2+.3),[x,yy]=bez(A2,B2,C2,t),th0=tan(A2,B2,C2,t),s=(i%2?-1:1)*d,len=L*.72*(1.05-.3*t);
+      const lf=bgeLeaf(x,yy,th0+s*.85,len,len*.2);leaves+=lf.d;ribs+=lf.r}
+    {const tip=bgeLeaf(C2[0],C2[1],tan(A2,B2,C2,1)-d*.35,L*.62,L*.15);leaves+=tip.d;ribs+=tip.r}
+    // a lower wire, drooping further, under the main one
+    if(low){const A3=[cx,y+L*.2],B3=[cx+d*w*.3,y+dr*.5],C3=[cx+d*w*.76,y+dr*1.8];wires+=`M${bF(A3[0])} ${bF(A3[1])}Q${bF(B3[0])} ${bF(B3[1])} ${bF(C3[0])} ${bF(C3[1])}`;
+      const n3=Math.max(2,Math.round(w*.7/(L*.55)));
+      for(let i=1;i<=n3;i++){const t=.22+.74*i/(n3+.3),[x,yy]=bez(A3,B3,C3,t),th0=tan(A3,B3,C3,t),s=(i%2?1:-1)*d,len=L*.8*(1.05-.3*t);
+        const lf=bgeLeaf(x,yy,th0+s*.8,len,len*.2);leaves+=lf.d;ribs+=lf.r}
+      const f3=bgeFlower(C3[0],C3[1],L*.38);fl+=f3.p;flc+=f3.c}
+    // two leaves hanging on threads from the main wire
+    [.5,.82].forEach((t,j)=>{const [x,yy]=bez(A,B,C,t),hl=L*(j?.7:.95)*.55;th+=`M${bF(x)} ${bF(yy)}V${bF(yy+hl)}`;
+      const lf=bgeLeaf(x,yy+hl,Math.PI/2,L*(j?.6:.75),L*.13);leaves+=lf.d;ribs+=lf.r})}
+  const col=`<ellipse cx="${bF(cx)}" cy="${bF(y)}" rx="${bF(L*.42)}" ry="${bF(L*.15)}"/>`;
+  return {wires,leaves,ribs,fl,flc,th,col,sw}};
+/* draw tier parts as a mask: faint bodies, then fine lines */
+const bgeInk=parts=>{const P=[].concat(parts),j=k=>P.map(p=>p[k]).join(''),sw=P[0]?P[0].sw:1;
+  return `<g fill="#000" fill-opacity=".26"><path d="${j('leaves')}"/>${j('fl')}${j('col')}</g>
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="${j('wires')}" stroke-width="${bF(sw*.9)}"/><path d="${j('th')}" stroke-width="${bF(sw*.5)}"/>
+    <path d="${j('leaves')}" stroke-width="${bF(sw*.75)}"/><path d="${j('ribs')}" stroke-width="${bF(sw*.45)}"/></g>
+  <g fill="none" stroke="#000" stroke-width="${bF(sw*.6)}">${j('fl')}${j('col')}</g><g fill="#000">${j('flc')}</g>`};
+/* the stem: a gilt rod, two hairlines with beads */
+const bgeStem=(cx,y0,y1,sw=1)=>`<path d="M${bF(cx-1.1*sw)} ${bF(y0)}V${bF(y1)}M${bF(cx+1.1*sw)} ${bF(y0)}V${bF(y1)}" fill="none" stroke="#000" stroke-width="${bF(sw*.7)}"/>`;
+/* the finial: a closed lotus bud on a beaded collar */
+const bgeBud=(cx,y,s)=>`<g fill="none" stroke="#000" stroke-width="${bF(.8*Math.min(1,s+.2))}" stroke-linejoin="round">
+  <path d="M${bF(cx)} ${bF(y)}C${bF(cx+7*s)} ${bF(y+8*s)} ${bF(cx+9*s)} ${bF(y+18*s)} ${bF(cx)} ${bF(y+26*s)}C${bF(cx-9*s)} ${bF(y+18*s)} ${bF(cx-7*s)} ${bF(y+8*s)} ${bF(cx)} ${bF(y)}Z" fill="#000" fill-opacity=".26"/>
+  <path d="M${bF(cx)} ${bF(y+26*s)}C${bF(cx-12*s)} ${bF(y+22*s)} ${bF(cx-14*s)} ${bF(y+12*s)} ${bF(cx-10*s)} ${bF(y+7*s)}C${bF(cx-9*s)} ${bF(y+16*s)} ${bF(cx-5*s)} ${bF(y+22*s)} ${bF(cx)} ${bF(y+26*s)}Z
+    M${bF(cx)} ${bF(y+26*s)}C${bF(cx+12*s)} ${bF(y+22*s)} ${bF(cx+14*s)} ${bF(y+12*s)} ${bF(cx+10*s)} ${bF(y+7*s)}C${bF(cx+9*s)} ${bF(y+16*s)} ${bF(cx+5*s)} ${bF(y+22*s)} ${bF(cx)} ${bF(y+26*s)}Z" fill="#000" fill-opacity=".18"/>
+  <path d="M${bF(cx)} ${bF(y+4*s)}V${bF(y+24*s)}" stroke-width="${bF(.45*Math.min(1,s+.2))}"/>
+  <ellipse cx="${bF(cx)}" cy="${bF(y+28.5*s)}" rx="${bF(6*s)}" ry="${bF(2.2*s)}"/></g>
+  ${[-4,0,4].map(dx=>`<circle cx="${bF(cx+dx*s)}" cy="${bF(y+32*s)}" r="${bF(1.1*s)}"/>`).join('')}`;
+/* the crown of the tingkat tree: an open blossom in a ring of leaves */
+const bgeTop=(cx,cy)=>{let lv='',rb='';for(let i=0;i<10;i++){const a=-Math.PI/2+(i-4.5)/10*Math.PI*1.7,lf=bgeLeaf(cx+Math.cos(a)*9,cy+Math.sin(a)*9,a,13,3.2);lv+=lf.d;rb+=lf.r}
+  const f=bgeFlower(cx,cy,15),f2=bgeFlower(cx,cy,8);
+  return `<g fill="#000" fill-opacity=".22"><path d="${lv}"/>${f.p}</g><g fill="none" stroke="#000" stroke-width=".75" stroke-linejoin="round"><path d="${lv}"/><path d="${rb}" stroke-width=".45"/>${f.p}${f2.p}</g><g fill="#000">${f2.c}</g>`};
+/* the vessel the tree stands in: a fluted cup on a stepped foot, cx at the stem, top at y */
+const bgePot=(cx,y,s)=>{const X=v=>bF(cx+v*s),Y=v=>bF(y+v*s);let fl='';
+  for(let i=-4;i<=4;i++){const x0=i*9.6,x1=i*4.2;fl+=`M${X(x0)} ${Y(9)}Q${X(x0*.92)} ${Y(30)} ${X(x1)} ${Y(44)}`}
+  return `<g fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round" stroke-width="${bF(.85)}">
+  <path d="M${X(-50)} ${Y(4)}H${X(50)}L${X(46)} ${Y(9)}H${X(-46)}Z" fill="#000" fill-opacity=".3"/>
+  <path d="M${X(-46)} ${Y(9)}C${X(-44)} ${Y(30)} ${X(-30)} ${Y(44)} ${X(-12)} ${Y(46)}H${X(12)}C${X(30)} ${Y(44)} ${X(44)} ${Y(30)} ${X(46)} ${Y(9)}" fill="#000" fill-opacity=".14"/>
+  <path d="${fl}" stroke-width=".5"/>
+  <path d="M${X(-42)} ${Y(15)}H${X(42)}" stroke-width=".5"/>
+  <path d="M${X(-12)} ${Y(46)}V${Y(54)}H${X(12)}V${Y(46)}M${X(-15)} ${Y(50)}H${X(15)}"/>
+  <path d="M${X(-12)} ${Y(54)}C${X(-16)} ${Y(60)} ${X(-30)} ${Y(62)} ${X(-34)} ${Y(66)}H${X(34)}C${X(30)} ${Y(62)} ${X(16)} ${Y(60)} ${X(12)} ${Y(54)}" fill="#000" fill-opacity=".14"/>
+  <path d="M${X(-40)} ${Y(66)}H${X(40)}V${Y(71)}H${X(-40)}Z" fill="#000" fill-opacity=".3"/></g>
+  ${[-36,-24,-12,0,12,24,36].map(v=>`<circle cx="${X(v)}" cy="${Y(6.5)}" r="${bF(1*s)}"/>`).join('')}`};
+const bgeMask=(vb,inner)=>K.uri(`<svg ${NS} viewBox="${vb}">${inner}</svg>`);
+
+/* tingkat: the pieces of the one tree */
+const bgeCrown=(()=>{const W=220,H=176,cx=110;const T=[[64,70,13,11],[106,80,15,12],[150,76,15,12]].map(([y,w,dr,L])=>bgeTierParts(cx,y,w,dr,L,1,0));
+  return bgeMask(`0 0 ${W} ${H}`,bgeStem(cx,34,H)+bgeInk(T)+bgeTop(cx,20))})();
+const bgeBand=(w,dr,L)=>{const W=320,y=Math.round(L*1.1+dr*1.25),H=Math.round(y+dr*1.9+L*1.1);
+  return {m:bgeMask(`0 0 ${W} ${H}`,bgeStem(160,0,H)+bgeInk(bgeTierParts(160,y,w,dr,L))),ar:`${W}/${H}`}};
+const bgeB1=bgeBand(112,20,13.5),bgeB2=bgeBand(126,22,14),bgeB3=bgeBand(92,17,12.5);
+const bgeVessel=bgeMask('0 0 220 80',bgeStem(110,0,6)+bgePot(110,2,1.05));
+/* pasangan: one slender tree, 8 tiers on a stem, the vessel at its foot */
+const bgeSlim=(()=>{const W=84,cx=42,H=760;const ws=[.52,.68,.82,.92,1,1,.94,.84,.7],T=ws.map((k,i)=>bgeTierParts(cx,86+i*68,37*k,9+4*k,8.5+1.6*k,.95,1));
+  return bgeMask(`0 0 ${W} ${H}`,bgeStem(cx,32,688)+bgeInk(T)+bgeBud(cx,4,.95)+bgePot(cx,686,.62))})();
+/* one tier for the skin's headings */
+const bgeHead=bgeBand(120,20,14);
+
+const bgeLay=th=>th.c.lay||'tingkat';
+const bgeDark=c=>parseInt(c.ground.slice(1,3),16)<110;
+const bgeV=c=>{const g=(a,b,cc)=>`url(assets/foil.jpg) 0 0/240px,linear-gradient(165deg,${a} 0%,${b} 38%,${cc} 62%,${b} 82%,${a} 100%) 0 0/100% 260%`;
+  return `--pbl:${bgeDark(c)?'multiply':'soft-light'};--bbl:${bgeDark(c)?'overlay':'soft-light'};--bfoil:${g(c.gl,c.gm,c.gd)};--bsilv:${g(c.sl,c.sm,c.sd)};--bnm:${c.nm};--blab:${c.lab};--bln:${c.ln};--bcrown:${bgeCrown};--bvessel:${bgeVessel};--bslim:${bgeSlim};--bhead:${bgeHead.m};--bheadar:${bgeHead.ar}`};
+const bgeBandEl=(b,cls)=>`<i class="bge-m bge-band ${cls}" style="--m:${b.m};aspect-ratio:${b.ar}"></i>`;
+const bgeNames=(o,tagN,cls='')=>{const [n1,n2]=coverNames(o),nl=Math.max(String(n1||'').length,String(n2||'').length,5);
+  return `<${tagN} class="bge-names${cls}" style="--nl:${nl}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tagN}>`};
+const bgeWhen=(o,lay)=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';
+  const day=esc(DAYS[o.lang][d.getDay()]),mon=esc(MONTHS[o.lang][d.getMonth()]);
+  return lay==='pasangan'?`<p class="bge-when"><span>${day}</span><b>${d.getDate()}</b><span>${mon} ${d.getFullYear()}</span></p>`
+    :`<p class="bge-when"><span>${day},</span> ${d.getDate()} ${mon} ${d.getFullYear()}</p>`};
+/* the wording, laid out for each tree */
+const bgeBody=(o,L,lay,tagN,page)=>{const k=`<p class="bge-k${page?' kicker reveal':''}">${ev(o,L)}</p>`,nm=bgeNames(o,tagN,page?' reveal d1':''),
+  ven=page&&o.venue?`<p class="bge-ven">${esc(o.venue)}</p>`:'',r=page?' reveal d2':'';
+  if(lay==='pasangan')return `${k}${nm}<div class="bge-mid${r}"><i class="bge-fl"></i>${bgeWhen(o,lay)}${ven}</div>`;
+  return `<i class="bge-m bge-crown"></i>${k}${nm}<div class="bge-rest${r}">${bgeBandEl(bgeB1,'b1')}${bgeWhen(o,lay)}${ven}${bgeBandEl(page?bgeB2:bgeB3,'b2')}<i class="bge-m bge-vessel"></i></div>`};
+const bgeTrees=()=>`<i class="bge-tree l" aria-hidden="true"></i><i class="bge-tree r" aria-hidden="true"></i>`;
 
 FAMILY({key:'bungaemas',name:'Bunga Emas',meaning:'Gold tribute tree',
-  blurb:'Pale silk inside a fine gilt frame, a small bunga emas of beaten gold standing as the crest and gold sprays in the corners; the tree catches the light and parts in two to open the card.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1500,
-  page(o,th,L){const c=th.c,en=o.lang==='en',t=[fmtTime(o.start,o.lang),fmtTime(o.end,o.lang)].filter(Boolean).join(' – ');
-    return `<section class="page pg-bungaemas${c.lt?' bge-lt':''}" style="${bgeVars(c)}">
-      <div class="bge-hero"><div class="bge-frame">${bgeFrame(c)}</div><div class="bge-spot"></div>
-        <div class="bge-ptree">${bgeTree(c)}</div>
-        <div class="bge-pbody reveal">
-          <p class="bge-k kicker">${ev(o,L)}</p>
-          ${bgeNames(o,'h1')}
-          ${bgeDate(o)}
-          ${o.venue?`<p class="bge-ven">${esc(o.venue)}</p>`:''}
-        </div></div>
-      <div class="bge-more">${bgeSprig(c)}
-        ${o.bismillah?`<p class="bge-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>`:''}
-        ${o.hijri?`<p class="bge-hj">${esc(o.hijri)}</p>`:''}${t?`<p class="bge-tm"><small>${en?'Time':'Masa'}</small>${esc(t)}</p>`:''}
-        ${o.x_rsvp?`<a class="bge-pill" data-go="rsvp" href="#">${en?'Kindly reply':'Sahkan Kehadiran'}</a>`:`<a class="bge-pill" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a>`}
-      </div>
-    </section>`},
-  cover(o,th,L,guest,tag,attr){const c=th.c,en=o.lang==='en';
-    return `<div class="cover cv-bungaemas${c.lt?' bge-lt':''}" style="${bgeVars(c)}">
-      <div class="bge-spot"></div>
-      <div class="bge-frame">${bgeFrame(c)}</div>
-      <div class="bge-stage"><div class="bge-half l">${bgeTree(c)}</div><div class="bge-half r">${bgeTree(c)}</div></div>
-      <div class="bge-text"><p class="bge-k">${ev(o,L)}</p>${bgeNames(o,'p')}${bgeDate(o)}</div>
-      <div class="bge-foot">${guest?`<p class="bge-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="bge-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>
-    </div>`},
-  skin(el,o,th,L){K.cards(el);if(th.c.lt)el.classList.add('bge-light');bgeV.forEach(k=>el.style.setProperty('--'+k,th.c[k]));
-    const pg=$('.pg-bungaemas',el),sc=$('.scroller',el);
-    // the couple photo goes below the first screen, above the Hijri date and the time
-    const ph=pg&&$('.couple-ph.front',pg),more=pg&&$('.bge-more',pg);if(ph&&more){ph.classList.add('bge-ph');more.insertBefore(ph,more.children[1]||null)}
-    // and it sits after the front page, so it stays clear when the front page fades while scrolling
-    if(more)pg.after(more);
-    // the first screen is the visible card above the dock
-    const hero=pg&&$('.bge-hero',pg),dock=$('.dock',el);
-    const fit=()=>{if(hero&&sc&&sc.clientHeight>300)hero.style.minHeight=(sc.clientHeight-(dock?dock.offsetHeight:0))+'px'};fit();requestAnimationFrame(fit);
-    if(typeof ResizeObserver!=='undefined'&&sc)new ResizeObserver(fit).observe(sc);
-    $$('.sheet > .sec h2',el).forEach(h=>{if(!h.querySelector('.bge-hfl'))h.insertAdjacentHTML('afterbegin',`<i class="bge-hfl">${bgeRose(th.c)}</i>`)});
-    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.go;
-      if(k==='loc'){$('[data-dock="loc"]',el)?.click();return}
-      const s=$(`[data-s="${k}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  blurb:'A tree of gold leaves in fine foil line, either one tree tiered through the wording or a gold and silver pair.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1300,
+  page(o,th,L){const en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang),lay=bgeLay(th);
+    return `<section class="page pg-bungaemas bge-${lay}" style="${bgeV(th.c)}">
+      <div class="bge-fold">${lay==='pasangan'?bgeTrees():''}<div class="bge-front">${bgeBody(o,L,lay,'h1',1)}</div></div>
+      <div class="bge-more">
+        ${o.bismillah?'<p class="bge-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
+        ${bgeBandEl(bgeHead,'bh')}
+        ${o.hijri?`<p class="bge-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="bge-tm">${tm}</p>`:''}
+        <a class="bge-btn" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const en=o.lang==='en',lay=bgeLay(th);
+    return `<div class="cover cv-bungaemas bge-${lay}" style="${bgeV(th.c)}">${lay==='pasangan'?bgeTrees():''}
+      <div class="bge-txt">${bgeBody(o,L,lay,'p',0)}</div>
+      <div class="bge-foot">${guest?`<p class="bge-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="bge-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+bgeV(th.c);if(bgeDark(th.c))el.classList.add('bge-dk');
+    const sc=$('.scroller',el),pg=$('.pg-bungaemas',el);
+    const ph=$('.couple-ph.front',el),more=$('.bge-more',el);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  /* lay: which layout. gl/gm/gd: the gold foil (light, mid, deep); sl/sm/sd: the silver; nm: names; lab: small type; ln: rules */
   themes:[
-    {k:'krim',n:'Krim',desc:'Gold tree on cream silk',c:{ground:'#f3ead8',sheet:'#fbf6ea',ink:'#3b3020',accent:'#6b4c16',gold:'#a8823a',pagefg:'#3b3020',lt:1,gl:'#f8e3a2',gm:'#c49a48',gd:'#6b4a14'}},
-    {k:'jambu',n:'Emas Jambu',desc:'Rose-gold tree on blush silk',c:{ground:'#f5e3dd',sheet:'#fbf1ee',ink:'#4a2e2c',accent:'#7a3a30',gold:'#b97c69',pagefg:'#4a2e2c',lt:1,gl:'#fbe0d4',gm:'#cd917d',gd:'#6e3a2e'}},
-    {k:'nila',n:'Nila',desc:'Silver tree on powder-blue silk',c:{ground:'#e5ecf4',sheet:'#f4f7fb',ink:'#1f2a3d',accent:'#2f4370',gold:'#8592a8',pagefg:'#1f2a3d',lt:1,gl:'#ffffff',gm:'#a9b4c5',gd:'#4a5568'}},
-    {k:'ungu',n:'Ungu',desc:'Silver tree on lilac silk',c:{ground:'#ede5f1',sheet:'#f8f3fa',ink:'#33253a',accent:'#5a3768',gold:'#9a8aab',pagefg:'#33253a',lt:1,gl:'#ffffff',gm:'#bcb0c8',gd:'#54465f'}},
-    {k:'marun',n:'Marun',desc:'Gold tree on maroon velvet',c:{ground:'#3a0e16',sheet:'#481420',ink:'#f2e4cf',accent:'#ecc97f',gold:'#c9a050',pagefg:'#f2e4cf',gl:'#fbe7a8',gm:'#cfa553',gd:'#6b4512'}},
-    {k:'hitam',n:'Hitam',desc:'Gold tree on black velvet',c:{ground:'#121110',sheet:'#1d1b18',ink:'#efe6d3',accent:'#e6c475',gold:'#c49a48',pagefg:'#efe6d3',gl:'#fbe6a6',gm:'#c99f4c',gd:'#5e3f10'}},
-    {k:'zamrud',n:'Zamrud',desc:'Gold tree on emerald velvet',c:{ground:'#0e2d23',sheet:'#13392d',ink:'#efe8d4',accent:'#e8c87c',gold:'#c9a050',pagefg:'#efe8d4',gl:'#fbe7a8',gm:'#cfa553',gd:'#614211'}},
-    {k:'laut',n:'Laut',desc:'Gold tree on deep teal velvet',c:{ground:'#0d3034',sheet:'#123e43',ink:'#eef0e6',accent:'#e6c67c',gold:'#c9a050',pagefg:'#eef0e6',gl:'#fbe7a8',gm:'#cfa553',gd:'#5a4012'}},
+    {k:'krim',n:'Krim',desc:'One gold tree tiered through the wording, on cream.',c:{show:1,lay:'tingkat',ground:'#f4ecdb',sheet:'#fcf8ee',ink:'#3a2e1d',accent:'#6e4d16',gold:'#a8823a',pagefg:'#3a2e1d',
+      gl:'#d6ad55',gm:'#8f6214',gd:'#4a3006',sl:'#d7dade',sm:'#8b9097',sd:'#4a4f57',nm:'#5e400f',lab:'#7a5a26',ln:'#a8823a'}},
+    {k:'jambu',n:'Emas Jambu',desc:'A gold and a silver tree either side, on blush.',c:{show:1,lay:'pasangan',ground:'#f5e6df',sheet:'#fcf3ef',ink:'#46302b',accent:'#7a3c30',gold:'#b47e62',pagefg:'#46302b',
+      gl:'#dca46e',gm:'#97603a',gd:'#552e14',sl:'#b0acb4',sm:'#66626c',sd:'#322f36',nm:'#6e3427',lab:'#7d5446',ln:'#b47e62'}},
+    {k:'nila',n:'Nila',desc:'A gold and a silver tree either side, on powder blue.',c:{show:1,lay:'pasangan',ground:'#e6ecf3',sheet:'#f5f8fb',ink:'#1f2a3d',accent:'#2c4170',gold:'#8a7a52',pagefg:'#1f2a3d',
+      gl:'#d3ad5c',gm:'#8c6618',gd:'#4a3408',sl:'#a9b3c3',sm:'#59667c',sd:'#283142',nm:'#263b6a',lab:'#4a5a78',ln:'#8a95a6'}},
+    {k:'ungu',n:'Ungu',desc:'One silver tree tiered through the wording, on lilac.',c:{lay:'tingkat',ground:'#ede6f0',sheet:'#f8f4fa',ink:'#33263a',accent:'#55386a',gold:'#8c809a',pagefg:'#33263a',
+      gl:'#b3abc0',gm:'#625574',gd:'#2f2539',sl:'#b3abc0',sm:'#625574',sd:'#2f2539',nm:'#4c2f60',lab:'#6a5578',ln:'#948aa2'}},
+    {k:'marun',n:'Marun',desc:'One gold tree tiered through the wording, on maroon.',c:{show:1,lay:'tingkat',ground:'#3d1119',sheet:'#fbf3e6',ink:'#35221e',accent:'#7a1f2a',gold:'#c9a050',pagefg:'#f4e5d6',
+      gl:'#fbe6a8',gm:'#d1a552',gd:'#8a6224',sl:'#eceff2',sm:'#b3b8bf',sd:'#6f747c',nm:'#f2d9a2',lab:'#dcbd84',ln:'#c9a050'}},
+    {k:'hitam',n:'Hitam',desc:'A gold and a silver tree either side, on black.',c:{show:1,lay:'pasangan',ground:'#141312',sheet:'#f8f2e4',ink:'#24201b',accent:'#5a3e12',gold:'#c9a65a',pagefg:'#eee6d4',
+      gl:'#fbe6a8',gm:'#cfa450',gd:'#86602a',sl:'#f1f2f4',sm:'#b4b9c0',sd:'#6c7178',nm:'#ecd49c',lab:'#cdb27a',ln:'#c9a65a'}},
+    {k:'zamrud',n:'Zamrud',desc:'One gold tree tiered through the wording, on emerald.',c:{lay:'tingkat',ground:'#10302a',sheet:'#fbf6ea',ink:'#26302a',accent:'#1f5a44',gold:'#c9a050',pagefg:'#eef0e4',
+      gl:'#fbe6a8',gm:'#d1a552',gd:'#86602a',sl:'#eceff2',sm:'#b3b8bf',sd:'#6f747c',nm:'#f0dcaa',lab:'#d4bb84',ln:'#c9a050'}},
+    {k:'laut',n:'Laut',desc:'A gold and a silver tree either side, on deep teal.',c:{lay:'pasangan',ground:'#0e3034',sheet:'#f7f4ea',ink:'#20302f',accent:'#1d5a5c',gold:'#c9a050',pagefg:'#eef0e6',
+      gl:'#fbe6a8',gm:'#d1a552',gd:'#86602a',sl:'#eef1f3',sm:'#b3bbc0',sd:'#6c767c',nm:'#f2dcaa',lab:'#d2bc88',ln:'#c9a050'}},
   ]});

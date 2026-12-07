@@ -1,94 +1,125 @@
-/* ===== istana ===== */
-.inv .cv-istana,.inv .pg-istana{--cr:var(--gold);--crl:var(--ground)}
-/* crest */
-.inv .is-crest{display:block;width:100%;height:auto;overflow:visible}
-.inv .is-bl{fill:var(--cr)}
-.inv .is-blc{fill:none;stroke:var(--crl);stroke-width:.7;opacity:.7}
-.inv .is-gd{fill:var(--cr);stroke:var(--crl);stroke-width:.6}
-.inv .is-hl{fill:none;stroke:var(--crl);stroke-width:.7;opacity:.7}
-.inv .is-tj,.inv .is-tjb{fill:var(--cr);stroke:var(--crl);stroke-width:.6}
-.inv .is-tjl{fill:none;stroke:var(--crl);stroke-width:.9;opacity:.8}
-.inv .is-dot{fill:var(--crl)}
-.inv .is-stalk{fill:none;stroke:var(--cr);stroke-width:1.4}
-.inv .is-gr ellipse{fill:var(--cr)}
-.inv .is-rib{fill:var(--cr)}
-/* façade */
-.inv .is-fac{display:block;width:100%;height:auto;overflow:visible}
-.inv .is-ln{fill:none;stroke:var(--gold);stroke-width:.8}
-.inv .is-ln.thin{stroke-width:.5;opacity:.8}
-.inv .is-body{fill:color-mix(in srgb,var(--ground) 90%,var(--gold));stroke:var(--gold);stroke-width:.8}
-.inv .is-win,.inv .is-door{fill:color-mix(in srgb,var(--gold) 28%,var(--ground));stroke:var(--gold);stroke-width:.7}
-.inv .is-roof{fill:color-mix(in srgb,var(--ground) 82%,#000);stroke:var(--gold);stroke-width:1}
-.inv .is-lt .is-roof{fill:color-mix(in srgb,var(--ground) 88%,var(--gold))}
-.inv .is-tile{fill:none;stroke:var(--gold);stroke-width:.4;opacity:.55}
-.inv .is-gab{fill:color-mix(in srgb,var(--ground) 78%,var(--gold));stroke:var(--gold);stroke-width:.9}
-.inv .is-ray{fill:none;stroke:var(--gold);stroke-width:.45;opacity:.75}
-.inv .is-board{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round}
-.inv .is-dotg{fill:var(--gold)}
-/* frame and songket bands */
-.inv .cv-istana{background:var(--is-lat) 0 0/34px,radial-gradient(ellipse 80% 60% at 50% 40%,color-mix(in srgb,var(--ground) 85%,#fff),var(--ground) 70%);overflow:hidden;transition:opacity .7s .85s}
-.inv .is-frame{position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--gold) 75%,transparent);pointer-events:none;z-index:1}
-.inv .is-frame::after{content:"";position:absolute;inset:4px;border:.6px solid color-mix(in srgb,var(--gold) 45%,transparent)}
-.inv .is-band{position:absolute;left:17px;right:17px;height:16px;background:var(--is-reb) 0 0/20px 16px repeat-x;z-index:1;opacity:.85}
-.inv .is-band.t{top:17px;transform:scaleY(-1)}.inv .is-band.b{bottom:17px}
-.inv .is-cfac{position:absolute;left:3%;right:3%;bottom:10.5%;z-index:1;transition:opacity .6s}
-/* banner on its rod */
-.inv .is-rod{position:absolute;top:8.6%;left:9%;right:9%;height:7px;z-index:4;border-radius:4px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 50%,#fff),var(--gold) 50%,color-mix(in srgb,var(--gold) 55%,#000));box-shadow:0 3px 5px rgba(0,0,0,.4);transition:opacity .5s 1s}
-.inv .is-rod::before,.inv .is-rod::after{content:"";position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--gold) 40%,#fff),var(--gold) 50%,color-mix(in srgb,var(--gold) 50%,#000))}
-.inv .is-rod::before{left:-12px}.inv .is-rod::after{right:-12px}
-.inv .is-ban{position:absolute;left:15%;right:15%;top:calc(8.6% + 4px);height:70%;border:0;padding:0;margin:0;background:none;cursor:pointer;z-index:3;font:inherit;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
-.inv .is-cloth{position:absolute;inset:0;display:block;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(255,255,255,.12) 22%,rgba(0,0,0,.04) 45%,rgba(255,255,255,.1) 70%,rgba(0,0,0,.16)),url(assets/silk.jpg) 0 0/260px,var(--is-ban);background-blend-mode:normal,soft-light,normal;clip-path:polygon(0 0,100% 0,100% 93%,50% 100%,0 93%);transition:clip-path 1.3s cubic-bezier(.55,0,.25,1)}
-.inv .is-cloth::before{content:"";position:absolute;inset:8px 8px 0;border:1px solid color-mix(in srgb,var(--is-bt) 55%,transparent);border-bottom:0;pointer-events:none}
-.inv .is-cloth::after{content:"";position:absolute;left:8px;right:8px;bottom:9%;height:16px;background:var(--is-bt);-webkit-mask:var(--is-reb) 0 0/20px 16px repeat-x;mask:var(--is-reb) 0 0/20px 16px repeat-x;opacity:.85}
-.inv .is-in{position:absolute;inset:7% 9% 18%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--is-bt);--cr:var(--is-bt);--crl:var(--is-ban)}
-.inv .is-k{font-family:var(--d);font-weight:600;font-size:9.5px;letter-spacing:.36em;text-transform:uppercase}
-.inv .is-in .is-crest{width:70%;max-width:200px;margin:-4px 0}
-.inv .is-n{font-family:var(--s);font-size:clamp(34px,10.4cqi,44px);line-height:1;display:flex;flex-direction:column}
-.inv .is-n i{font-family:"Cormorant Garamond",serif;font-size:.48em;margin:.12em 0}
-.inv .is-d{font-family:var(--d);font-weight:600;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--is-bt) 50%,transparent)}
-.inv .is-roll{position:absolute;left:-1%;right:-1%;top:93%;height:12px;display:block;transition:top 1.3s cubic-bezier(.55,0,.25,1)}
-.inv .is-roll::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--is-ban) 60%,#000),color-mix(in srgb,var(--is-ban) 80%,#fff) 40%,var(--is-ban) 60%,color-mix(in srgb,var(--is-ban) 55%,#000));box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 70%,transparent),0 4px 6px rgba(0,0,0,.35);opacity:0;transition:opacity .25s}
-.inv .is-tas{position:absolute;top:2px;width:15px;display:block}
-.inv .is-tas svg{display:block;width:100%;height:auto;overflow:visible}
-.inv .is-cord{fill:none;stroke:var(--gold);stroke-width:1.4}
-.inv .is-tg{fill:var(--gold)}
-.inv .is-tl{fill:none;stroke:color-mix(in srgb,var(--gold) 50%,#000);stroke-width:.7}
-.inv .is-roll .is-tas.l{left:1%}.inv .is-roll .is-tas.r{right:1%}
-.inv .is-roll .is-tas.m{left:50%;margin-left:-7.5px;top:36px;transition:top 1.3s cubic-bezier(.55,0,.25,1)}
-.inv .is-foot{position:absolute;left:0;right:0;bottom:4.6%;z-index:3;text-align:center;display:flex;flex-direction:column;gap:5px;color:var(--pagefg);transition:opacity .4s}
-.inv .is-to{font-family:var(--b);font-style:italic;font-size:13.5px}
-.inv .is-to b{display:block;font-family:var(--s);font-style:normal;font-weight:400;font-size:24px;line-height:1.2;color:var(--is-pn)}
-.inv .is-hint{font-family:var(--d);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.65}
-.inv.opening .is-cloth{clip-path:polygon(0 0,100% 0,100% 0,50% 0,0 0)}
-.inv.opening .is-roll{top:-4px}
-.inv.opening .is-roll::before{opacity:1}
-.inv.opening .is-roll .is-tas.m{top:2px}
-.inv.opening .is-foot{opacity:0}
-.inv.opening .is-rod{opacity:0}
-.inv.opening .cv-istana{opacity:0}
-/* page: the façade and the names */
-.inv .pg-istana{background:var(--is-lat) 0 0/34px,radial-gradient(ellipse 80% 60% at 50% 40%,color-mix(in srgb,var(--ground) 85%,#fff),var(--ground) 70%);padding:56px 28px 70px;gap:8px;color:var(--pagefg)}
-.inv .pg-istana > :not(i){position:relative;z-index:2}
-.inv .pg-istana .is-frame,.inv .pg-istana .is-band{position:absolute}
-.inv .is-pcrest{width:min(40%,150px)}
-.inv .pg-istana .kicker{color:var(--gold);letter-spacing:.4em}
-.inv .pg-istana .names{font-size:clamp(42px,13cqi,54px);color:var(--is-pn)}
-.inv .pg-istana .names .amp{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.42em;color:var(--gold)}
-.inv .is-pfac{width:100%;margin:8px 0 2px}
-.inv .is-date{font-family:var(--d);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
-.inv .is-ven{font-family:var(--b);font-style:italic;font-size:15px;opacity:.9}
-/* skin: royal plaques with tasselled corners */
-.fam-istana .scroller{background:var(--is-lat) 0 0/34px,var(--ground)}
-.fam-istana.cardsecs .sec{margin:22px 18px 44px;background:var(--is-lat) 0 0/34px,var(--sheet);box-shadow:inset 0 0 0 6px var(--sheet),inset 0 0 0 7px var(--gold),inset 0 0 0 10px var(--sheet),inset 0 0 0 10.6px color-mix(in srgb,var(--gold) 50%,transparent),0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 12px 24px rgba(0,0,0,.35)}
-.fam-istana .is-ct{position:absolute;top:-6px;width:12px;height:12px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 0 2px var(--sheet),0 0 0 3px var(--gold)}
-.fam-istana .is-ct.l{left:-6px}.fam-istana .is-ct.r{right:-6px}
-.fam-istana .sec > .is-tas{position:absolute;top:auto;bottom:-40px;width:14px}
-.fam-istana .sec > .is-tas.sl{left:6px}.fam-istana .sec > .is-tas.sr{right:6px}
-.fam-istana .sec h2.is-plq{padding:9px 24px 8px;background:var(--accent);color:var(--is-ban);font-weight:600;letter-spacing:.26em;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px var(--gold)}
-.fam-istana.is-lt .sec h2.is-plq{color:var(--is-bt)}
-.fam-istana .info,.fam-istana .info > div{border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
-.fam-istana .submit{background:var(--accent);color:var(--is-ban)}
-.fam-istana.is-lt .submit{color:var(--is-bt)}
+/* ===== istana (batch 2): the Malay palace in one ink of fine line; three layouts (layar, balai, serambi) ===== */
+/* the drawings: every stroke in the line colour, panels filled with the ground so the layers occlude */
+.inv .ist-art{display:block;overflow:visible;color:var(--iln)}
+.inv .ist-art .il{fill:none;stroke:currentColor;stroke-width:.95;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.inv .ist-art .il.h{stroke-width:.55}
+.inv .ist-art .il.dot{stroke-width:2.1}
+.inv .ist-art .ib{fill:var(--ibf,var(--ground))}
+.inv .ist-art .ig{fill:var(--ifill)}
+.inv .ist-art .ip{fill:var(--ifill);stroke:currentColor;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
+/* frames: posts and sill under the gable (layar), columns and balustrade (balai), a hairline (serambi) */
+.inv .ist-post{position:absolute;top:65.4cqi;left:4.3%;right:4.3%;bottom:22px;pointer-events:none;border:solid var(--iln);border-width:0 1px}
+.inv .ist-post::before{content:"";position:absolute;inset:0 5px 6px;border:solid color-mix(in srgb,var(--iln) 60%,transparent);border-width:0 .6px}
+.inv .ist-post::after{content:"";position:absolute;left:-14px;right:-14px;bottom:0;height:5px;border:solid var(--iln);border-width:1px 0}
+.inv .ist-fr{position:absolute;inset:14px;pointer-events:none;border:1px solid color-mix(in srgb,var(--iln) 80%,transparent)}
+.inv .ist-fr::after{content:"";position:absolute;inset:4px;border:.6px solid color-mix(in srgb,var(--iln) 45%,transparent)}
+.inv .ist-fr.thin::after{display:none}
+.inv .ist-hem{position:absolute;left:19px;right:19px;top:18px;height:15px;pointer-events:none;background:var(--iln);-webkit-mask:var(--istrip) 0 0/11px 15px repeat-x;mask:var(--istrip) 0 0/11px 15px repeat-x}
+
+/* type: italic event title, the names cut in Cinzel, the date in roman */
+.inv .ist-ev,.inv .pg-istana .ist-ev{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.2;letter-spacing:.01em;text-transform:none;color:var(--ilab);margin:0}
+.inv .ist-names{font-family:"Cinzel",serif;font-weight:500;font-size:max(21px,min(38px,var(--ins,9.4cqi)));line-height:1.12;letter-spacing:.05em;color:var(--inm);margin:14px 0 0;display:flex;flex-direction:column;align-items:center;text-wrap:balance}
+.inv .ist-names i{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:max(20px,.8em);line-height:.9;letter-spacing:0;color:var(--ilab);margin:2px 0 4px}
+.inv .ist-rule{display:block;width:150px;height:17px;margin:18px auto 12px;background:var(--iln);-webkit-mask:var(--irule) center/contain no-repeat;mask:var(--irule) center/contain no-repeat}
+.inv .ist-date{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:19px;line-height:1.3;letter-spacing:.02em;color:var(--pagefg);margin:0}
+.inv .ist-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17.5px;line-height:1.35;color:var(--ilab);margin:3px 0 0}
+
+/* cover */
+.inv .cv-istana{overflow:hidden;background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--pbl,soft-light);color:var(--pagefg);
+  transition:transform 1.2s cubic-bezier(.65,0,.25,1) .1s,opacity .3s 1s}
+.inv .cv-istana > .ist-art{position:absolute;left:0;right:0;width:100%}
+.inv .cv-istana > .ist-gab{top:0}
+.inv .cv-istana > .ist-ist{bottom:20.5%;left:15px;right:15px;width:auto}
+.inv .ist-txt{position:absolute;left:11%;right:11%;top:calc(70cqi + 8px);display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2}
+.inv .cv-istana.ist-serambi .ist-txt{top:9.5%;align-items:flex-start;text-align:left}
+.inv .ist-serambi .ist-names{align-items:flex-start}
+.inv .ist-serambi .ist-names i{margin-left:.15em}
+.inv .ist-serambi .ist-rule{margin-left:0}
+.inv .ist-foot{position:absolute;left:11%;right:11%;bottom:7%;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .cv-istana.ist-serambi .ist-foot{bottom:3.6%;align-items:flex-start;text-align:left}
+.inv .ist-to{margin:0 0 16px;color:var(--pagefg)}
+.inv .ist-to small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:var(--ilab)}
+.inv .ist-to b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;line-height:1.2;margin-top:2px}
+.inv .cv-istana.ist-serambi .ist-to{margin-bottom:12px}
+/* the open control: a carved plaque, double-ruled with pointed ends */
+.inv .ist-open,.inv .ist-btn{position:relative;display:inline-block;cursor:pointer;white-space:nowrap;text-decoration:none;margin:0 7px;padding:12px 28px 11px;background:transparent;color:var(--inm);
+  border:solid var(--iln);border-width:3px 0;border-style:double none;border-radius:0;font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.inv .ist-open::before,.inv .ist-open::after,.inv .ist-btn::before,.inv .ist-btn::after{content:"";position:absolute;top:50%;width:13px;height:13px;margin-top:-7.5px;border:1px solid var(--iln);background:var(--ground);transform:rotate(45deg)}
+.inv .ist-open::before,.inv .ist-btn::before{left:-7px}
+.inv .ist-open::after,.inv .ist-btn::after{right:-7px}
+.inv .ist-open:focus-visible,.inv .ist-btn:focus-visible{outline:2px solid var(--iln);outline-offset:6px}
+/* monogram and the other cover options */
+.inv .cv-istana .cv-mono{color:var(--inm);margin:4px auto 6px}
+.inv .cv-istana.ist-serambi .cv-mono{margin:0 0 8px}
+.inv .ist-txt:has(.cv-mono) .ist-names{margin-top:6px}
+.inv .cv-istana.ist-layar .ist-txt:has(.cv-mono){top:calc(66cqi + 4px)}
+.inv .cv-istana.ist-layar .ist-txt:has(.cv-mono) .ist-names{font-size:clamp(26px,8cqi,32px)}
+.inv .cv-istana.ist-layar .ist-txt:has(.cv-mono) .ist-rule{margin:12px auto 8px}
+.inv .cv-istana .ist-txt[style*="top: 50%"]{translate:0 -40% !important}
+.inv .cv-istana.ist-serambi .ist-txt[style*="top: 50%"]{translate:0 -96% !important}
+/* the opening: the sheet is raised off the page like a tabir, all of it at once */
+.inv.opening .cv-istana{transform:translateY(-102%);opacity:0}
+
+/* page: the same drawing as the first screen, then the photo and details */
+.inv .pg-istana{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--pbl,soft-light);color:var(--pagefg);justify-content:flex-start;padding:0 0 30px}
+.inv .ist-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 11% 60px;overflow:hidden}
+.inv .ist-front{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;position:relative;z-index:1}
+.inv .pg-istana.ist-layar .ist-fold{justify-content:flex-start;padding-top:calc(70cqi + 20px)}
+.inv .pg-istana.ist-layar .ist-fold > .ist-gab{position:absolute;top:0;left:0;width:100%}
+.inv .pg-istana.ist-serambi .ist-fold{justify-content:space-between;padding:72px 0 0}
+.inv .pg-istana.ist-serambi .ist-front{align-items:flex-start;text-align:left;padding:0 11%}
+.inv .ist-foot-art{width:auto;align-self:stretch;margin:28px 15px 14px}
+.inv .ist-foot-art .ist-art{width:100%}
+.inv .pg-istana .ist-names{font-size:max(22px,min(40px,calc(var(--ins,9.4cqi)*1.06)))}
+.inv .ist-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 13% 8px;width:100%}
+.inv .ist-more .couple-ph{margin:0 auto 26px;aspect-ratio:4/5;border-radius:0;width:min(60%,220px);clip-path:polygon(50% 0,100% 22%,100% 100%,0 100%,0 22%);box-shadow:none;outline:0}
+.inv .ist-bis{font-family:"Amiri",serif;font-size:19px;color:var(--inm);margin:0 0 14px}
+.inv .ist-mini{display:block;width:54px;height:36px;margin:0 0 12px;background:var(--iln);-webkit-mask:var(--imini) center/contain no-repeat;mask:var(--imini) center/contain no-repeat}
+.inv .ist-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;margin:0;color:var(--pagefg)}
+.inv .ist-tm{font-family:"Cinzel",serif;font-weight:500;font-size:14px;letter-spacing:.1em;margin:8px 0 0;color:var(--ilab)}
+.inv .ist-btn{margin-top:26px}
+
+/* skin: paper cards hung with a carved eave fringe, each heading under a small gable */
+.fam-istana .scroller{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:var(--pbl,soft-light)}
+.fam-istana.cardsecs .sec{background:var(--sheet);color:var(--ink);border-radius:0;padding-top:52px;padding-bottom:40px;
+  box-shadow:inset 0 0 0 10px var(--sheet),inset 0 0 0 11px color-mix(in srgb,var(--gold) 60%,transparent),0 12px 26px -16px rgba(0,0,0,.4)}
+.fam-istana.cardsecs .sec::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:15px;pointer-events:none;background:var(--gold);
+  -webkit-mask:var(--istrip) 0 0/11px 15px repeat-x;mask:var(--istrip) 0 0/11px 15px repeat-x}
+.fam-istana .sec h2{font-family:"Cinzel",serif;font-weight:500;text-transform:none;letter-spacing:.06em;font-size:23px;color:var(--accent)}
+.fam-istana .sec h2::before{content:"";display:block;width:44px;height:30px;margin:0 auto 8px;background:var(--gold);-webkit-mask:var(--imini) center/contain no-repeat;mask:var(--imini) center/contain no-repeat}
+.fam-istana .info,.fam-istana .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-istana .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:13px 6px!important}
+.fam-istana .info > div:last-child{border-bottom:0!important}
+.fam-istana .info span{color:var(--accent);font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.02em;font-size:15px!important;opacity:1!important;text-transform:none!important}
+.fam-istana .ibtn{border-radius:0;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.fam-istana .seg button[aria-pressed="true"],.fam-istana button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important;border-radius:0!important}
+.fam-istana .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
 .fam-istana .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .is-cloth,.inv .is-roll,.inv .is-roll .is-tas.m,.inv .cv-istana{transition:none}}
-.inv .pg-istana.is-lt .kicker{color:var(--accent)}
+.fam-istana .count span{font-size:12px!important;opacity:1!important}
+.fam-istana .sec div>span{font-size:12px!important}
+.fam-istana ::selection{background:color-mix(in srgb,var(--gold) 45%,transparent)}
+@media (prefers-reduced-motion: reduce){.inv .cv-istana{transition:opacity .6s}.inv.opening .cv-istana{transform:none}}
+.inv.fam-istana.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-istana.immersive .ist-fold{opacity:var(--fade,1)}
+/* cover options per layout: the umbrella column is already centred; the gable keeps a small monogram; the palace front puts it top right */
+.inv .cv-istana.ist-layar .cv-mono:not(.solo){--mw:clamp(54px,15cqi,62px);width:var(--mw);font-size:calc(var(--mw)*.42);margin:8px auto 2px}
+.inv .cv-istana.ist-layar .ist-txt:has(.cv-mono:not(.solo)) .ist-ev{margin-top:8px}
+.inv .cv-istana.ist-serambi .cv-mono:not(.solo){--mw:clamp(52px,14cqi,58px);width:var(--mw);font-size:calc(var(--mw)*.42);margin:10px 0 0}
+.inv .cv-istana.ist-serambi .ist-txt:has(.cv-mono:not(.solo)) .ist-names{font-size:max(21px,min(30px,var(--ins,9.4cqi)))}
+.inv .cv-istana.ist-serambi .ist-txt:has(.cv-mono:not(.solo)) .ist-rule{margin:12px 0 8px}
+/* balai: the lintel across the head, fluted columns with carved capitals and bases, a turned balustrade along the foot */
+.inv .ist-bal{position:absolute;top:10px;left:0;width:100%}
+.inv .ist-col{position:absolute;top:calc(28cqi + 22px);bottom:62px;width:24px;pointer-events:none;border:solid var(--iln);border-width:0 1px;
+  background:var(--iband) 0 26%/100% 22px no-repeat,var(--iband) 0 74%/100% 22px no-repeat,linear-gradient(90deg,transparent 6px,color-mix(in srgb,var(--iln) 55%,transparent) 6px 6.6px,transparent 6.6px calc(100% - 6.6px),color-mix(in srgb,var(--iln) 55%,transparent) calc(100% - 6.6px) calc(100% - 6px),transparent calc(100% - 6px))}
+.inv .ist-col.l{left:6%}.inv .ist-col.r{right:6%}
+.inv .ist-col::before,.inv .ist-col::after{content:"";position:absolute;left:50%;width:44px;height:34px;margin-left:-22px;background:var(--iln);-webkit-mask:var(--icap) center/contain no-repeat;mask:var(--icap) center/contain no-repeat}
+.inv .ist-col::before{top:-6px}
+.inv .ist-col::after{bottom:-4px;transform:scaleY(-1)}
+.inv .ist-balus{position:absolute;left:14px;right:14px;bottom:16px;height:46px;pointer-events:none;background:var(--iln);-webkit-mask:var(--ibalus) 0 0/16px 46px repeat-x;mask:var(--ibalus) 0 0/16px 46px repeat-x}
+.inv .cv-istana.ist-balai .ist-txt{top:calc(28cqi + 64px)}
+.inv .cv-istana.ist-balai .ist-foot{bottom:calc(62px + 3.5%)}
+.inv .cv-istana.ist-balai .ist-txt[style*="top: 50%"]{translate:0 -58% !important}
+.inv .cv-istana.ist-balai .cv-mono:not(.solo){--mw:clamp(56px,16cqi,64px);width:var(--mw);font-size:calc(var(--mw)*.42);margin:0 auto 4px}
+.inv .cv-istana.ist-balai .ist-txt:has(.cv-mono:not(.solo)){top:calc(28cqi + 40px)}
+.inv .pg-istana.ist-balai .ist-fold{padding:calc(28cqi + 60px) 14% 90px}

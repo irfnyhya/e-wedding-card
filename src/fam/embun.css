@@ -1,86 +1,129 @@
-/* ===== embun: a botanical plate, keladi leaf with dew ===== */
-.inv .cv-embun{background:url(assets/linen.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light;overflow:hidden;perspective:1500px;transition:opacity .35s 1.05s}
-.inv .emb-turn{position:absolute;inset:0;transform-origin:0 50%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.42)) drop-shadow(0 2px 3px rgba(0,0,0,.22));
-  transition:transform 1.25s cubic-bezier(.55,0,.3,1)}
-.inv .emb-sheet{color:var(--embk);background:var(--sheet);isolation:isolate}
-.inv .emb-sheet::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(assets/paper.jpg) center/560px;mix-blend-mode:multiply;opacity:.3}
-.inv .emb-dk .emb-sheet::before{mix-blend-mode:overlay;opacity:.22}
-.fam-embun.emb-dark.cardsecs .sec{background-blend-mode:normal,overlay}
-.inv .cv-embun .emb-sheet{position:absolute;left:4.5%;right:4.5%;top:3.2%;bottom:3.2%;container-type:inline-size;
-  -webkit-mask:url(assets/deckle.png) center/100% 100% no-repeat;mask:url(assets/deckle.png) center/100% 100% no-repeat}
-/* the plate mark: the bevel of the copper plate pressed into the cotton */
-.inv .emb-pm{position:absolute;left:7%;right:7%;top:4.2%;height:47%;background:color-mix(in srgb,var(--embk) 3%,transparent);
-  box-shadow:inset 1.5px 1.5px 0 rgba(0,0,0,.13),inset -1.5px -1.5px 0 rgba(255,255,255,.7),inset 3px 3px 5px -2px rgba(0,0,0,.1),0 0 0 1px color-mix(in srgb,var(--embk) 9%,transparent)}
-.inv .emb-dk .emb-pm{box-shadow:inset 1.5px 1.5px 0 rgba(0,0,0,.5),inset -1.5px -1.5px 0 rgba(255,255,255,.12),inset 3px 3px 6px -2px rgba(0,0,0,.4)}
-.inv .emb-plate{position:absolute;left:50%;top:50%;height:86%;width:auto;translate:-50% -50%;display:block}
-.inv .emb-pl{position:absolute;top:9px;right:12px;font-family:"Libre Caslon Text",serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.inv .emb-sp{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:"Libre Caslon Text",serif;font-style:italic;font-size:12.5px}
-/* the caption: the names under the plate */
-.inv .emb-txt{position:absolute;left:7%;right:7%;top:53.5%;text-align:center;color:var(--embk)}
-.inv .emb-k{font-family:"Libre Caslon Text",serif;font-size:12px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;margin:0 0 10px}
-.inv .emb-n,.inv .emb-names{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:13.2cqi;line-height:1.04;letter-spacing:.005em;margin:0;overflow-wrap:anywhere}
-.inv .emb-n span:first-child,.inv .emb-names span:first-child{display:block}
-.inv .emb-n i,.inv .emb-names i{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:.6em;margin-right:.2em}
-.inv .emb-date{font-family:"Libre Caslon Text",serif;font-size:15px;letter-spacing:.22em;margin:12px 0 0}
-.inv .cv-embun .cv-mono{color:var(--embk);margin:0 auto 10px}
-.inv .cv-embun .emb-sheet:has(.cv-mono) .emb-pm{height:34%}
-.inv .cv-embun .emb-sheet:has(.cv-mono) .emb-txt{top:38.5%}
-.inv .cv-embun .emb-sheet:has(.cv-mono) .emb-n span:first-child{display:inline;margin-right:.2em}
-/* wording centred by the couple's option: the plate gives up the room */
-.inv .cv-embun .emb-sheet:has(.emb-txt[style*="50%"]) .emb-pm{height:33%}
-.inv .cv-embun .emb-sheet:has(.cv-mono) .emb-n{font-size:11cqi}
-/* the margin: the guest pencilled in, the open control printed solid */
-.inv .emb-foot{position:absolute;left:8%;right:8%;bottom:4.2%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.inv .emb-to{margin:0;color:var(--embk)}
-.inv .emb-to small{display:block;font-family:"Libre Caslon Text",serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-.inv .emb-to b{display:block;font-family:"Homemade Apple",cursive;font-weight:400;font-size:17px;line-height:1.55;margin-top:5px;color:var(--embpc);overflow-wrap:anywhere}
-.inv .emb-open,.inv .emb-go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 28px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap;
-  background:var(--embk);color:var(--sheet);box-shadow:inset 0 0 0 3px var(--embk),inset 0 0 0 4px var(--sheet);
-  font-family:"Libre Caslon Text",serif;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase}
-/* opening: the sheet turns like a leaf of a portfolio */
-.inv.opening .emb-turn{transform:rotateY(-100deg)}
+/* ===== embun (redrawn): dew on a grass blade or a pandan leaf, fine line on plain paper; titis, rumput, daun ===== */
+.inv .cv-embun,.inv .pg-embun{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light;color:var(--pagefg)}
+.inv .cv-embun.emb-dk,.inv .pg-embun.emb-dk{background-blend-mode:multiply}
+.inv .cv-embun{overflow:hidden;transition:opacity .5s .75s}
+.inv .emb-art{position:absolute;display:block;pointer-events:none}
+.inv .emb-dd{font-family:"Libre Caslon Display",serif;fill:var(--embnm)}
+
+/* type: names in Caslon Display, the event in italic, the rest in Caslon Text */
+.inv .emb-txt,.inv .emb-low{position:absolute;color:var(--pagefg);z-index:2;transition:opacity .4s .3s}
+.inv .emb-n{font-family:"Libre Caslon Display",serif;font-weight:400;line-height:1.02;margin:0;color:var(--embnm);overflow-wrap:anywhere;letter-spacing:-.005em}
+.inv .emb-n span:first-child{display:block}
+.inv .emb-n i{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:.5em;color:var(--emblab);margin-right:.1em;vertical-align:.12em}
+.inv .emb-ev{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:18px;line-height:1.3;margin:0;color:var(--emblab)}
+.inv .emb-when p,.inv .emb-dt,.inv .emb-ev,.inv .emb-ven{font-weight:400}
+.inv .emb-when p,.inv .emb-dt{font-family:"Libre Caslon Text",serif;font-size:15.5px;line-height:1.45;margin:0;color:var(--pagefg)}
+.inv .emb-ven{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:15.5px;line-height:1.4;margin:4px 0 0;color:var(--emblab)}
+
+/* titis: the blade and its drop over the top, the wording centred below */
+.inv .emb-a-titis{left:0;top:0;width:100%;height:auto}
+.inv .emb-t-titis{left:8%;right:8%;top:80cqi;text-align:center;display:flex;flex-direction:column;align-items:center}
+.inv .emb-t-titis .emb-n{font-size:clamp(46px,14.2cqi,58px)}
+.inv .emb-t-titis .emb-ev{margin-top:20px}
+.inv .emb-t-titis .emb-ev::before{content:"";display:block;width:1px;height:22px;margin:0 auto 12px;background:var(--embk);opacity:.6}
+.inv .emb-t-titis .emb-when{margin-top:8px}
+.inv .emb-t-titis .emb-when p:first-child{letter-spacing:.05em}
+
+/* rumput: wording flush left, wet grass along the foot */
+.inv .emb-a-rumput{left:0;right:0;bottom:0;width:100%;height:34%}
+.inv .emb-t-rumput{left:9%;right:9%;top:10%;text-align:left}
+.inv .emb-t-rumput .emb-n{font-size:clamp(54px,17.5cqi,72px);line-height:.98;margin-top:14px}
+.inv .emb-t-rumput .emb-n i{margin-left:.05em}
+.inv .emb-t-rumput .emb-when{margin-top:26px;padding-left:14px;border-left:1px solid color-mix(in srgb,var(--embk) 55%,transparent)}
+.inv .emb-t-rumput .emb-when i{display:block;font-size:15px;color:var(--emblab)}
+
+/* daun: names in the upper corner, the event, date and venue in the lower one, the leaf between */
+.inv .emb-a-daun{inset:0;width:100%;height:100%}
+.inv .emb-t-daun{left:9%;right:12%;top:11%;text-align:left}
+.inv .emb-t-daun .emb-n{font-size:clamp(52px,16.5cqi,68px)}
+.inv .emb-t-daun .emb-n i{margin-left:.6em}
+.inv .emb-low{right:9%;left:30%;top:58%;text-align:right}
+.inv .emb-low .emb-ev{margin-bottom:8px}
+
+/* the foot: the guest and the open control */
+.inv .emb-foot{position:absolute;left:8%;right:8%;bottom:6.5%;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .4s .3s}
+.inv .emb-rumput .emb-foot{bottom:calc(34% - 8px);align-items:flex-start;text-align:left;left:9%}
+.inv .emb-daun .emb-foot{align-items:flex-end;text-align:right;right:9%}
+.inv .emb-to{margin:0 0 14px;color:var(--pagefg)}
+.inv .emb-to small{display:block;font-family:"Libre Caslon Text",serif;font-style:italic;font-size:15px;color:var(--emblab)}
+.inv .emb-to b{display:block;font-family:"Libre Caslon Text",serif;font-weight:400;font-size:20px;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.inv .emb-open,.inv .emb-go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 28px;border:0;border-radius:0;cursor:pointer;text-decoration:none;white-space:nowrap;
+  background:var(--embk);color:var(--ground);font-family:"Libre Caslon Text",serif;font-style:italic;font-size:17px;letter-spacing:.01em;box-shadow:0 0 0 1px var(--embk),0 0 0 4px var(--ground),0 0 0 5px color-mix(in srgb,var(--embk) 45%,transparent)}
+.inv .emb-open:focus-visible,.inv .emb-go:focus-visible{outline:2px solid var(--embk);outline-offset:8px}
+
+/* cover options: monogram, wording in the middle, other name fonts */
+.inv .cv-embun .cv-mono{color:var(--embnm);margin:0 auto 12px}
+.inv .cv-embun .emb-t-rumput .cv-mono{margin:16px 0 10px}
+.inv .cv-embun .emb-t-daun .cv-mono{margin:0 0 12px}
+.inv .cv-embun.emb-titis:has(.cv-mono) .emb-a-titis{width:76%;left:12%}
+.inv .cv-embun.emb-titis:has(.cv-mono) .emb-t-titis{top:60cqi}
+.inv .cv-embun .emb-txt:has(.cv-mono:not(.solo)) .emb-n{font-size:clamp(40px,12cqi,50px)}
+.inv .cv-embun .emb-t-rumput:has(.cv-mono) .emb-n{margin-top:4px}
+.inv .cv-embun .emb-t-rumput:has(.cv-mono) .emb-when{margin-top:16px}
+.inv .cv-embun.emb-daun:has(.cv-mono) .emb-t-daun{top:6%}
+.inv .cv-embun.emb-daun:has(.cv-mono) .emb-a-daun{transform:translateY(5%)}
+.inv .cv-embun.emb-daun:has(.cv-mono) .emb-low{top:67%}
+/* wording in the middle (custom: the family moves the art to make room) */
+.inv .cv-embun.emb-mid.emb-titis .emb-a-titis{width:72%;left:14%}
+.inv .cv-embun.emb-mid .emb-t-titis{top:50%;translate:0 -44%}
+.inv .cv-embun.emb-mid.emb-titis:has(.cv-mono) .emb-a-titis{width:58%;left:21%}
+.inv .cv-embun.emb-mid.emb-titis:has(.cv-mono) .emb-t-titis{top:47%}
+.inv .cv-embun.emb-mid .emb-a-rumput{height:17%}
+.inv .cv-embun.emb-mid.emb-rumput .emb-foot{bottom:calc(17% + 4px)}
+.inv .cv-embun.emb-mid .emb-t-rumput{top:50%;translate:0 -66%}
+.inv .cv-embun.emb-mid .emb-a-daun{transform:translateY(-20%)}
+.inv .cv-embun.emb-mid .emb-t-daun{top:43%;left:21%;right:6%}
+.inv .cv-embun.emb-mid.emb-daun .emb-low{top:66%}
+.inv .cv-embun .cv-n{line-height:1.08}
+
+/* opening: the hanging drop lets go and falls, the wording and then the sheet fade */
+.inv .cv-embun .emb-hang{transform-box:fill-box;transform-origin:50% 0;transition:transform .95s cubic-bezier(.55,0,.85,.4),opacity .35s .6s}
+.inv.opening .cv-embun .emb-hang{transform:translateY(260%) scaleY(1.08);opacity:0}
+.inv.opening .cv-embun .emb-txt,.inv.opening .cv-embun .emb-low,.inv.opening .cv-embun .emb-foot{opacity:0}
 .inv.opening .cv-embun{opacity:0}
 
-/* page: the plate with a legend */
-.inv .pg-embun{background:url(assets/linen.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light;padding:24px 14px 110px;justify-content:flex-start}
-.inv .pg-embun .emb-sheet{position:relative;box-sizing:border-box;width:100%;max-width:400px;margin:0 auto;padding:22px 22px 30px;text-align:center;
-  box-shadow:0 22px 34px -20px rgba(0,0,0,.55),0 2px 4px -2px rgba(0,0,0,.25)}
-.inv .pg-embun .emb-pm{position:relative;left:auto;right:auto;top:auto;height:270px;margin:0 0 22px}
-.inv .pg-embun .emb-sheet:has(.couple-ph) .emb-pm{height:210px}
-.inv .pg-embun .couple-ph.front{width:min(38%,140px);aspect-ratio:4/5;border-radius:0;margin:0 auto 20px;
-  box-shadow:0 0 0 6px var(--sheet),0 0 0 7px color-mix(in srgb,var(--embk) 22%,transparent),0 12px 20px -10px rgba(0,0,0,.4)}
-.inv .pg-embun .emb-names{font-size:clamp(42px,12.4cqi,54px)}
-.inv .emb-leg{margin:22px 0 0;padding:0}
-.inv .emb-leg > div{padding:12px 0 0}
-.inv .emb-leg > div::before{content:"";display:block;width:36px;height:1px;margin:0 auto 12px;background:currentColor;opacity:.5}
-.inv .emb-leg dt{font-family:"Libre Caslon Text",serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase}
-.inv .emb-leg dd{margin:4px 0 0;font-family:"Libre Caslon Text",serif;font-size:16px;line-height:1.45}
-.inv .emb-leg small{display:block;font-style:italic;font-size:14px}
-.inv .emb-go{margin-top:24px}
+/* page: the same composition as the first screen, the details below */
+.inv .pg-embun{padding:0 0 30px;justify-content:flex-start}
+.inv .emb-fold{position:relative;width:100%;height:calc(var(--fh,760px) - 40px);min-height:560px;overflow:hidden;flex:none}
+.inv .pg-embun.emb-titis .emb-t-titis{top:86cqi}
+.inv .pg-embun.emb-rumput .emb-a-rumput{height:30%}
+.inv .pg-embun.emb-daun .emb-low{top:66%}
+.inv .pg-embun .emb-n{margin:0}
+.inv .emb-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 11% 10px;width:100%;box-sizing:border-box}
+.inv .emb-more .couple-ph{width:min(62%,230px);aspect-ratio:4/5;border-radius:0;margin:0 auto 28px;box-shadow:0 0 0 7px var(--ground),0 0 0 8px color-mix(in srgb,var(--embk) 40%,transparent),0 16px 26px -14px rgba(0,0,0,.4)}
+.inv .emb-bis{font-family:"Amiri",serif;font-size:20px;color:var(--embnm);margin:0 0 18px}
+.inv .emb-leg{margin:0;padding:0;width:100%}
+.inv .emb-leg > div{padding:14px 0;border-top:1px solid color-mix(in srgb,var(--embk) 22%,transparent)}
+.inv .emb-leg > div:last-child{border-bottom:1px solid color-mix(in srgb,var(--embk) 22%,transparent)}
+.inv .emb-leg dt{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:15px;color:var(--emblab)}
+.inv .emb-leg dd{margin:3px 0 0;font-family:"Libre Caslon Text",serif;font-size:17px;line-height:1.45;color:var(--pagefg)}
+.inv .emb-leg small{display:block;font-size:14.5px;font-style:italic;color:var(--emblab)}
+.inv .emb-go{margin-top:30px}
 
-/* skin: cotton sheets with a plate mark; Caslon headings under an engraved sprig */
-.fam-embun .scroller{background:url(assets/linen.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light}
-.fam-embun.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;background:linear-gradient(color-mix(in srgb,var(--sheet) 50%,transparent),color-mix(in srgb,var(--sheet) 50%,transparent)),url(assets/paper.jpg) center/640px,var(--sheet);background-blend-mode:normal,multiply;
-  box-shadow:0 20px 32px -22px rgba(0,0,0,.55),0 2px 4px -2px rgba(0,0,0,.22)}
-.fam-embun.cardsecs .sec::before{content:"";position:absolute;inset:9px;pointer-events:none;
-  box-shadow:inset 1px 1px 0 rgba(0,0,0,.12),inset -1px -1px 0 rgba(255,255,255,.6),0 0 0 1px color-mix(in srgb,var(--embk) 10%,transparent)}
-.fam-embun.emb-dark.cardsecs .sec::before{box-shadow:inset 1px 1px 0 rgba(0,0,0,.5),inset -1px -1px 0 rgba(255,255,255,.1)}
-.fam-embun .sec h2{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:31px;letter-spacing:.01em;text-transform:none;color:var(--accent)}
-.fam-embun .sec h2::before{content:"";display:block;width:60px;height:24px;margin:0 auto 8px;background:var(--embk);-webkit-mask:var(--embsprig) center/contain no-repeat;mask:var(--embsprig) center/contain no-repeat;opacity:.85}
+/* skin: paper cards, Caslon headings over a blade with one drop hanging from its tip */
+.fam-embun .scroller{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:soft-light}
+.fam-embun.emb-dark .scroller{background-blend-mode:multiply}
+.fam-embun.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;background:var(--sheet);box-shadow:0 0 0 1px color-mix(in srgb,var(--embk) 16%,transparent),0 18px 30px -24px rgba(0,0,0,.45)}
+.fam-embun .sec h2{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:32px;letter-spacing:0;text-transform:none;color:var(--accent)}
+.fam-embun .sec .rule,.fam-embun .sec .orn{display:none}
+.fam-embun .sec h2::after{content:"";display:block;width:104px;height:34px;margin:10px auto 0;background:var(--embk);-webkit-mask:var(--embhead) center/contain no-repeat;mask:var(--embhead) center/contain no-repeat;opacity:.8}
 .fam-embun .sec,.fam-embun .sec p,.fam-embun .info b{color:var(--ink)}
 .fam-embun .info,.fam-embun .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-embun .info > div{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)!important;padding:13px 6px!important}
+.fam-embun .info > div{border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)!important;padding:13px 6px!important}
 .fam-embun .info > div:last-child{border-bottom:0!important}
-.fam-embun .info span{font-family:"Libre Caslon Text",serif;color:var(--accent);letter-spacing:.2em;opacity:1!important;font-size:12px!important}
+.fam-embun .info span{font-family:"Libre Caslon Text",serif;font-style:italic;text-transform:none;color:var(--gold);letter-spacing:0;opacity:1!important;font-size:14.5px!important}
 .fam-embun .sec small,.fam-embun .sec .small,.fam-embun .count span,.fam-embun .att span{opacity:1!important}
 .fam-embun .count b{font-family:"Libre Caslon Display",serif;font-weight:400;color:var(--accent)}
 .fam-embun .ibtn{border-radius:0;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent);background:transparent}
-.fam-embun input,.fam-embun select,.fam-embun textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,var(--sheet))!important;border:1px solid color-mix(in srgb,var(--ink) 32%,transparent)!important;border-radius:0}
+.fam-embun input,.fam-embun select,.fam-embun textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,var(--sheet))!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 40%,transparent)!important;border-radius:0}
 .fam-embun input::placeholder,.fam-embun textarea::placeholder{color:color-mix(in srgb,var(--ink) 62%,transparent)}
 .fam-embun select option{color:#222;background:#fff}
 .fam-embun .seg button{color:var(--ink);border-radius:0;border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
 .fam-embun .seg button[aria-pressed="true"],.fam-embun button.submit{background:var(--embk)!important;color:var(--sheet)!important;border-color:var(--embk)!important}
-.fam-embun button.submit{border-radius:0;letter-spacing:.2em}
+.fam-embun button.submit{border-radius:0;font-family:"Libre Caslon Text",serif;font-style:italic;letter-spacing:.01em;text-transform:none}
 .fam-embun .dock{background:var(--sheet);color:var(--ink)}
 .fam-embun .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .emb-turn{transition:none}.inv.opening .emb-turn{transform:none}.inv .cv-embun{transition:opacity .35s}}
+/* the details live below the first screen: only the first screen fades as guests read on */
+.inv.fam-embun.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-embun.immersive .emb-fold{opacity:var(--fade,1)}
+@media (prefers-reduced-motion: reduce){.inv .cv-embun,.inv .cv-embun .emb-hang,.inv .emb-txt,.inv .emb-low,.inv .emb-foot{transition:opacity .3s}.inv.opening .cv-embun .emb-hang{transform:none}}

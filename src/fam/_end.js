@@ -6,10 +6,20 @@
   const all=Object.entries(FAMILIES);all.forEach(([k])=>delete FAMILIES[k]);
   [...all.filter(([k])=>FIRST.includes(k)).sort((a,b)=>rank(a[0])-rank(b[0])),...all.filter(([k])=>!FIRST.includes(k))].forEach(([k,v])=>{FAMILIES[k]=v})})();
 THEMES.forEach(t=>{THEME[t.id]=t});
-/* round-11 designs taken out of the gallery (2026-12-05): their code stays and a card on one still renders by id,
-   but they are no longer offered (THEMES drives the gallery, the editor and the template check) */
+/* gallery order (2026-12-07). No family is hidden: the cull broke a paying customer's card and was reverted.
+   Redesigned families come first, in FIRST order; a family that marks colourways with show:1 lists only those in the gallery
+   (the rest stay valid by id through THEME, so saved cards keep rendering). Every other family keeps its place after them. */
+/* round-11 designs taken out of the gallery (2026-12-05), kept hidden as before */
 (()=>{const HIDE=['astrolab','pamor','saji','perahu','ufuk','guntingan','aura','fasad','sayong','mozek'];
   for(let i=THEMES.length;i--;)if(HIDE.includes(THEMES[i].fam))THEMES.splice(i,1)})();
+(()=>{const FIRST=['kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
+    'muqarnas','timbul','embun','bayang','bugenvil','cap','kerawang','manggar','kantan','tanjak','khatam','diorama','rampai','bungaemas','awan','rotan','kelip','ebru'];
+  const marks=new Set(THEMES.filter(t=>t.c&&t.c.show).map(t=>t.fam));
+  for(let i=THEMES.length;i--;){const t=THEMES[i];if(marks.has(t.fam)&&!(t.c&&t.c.show))THEMES.splice(i,1)}
+  const rank=f=>{const i=FIRST.indexOf(f);return i<0?FIRST.length:i};
+  const pos=new Map(THEMES.map((t,i)=>[t,i]));THEMES.sort((a,b)=>rank(a.fam)-rank(b.fam)||pos.get(a)-pos.get(b));
+  const all=Object.entries(FAMILIES);all.forEach(([k])=>delete FAMILIES[k]);
+  all.map((e,i)=>[e,i]).sort((x,y)=>rank(x[0][0])-rank(y[0][0])||x[1]-y[1]).forEach(([[k,v]])=>{FAMILIES[k]=v})})();
 if(FAM_FONTS.size){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+[...FAM_FONTS].map(f=>'family='+f).join('&')+'&display=swap';document.head.appendChild(l)}
 /* live counts in the marketing copy */
 (()=>{const fams=new Set(THEMES.map(t=>t.fam)).size;const W=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],T10=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];

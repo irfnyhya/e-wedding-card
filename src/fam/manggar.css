@@ -1,101 +1,128 @@
-/* ===== manggar (round 11c): pale stock, two foil manggar at the sides; Alex Brush names, Cormorant Garamond ===== */
-.inv .mgr-stock{position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--ground) 62%,transparent),color-mix(in srgb,var(--ground) 62%,transparent)),url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
-/* foil: the stamped metal through a mask; a and the ruff in the main metal, b in the second */
+/* ===== manggar (round 13): the bunga manggar as the card; tiang (one standing at the left) / hujan (spray falling from the top) ===== */
+.inv .mgr-stock{position:absolute;inset:0;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--ground) 60%,transparent),color-mix(in srgb,var(--ground) 60%,transparent)),url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal}
+/* foil: stamped metal through a mask, a raking light across it; .mgr-fb is the second metal */
 .inv .mgr-f{position:absolute;inset:0;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;
-  background:linear-gradient(115deg,rgba(255,255,255,.28),rgba(255,255,255,0) 35%,rgba(0,0,0,.12) 60%,rgba(255,255,255,.2)),url(assets/foil.jpg) 0 0/220px,var(--gold);background-blend-mode:normal,overlay,normal}
-.inv .mgr-fb{background:linear-gradient(115deg,rgba(255,255,255,.3),rgba(255,255,255,0) 35%,rgba(0,0,0,.12) 60%,rgba(255,255,255,.2)),url(assets/foil.jpg) 0 0/220px,var(--m2)}
-/* a manggar at each side: the head weeps over the top corner, the pole is the side border */
-.inv .mgr-tree{position:absolute;top:6px;width:47cqi;aspect-ratio:196/232;filter:drop-shadow(0 .6px 0 rgba(0,0,0,.18));pointer-events:none}
-.inv .mgr-tree.l{left:-3cqi}.inv .mgr-tree.r{right:-3cqi;transform:scaleX(-1)}
-.inv .mgr-pole{position:absolute;left:24.49%;top:31%;width:5px;margin-left:-2.5px;height:3000px;
-  background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.3) 40%,rgba(0,0,0,.14)),
-    repeating-linear-gradient(-62deg,transparent 0 6px,var(--m2) 6px 8px,transparent 8px 11px),
-    url(assets/foil.jpg) 0 0/120px,var(--gold);background-blend-mode:normal,normal,overlay,normal}
-/* the ground rule between the two poles' feet */
-.inv .mgr-base{position:absolute;left:8.5cqi;right:8.5cqi;bottom:22px;height:5px;pointer-events:none;
-  border-top:1px solid color-mix(in srgb,var(--gold) 85%,var(--fo) 15%);border-bottom:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
-.inv .mgr-base::before,.inv .mgr-base::after{content:"";position:absolute;top:-6px;width:11px;height:11px;border-radius:50%;
-  background:url(assets/foil.jpg) 0 0/80px,var(--gold);background-blend-mode:overlay;box-shadow:0 0 0 2px var(--ground),0 0 0 2.6px color-mix(in srgb,var(--gold) 70%,transparent)}
-.inv .mgr-base::before{left:-6px}.inv .mgr-base::after{right:-6px}
+  background:linear-gradient(118deg,rgba(255,255,255,.3),rgba(255,255,255,0) 32%,rgba(0,0,0,.14) 58%,rgba(255,255,255,.22) 82%,rgba(0,0,0,.06)),url(assets/foil.jpg) 0 0/220px,var(--gold);background-blend-mode:normal,overlay,normal}
+.inv .mgr-f.mgr-fb{background:linear-gradient(118deg,rgba(255,255,255,.34),rgba(255,255,255,0) 32%,rgba(0,0,0,.14) 58%,rgba(255,255,255,.22) 82%),url(assets/foil.jpg) 30px 40px/220px,var(--m2)}
+.inv .mgr-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.inv .mgr-head{position:absolute;filter:drop-shadow(0 .7px 0 rgba(0,0,0,.2))}
+/* the pole, wrapped in a spiral of the second metal */
+.inv .mgr-pole{position:absolute;left:20cqi;top:38.5cqi;bottom:0;width:6px;margin-left:-3px;
+  background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.32) 38%,rgba(0,0,0,.16)),
+    repeating-linear-gradient(-58deg,transparent 0 5px,var(--m2) 5px 8px,transparent 8px 12px),
+    url(assets/foil.jpg) 0 0/120px,var(--gold);background-blend-mode:normal,normal,overlay,normal;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.14))}
 
-/* type: spaced capitals, the names in a flowing script, a day | date | month row, the venue */
-.inv .mgr-k{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:13px;line-height:1.4;letter-spacing:.32em;text-transform:uppercase;color:var(--fo);margin:0}
-.inv .mgr-names{font-family:"Alex Brush",cursive;font-weight:400;font-style:normal;font-size:clamp(50px,16.4cqi,70px);line-height:1.02;color:var(--nm);margin:18px 0 16px;
-  display:flex;flex-direction:column;align-items:center;letter-spacing:0;text-transform:none}
-.inv .mgr-names span{display:block;padding:0 .08em}
-.inv .mgr-names i{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:.48em;line-height:1.1;color:var(--fo);margin:2px 0 0}
-.inv .mgr-date{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--fo);font-family:"Cormorant Garamond",serif}
-.inv .mgr-date span{min-width:84px;padding:5px 2px;font-size:16.5px;font-weight:600;line-height:1.2;letter-spacing:.04em;white-space:nowrap;
-  border-top:1px solid color-mix(in srgb,var(--gold) 75%,transparent);border-bottom:1px solid color-mix(in srgb,var(--gold) 75%,transparent)}
-.inv .mgr-date b{font-weight:500;font-size:46px;line-height:1;color:var(--nm);font-feature-settings:"lnum"}
-.inv .mgr-dl{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:17px;color:var(--fo)}
-.inv .mgr-ven{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px;line-height:1.4;color:var(--fo);margin:20px 0 0;max-width:15em}
+/* type: Bodoni Moda throughout; the names large in italic, the event title in italic, the day of the month in roman */
+.inv .mgr-ev{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:18px;line-height:1.25;color:var(--fo);margin:0;letter-spacing:0;text-transform:none}
+.inv .mgr-names{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:calc(clamp(42px,13.4cqi,56px)*var(--nk,1));line-height:1.04;letter-spacing:-.01em;color:var(--nm);margin:14px 0 22px;
+  display:flex;flex-direction:column;text-transform:none}
+.inv .mgr-names span{display:block;text-wrap:balance}
+.inv .mgr-tiang .mgr-names{--nk:max(.6,min(1,8.5/var(--nl,6)))}
+.inv .mgr-hujan .mgr-names{--nk:max(.6,min(1,10.5/var(--nl,6)))}
+.inv .mgr-names i{font-style:normal;font-weight:400;font-size:.62em;color:var(--fo);margin-right:.06em}
+.inv .mgr-when{display:flex;align-items:center;gap:14px;margin:0;color:var(--fo);font-family:"Bodoni Moda",serif}
+.inv .mgr-when b{font-weight:400;font-size:54px;line-height:.9;color:var(--nm);font-variant-numeric:lining-nums;padding-right:14px;border-right:1px solid color-mix(in srgb,var(--gold) 80%,transparent)}
+.inv .mgr-when span{display:flex;flex-direction:column;font-size:16px;line-height:1.3;white-space:nowrap}
+.inv .mgr-when em{font-style:italic;font-size:17px}
+.inv .mgr-ven{font-family:"Bodoni Moda",serif;font-size:16px;line-height:1.4;color:var(--fo);margin:16px 0 0;max-width:16em}
 
-/* cover: the wording stripped to kicker, names and date; the guest and the open control at the foot */
+/* tiang: flush left beside the pole */
+.inv .mgr-tiang .mgr-txt,.inv .mgr-tiang .mgr-foot{left:31cqi;right:7cqi;align-items:flex-start;text-align:left}
+.inv .mgr-tiang .mgr-txt{top:41%}
+.inv .mgr-tiang .mgr-ev::before{content:"";display:inline-block;vertical-align:middle;width:22px;height:1px;margin:0 10px 3px 0;background:var(--gold)}
+/* hujan: centred in the clearing under the spray, the event title under the names */
+.inv .mgr-hujan .mgr-txt,.inv .mgr-hujan .mgr-foot{left:11cqi;right:11cqi;align-items:center;text-align:center}
+.inv .mgr-hujan .mgr-txt{top:37%}
+.inv .mgr-hujan .mgr-names{align-items:center;margin:0 0 14px}
+.inv .mgr-hujan .mgr-names i{display:block;font-size:.5em;line-height:1.2;margin:2px 0}
+.inv .mgr-hujan .mgr-ev{margin:0 0 20px;display:flex;align-items:center;gap:12px}
+.inv .mgr-hujan .mgr-ev::before,.inv .mgr-hujan .mgr-ev::after{content:"";width:26px;height:1px;background:var(--gold)}
+.inv .mgr-hujan .mgr-when{justify-content:center}
+
+/* cover */
 .inv .cv-manggar{background:var(--ground);overflow:hidden;color:var(--fo);transition:opacity .45s .85s}
-.inv .cv-manggar .mgr-tree{transition:transform 1.25s cubic-bezier(.6,0,.3,1)}
-.inv .cv-manggar .mgr-f{transform-origin:24.5% 31%;animation:mgrSway 11s ease-in-out infinite alternate}
-@keyframes mgrSway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
-.inv .mgr-txt{position:absolute;left:12cqi;right:12cqi;top:32%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .4s}
-.inv .mgr-foot{position:absolute;left:12cqi;right:12cqi;bottom:52px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .35s}
+.inv .cv-manggar .mgr-art{transition:transform 1.2s cubic-bezier(.55,0,.25,1)}
+.inv .cv-manggar .mgr-head{transform-origin:50% 0;animation:mgrSway 12s ease-in-out infinite alternate}
+.inv .cv-manggar.mgr-tiang .mgr-head{transform-origin:19% 27%}
+@keyframes mgrSway{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
+.inv .mgr-txt{position:absolute;display:flex;flex-direction:column;z-index:2;transition:opacity .4s}
+.inv .mgr-foot{position:absolute;bottom:7%;display:flex;flex-direction:column;z-index:2;transition:opacity .35s}
 .inv .mgr-to{margin:0 0 16px}
-.inv .mgr-to small{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;line-height:1.35;color:var(--fo)}
-.inv .mgr-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.25;margin-top:4px;color:var(--nm)}
-/* the open control: a foil-edged label */
-.inv .mgr-open{display:block;cursor:pointer;white-space:nowrap;padding:13px 28px;min-height:46px;box-sizing:border-box;border-radius:1px;color:var(--fo);background:color-mix(in srgb,var(--ground) 80%,#fff 20%);
-  border:1px solid color-mix(in srgb,var(--gold) 90%,var(--fo));box-shadow:inset 0 0 0 3px var(--ground),inset 0 0 0 3.6px color-mix(in srgb,var(--gold) 55%,transparent);
-  font-family:"Cormorant Garamond",serif;font-size:13.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
-.inv .cv-manggar .cv-mono{color:var(--nm);margin:14px auto 4px}
-.inv .cv-manggar .mgr-txt:has(.cv-mono){top:27%}
-.inv .cv-manggar .mgr-txt:has(.cv-mono) .mgr-names{font-size:calc(clamp(40px,12cqi,48px) - 7px*(var(--ms,1) - 1));margin:6px 0 10px}
-.inv .cv-manggar .mgr-txt:has(.cv-mono.solo){top:29%}
-.inv .cv-manggar .mgr-txt:has(.cv-mono) .mgr-date b{font-size:38px}
-/* opening: the two manggar are carried away to either side */
-.inv.opening .cv-manggar .mgr-tree.l{transform:translate(-70cqi,-8%) rotate(-8deg)}
-.inv.opening .cv-manggar .mgr-tree.r{transform:translate(70cqi,-8%) rotate(8deg) scaleX(-1)}
-.inv.opening .mgr-txt,.inv.opening .mgr-foot,.inv.opening .cv-manggar .mgr-base{opacity:0;transition:opacity .4s}
+.inv .mgr-to small{display:block;font-family:"Bodoni Moda",serif;font-style:italic;font-size:15px;line-height:1.3;color:var(--fo)}
+.inv .mgr-to b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:20px;line-height:1.25;margin-top:3px;color:var(--nm)}
+/* the open control: a foil-ruled tag, italic, with a drop hanging from it like a stem's tip */
+.inv .mgr-open,.inv .mgr-btn{position:relative;display:inline-block;cursor:pointer;white-space:nowrap;padding:12px 26px 13px;min-height:46px;box-sizing:border-box;border-radius:0;text-decoration:none;
+  color:var(--fo);background:color-mix(in srgb,var(--ground) 86%,#fff 14%);border:1px solid var(--gold);box-shadow:0 0 0 3px var(--ground),0 0 0 4px color-mix(in srgb,var(--gold) 45%,transparent);
+  font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:18px;line-height:1.1;letter-spacing:.01em;text-transform:none}
+.inv .mgr-open:focus-visible,.inv .mgr-btn:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+/* cover options: monogram and wording in the middle */
+.inv .cv-manggar .cv-mono{color:var(--nm);margin:0 auto 12px;--mw:clamp(66px,19cqi,80px);width:calc(var(--mw)*min(var(--ms,1),1.4));font-size:calc(clamp(28px,8.4cqi,34px)*min(var(--ms,1),1.4)*var(--mfz,1))}
+.inv .cv-manggar.mgr-tiang .cv-mono{margin:0 0 12px}
+.inv .cv-manggar .cv-mono.solo{--mw:clamp(100px,29cqi,118px);font-size:calc(clamp(42px,12.6cqi,52px)*min(var(--ms,1),1.4)*var(--mfz,1))}
+.inv .cv-manggar .mgr-txt:has(.cv-mono:not(.solo)) .mgr-names{font-size:calc(clamp(36px,11cqi,46px)*var(--nk,1));margin:8px 0 16px}
+.inv .cv-manggar.mgr-hujan .mgr-txt:has(.cv-mono:not(.solo)) .mgr-names{margin:0 0 10px}
+.inv .cv-manggar .mgr-txt:has(.cv-mono){top:37%}
+.inv .cv-manggar.mgr-tiang .mgr-txt:has(.cv-mono:not(.solo)) .cv-mono{--mw:62px;margin-bottom:6px}
+.inv .cv-manggar.mgr-tiang .mgr-txt:has(.cv-mono:not(.solo)) .mgr-names{font-size:calc(clamp(34px,10cqi,42px)*var(--nk,1));margin:6px 0 14px}
+.inv .cv-manggar .mgr-txt:has(.cv-mono) .mgr-when b{font-size:44px}
+.inv .cv-manggar.mgr-hujan .mgr-txt:has(.cv-mono){top:33%}
+.inv .cv-manggar.mgr-hujan .mgr-txt:has(.cv-mono:not(.solo)) .cv-mono{--mw:60px;margin-bottom:8px}
+.inv .cv-manggar.mgr-hujan .mgr-txt:has(.cv-mono:not(.solo)) .mgr-names{font-size:calc(clamp(34px,10cqi,40px)*var(--nk,1))}
+.inv .cv-manggar.mgr-hujan .mgr-txt:has(.cv-mono) .mgr-ev{margin-bottom:12px}
+.inv .cv-manggar .mgr-txt:has(.cv-mono) .mgr-ven{margin-top:10px}
+.inv .cv-manggar .mgr-txt[style*="top: 50%"]{translate:0 -44% !important}
+.inv .cv-manggar.mgr-tiang .mgr-txt[style*="top: 50%"]{translate:0 -40% !important}
+/* opening: the manggar is raised up out of the card */
+.inv.opening .cv-manggar .mgr-art{transform:translateY(-62%)}
+.inv.opening .cv-manggar .mgr-txt,.inv.opening .cv-manggar .mgr-foot{opacity:0}
 .inv.opening .cv-manggar{opacity:0}
 
-/* page: the first screen between the two manggar; photo, Hijri date, time and the button below it */
-.inv .pg-manggar{position:relative;background:var(--ground);color:var(--fo);padding:0;overflow:hidden;justify-content:flex-start}
-.inv .mgr-hero{position:relative;width:100%;min-height:680px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:170px 0 56px}
-.inv .mgr-pbody{position:relative;z-index:2;padding:0 12cqi;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .mgr-more{position:relative;z-index:2;background:linear-gradient(color-mix(in srgb,var(--ground) 62%,transparent),color-mix(in srgb,var(--ground) 62%,transparent)),url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:normal,multiply,normal;padding:34px 13cqi 104px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.inv .mgr-more .mgr-sprig{margin-bottom:18px}
-.inv .mgr-more .couple-ph{width:min(62%,200px);margin:0 auto 22px;padding:5px;background:url(assets/foil.jpg) 0 0/160px,var(--gold);background-blend-mode:overlay;box-shadow:0 10px 18px -10px rgba(0,0,0,.4)}
-.inv .mgr-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:18px;line-height:1.35;color:var(--fo);margin:0 0 10px}
-.inv .mgr-tm{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:18px;line-height:1.35;color:var(--fo);margin:0}
-.inv .mgr-tm small{display:block;font-weight:600;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:4px}
-.inv .mgr-tab{margin-top:26px;white-space:nowrap;padding:13px 26px;min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;text-decoration:none;color:var(--fo);
-  border:1px solid color-mix(in srgb,var(--gold) 90%,var(--fo));box-shadow:inset 0 0 0 3px var(--ground),inset 0 0 0 3.6px color-mix(in srgb,var(--gold) 55%,transparent);
-  font-family:"Cormorant Garamond",serif;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+/* page: the first screen (the same composition), then the photo and details */
+.inv .pg-manggar{position:relative;background:var(--ground);color:var(--fo);padding:0 0 30px;justify-content:flex-start;overflow:hidden}
+.inv .mgr-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - 64px);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.inv .mgr-front{position:relative;z-index:2;display:flex;flex-direction:column}
+.inv .mgr-tiang .mgr-fold{padding:80cqi 7cqi 64px 31cqi}
+.inv .mgr-tiang .mgr-front{align-items:flex-start;text-align:left}
+.inv .mgr-hujan .mgr-fold{padding:76cqi 11cqi 64px}
+.inv .mgr-hujan .mgr-front{align-items:center;text-align:center}
+.inv .mgr-more{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 13cqi 10px}
+.inv .mgr-more .mgr-sprig{margin:0 auto 18px}
+.inv .mgr-more .couple-ph{width:min(60%,210px);margin:0 auto 24px;padding:5px;background:url(assets/foil.jpg) 0 0/160px,var(--gold);background-blend-mode:overlay;box-shadow:0 12px 22px -12px rgba(0,0,0,.4)}
+.inv .mgr-bis{font-family:"Amiri",serif;font-size:19px;color:var(--nm);margin:0 0 14px}
+.inv .mgr-hj{font-family:"Bodoni Moda",serif;font-style:italic;font-size:17px;line-height:1.4;color:var(--fo);margin:0 0 8px}
+.inv .mgr-tm{font-family:"Bodoni Moda",serif;font-size:16px;line-height:1.4;color:var(--fo);margin:0}
+.inv .mgr-btn{margin-top:26px}
 
-/* skin: paper cards with a foil double rule, each heading under a small weeping sprig */
+/* skin: paper cards, each with a small manggar head hung over its top edge */
+.inv .mgr-sprig{position:relative;display:block;width:112px;aspect-ratio:var(--gkar);pointer-events:none}
 .fam-manggar .scroller{background:url(assets/paper.jpg) 0 0/300px,var(--ground);background-blend-mode:multiply,normal}
-.fam-manggar.cardsecs .sec{position:relative;color:var(--ink);border-radius:1px;padding-top:30px!important;padding-bottom:40px!important;margin:20px 16px!important;
+.fam-manggar.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;padding-top:66px!important;padding-bottom:40px!important;margin:34px 16px 20px!important;overflow:visible;
   background:url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:multiply;
-  box-shadow:inset 0 0 0 8px var(--sheet),inset 0 0 0 9px color-mix(in srgb,var(--gold) 80%,var(--ink)),inset 0 0 0 12px var(--sheet),inset 0 0 0 12.6px color-mix(in srgb,var(--gold) 55%,transparent),0 14px 24px -14px rgba(0,0,0,.35)}
-.inv .mgr-sprig{position:relative;display:block;width:92px;aspect-ratio:132/96;margin:0 auto 2px}
+  box-shadow:inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--gold) 70%,transparent),0 14px 24px -14px rgba(0,0,0,.35)}
+.fam-manggar.cardsecs .sec > .mgr-sprig{position:absolute;left:50%;top:-14px;margin-left:-56px;z-index:1}
 .fam-manggar .mgr-sprig .mgr-f{background:url(assets/foil.jpg) 0 0/160px,var(--gold);background-blend-mode:overlay}
-.fam-manggar .mgr-sprig .mgr-fb{background:url(assets/foil.jpg) 0 0/160px,color-mix(in srgb,var(--m2) 70%,var(--ink))}
-.fam-manggar .sec h2{font-family:"Alex Brush",cursive;font-weight:400;font-style:normal;font-size:36px;line-height:1.1;letter-spacing:0;text-transform:none;color:var(--accent)}
-.fam-manggar .sec,.fam-manggar .sec p,.fam-manggar .info b{color:var(--ink);font-family:"Cormorant Garamond",serif}
-.fam-manggar .sec p{font-size:17px;line-height:1.55}
+.fam-manggar .mgr-sprig .mgr-f.mgr-fb{background:url(assets/foil.jpg) 0 0/160px,color-mix(in srgb,var(--m2) 75%,var(--ink))}
+.fam-manggar .sec h2{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.15;letter-spacing:0;text-transform:none;color:var(--accent)}
+.fam-manggar .sec,.fam-manggar .sec p,.fam-manggar .info b{color:var(--ink);font-family:"Bodoni Moda",serif}
+.fam-manggar .sec p{font-size:16px;line-height:1.6}
 .fam-manggar .info,.fam-manggar .info > div{border:0!important;background:none!important;box-shadow:none!important}
 .fam-manggar .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:13px 6px!important}
 .fam-manggar .info > div:last-child{border-bottom:0!important}
-.fam-manggar .info span{color:var(--accent);font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.2em;opacity:1!important;font-size:12.5px!important}
-.fam-manggar .info b{font-size:17px;font-weight:600}
-.fam-manggar .count b{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--accent)}
+.fam-manggar .info span{color:var(--accent);font-family:"Bodoni Moda",serif;font-style:italic;letter-spacing:0;text-transform:none;opacity:1!important;font-size:15px!important}
+.fam-manggar .info b{font-size:16px;font-weight:500}
+.fam-manggar .count b{font-family:"Bodoni Moda",serif;font-weight:400;color:var(--accent)}
 .fam-manggar .count span,.fam-manggar .att span{font-size:12px!important;opacity:1!important}
-.fam-manggar .timeline b{font-family:"Cormorant Garamond",serif;color:var(--accent)}
-.fam-manggar .ibtn{border-radius:1px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 55%,transparent);font-family:"Cormorant Garamond",serif;font-weight:600}
-.fam-manggar form input,.fam-manggar form select,.fam-manggar form textarea{color:var(--ink);background:rgba(255,255,255,.55);border-color:color-mix(in srgb,var(--gold) 55%,var(--ink) 15%);border-radius:1px}
-.fam-manggar .seg button{border-radius:1px!important;color:var(--ink)}
-.fam-manggar .seg button[aria-pressed="true"],.fam-manggar button.submit{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--sheet)!important;border-radius:1px}
-.fam-manggar .dock{background:color-mix(in srgb,var(--sheet) 96%,transparent)}
+.fam-manggar .timeline b{font-family:"Bodoni Moda",serif;font-weight:500;color:var(--accent)}
+.fam-manggar .ibtn{border-radius:0;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 80%,transparent);font-family:"Bodoni Moda",serif}
+.fam-manggar .ibtn.solid{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-manggar form input,.fam-manggar form select,.fam-manggar form textarea{color:var(--ink);background:rgba(255,255,255,.55);border-color:color-mix(in srgb,var(--gold) 55%,var(--ink) 15%);border-radius:0}
+.fam-manggar .seg button{border-radius:0!important;color:var(--ink)}
+.fam-manggar .seg button[aria-pressed="true"],.fam-manggar button.submit{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--sheet)!important;border-radius:0}
+.fam-manggar .wl-t span{opacity:1!important;color:var(--ink)!important}
+.fam-manggar .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent)}
 .fam-manggar .dock svg{color:var(--accent)}
 .fam-manggar .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .cv-manggar .mgr-f{animation:none!important}.inv .cv-manggar .mgr-tree{transition:none}.inv.opening .cv-manggar .mgr-tree.l,.inv.opening .cv-manggar .mgr-tree.r{transform:none}.inv.opening .cv-manggar .mgr-tree.r{transform:scaleX(-1)}}
-.fam-manggar .ibtn.solid{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
-.fam-manggar .wl-t span{opacity:1!important;color:var(--ink)!important}
+/* the details live below the first screen, so only the first screen fades as guests read on */
+.inv.fam-manggar.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-manggar.immersive .mgr-fold{opacity:var(--fade,1)}
+@media (prefers-reduced-motion: reduce){.inv .cv-manggar .mgr-head{animation:none!important}.inv .cv-manggar .mgr-art{transition:none}.inv.opening .cv-manggar .mgr-art{transform:none}}

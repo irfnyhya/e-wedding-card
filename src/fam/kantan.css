@@ -1,113 +1,132 @@
-/* ===== kantan (round 11): a gouache torch ginger study on cotton paper ===== */
-.inv .ktn-paper{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(255,255,255,.18),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(80,60,30,.12)),url(assets/paper.jpg) 0 0/340px,var(--sheet);background-blend-mode:normal,normal,multiply,normal}
-.inv .ktn-dk .ktn-paper{background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(255,255,255,.05),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.3)),url(assets/paper.jpg) 0 0/340px,var(--sheet);background-blend-mode:normal,normal,multiply,normal}
-/* the painted band and the pencil rule inside it */
-.inv .ktn-band{position:absolute;inset:13px;pointer-events:none;background:var(--bd);opacity:.9;
-  -webkit-mask:var(--nbh) 0 0/240px 14px repeat-x,var(--nbh) 0 100%/240px 14px repeat-x,var(--nbv) 0 0/14px 240px repeat-y,var(--nbv) 100% 0/14px 240px repeat-y;
-  mask:var(--nbh) 0 0/240px 14px repeat-x,var(--nbh) 0 100%/240px 14px repeat-x,var(--nbv) 0 0/14px 240px repeat-y,var(--nbv) 100% 0/14px 240px repeat-y}
-.inv .ktn-pencil{position:absolute;inset:34px;pointer-events:none;border:.8px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:1px}
-/* paint: flat gouache fills, a lighter wash toward each tip, a pale edge and a darker rib */
-.inv .ktn-bloom,.inv .ktn-leafsvg{overflow:visible;display:block}
-.inv .ktn-br .hl{fill:var(--a2);opacity:.62}
-.inv .ktn-br .rb{fill:none;stroke:color-mix(in srgb,var(--bl,var(--accent)) 60%,#2a0008);stroke-width:1;opacity:.55;stroke-linecap:round}
-.inv .ktn-br .eg{fill:none;stroke:color-mix(in srgb,var(--a2) 45%,#fff);stroke-width:1.1;opacity:.85}
-.inv .ktn-br.o .eg{stroke-width:1.5}
-.inv .ktn-br.o .hl{opacity:.5}
-.inv .ktn-br.c .bd,.inv .ktn-br.i .bd{filter:brightness(.86)}
-.inv .ktn-tip{fill:color-mix(in srgb,var(--bl,var(--accent)) 60%,#2a0008)}
-.inv .ktn-shd{fill:color-mix(in srgb,var(--lf) 40%,transparent);opacity:.35}
-.inv .ktn-bloom{filter:drop-shadow(0 1px 0 rgba(60,20,20,.25))}
-.inv .ktn-leafsvg .lf1{fill:var(--lf)}
-.inv .ktn-leafsvg .lf2{fill:var(--lf2)}
-.inv .ktn-leafsvg .lv{fill:none;stroke:color-mix(in srgb,var(--lf2) 50%,#fff);stroke-width:.7;opacity:.5}
-.inv .ktn-leafsvg .lm{fill:none;stroke:color-mix(in srgb,var(--lf2) 40%,#fff);stroke-width:1.6;opacity:.8}
-.inv .ktn-leafsvg .le{fill:none;stroke:color-mix(in srgb,var(--lf) 70%,#000);stroke-width:.7;opacity:.5}
-/* a wash of paper grain over the paint, so it sits in the sheet */
-.inv .ktn-grain{position:absolute;inset:0;pointer-events:none;z-index:2;background:url(assets/paper.jpg) 0 0/220px;mix-blend-mode:multiply;opacity:.5}
-.inv .ktn-dk .ktn-grain{opacity:.6}
-.inv .ktn-k{font-family:"Fraunces",serif;font-weight:400;font-size:12px;letter-spacing:.3em;text-transform:uppercase;padding-left:.3em}
-.inv .ktn-names{font-family:"Fraunces",serif;font-style:italic;font-weight:300;line-height:1;display:flex;flex-direction:column;align-items:center;color:var(--nm);letter-spacing:-.01em}
-.inv .ktn-names span{font-size:.44em;line-height:1.5;font-weight:400;color:var(--accent)}
-.inv .ktn-rule{display:block;width:90px;height:8px;margin:12px auto 10px;background:var(--accent);opacity:.85;-webkit-mask:var(--nbr) center/contain no-repeat;mask:var(--nbr) center/contain no-repeat}
-.inv .ktn-date{font-family:"Fraunces",serif;font-weight:400;font-size:13px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase}
-.inv .ktn-ven{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:17px;margin-top:4px}
-.inv .ktn-note{position:absolute;font-family:"Homemade Apple",cursive;font-size:12px;line-height:1.2;color:color-mix(in srgb,var(--ink) 78%,transparent);white-space:nowrap}
+/* ===== kantan (round 13): torch ginger as a botanical plate; potret (one large head) / taman (the plant from the foot) ===== */
+.inv .ktn-paper{position:absolute;inset:0;pointer-events:none;background:url(assets/paper.jpg) 0 0/320px,var(--ground);background-blend-mode:multiply}
+.inv .cv-kantan,.inv .pg-kantan{--pbl:multiply}
+/* the drawing: flat colour per bract, a pale margin, fine veins; the cone deep, the florets edged in yellow */
+.inv .ktn-art{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.inv .ktn-art .br{stroke:var(--rim);stroke-width:1.1;stroke-linejoin:round}
+.inv .ktn-art .o0{fill:var(--bl)}
+.inv .ktn-art .o1{fill:color-mix(in srgb,var(--bl) 82%,var(--rim))}
+.inv .ktn-art .o2{fill:color-mix(in srgb,var(--bl) 84%,var(--bk))}
+.inv .ktn-art .m0{fill:color-mix(in srgb,var(--bl) 70%,var(--bk))}
+.inv .ktn-art .m1{fill:color-mix(in srgb,var(--bl) 80%,var(--bk))}
+.inv .ktn-art .m2{fill:color-mix(in srgb,var(--bl) 62%,var(--bk))}
+.inv .ktn-art .c0{fill:color-mix(in srgb,var(--bk) 78%,var(--bl))}
+.inv .ktn-art .c1{fill:color-mix(in srgb,var(--bk) 62%,var(--bl))}
+.inv .ktn-art .c2{fill:var(--bk)}
+.inv .ktn-art .c0,.inv .ktn-art .c1,.inv .ktn-art .c2{stroke-width:.9}
+.inv .ktn-art .vn{fill:none;stroke:color-mix(in srgb,var(--bk) 75%,transparent);stroke-width:.55;stroke-linecap:round}
+.inv .ktn-art .cb{fill:var(--bk)}
+.inv .ktn-art .ft{stroke:color-mix(in srgb,var(--bk) 80%,#000);stroke-width:2.4;stroke-linecap:round}
+.inv .ktn-art .fl{fill:color-mix(in srgb,var(--bl) 60%,var(--bk));stroke:var(--fy);stroke-width:1.1}
+/* stalks, sheaths and leaves */
+.inv .ktn-art .sk{fill:var(--lf2)}
+.inv .ktn-art .sl{fill:none;stroke:color-mix(in srgb,var(--lf2) 50%,#fff);stroke-width:.7;opacity:.6}
+.inv .ktn-art .sh{fill:color-mix(in srgb,var(--lf2) 70%,var(--bl));stroke:color-mix(in srgb,var(--lf) 70%,#000);stroke-width:.5}
+.inv .ktn-art .l1{fill:var(--lf)}
+.inv .ktn-art .l2{fill:var(--lf2)}
+.inv .ktn-art .lv{fill:none;stroke:color-mix(in srgb,var(--lf2) 45%,#fff);stroke-width:.45;opacity:.55}
+.inv .ktn-art .lm{fill:none;stroke:color-mix(in srgb,var(--lf2) 40%,#fff);stroke-width:1.2;opacity:.8}
+.inv .ktn-artw{position:absolute;inset:0;pointer-events:none}
+.inv .ktn-potret .ktn-art{position:absolute;left:0;top:0}
+.inv .ktn-taman .ktn-art{position:absolute;left:0;bottom:0}
+
+/* type: Fraunces; the names light and large, the ampersand and the weekday italic */
+.inv .ktn-ev{font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-size:18px;line-height:1.3;color:var(--fo);margin:0;letter-spacing:0;text-transform:none}
+.inv .ktn-names{--nk:max(.6,min(1,9.5/var(--nl,6)));font-family:"Fraunces",serif;font-weight:300;font-style:normal;font-size:calc(clamp(44px,13.6cqi,56px)*var(--nk));line-height:1;letter-spacing:-.02em;
+  font-variation-settings:"opsz" 144;color:var(--nm);margin:12px 0 16px;display:flex;flex-direction:column;text-transform:none}
+.inv .ktn-names span{display:block;text-wrap:balance}
+.inv .ktn-names em{font-style:italic;font-weight:300;font-size:.56em;line-height:1.25;color:var(--fo)}
+.inv .ktn-when{font-family:"Fraunces",serif;font-weight:400;font-size:17px;line-height:1.35;color:var(--fo);margin:0;font-variant-numeric:lining-nums}
+.inv .ktn-when em{font-style:italic}
+.inv .ktn-ven{font-family:"Fraunces",serif;font-weight:300;font-size:17px;line-height:1.4;color:var(--fo);margin:4px 0 0;max-width:17em}
+.inv .ktn-cap{position:absolute;right:7cqi;top:22px;margin:0;font-family:"Fraunces",serif;font-size:12.5px;line-height:1.3;color:var(--fo);z-index:2;white-space:nowrap}
+.inv .ktn-cap i{font-style:italic}
+
+/* potret: centred under the head */
+.inv .ktn-potret .ktn-txt,.inv .ktn-potret .ktn-foot{left:10cqi;right:10cqi;align-items:center;text-align:center}
+.inv .ktn-potret .ktn-txt{top:max(45%,90cqi)}
+.inv .ktn-potret .ktn-names{align-items:center;font-size:calc(clamp(42px,12.8cqi,52px)*var(--nk))}
+/* taman: flush left above the plant */
+.inv .ktn-taman .ktn-txt{left:9cqi;right:9cqi;top:max(8%,56px);align-items:flex-start;text-align:left}
+.inv .ktn-taman .ktn-foot{left:9cqi;right:40cqi;align-items:flex-start;text-align:left}
+.inv .ktn-taman .ktn-names{margin:10px 0 14px}
 
 /* cover */
-.inv .cv-kantan{background:var(--sheet);overflow:hidden;transition:opacity .45s 1.05s;color:var(--ink)}
-.inv .ktn-cbloom{z-index:1;position:absolute;left:50%;top:10.5%;width:min(72%,290px);translate:-50% 0;transform-origin:50% 0;transition:transform 1.3s cubic-bezier(.5,0,.25,1),opacity .7s .5s}
-.inv .ktn-cbloom .ktn-note.n1{left:-2%;top:-15%;font-style:italic}
-.inv .ktn-cbloom .ktn-note.n2{right:-6%;bottom:-24%}
-.inv .ktn-cbloom .ktn-note.n1::after{content:"";position:absolute;left:62%;top:110%;width:30px;height:20px;border-left:.8px solid currentColor;border-bottom:.8px solid currentColor;transform:skewX(32deg);opacity:.7}
-.inv .ktn-txt{z-index:3;position:absolute;left:12%;right:12%;top:39%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);transition:opacity .4s}
-.inv .ktn-txt .ktn-names{font-size:clamp(50px,15cqi,60px);margin:14px 0 2px}
-.inv .ktn-leaf{position:absolute;left:calc(50% - 11%);top:calc(27% - 94.6cqi);width:22%;transform-origin:50% 100%;transition:transform 1.3s cubic-bezier(.5,0,.25,1);z-index:0}
-.inv .ktn-leaf.l{rotate:-40deg}
-.inv .ktn-leaf.r{rotate:40deg;scale:-1 1}
-.inv .ktn-leaf .ktn-leafsvg{width:100%;height:auto;filter:drop-shadow(0 1px 0 rgba(20,40,20,.25))}
-.inv .ktn-foot{z-index:3;position:absolute;left:0;right:0;bottom:5%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:var(--ink);transition:opacity .35s}
-.inv .ktn-to small{display:block;font-family:"Fraunces",serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
-.inv .ktn-to b{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:25px;line-height:1.35;color:var(--nm)}
-/* the open control: a swatch of paint with a dry edge */
-.inv .ktn-open,.inv .ktn-swatch{border:0;cursor:pointer;padding:14px 38px;white-space:nowrap;text-decoration:none;color:var(--sheet);
-  background:linear-gradient(100deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%,rgba(0,0,0,.08)),url(assets/paper.jpg) 0 0/160px,color-mix(in srgb,var(--nm) 85%,var(--accent));background-blend-mode:normal,multiply,normal;
-  border-radius:46% 54% 50% 50%/58% 46% 54% 42%;font-family:"Fraunces",serif;font-size:12.5px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
-.inv .ktn-dk .ktn-open,.inv .ktn-dk .ktn-swatch{color:#1a1416;background:linear-gradient(100deg,rgba(255,255,255,.2),rgba(255,255,255,0) 40%),url(assets/paper.jpg) 0 0/160px,var(--a2);background-blend-mode:normal,multiply,normal}
-.inv .cv-kantan .cv-mono{color:var(--nm)}
-.inv .cv-kantan:has(.cv-mono) .ktn-cbloom,.inv .cv-kantan:has(.ktn-txt[style*="50%"]) .ktn-cbloom{transform:scale(.62) translateY(-6%)}
-.inv .cv-kantan:has(.cv-mono) .ktn-cbloom .ktn-note,.inv .cv-kantan:has(.ktn-txt[style*="50%"]) .ktn-note{opacity:0}
-.inv .cv-kantan:has(.cv-mono) .ktn-txt{top:26.5%}
-.inv .cv-kantan:has(.cv-mono) .ktn-names{font-size:calc(58px - 9px*var(--ms,1))}
-.inv .cv-kantan:has(.cv-mono) .ktn-txt .ktn-ven{display:none}
-/* opening: the leaves slide apart, the flower head lifts away */
-.inv.opening .ktn-leaf.l{transform:translateX(-120%) rotate(-10deg)}
-.inv.opening .ktn-leaf.r{transform:translateX(120%) rotate(10deg)}
-.inv.opening .ktn-cbloom{transform:translateY(-70%) scale(1.06);opacity:0}
-.inv.opening .ktn-txt,.inv.opening .ktn-foot{opacity:0}
+.inv .cv-kantan{background:var(--ground);overflow:hidden;color:var(--fo);transition:opacity .45s .8s}
+.inv .cv-kantan .ktn-artw{transition:transform 1.2s cubic-bezier(.5,0,.25,1),opacity .9s .3s}
+.inv .ktn-txt{position:absolute;display:flex;flex-direction:column;z-index:2;transition:opacity .4s}
+.inv .ktn-foot{position:absolute;bottom:6%;display:flex;flex-direction:column;z-index:2;transition:opacity .35s}
+.inv .ktn-to{margin:0 0 14px}
+.inv .ktn-to small{display:block;white-space:nowrap;font-family:"Fraunces",serif;font-style:italic;font-size:15px;line-height:1.3;color:var(--fo)}
+.inv .ktn-to b{display:block;font-family:"Fraunces",serif;font-weight:400;font-size:21px;line-height:1.25;margin-top:2px;color:var(--nm)}
+/* the open control: a plain label in the bract colour, square-cornered, with a floret row above its text */
+.inv .ktn-open,.inv .ktn-btn{display:inline-block;cursor:pointer;white-space:nowrap;padding:13px 24px;min-height:46px;box-sizing:border-box;border:0;border-radius:0;text-decoration:none;
+  background:var(--nm);color:var(--ground);font-family:"Fraunces",serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:.01em;text-transform:none;box-shadow:0 8px 16px -10px rgba(0,0,0,.45)}
+.inv .ktn-open:focus-visible,.inv .ktn-btn:focus-visible{outline:2px solid var(--nm);outline-offset:4px}
+/* cover options */
+.inv .cv-kantan .cv-mono{color:var(--nm);margin:0 auto 10px;--mw:clamp(64px,18cqi,76px);width:calc(var(--mw)*min(var(--ms,1),1.4));font-size:calc(clamp(28px,8cqi,32px)*min(var(--ms,1),1.4)*var(--mfz,1))}
+.inv .cv-kantan .cv-mono.solo{--mw:clamp(96px,28cqi,112px);font-size:calc(clamp(40px,12cqi,48px)*min(var(--ms,1),1.4)*var(--mfz,1))}
+.inv .cv-kantan.ktn-taman .cv-mono{margin:18px 0 12px}
+.inv .cv-kantan.ktn-potret .cv-mono{margin:16px auto 10px}
+.inv .cv-kantan.ktn-potret .ktn-txt:has(.cv-mono:not(.solo)) .ktn-names{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:.22em;align-items:baseline}
+.inv .cv-kantan.ktn-potret .ktn-txt:has(.cv-mono:not(.solo)) .ktn-names em{line-height:1}
+.inv .cv-kantan .ktn-txt:has(.cv-mono:not(.solo)) .ktn-names{font-size:calc(clamp(36px,10.6cqi,44px)*var(--nk));margin:6px 0 12px}
+.inv .cv-kantan.ktn-potret .ktn-txt:has(.cv-mono){top:max(44%,88cqi)}
+.inv .cv-kantan.ktn-potret .ktn-txt:has(.cv-mono) .ktn-ven{display:none}
+.inv .cv-kantan .ktn-txt[style*="top: 50%"]{translate:0 -46% !important}
+.inv .cv-kantan.ktn-potret .ktn-txt[style*="top: 50%"]{top:max(45%,90cqi)!important;translate:none!important}
+.inv .cv-kantan.ktn-taman .ktn-txt[style*="top: 50%"]{top:max(8%,56px)!important;translate:none!important}
+/* opening: the flower lifts and fades */
+.inv.opening .cv-kantan .ktn-artw{transform:translateY(-8%) scale(1.06);opacity:0}
+.inv.opening .cv-kantan .ktn-txt,.inv.opening .cv-kantan .ktn-foot,.inv.opening .cv-kantan .ktn-cap{opacity:0;transition:opacity .4s}
 .inv.opening .cv-kantan{opacity:0}
 
-/* page */
-.inv .pg-kantan{background:var(--sheet);color:var(--ink);padding:46px 0 100px;justify-content:flex-start;overflow:hidden}
-.inv .pg-kantan > .ktn-pbloom{position:relative;z-index:1}.inv .pg-kantan > .ktn-ptxt{position:relative;z-index:3}
-.inv .ktn-pbloom{width:min(56%,220px);margin-top:12px}
-.inv .ktn-pleaf{position:absolute;left:calc(50% - 8%);top:calc(125px - 68.8cqi);width:16%;z-index:1;transform-origin:50% 100%}
-.inv .ktn-pleaf.l{rotate:-44deg}
-.inv .ktn-pleaf.r{rotate:44deg;scale:-1 1}
-.inv .ktn-pleaf .ktn-leafsvg{width:100%;height:auto}
-.inv .ktn-ptxt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 50px 0;width:100%}
-.inv .ktn-ptxt .ktn-names{font-size:clamp(48px,14.5cqi,58px);margin:12px 0 2px}
-.inv .ktn-ptxt .couple-ph{width:min(40%,132px);margin-bottom:12px}
-.inv .ktn-swatch{margin-top:20px;font-size:12px}
+/* page: the first screen (the same plate), then the photo and details */
+.inv .pg-kantan{position:relative;background:url(assets/paper.jpg) 0 0/320px,var(--ground);background-blend-mode:multiply;color:var(--fo);padding:0 0 30px;justify-content:flex-start;overflow:hidden}
+.inv .ktn-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - 64px);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.inv .ktn-front{position:relative;z-index:2;display:flex;flex-direction:column}
+.inv .ktn-potret .ktn-fold{padding:92cqi 10cqi 70px}
+.inv .ktn-potret .ktn-front{align-items:center;text-align:center}
+.inv .ktn-taman .ktn-fold{padding:64px 9cqi 112cqi}
+.inv .ktn-taman .ktn-front{align-items:flex-start;text-align:left}
+.inv .ktn-more{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 13cqi 10px}
+.inv .ktn-flo,.fam-kantan .sec h2::after{display:block;width:84px;height:12px;background:var(--bl);-webkit-mask:var(--tflo) center/contain no-repeat;mask:var(--tflo) center/contain no-repeat}
+.inv .ktn-more .ktn-flo{margin:0 auto 20px}
+.inv .ktn-more .couple-ph{width:min(60%,210px);margin:0 auto 24px;border-radius:0;box-shadow:0 0 0 1px color-mix(in srgb,var(--fo) 30%,transparent),0 0 0 7px var(--ground),0 0 0 8px color-mix(in srgb,var(--bl) 60%,transparent),0 14px 24px -12px rgba(0,0,0,.4)}
+.inv .ktn-bis{font-family:"Amiri",serif;font-size:19px;color:var(--nm);margin:0 0 14px}
+.inv .ktn-hj{font-family:"Fraunces",serif;font-style:italic;font-size:17px;line-height:1.4;color:var(--fo);margin:0 0 6px}
+.inv .ktn-tm{font-family:"Fraunces",serif;font-size:16px;line-height:1.4;color:var(--fo);margin:0}
+.inv .ktn-btn{margin-top:26px}
 
-/* skin: cotton-paper cards, a painted band round each, italic headings with a pencil underline */
-.fam-kantan .scroller{background:url(assets/paper.jpg) 0 0/340px,var(--ground);background-blend-mode:multiply}
-.fam-kantan.cardsecs .sec{position:relative;color:var(--ink);border-radius:1px;padding:48px 30px 46px!important;margin:18px 14px!important;
-  background:url(assets/paper.jpg) 0 0/300px,var(--sheet);background-blend-mode:multiply;box-shadow:0 1px 2px rgba(0,0,0,.18),0 12px 22px -12px rgba(0,0,0,.4)}
-.fam-kantan.cardsecs .sec::before{content:"";position:absolute;inset:9px;pointer-events:none;background:var(--bd);opacity:.85;
-  -webkit-mask:var(--nbh) 0 0/240px 12px repeat-x,var(--nbh) 0 100%/240px 12px repeat-x,var(--nbv) 0 0/12px 240px repeat-y,var(--nbv) 100% 0/12px 240px repeat-y;
-  mask:var(--nbh) 0 0/240px 12px repeat-x,var(--nbh) 0 100%/240px 12px repeat-x,var(--nbv) 0 0/12px 240px repeat-y,var(--nbv) 100% 0/12px 240px repeat-y}
-.fam-kantan .sec h2{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:32px;letter-spacing:0;text-transform:none;color:var(--nm);position:relative;padding-bottom:10px}
-.fam-kantan .sec h2::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:7px;translate:-50% 0;background:var(--accent);-webkit-mask:var(--nbr) center/contain no-repeat;mask:var(--nbr) center/contain no-repeat}
-.fam-kantan .sec,.fam-kantan .sec p,.fam-kantan .info b{color:var(--ink)}
+/* skin: paper cards; each heading over a small row of florets */
+.fam-kantan .scroller{background:url(assets/paper.jpg) 0 0/320px,var(--ground);background-blend-mode:multiply}
+.fam-kantan.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;padding-top:40px!important;padding-bottom:40px!important;margin:18px 14px!important;
+  background:url(assets/paper.jpg) 0 0/300px,var(--sheet);background-blend-mode:multiply;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent),inset 0 0 0 8px var(--sheet),inset 0 0 0 9px color-mix(in srgb,var(--bl) 55%,transparent),0 12px 22px -14px rgba(0,0,0,.4)}
+.fam-kantan .sec h2{font-family:"Fraunces",serif;font-weight:300;font-style:normal;font-size:32px;line-height:1.1;letter-spacing:-.01em;text-transform:none;color:var(--nm);font-variation-settings:"opsz" 144}
+.fam-kantan .sec h2::after{content:"";margin:12px auto 0}
+.fam-kantan .sec,.fam-kantan .sec p,.fam-kantan .info b{color:var(--ink);font-family:"Fraunces",serif}
+.fam-kantan .sec p{font-size:16px;line-height:1.6}
 .fam-kantan .info,.fam-kantan .info > div{border:0!important;background:none!important;box-shadow:none!important}
-.fam-kantan .info > div{border-bottom:.8px solid color-mix(in srgb,var(--ink) 30%,transparent)!important;padding:13px 6px!important}
+.fam-kantan .info > div{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)!important;padding:13px 6px!important}
 .fam-kantan .info > div:last-child{border-bottom:0!important}
-.fam-kantan .info span{color:var(--nm);letter-spacing:.2em}
-.fam-kantan .count b{font-family:"Fraunces",serif;font-style:italic;font-weight:300;color:var(--nm)}
-.fam-kantan .ibtn{border-radius:999px;color:var(--nm);background:transparent;border-color:color-mix(in srgb,var(--nm) 45%,transparent)}
-.fam-kantan form input,.fam-kantan form select,.fam-kantan form textarea{color:var(--ink);background:color-mix(in srgb,var(--sheet) 80%,transparent);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.fam-kantan .info span{color:var(--nm);font-family:"Fraunces",serif;font-style:italic;letter-spacing:0;text-transform:none;font-size:15px!important;opacity:1!important}
+.fam-kantan .info b{font-weight:400;font-size:16px}
+.fam-kantan .count b{font-family:"Fraunces",serif;font-weight:300;color:var(--nm)}
+.fam-kantan .count span,.fam-kantan .att span{font-size:12px!important;opacity:1!important}
+.fam-kantan .timeline b{font-family:"Fraunces",serif;color:var(--nm)}
+.fam-kantan .ibtn{border-radius:0;color:var(--nm);background:transparent;border-color:color-mix(in srgb,var(--nm) 50%,transparent);font-family:"Fraunces",serif}
+.fam-kantan .ibtn.solid{background:var(--nm)!important;color:var(--sheet)!important;border-color:var(--nm)!important}
+.fam-kantan form input,.fam-kantan form select,.fam-kantan form textarea{color:var(--ink);background:color-mix(in srgb,var(--sheet) 80%,transparent);border-color:color-mix(in srgb,var(--ink) 30%,transparent);border-radius:0}
 .fam-kantan form input::placeholder,.fam-kantan form textarea::placeholder{color:color-mix(in srgb,var(--ink) 60%,transparent)}
-.fam-kantan .seg button{border-radius:999px!important;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
-.fam-kantan .seg button[aria-pressed="true"],.fam-kantan button.submit{background:var(--nm)!important;border-color:var(--nm)!important;color:var(--sheet)!important;border-radius:999px}
+.fam-kantan .seg button{border-radius:0!important;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.fam-kantan .seg button[aria-pressed="true"],.fam-kantan button.submit{background:var(--nm)!important;border-color:var(--nm)!important;color:var(--sheet)!important;border-radius:0}
+.fam-kantan .wl-t span{opacity:1!important;color:var(--ink)!important}
 .fam-kantan .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent);backdrop-filter:blur(6px)}
 .fam-kantan .dock button{color:var(--ink)}
 .fam-kantan .dock svg{color:var(--nm)}
 .fam-kantan .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .ktn-leaf,.inv .ktn-cbloom{transition:none}}
-
-/* detail labels: full strength and 12px for legibility */
-.fam-kantan .info span{opacity:1;font-size:12px}
-.fam-kantan .sec div > span{opacity:1}
-/* lead fix: the front-page kicker reads on the light colourways */
-.inv .ktn-ptxt .ktn-k{color:color-mix(in srgb,var(--accent) 45%,var(--ink))!important;opacity:1!important}
-.fam-kantan .timeline li > b{color:color-mix(in srgb,var(--accent) 60%,var(--ink))}
+.inv.fam-kantan.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-kantan.immersive .ktn-fold{opacity:var(--fade,1)}
+@media (prefers-reduced-motion: reduce){.inv .cv-kantan .ktn-artw{transition:opacity .4s}.inv.opening .cv-kantan .ktn-artw{transform:none}}
+.inv .pg-kantan .ktn-cap{display:none}

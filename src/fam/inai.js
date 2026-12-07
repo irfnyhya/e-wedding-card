@@ -1,88 +1,128 @@
-/* inai: Malam Berinai, the henna night. A large mehndi medallion drawn in fine henna strokes on parchment:
-   a lotus centre holding the initials, rings of petals, teardrops, a net, scallops, paisleys and a petal crown,
-   with vine flourishes running to the edges, an inai cone lying across the lower corner and a brass bowl of
-   fresh inai leaves. Cover: the henna is part-drawn over a faint stencil; touching it finishes every line,
-   which glows gold, then the cover fades. Page: medallion quarters in the corners around the names.
-   Skin: henna-stroke dividers, paisley headings, a medallion fragment in each card. */
-let uid=0;
-const f1=v=>(+v).toFixed(1);
-const P=(d,c='ih-l')=>`<path d="${d}" class="${c}" pathLength="1"/>`;
-const C=(x,y,r,c='ih-l')=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" class="${c}" pathLength="1"/>`;
-const paisley=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${P('M0 0C12-14 30-10 28 6C26 20 8 26-2 16C-8 9-4 2 3 4C8 6 7 12 2 12')}${P('M3 -3C12-10 24-6 23 6C22 15 10 20 3 14')}${P('M28 6C34 2 38-6 34-14')}${[[10,-6],[17,-4],[21,3],[17,11],[9,13]].map(([a,b])=>C(a,b,.9,'ih-d')).join('')}</g>`;
-const pol=(r,a)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)];
-const rot=(a,body)=>`<g transform="rotate(${f1(a)})">${body}</g>`;
-const lotus=()=>{let s='';for(let i=0;i<10;i++)s+=rot(i*36+18,P('M-7 -24C-9 -32-3 -40 0 -43C3 -40 9 -32 7 -24'));
-  for(let i=0;i<10;i++)s+=rot(i*36,P('M-9 -24C-12 -36-4 -46 0 -51C4 -46 12 -36 9 -24')+P('M-4.5 -26C-5.5 -33-2 -39 0 -42C2 -39 5.5 -33 4.5 -26')+C(0,-31,.9,'ih-d'));
-  return s+C(0,0,24)+C(0,0,20.5,'ih-l ih-dash')};
-// the medallion, centred on 0,0, radius about 150; vines=true adds the flourishes to the edges
-function medal(vines){let s=lotus();
-  s+=C(0,0,53)+K.ring(40,56.5,0,0).map(([x,y])=>C(x,y,.9,'ih-d')).join('');
-  for(let i=0;i<20;i++)s+=rot(i*18,P('M0 -60q5.5-6.5 0-13q-5.5 6.5 0 13z')+P('M0 -63v-6'))+rot(i*18+9,C(0,-70,1.1,'ih-f'));
-  s+=C(0,0,76);
-  {let n='';for(let i=0;i<48;i++){const a=i*7.5,[x1,y1]=pol(76,a),[x2,y2]=pol(90,a+7.5),[x3,y3]=pol(76,a+7.5),[x4,y4]=pol(90,a);n+=`M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}M${f1(x3)} ${f1(y3)}L${f1(x4)} ${f1(y4)}`}s+=P(n,'ih-l ih-net')}
-  s+=C(0,0,90)+P(K.scallop(30,90,7))+K.ring(30,94.5,0,0,-Math.PI/2+Math.PI/30).map(([x,y])=>C(x,y,1,'ih-f')).join('');
-  s+=C(0,0,104);
-  for(let i=0;i<12;i++){s+=rot(i*30,`<g transform="translate(-7 -112) scale(.5)">${paisley(0,0,1,-20)}</g>`);
-    s+=rot(i*30+15,K.ring(5,3.4,0,-115).map(([x,y,a])=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="1.6" ry="3.2" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(x)} ${f1(y)})" class="ih-l" pathLength="1"/>`).join('')+C(0,-115,1,'ih-f'))}
-  s+=C(0,0,126,'ih-l ih-dash')+C(0,0,129);
-  for(let i=0;i<36;i++)s+=rot(i*10,P('M-4.6 -129Q-4 -137 0 -143Q4 -137 4.6 -129')+C(0,-147.5,1.1,'ih-f'))+rot(i*10+5,C(0,-133,.8,'ih-d'));
-  if(vines){const v=P('M140 -48C160 -60 168 -88 190 -96c8-3 12 4 6 8s-8-2-4-4')+P('M142 50C164 62 170 94 196 104c7 2 9-5 4-8s-8 3-3 5')+P('M148 -6C168 -4 180-14 200-10');
-    const lv=[[160,-62,40],[176,-88,10],[162,66,140],[180,96,170],[178,-8,80]].map(([x,y,a])=>`<path d="M0 0q4.5-6.5 0-13q-4.5 6.5 0 13z" transform="translate(${x} ${y}) rotate(${a})" class="ih-l" pathLength="1"/>`).join('')+[[170,-74],[172,82],[190,-10]].map(([x,y])=>C(x,y,1.2,'ih-f')).join('');
-    s+=v+lv+`<g transform="scale(-1 1)">${v+lv}</g>`}
+/* inai (batch 2, redrawn): Malam Berinai, the henna night, drawn the Malay way: not a mehndi medallion but the plain
+   inai of a Malay bride, leafy vines, dots, the small four-petal inai flower and fingertips dyed solid.
+   The henna is the whole composition, in one ink straight on the paper. No props, no pasted panel.
+   Two layouts (th.c.lay), each in light and dark colourways (the fingertip layout 'jari' was dropped; its ids map to sulur or daun):
+     sulur  one long inai vine climbs the right edge and arches over the head of the card to a curl,
+            with leaves, flowers and tendrils; wording set flush left in the space it leaves.
+     daun   a henna net (jaring) of flowers and leaf pairs covers the head of the card down to a scalloped, dotted hem that dips
+            in the middle like the edge of henna on a wrist; wording centred below.
+   Hierarchy (the family's own): the names lead, then the event title in italic after a small leaf,
+   then the date and the venue. Cover: tap; the henna deepens as inai does overnight, and the card fades away.
+   Skin: paper cards, each heading in italic under a pair of inai leaves, a dotted vine rule at the foot. */
+const iF=v=>(+v).toFixed(1);
+let iU=0;
+// a run of cubic segments, sampled so things can be placed along it by distance
+function iTrack(segs){const pts=[];
+  segs.forEach((p,j)=>{for(let i=j?1:0;i<=60;i++){const t=i/60,u=1-t,b=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];pts.push([0,1].map(k=>b[0]*p[0][k]+b[1]*p[1][k]+b[2]*p[2][k]+b[3]*p[3][k]))}});
+  const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  const L=cum[cum.length-1];
+  const at=s=>{s=Math.max(0,Math.min(L,s));let i=1;while(i<cum.length-1&&cum[i]<s)i++;const a=pts[i-1],b=pts[i],k=(s-cum[i-1])/((cum[i]-cum[i-1])||1);
+    return {x:a[0]+(b[0]-a[0])*k,y:a[1]+(b[1]-a[1])*k,a:Math.atan2(b[1]-a[1],b[0]-a[0])}};
+  const d=segs.map((p,j)=>(j?'':`M${p[0].join(' ')}`)+`C${p[1].join(' ')} ${p[2].join(' ')} ${p[3].join(' ')}`).join('');
+  return {L,at,d}}
+// an inai leaf, pointing along +x from its base; filled leaves keep a fine open vein, as henna is drawn
+const iLeaf=(x,y,ang,len,fill)=>`<g transform="translate(${iF(x)} ${iF(y)}) rotate(${iF(ang)}) scale(${(len/16).toFixed(3)})">${fill
+  ?'<path d="M0 0C4-5.6 11-6.2 16 0C11 6.2 4 5.6 0 0Z" class="ih-fl"/><path d="M2.5 0H12" class="ih-vn"/>'
+  :'<path d="M0 0C4-5.6 11-6.2 16 0C11 6.2 4 5.6 0 0Z" class="ih-ln"/><path d="M2 0H12.5" class="ih-ln"/>'}</g>`;
+// the small four-petal inai flower
+const iFlower=(x,y,s,r=0)=>`<g transform="translate(${iF(x)} ${iF(y)}) rotate(${iF(r)}) scale(${s})">${[0,90,180,270].map(a=>`<path d="M0-1.8C-2.8-4-2.6-7.8 0-9.4C2.6-7.8 2.8-4 0-1.8Z" transform="rotate(${a})" class="ih-ln"/>`).join('')}${[45,135,225,315].map(a=>`<circle cx="${iF(7.4*Math.sin(a*Math.PI/180))}" cy="${iF(-7.4*Math.cos(a*Math.PI/180))}" r=".9" class="ih-dt"/>`).join('')}<circle r="1.4" class="ih-dt"/></g>`;
+const iDot=(x,y,r=1)=>`<circle cx="${iF(x)}" cy="${iF(y)}" r="${r}" class="ih-dt"/>`;
+// a tendril that tightens into a curl
+function iCurl(x,y,h,dir,n=28,st=3,k=.1){let d=`M${iF(x)} ${iF(y)}`;for(let i=0;i<n;i++){x+=Math.cos(h)*st;y+=Math.sin(h)*st;h+=dir*k;k*=1.085;st*=.955;d+=`L${iF(x)} ${iF(y)}`}return `<path d="${d}" class="ih-ln"/>`}
+// a vine: stem, alternate leaves tapering to the tip (every third one filled), dots at the leaf bases
+function iVine(segs,{gap=17,big=15,small=8,from=8,skip=()=>false,fillEvery=3}={}){const T=iTrack(segs);let s=`<path d="${T.d}" class="ih-st"/>`,side=1,i=0;
+  for(let p=from;p<T.L-12;p+=gap){const q=T.at(p),len=big+(small-big)*p/T.L;side=-side;i++;if(skip(q,side,i))continue;
+    s+=iLeaf(q.x,q.y,q.a*180/Math.PI+side*54,len,i%fillEvery===0);
+    if(i%2){const n=q.a-side*Math.PI/2;s+=iDot(q.x+Math.cos(n)*4.2+Math.cos(q.a)*3,q.y+Math.sin(n)*4.2+Math.sin(q.a)*3,.95)}}
+  return {s,T}}
+// a short sprig off a vine: a curved stem, a pair of leaves and a flower (or a curl) at its end
+function iSprig(T,at,side,len,end='flower'){const q=T.at(at),h=q.a+side*.95,h2=h-side*.55;
+  const p1=[q.x+Math.cos(h)*len*.55,q.y+Math.sin(h)*len*.55],p2=[p1[0]+Math.cos(h2)*len*.5,p1[1]+Math.sin(h2)*len*.5];
+  let s=`<path d="M${iF(q.x)} ${iF(q.y)}Q${iF(p1[0])} ${iF(p1[1])} ${iF(p2[0])} ${iF(p2[1])}" class="ih-st thin"/>`;
+  const m=[(q.x+2*p1[0]+p2[0])/4,(q.y+2*p1[1]+p2[1])/4],ma=Math.atan2(p2[1]-q.y,p2[0]-q.x)*180/Math.PI;
+  s+=iLeaf(m[0],m[1],ma+50,10,0)+iLeaf(m[0],m[1],ma-50,10,1);
+  s+=end==='flower'?iFlower(p2[0]+Math.cos(h2)*7,p2[1]+Math.sin(h2)*7,.82,ma):iCurl(p2[0],p2[1],h2,side>0?1:-1,18,2.4,.16);
   return s}
-function medallion(ini){const id=++uid;
-  return `<svg class="ih-med" viewBox="-184 -156 368 312"><defs><radialGradient id="ihw${id}"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 30%,transparent)"/><stop offset="1" style="stop-color:transparent"/></radialGradient></defs>
-   <circle r="150" fill="url(#ihw${id})" class="ih-warm"/>
-   <g class="ih-guide">${medal(true)}</g><g class="ih-ink">${medal(true)}</g>
-   <text y="7" class="ih-ini">${esc(ini)}</text></svg>`}
-// the inai cone: rolled paper with a twist, henna showing at the nib
-const CONE=`<svg class="ih-cone" viewBox="-30 -8 60 150"><path d="M0 0L23 104Q0 112-23 104Z" class="ih-paperl"/><path d="M0 0L23 104Q12 108 4 108Z" class="ih-shade"/>
-  <path d="M-12 56Q4 52 16 70M-17 80Q2 74 20 92M-6 28Q4 26 10 40" class="ih-fold"/>
-  <path d="M0 0L4.5 20Q0 22-4.5 20Z" class="ih-henna"/><circle cy="-4" r="2" class="ih-henna"/>
-  <path d="M-23 104Q-26 116-14 122Q-6 116 0 124Q6 116 14 122Q26 116 23 104Q0 112-23 104Z" class="ih-paperl"/>
-  <path d="M-14 122Q-8 132-2 140M14 122Q8 132 2 140M0 124V138" class="ih-fold"/></svg>`;
-// a brass bowl heaped with fresh inai leaves
-function bowl(){const id=++uid,R=rng(3);let lv='';for(let i=0;i<34;i++){const a=R()*Math.PI,r=Math.sqrt(R()),x=50+Math.cos(a)*r*34*(R()<.5?-1:1),y=34-Math.sin(a)*r*22,t=R()*360;
-    lv+=`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(t)})"><ellipse rx="2.8" ry="6" class="ih-leaf"/><path d="M0 -5V5" class="ih-vein"/></g>`}
-  return `<svg class="ih-bowl" viewBox="0 0 100 72"><defs><linearGradient id="ihb${id}" x1="0" x2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 50%,#000)"/><stop offset=".35" style="stop-color:color-mix(in srgb,var(--gold) 55%,#fff)"/><stop offset=".6" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 45%,#000)"/></linearGradient></defs>
-   <ellipse cx="50" cy="66" rx="34" ry="4" class="ih-sh"/>
-   ${lv}<path d="M10 36C12 58 88 58 90 36Z" fill="url(#ihb${id})"/><ellipse cx="50" cy="36" rx="40" ry="6" fill="url(#ihb${id})"/><ellipse cx="50" cy="36" rx="40" ry="6" class="ih-eng"/>
-   <path d="M16 44Q50 52 84 44M22 50Q50 56 78 50" class="ih-eng"/><path d="M38 56H62L66 64H34Z" fill="url(#ihb${id})"/>
-   <g transform="translate(14 64) rotate(-30)"><ellipse rx="2.6" ry="5.6" class="ih-leaf"/></g><g transform="translate(88 63) rotate(60)"><ellipse rx="2.6" ry="5.6" class="ih-leaf"/></g></svg>`}
-// tiles for the page border and the skin
-const BAND=c=>svgUriSq(`<svg ${NS} width="36" height="22" viewBox="0 0 36 22"><g fill="none" stroke="${c.accent}" stroke-width=".8" stroke-linecap="round"><path d="M0 3H36M0 6H36"/><path d="M0 6q4.5 8 9 0q4.5 8 9 0q4.5 8 9 0q4.5 8 9 0"/><path d="M18 14q2.6-4 0-8q-2.6 4 0 8zM0 14q2.6-4 0-8M36 14q-2.6-4 0-8"/></g><g fill="${c.accent}"><circle cx="9" cy="16" r=".9"/><circle cx="27" cy="16" r=".9"/><circle cx="18" cy="19" r="1.2"/><circle cx="0" cy="19" r="1.2"/><circle cx="36" cy="19" r="1.2"/></g></svg>`);
-const VINE=c=>svgUriSq(`<svg ${NS} width="22" height="48" viewBox="0 0 22 48"><g fill="none" stroke="${c.accent}" stroke-width=".8" stroke-linecap="round"><path d="M11 0C4 12 18 24 11 36S4 44 11 48"/><path d="M11 12q6-1 8-7q-6 0-8 7zM11 36q-6-1-8-7q6 0 8 7z"/></g><g fill="${c.accent}"><circle cx="17" cy="20" r=".9"/><circle cx="5" cy="44" r=".9"/></g></svg>`);
-const PAIS=c=>svgUriSq(`<svg ${NS} viewBox="-6 -16 40 40"><g fill="none" stroke="${c.accent}" stroke-width="1.3" stroke-linecap="round"><path d="M0 0C12-14 30-10 28 6C26 20 8 26-2 16C-8 9-4 2 3 4C8 6 7 12 2 12"/><path d="M3 -3C12-10 24-6 23 6C22 15 10 20 3 14"/><path d="M28 6C34 2 38-6 34-14"/></g><g fill="${c.accent}"><circle cx="10" cy="-6" r="1.2"/><circle cx="17" cy="-4" r="1.2"/><circle cx="21" cy="3" r="1.2"/><circle cx="17" cy="11" r="1.2"/></g></svg>`);
-const DIV=c=>svgUriSq(`<svg ${NS} width="180" height="24" viewBox="0 0 180 24"><g fill="none" stroke="${c.accent}" stroke-width=".8" stroke-linecap="round"><path d="M4 12H66M114 12H176"/><path d="M20 12q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0q4-6 8 0M108 12q4 6 8 0q4 6 8 0q4 6 8 0q4 6 8 0q4 6 8 0" transform="translate(0 0)"/><circle cx="90" cy="12" r="9"/><circle cx="90" cy="12" r="5.5"/>${K.ring(10,9,90,12).map(([x,y,a])=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="1.4" ry="2.6" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(x)} ${f1(y)})"/>`).join('')}</g><g fill="${c.accent}"><circle cx="90" cy="12" r="2.2"/><circle cx="72" cy="12" r="1.2"/><circle cx="108" cy="12" r="1.2"/><circle cx="4" cy="12" r="1.3"/><circle cx="176" cy="12" r="1.3"/></g></svg>`);
-const vars=c=>`--ih-leaf:${c.leaf||'#5b7a36'};--ih-band:${BAND(c)};--ih-vine:${VINE(c)};--ih-pais:${PAIS(c)};--ih-div:${DIV(c)}`;
-const mand=ini=>`<svg class="ih-mand" viewBox="-62 -62 124 124">${lotus()}${C(0,0,55)}${K.ring(40,58.5,0,0).map(([x,y])=>C(x,y,.9,'ih-d')).join('')}<text y="7" class="ih-ini">${esc(ini)}</text></svg>`;
+
+/* sulur: the vine up the right edge and over the head of the card, viewBox 0 0 400 820 (sliced to fill) */
+const iSulur=(()=>{const segs=[[[374,840],[346,716],[394,612],[366,505]],[[366,505],[340,410],[392,330],[358,238]],[[358,238],[334,166],[290,108],[218,94]],[[218,94],[150,80],[90,100],[76,156]]];
+  const {s,T}=iVine(segs,{gap:15,big:20,small:11});let o=s;
+  const e=T.at(T.L);o+=iCurl(e.x,e.y,e.a,1,30,3.1,.09);
+  // sprigs reach outward, toward the edge of the card
+  [[.1,1,30,'flower'],[.2,1,22,'curl'],[.33,1,34,'flower'],[.46,1,24,'curl'],[.6,-1,30,'flower'],[.72,-1,24,'curl'],[.8,-1,32,'flower']].forEach(([f,sd,l,en])=>o+=iSprig(T,f*T.L,sd,l,en));
+  // a cluster at the crown of the arch, and a trail of dots off the curl
+  o+=iFlower(214,70,1.15)+iFlower(240,64,.75,20)+iFlower(192,62,.7,-15)+[[226,52,1.1],[204,48,.9],[214,40,.8],[214,30,.6]].map(([x,y,r])=>iDot(x,y,r)).join('');
+  return `<svg class="ih-art ih-a-sulur" viewBox="0 0 400 820" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${o}</svg>`})();
+
+/* daun: a field of inai sprigs down to a scalloped, dotted hem. viewBox 0 0 400 300 */
+function iDaun(){const id='ihd'+(++iU);
+  // the henna net (jaring): ogee cells, a flower in one set, a pair of leaves in the other, dots where the lines meet
+  const W=42,Hh=56,lp=(x,y)=>iLeaf(x,y+3,-90-38,8,1)+iLeaf(x,y+3,-90+38,8,0)+iDot(x,y+5.5,.9);
+  const tile=`<path d="M${W/2} 0C${W/2-12} 9 0 17 0 ${Hh/2}S${W/2-12} ${Hh-9} ${W/2} ${Hh}M${W/2} 0C${W/2+12} 9 ${W} 17 ${W} ${Hh/2}S${W/2+12} ${Hh-9} ${W/2} ${Hh}" class="ih-ln"/>`
+    +iFlower(W/2,Hh/2,.58)+[[0,0],[W,0],[0,Hh],[W,Hh]].map(([x,y])=>lp(x,y)).join('')
+    +[[W/2,2.6],[W/2,Hh-2.6],[2.4,Hh/2],[W-2.4,Hh/2]].map(([x,y])=>iDot(x,y,1)).join('');
+  // the hem follows a shallow curve, lowest in the middle
+  const T=iTrack([[[-10,226],[120,300],[280,300],[410,226]]]);let hem='',top='',dots='',k=0;
+  const nrm=q=>[-Math.sin(q.a),Math.cos(q.a)];
+  for(let s=0;s+14<=T.L;s+=14,k++){const a=T.at(s),b=T.at(s+14),m=T.at(s+7),[nx,ny]=nrm(m);
+    hem+=(s?'':`M${iF(a.x)} ${iF(a.y)}`)+`Q${iF(m.x+nx*11)} ${iF(m.y+ny*11)} ${iF(b.x)} ${iF(b.y)}`;
+    dots+=iDot(m.x+nx*12,m.y+ny*12,k%2?.8:1.25);if(k%2===0)dots+=iDot(m.x+nx*17.5,m.y+ny*17.5,.7);
+    const t=T.at(s),[tx,ty]=nrm(t);top+=(s?'L':'M')+iF(t.x-tx*7)+' '+iF(t.y-ty*7)}
+  const e=T.at(T.L),[ex,ey]=nrm(e);top+=`L${iF(e.x-ex*7)} ${iF(e.y-ey*7)}`;
+  // the centre of the hem carries a small drop: three flowers and a fall of dots
+  const c=T.at(T.L/2);
+  const drop=iFlower(c.x,c.y+28,.95)+iFlower(c.x-20,c.y+20,.6,30)+iFlower(c.x+20,c.y+20,.6,-30)+[[0,44,1.3],[0,51,.9],[-10,40,.8],[10,40,.8]].map(([x,y,r])=>iDot(c.x+x,c.y+y,r)).join('');
+  return `<svg class="ih-art ih-a-daun" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs>
+    <pattern id="${id}p" width="42" height="56" patternUnits="userSpaceOnUse" x="-1" y="-10">${tile}</pattern>
+    <clipPath id="${id}c"><path d="${top}V-10H-10Z"/></clipPath></defs>
+    <rect x="-10" y="-10" width="420" height="320" fill="url(#${id}p)" clip-path="url(#${id}c)" class="ih-field"/>
+    <path d="${top}" class="ih-hl"/><path d="${hem}" class="ih-st"/>${dots}${drop}</svg>`}
+
+/* small pieces for the text and the skin */
+const iSep=`<svg class="ih-sep" viewBox="-14 -8 28 16" aria-hidden="true">${iLeaf(-1,0,180,12,1)}${iLeaf(1,0,0,12,0)}</svg>`;
+const iPair=K.uri(`<svg ${NS} viewBox="-30 -14 60 20"><g fill="none" stroke="#000" stroke-width="1" stroke-linecap="round"><path d="M-26 4C-14 4-8 0 0 0S14 4 26 4"/><path d="M0 0C-4-5.6-11-6.2-16-1C-11 3-4 3 0 0Z" transform="rotate(30)"/></g><path d="M0 0C4-5.6 11-6.2 16-1C11 3 4 3 0 0Z" transform="rotate(-30)"/><circle cx="0" cy="3.5" r="1.4"/><circle cx="-26" cy="4" r="1.1"/><circle cx="26" cy="4" r="1.1"/></svg>`);
+const iRule=K.uri(`<svg ${NS} viewBox="0 0 200 16"><g fill="none" stroke="#000" stroke-width=".9" stroke-linecap="round"><path d="M6 8H78M122 8H194"/><path d="M84 8q4-6 8 0M116 8q-4-6-8 0"/></g>${[20,32,44,56,68,132,144,156,168,180].map((x,i)=>`<circle cx="${x}" cy="${i%2?5:11}" r=".9"/>`).join('')}<g transform="translate(100 8)">${[0,90,180,270].map(a=>`<path d="M0-1.6C-2.4-3.6-2.2-6.8 0-8C2.2-6.8 2.4-3.6 0-1.6Z" transform="rotate(${a})"/>`).join('')}</g><circle cx="6" cy="8" r="1.4"/><circle cx="194" cy="8" r="1.4"/></svg>`);
+const iBtnLeaf=`<svg class="ih-bl" viewBox="0 -7 16 14" aria-hidden="true"><path d="M0 0C4-5.6 11-6.2 16 0C11 6.2 4 5.6 0 0Z"/></svg>`;
+
+const iLay=th=>th.c.lay==='jari'||!th.c.lay?'sulur':th.c.lay; /* the fingertip layout was dropped on the owner's call (2026-12-08) */
+const iV=c=>`--pbl:${c.dk?'multiply':'soft-light'};--iart:${c.art};--inm:${c.nm};--ilab:${c.lab};--ideep:${c.dk?`color-mix(in srgb,${c.art} 60%,#fff4dc)`:`color-mix(in srgb,${c.art} 62%,#2a0802)`};--ipair:${iPair};--irule:${iRule}`;
+const iArt=lay=>lay==='daun'?iDaun():iSulur;
+const iNames=(n1,n2,tagN,cls='')=>`<${tagN} class="ih-names${cls}" style="--nl:${Math.max(8,String(n1||'').length,String(n2||'').length)}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tagN}>`;
+const iEv=(o,L,cls='')=>`<p class="ih-ev${cls}">${iSep}<span>${ev(o,L)}</span></p>`;
+
 FAMILY({key:'inai',name:'Malam Berinai',meaning:'Henna night',
-  blurb:'A mehndi medallion drawn in fine henna on parchment, with an inai cone and a bowl of leaves; touch it and the last lines draw themselves and glow.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1600,
-  page(o,th,L){const [n1,n2]=coverNames(o),c=th.c,en=o.lang==='en',[a1,a2]=K.initials(o);
-    const q=`<svg viewBox="-152 -152 304 304">${medal(false)}</svg>`;
-    return `<section class="page pg-inai ${c.dk?'ih-dk':''}" style="${vars(c)}"><div class="ih-card"><i class="ih-b t"></i><i class="ih-b b"></i>
-     <i class="ih-qc tl">${q}</i><i class="ih-qc tr">${q}</i><i class="ih-qc bl">${q}</i><i class="ih-qc br">${q}</i>
-     <div class="ih-pm reveal">${mand(a1+'·'+a2)}</div>
-     <p class="kicker reveal d1">${ev(o,L)}</p><h1 class="names reveal d1">${esc(n1)}<span class="amp">&amp;</span>${esc(n2)}</h1>
-     <i class="ih-div reveal d2"></i><p class="ih-date reveal d2">${esc(fmtDate(o.date,o.lang))}</p><p class="ih-ven reveal d3">${esc(o.venue)}<br><span>${en?'from':'jam'} ${esc(fmtTime(o.start,o.lang))}</span></p></div></section>`},
-  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),c=th.c,en=o.lang==='en',[a1,a2]=K.initials(o);
-    return `<div class="cover cv-inai ${c.dk?'ih-dk':''}" style="${vars(c)}"><div class="ih-paper"></div><i class="ih-fr"></i><i class="ih-p tl"></i><i class="ih-p tr"></i><i class="ih-p bl"></i><i class="ih-p br"></i>
-     <div class="ih-head"><p class="ih-k">${ev(o,L)}</p><p class="ih-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p><p class="ih-dt">${esc(fmtDate(o.date,o.lang))}</p></div>
-     <${tag} class="ih-tap" ${attr} aria-label="${L.open}">${medallion(a1+'·'+a2)}</${tag}>
-     <i class="ih-conew">${CONE}</i><i class="ih-bowlw">${bowl()}</i>
-     <div class="ih-foot">${guest?`<p class="ih-to">${L.dear}<b>${esc(guest)}</b></p>`:''}<p class="ih-hint">${en?'Open invitation':'Buka Jemputan'}</p></div></div>`},
-  skin(el,o,th){K.cards(el);const c=th.c;el.style.cssText+=';'+vars(c);if(c.dk)el.classList.add('ih-dk');
-    $$('.sec h2',el).forEach(h=>{h.insertAdjacentHTML('afterbegin','<i class="ih-hp"></i>');h.insertAdjacentHTML('beforeend','<i class="ih-hp r"></i>')});
-    $$('.sec .rule',el).forEach(r=>r.outerHTML='<i class="ih-div"></i>');
-    const q=`<i class="ih-sq"><svg viewBox="-152 -152 304 304">${medal(false)}</svg></i>`;$$('.sheet > .sec',el).forEach(s=>s.insertAdjacentHTML('beforeend','<i class="ih-sd"></i>'+q))},
+  blurb:'Malay inai drawn in fine henna line: dyed fingertips, a climbing vine, or a henna net.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1300,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang),lay=iLay(th);
+    return `<section class="page pg-inai ih-${lay}${th.c.dk?' ih-dk':''}" style="${iV(th.c)}">
+      <div class="ih-fold">${iArt(lay)}
+        <div class="ih-front">
+          ${iNames(n1,n2,'h1',' reveal')}
+          ${iEv(o,L,' reveal d1')}
+          <p class="ih-dt reveal d2">${esc(fmtDate(o.date,o.lang))}</p>
+          ${o.venue?`<p class="ih-ven reveal d2">${esc(o.venue)}</p>`:''}
+        </div></div>
+      <div class="ih-more">
+        ${o.bismillah?'<p class="ih-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
+        <i class="ih-pair"></i>
+        ${o.hijri?`<p class="ih-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="ih-tm">${tm}</p>`:''}
+        <a class="ih-btn" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=iLay(th);
+    return `<div class="cover cv-inai ih-${lay}${th.c.dk?' ih-dk':''}" style="${iV(th.c)}">${iArt(lay)}
+      <div class="ih-txt">${iNames(n1,n2,'p')}${iEv(o,L)}<p class="ih-dt">${esc(fmtDate(o.date,o.lang))}</p>${o.venue?`<p class="ih-ven">${esc(o.venue)}</p>`:''}</div>
+      <div class="ih-foot">${guest?`<p class="ih-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="ih-open" ${attr}>${iBtnLeaf}<span>${en?'Open invitation':'Buka Jemputan'}</span>${iBtnLeaf}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+iV(th.c);if(th.c.dk)el.classList.add('ih-dk');
+    const sc=$('.scroller',el),pg=$('.pg-inai',el),ph=$('.couple-ph.front',el),more=$('.ih-more',el);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // the same keys as before, so published cards keep working; lay = which of the three layouts
   themes:[
-    {k:'inai',n:'Inai',desc:'Henna on parchment, deep henna ground',c:{ground:'#5a2a1a',sheet:'#f8ecd8',ink:'#3a2418',accent:'#8a3b1c',gold:'#c08a3e',pagefg:'#f6e6cf'}},
-    {k:'merah',n:'Merah',desc:'Henna on ivory, crimson ground',c:{ground:'#6a1420',sheet:'#fbf0e2',ink:'#3a1f1a',accent:'#962a22',gold:'#c79343',pagefg:'#f8e6d6'}},
-    {k:'hijau',n:'Hijau',desc:'Henna on sage paper, bottle green',c:{ground:'#1f3a2c',sheet:'#eef0e0',ink:'#2f2a1c',accent:'#7f3f1c',gold:'#bf9040',pagefg:'#efe8d2'}},
-    {k:'biru',n:'Biru',desc:'Henna on mist-blue paper, indigo night',c:{ground:'#1c2a4a',sheet:'#edf0f2',ink:'#2c2420',accent:'#843a20',gold:'#c3924a',pagefg:'#ece6d8'}},
-    {k:'jambu',n:'Jambu',desc:'Rose henna on blush paper',c:{ground:'#e3c0ba',sheet:'#fff6f1',ink:'#3d2622',accent:'#a1443a',gold:'#b98c50',pagefg:'#3d2622'}},
-    {k:'kunyit',n:'Kunyit',desc:'Henna on turmeric-washed paper',c:{ground:'#d9a441',sheet:'#fff3d6',ink:'#2e1d0e',accent:'#86391a',gold:'#a8742a',pagefg:'#2e1d0e'}},
-    {k:'malam',n:'Malam',desc:'Gold henna on dark paper',c:{ground:'#110c09',sheet:'#2a1e16',ink:'#f1e2c8',accent:'#dcae5e',gold:'#c79a4c',pagefg:'#f1e2c8',line:'rgba(241,226,200,.2)',dk:1}},
-    {k:'ungu',n:'Ungu',desc:'Henna on lilac paper, plum ground',c:{ground:'#33203f',sheet:'#f3ecf2',ink:'#2f2226',accent:'#823c28',gold:'#c4964e',pagefg:'#f1e6ee'}},
+    {k:'inai',n:'Inai',desc:'Parchment, a henna net in henna brown',c:{show:1,lay:'daun',ground:'#f5e9d8',sheet:'#fffaf2',ink:'#3b2417',accent:'#8a3418',gold:'#b0793a',pagefg:'#3b2417',art:'#9a3f19',nm:'#7a2a12',lab:'#86552f'}},
+    {k:'merah',n:'Merah',desc:'Crimson, a climbing inai vine in gold',c:{show:1,lay:'sulur',dk:1,ground:'#5c1520',sheet:'#fbf1e4',ink:'#3a1f1a',accent:'#8e2a24',gold:'#cfa064',pagefg:'#f7e6d6',art:'#dfa565',nm:'#f6dcb4',lab:'#e0b27e'}},
+    {k:'hijau',n:'Hijau',desc:'Deep green, a henna net in gold above a scalloped hem',c:{show:1,lay:'daun',dk:1,ground:'#1c3428',sheet:'#f6f1e2',ink:'#2a2c22',accent:'#2c5a40',gold:'#c9a35c',pagefg:'#eef0e2',art:'#d3a45f',nm:'#f1dcae',lab:'#d2b276'}},
+    {k:'biru',n:'Biru',desc:'Indigo, a climbing inai vine in gold',c:{show:1,lay:'sulur',dk:1,ground:'#1b2440',sheet:'#f7f1e6',ink:'#2a2622',accent:'#26365f',gold:'#c99a55',pagefg:'#eee8dc',art:'#d49b5c',nm:'#f0d6ae',lab:'#d4ab74'}},
+    {k:'jambu',n:'Jambu',desc:'Blush paper, a henna net above a scalloped hem',c:{show:1,lay:'daun',ground:'#f7e5df',sheet:'#fff8f4',ink:'#3d2622',accent:'#9a3e33',gold:'#b98c50',pagefg:'#3d2622',art:'#a3442e',nm:'#86301f',lab:'#8f5c48'}},
+    {k:'kunyit',n:'Kunyit',desc:'Turmeric paper, a climbing inai vine',c:{show:1,lay:'sulur',ground:'#f5e5bf',sheet:'#fffaec',ink:'#35230f',accent:'#8c3a16',gold:'#a87428',pagefg:'#35230f',art:'#94401a',nm:'#7a2c10',lab:'#84592a'}},
+    {k:'malam',n:'Malam',desc:'Near black, a henna net in gold',c:{lay:'daun',dk:1,ground:'#17120f',sheet:'#f6efe2',ink:'#2a221c',accent:'#5a3a1a',gold:'#c79a4c',pagefg:'#f1e2c8',art:'#d0a05a',nm:'#f0d9ae',lab:'#cfae74'}},
+    {k:'ungu',n:'Ungu',desc:'Lilac paper, a climbing inai vine',c:{lay:'sulur',ground:'#efe6ee',sheet:'#fcf8fb',ink:'#2f2226',accent:'#7a3040',gold:'#a8804e',pagefg:'#2f2226',art:'#8a3a2a',nm:'#6a2636',lab:'#7c5a64'}},
   ]});

@@ -1,77 +1,143 @@
-/* wayang: the gunungan (tree-of-life leaf) of the Kelantan shadow play, made as a real puppet: translucent rawhide punched with
-   hundreds of tiny holes (tatahan), painted in gold prada and one colour, on a dark horn rod, glowing from the lamp behind it.
-   No figures, only the tree, its branches, cloud scrolls and the small gateway at its foot.
-   Cover: the puppet held still in lamplight. Tap "Buka Jemputan" and it sweeps aside, as the dalang opens a play.
-   Page: the kelir screen with the gunungan's soft shadow behind the names. Skin: screen-cloth cards edged with punched hide. */
+/* wayang (batch 2, redrawn): the gunungan (pohon beringin) of the Kelantan shadow play, drawn crisply in inline SVG
+   as a sheet of punched hide: a leaf with a flame edge, two bands of tatah holes (round punches, then lens cuts)
+   inside its border, a field pierced in a lattice, and the tree, cloud scrolls and pavilion left solid with a cut
+   outline. No figures. One drawing, two materials, set by CSS variables:
+     shadow  the hide as a dark silhouette and every hole as light (what the audience sees on the screen);
+     line    the same hide drawn on paper in one ink: the holes become dots, the cuts become hairlines.
+   Three layouts, each in a light and a dark colourway:
+     kelir   the screen itself: the gunungan's shadow cast in lamplight, the names under it;
+     tatah   the gunungan drawn large as the card's frame, the names in an arched window at its heart;
+     condong the gunungan leaning in from the right edge, as the dalang plants it before the play; wording flush left.
+   Cover: tap "Buka Jemputan". On the screen the shadow swells and softens as the puppet is drawn back to the lamp;
+   on paper the gunungan sweeps aside, as it does to open a play. */
 let wyN=0;
 const f1=v=>(+v).toFixed(1);
-// the leaf outline from a half-width profile, so the edge flames and inner borders can follow it
-const W=t=>t<.62?92*Math.pow(Math.sin(t/.62*Math.PI/2),1.55)+.4:92-34*Math.pow((t-.62)/.38,1.6);
-const Y=t=>4+268*t;
-function edge(k){let r='';for(let i=0;i<=60;i++){const t=i/60;r+=`${i?'L':'M'}${f1(100+W(t)*k)} ${f1(Y(t))}`}let l='';for(let i=60;i>=0;i--){const t=i/60;l+=`L${f1(100-W(t)*k)} ${f1(Y(t))}`}return r+l}
-function flames(){let d='';for(let i=3;i<58;i+=2){const t=i/60,t2=(i+1)/60,x=W(t),y=Y(t),dx=W(t2)-x,dy=Y(t2)-y,L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L;
-  for(const s of [1,-1]){const bx=100+s*x,tx=bx+s*nx*6+dx*.5,ty=y+ny*6+dy*.5;d+=`M${f1(bx)} ${f1(y)}Q${f1(bx+s*nx*2)} ${f1(y+ny*2-1.5)} ${f1(tx)} ${f1(ty)}Q${f1(bx+s*nx*1.5+dx*.6)} ${f1(y+ny*1.5+dy*.6)} ${f1(100+s*W(t2+.004))} ${f1(Y(t2+.004))}`}}return d}
-// spiral branch, s = side
-function branch(x0,y0,s,L,turn){let d=`M${x0} ${y0}`;let x=x0,y=y0,a=-Math.PI/2+s*1.15,st=L/16;const pts=[];
-  for(let i=0;i<22;i++){const k=i/22;a+=s*(.02+k*k*turn*1.6);const r=st*(1-k*.55);x+=Math.cos(a)*r;y+=Math.sin(a)*r;d+=`L${f1(x)} ${f1(y)}`;pts.push([x,y,a])}
+/* the leaf: half-width profile from the tip (t=0, y=6) to the foot (t=1, y=258) */
+const wHW=t=>t<.6?92*Math.pow(Math.sin(t/.6*Math.PI/2),1.3):92-20*Math.pow((t-.6)/.4,1.5);
+const wHY=t=>6+252*t;
+const wOut=(()=>{const P=[],N=96;for(let i=0;i<=N;i++){const t=i/N;P.push([100+wHW(t),wHY(t)])}
+  for(let i=1;i<8;i++)P.push([172-144*i/8,258]);for(let i=N;i>0;i--){const t=i/N;P.push([100-wHW(t),wHY(t)])}return P})();
+// an inset copy of a closed outline, d units inward (mitred, clamped at the tip)
+function wInset(P,d){const n=P.length,sn=[];
+  for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;sn.push([-dy/l,dx/l])}
+  // which way is in: test the first right-side segment
+  const s=sn[3][0]<0?1:-1;
+  return P.map((p,i)=>{const n1=sn[(i-1+n)%n],n2=sn[i];let nx=n1[0]+n2[0],ny=n1[1]+n2[1];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+    const m=Math.min(2.6,1/Math.max(.2,nx*n2[0]+ny*n2[1]));let x=p[0]+s*nx*d*m,y=p[1]+s*ny*d*m;
+    if(p[0]>100.5&&x<100)x=100;if(p[0]<99.5&&x>100)x=100;return [x,y]})}
+const wPath=P=>P.map((p,i)=>(i?'L':'M')+f1(p[0])+' '+f1(p[1])).join('')+'Z';
+// points every s units along a closed outline, with the direction of travel
+function wAlong(P,s,off=0){const out=[];let acc=-off;
+  for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    while(acc+s<=l){acc+=s;const k=acc/l;out.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,Math.atan2(b[1]-a[1],b[0]-a[0])])}acc-=l}return out}
+/* the flame edge: tongues of hide along both sides, leaning up toward the tip */
+const wFlames=(()=>{const R=[];for(let i=0;i<=96;i++){const t=i/96;R.push([100+wHW(t),wHY(t)])}
+  const pts=wAlong(R.concat([[172,258.1]]),7.2,-1.6).filter(p=>p[1]>13&&p[1]<253);let d='';
+  for(let i=0;i<pts.length-1;i++){const [ax,ay]=pts[i],[bx,by]=pts[i+1],tx=bx-ax,ty=by-ay,l=Math.hypot(tx,ty),ux=tx/l,uy=ty/l,nx=uy,ny=-ux;
+    const mx=(ax+bx)/2,my=(ay+by)/2,h=5.4+1.2*Math.sin(i*.9),px=mx+nx*h-ux*5,py=my+ny*h-uy*5;
+    for(const sg of [1,-1]){const X=x=>f1(100+sg*(x-100));
+      d+=`M${X(ax)} ${f1(ay)}C${X(ax+nx*3.4+ux*1.2)} ${f1(ay+ny*3.4+uy*1.2)} ${X(px+ux*1.6)} ${f1(py+uy*1.6)} ${X(px)} ${f1(py)}C${X(mx+nx*2.6)} ${f1(my+ny*2.6)} ${X(mx+nx*.6+ux*2.2)} ${f1(my+ny*.6+uy*2.2)} ${X(bx)} ${f1(by)}Z`}}
+  return d})();
+/* the tatah bands inside the border: round punches, then lens cuts, between hairlines */
+const wIn={a:wInset(wOut,4.3),l1:wInset(wOut,7.6),b:wInset(wOut,11.2),l2:wInset(wOut,14.8),f:wInset(wOut,16.4)};
+const wDots=wAlong(wIn.a,3.5).map(([x,y])=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="1"/>`).join('');
+const wLens=wAlong(wIn.b,5.2).map(([x,y,a])=>`<path d="M0 -2.2Q.95 0 0 2.2Q-.95 0 0 -2.2Z" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a*180/Math.PI)})"/>`).join('');
+/* a spiral branch: up and out, then curling in, s = side */
+function wBranch(x0,y0,s,L,turn,n=22){let d=`M${x0} ${y0}`,x=x0,y=y0,a=-Math.PI/2+s*1.05;const st=L/15,pts=[];
+  for(let i=0;i<n;i++){const k=i/n;a+=s*(.03+k*k*turn*1.7);const r=st*(1-k*.55);x+=Math.cos(a)*r;y+=Math.sin(a)*r;d+=`L${f1(x)} ${f1(y)}`;pts.push([x,y,a])}
   return {d,pts}}
-// the tree: branches and leaves (computed once)
-let BR='',LV='';
-for(const [y,L,tu] of [[64,50,.4],[100,84,.36],[142,104,.34],[184,96,.38]])for(const s of [-1,1]){const b=branch(100,y,s,L,tu);BR+=b.d;
-  b.pts.forEach(([x,y2,a],i)=>{if(i%2!==1||i>19)return;const deg=a*180/Math.PI;LV+=`<path d="M0 0q2.8-5.4 0-11q-2.8 5.4 0 11z" transform="translate(${f1(x)} ${f1(y2)}) rotate(${f1(deg+s*(((i-1)/2)%2?55:-55)-90+180)})"/>`})}
-const AWAN=s=>`M${100+s*14} 232c${s*10} -2 ${s*22} -10 ${s*20} -22c${-s*2} -9 ${-s*14} -10 ${-s*16} -2c${-s*1} 6 ${s*6} 8 ${s*8} 3M${100+s*40} 238c${s*8} -2 ${s*16} -10 ${s*14} -18c${-s*2} -6 ${-s*10} -6 ${-s*11} 0`;
-const TRUNK='M100 236C98 206 103 180 99 150C96 120 102 90 100 40';
-const ROOF='M54 232L68 218H132L146 232ZM68 218L80 207H120L132 218ZM80 207L93 196H107L120 207Z';
-const BASE='M62 272V232H138V272ZM44 272H156V280H44ZM36 280H164V288H36Z';
-// the hide: solid leather, punched with a lattice of small holes inside the border, with the tree and gateway left solid
-const WY_MASK=K.uri(`<svg ${NS} viewBox="-12 -6 224 300"><defs>
-  <pattern id="p" width="4.6" height="4" patternUnits="userSpaceOnUse"><circle cx="1.15" cy="1" r=".72"/><circle cx="3.45" cy="3" r=".72"/></pattern>
-  <clipPath id="c"><path d="${edge(.9)}Z"/></clipPath>
-  <mask id="m" maskUnits="userSpaceOnUse" x="-12" y="-6" width="224" height="300">
-   <path d="${edge(1)}Z${flames()}" fill="#fff"/><path d="${ROOF}${BASE}" fill="#fff"/>
-   <rect x="0" y="0" width="200" height="232" fill="url(#p)" clip-path="url(#c)"/>
-   <path d="${edge(.91)}" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="3 2.2"/>
-   <g fill="none" stroke="#fff" stroke-linecap="round"><path d="${TRUNK}" stroke-width="7"/><path d="${BR}" stroke-width="3.4"/><path d="${AWAN(1)}${AWAN(-1)}" stroke-width="3.4"/></g>
-   <g fill="#fff" stroke="#fff" stroke-width="1.6">${LV}</g><path d="M100 14l7 11-7 11-7-11z" fill="#fff"/><circle cx="100" cy="11" r="3.4" fill="#fff"/>
-   <path d="M58 230.5L69 220H131L142 230.5M71 216L81 209H119L129 216M83 205L94 198H106L117 205" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="2 1.6"/>
-   <path d="M71 267V241H95V267ZM105 267V241H129V267Z" fill="#000"/><path d="M48 276H152M40 284H160" stroke="#000" stroke-width="1" stroke-dasharray="1.6 1.6"/>
-  </mask></defs><rect x="-12" y="-6" width="224" height="300" mask="url(#m)"/></svg>`);
-// paint on the hide: gold prada lines and one colour, drawn in the same box; uses the theme through CSS variables
-const wyPaint=()=>`<svg class="wy-paint" viewBox="-12 -6 224 300" aria-hidden="true">
-  <path d="${flames()}" style="fill:var(--accent)" opacity=".75"/>
-  <path d="${edge(.955)}Z" fill="none" style="stroke:var(--gold)" stroke-width="2.2"/><path d="${edge(.975)}Z" fill="none" style="stroke:var(--accent)" stroke-width="1"/>
-  <g fill="none" stroke-linecap="round"><path d="${TRUNK}" style="stroke:var(--accent)" stroke-width="4.6"/><path d="${TRUNK}" style="stroke:var(--gold)" stroke-width="1.6"/>
-   <path d="${BR}" style="stroke:var(--gold)" stroke-width="1.5"/><path d="${AWAN(1)}${AWAN(-1)}" style="stroke:var(--gold)" stroke-width="1.5"/></g>
-  <g style="fill:var(--accent)" opacity=".9">${LV}</g><path d="M100 17l4.6 8-4.6 8-4.6-8z" style="fill:var(--gold)"/>
-  <path d="${ROOF}" style="fill:var(--accent)"/><path d="M54 232L68 218H132L146 232M68 218L80 207H120L132 218M80 207L93 196H107L120 207" fill="none" style="stroke:var(--gold)" stroke-width="1.2"/>
-  <path d="M62 272V232H138V272Z" fill="none" style="stroke:var(--gold)" stroke-width="1.4"/><path d="M71 267V241H95V267ZM105 267V241H129V267Z" fill="none" style="stroke:var(--gold)" stroke-width="1.2"/>
-  <path d="M44 272H156V280H44ZM36 280H164V288H36Z" style="fill:var(--accent)" opacity=".8"/><path d="M44 272H156M36 280H164M36 288H164" style="stroke:var(--gold)" stroke-width=".9"/></svg>`;
-// the puppet: horn rod, leather (masked), paint (masked), and a grain pass over both
-const wyPuppet=()=>`<span class="wy-pup"><i class="wy-rod"></i><span class="wy-hide"><i class="wy-skin"></i><span class="wy-pt">${wyPaint()}</span><i class="wy-grain"></i></span></span>`;
-const wyVars=c=>`--wymask:${WY_MASK};--hide:${c.hide}`;
+const wLeaf=(x,y,deg)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg)})"><path class="wy-lf" d="M0 0Q3.3 -6 0 -12.5Q-3.3 -6 0 0Z"/><path class="wy-cl" d="M0 -1.5V-10"/></g>`;
+function wTree(levels,top,bottom){let br='',lv='';
+  for(const [y,L,tu] of levels)for(const s of [-1,1]){const b=wBranch(100,y,s,L,tu);br+=b.d;
+    b.pts.forEach(([x,y2,a],i)=>{if(i%3!==1||i>17)return;lv+=wLeaf(x,y2,a*180/Math.PI+90+s*(i%2?-62:62))})}
+  const trunk=`M100 ${bottom}C98.4 ${f1(bottom-(bottom-top)*.3)} 101.6 ${f1(bottom-(bottom-top)*.6)} 100 ${top}`;
+  // cut-outline trick: a wide stroke in the cut colour under a narrower one in the hide colour
+  return `<path class="wy-co" d="${trunk}" stroke-width="7.6"/><path class="wy-hs" d="${trunk}" stroke-width="5.8"/>
+    <path class="wy-co" d="${br}" stroke-width="4.4"/><path class="wy-hs" d="${br}" stroke-width="2.8"/>${lv}
+    <path class="wy-cl" d="${trunk}" stroke-width=".7" stroke-dasharray="2.4 2.2"/>
+    <g transform="translate(100 ${top-2})"><path class="wy-lf" d="M0 0Q6 -8 0 -19Q-6 -8 0 0Z"/><path class="wy-cl" d="M0 -3V-15M-2.2 -6Q0 -9 2.2 -6"/></g>`}
+// cloud scrolls (awan larat) either side of the trunk's foot
+const wAwan=y=>{let d='';for(const s of [1,-1]){const X=v=>f1(100+s*v);
+  d+=`M${X(6)} ${y}C${X(18)} ${y-1} ${X(30)} ${y-9} ${X(28)} ${y-19}C${X(26)} ${y-27} ${X(14)} ${y-27} ${X(13)} ${y-20}C${X(12)} ${y-14} ${X(20)} ${y-13} ${X(21)} ${y-18}`
+    +`M${X(34)} ${y+5}C${X(46)} ${y+3} ${X(58)} ${y-6} ${X(55)} ${y-15}C${X(52)} ${y-22} ${X(42)} ${y-21} ${X(42)} ${y-15}C${X(42)} ${y-11} ${X(48)} ${y-10} ${X(49)} ${y-14}`}
+  return `<path class="wy-co" d="${d}" stroke-width="4.2"/><path class="wy-hs" d="${d}" stroke-width="2.6"/>`};
+// the pavilion (balai) at the foot of the tree: tiered roof and a latticed base, no doors or figures
+const wBalai=`<path class="wy-sl" d="M48 222L64 208H136L152 222ZM64 208L78 197H122L136 208ZM78 197L92 187H108L122 197Z"/>
+  <path class="wy-cl" d="M56 219H144M70 205.5H130M84 194.5H116" stroke-width=".7" stroke-dasharray="1.6 1.6"/>
+  <path class="wy-sl" d="M58 222H142V246H58Z"/><path class="wy-cl" d="M66 228H134V240H66Z" stroke-width=".7"/>
+  <path class="wy-cl" d="${Array.from({length:11},(_,i)=>`M${72+i*6} 228V240`).join('')}" stroke-width=".6"/>`;
+const wFoot=`<path class="wy-sl" d="M40 258H160L148 267H52Z"/><path class="wy-cl" d="M50 261.8H150" stroke-width=".6" stroke-dasharray="1.4 1.4"/><path class="wy-sl" d="M93 267H107L104 276H96Z"/>`;
+/* the window in the heart of the tatah layout: an ogee arch, edged with a band of punches */
+const wCart='M38 248V160C38 136 86 134 100 112C114 134 162 136 162 160V248Z';
+const wCartIn='M43.5 243V161C43.5 140 89 139 100 120.5C111 139 156.5 140 156.5 161V243Z';
+/* one gunungan. cart = with the window (and a shorter tree above it), else the full tree over the pavilion */
+function wKayon(cart){const id='wyk'+(++wyN);
+  const tree=cart?wTree([[46,34,.46],[70,50,.42],[94,60,.38]],30,114):wTree([[64,40,.42],[96,62,.36],[130,76,.34],[164,72,.38]],34,226)+wAwan(234);
+  // punches along the window: walk its edge
+  let cd='';if(cart){const P=[];for(let i=0;i<=26;i++)P.push([41,246-84*i/26]);
+      for(let i=1;i<=24;i++){const u=i/24;const x=41+(59)*u;const y=161-(20+5*Math.sin(u*Math.PI))*Math.pow(u,.9)-26*Math.pow(u,2.4);P.push([x,y])}
+      const R=P.map(([x,y])=>[200-x,y]).reverse();const all=P.concat(R.slice(1));
+      cd=wAlong(all.concat([[159,246]]),4,0).filter(p=>p[1]<243).map(([x,y])=>`<circle cx="${f1(x)}" cy="${f1(y)}" r=".8"/>`).join('')}
+  return `<svg class="wy-kay" viewBox="-14 -14 228 302" aria-hidden="true"><defs>
+    <pattern id="${id}p" width="5" height="4.4" patternUnits="userSpaceOnUse"><circle class="wy-ho" cx="1.25" cy="1.1" r=".72"/><circle class="wy-ho" cx="3.75" cy="3.3" r=".72"/></pattern>
+    <clipPath id="${id}c"><path d="${wPath(wIn.f)}"/></clipPath></defs>
+    <path class="wy-fl" d="${wFlames}"/>
+    <path class="wy-hide" d="${wPath(wOut)}"/>
+    <path class="wy-edge" d="${wPath(wOut)}"/>
+    <g class="wy-ho">${wDots}</g><path class="wy-cl" d="${wPath(wIn.l1)}" stroke-width=".75"/>
+    <g class="wy-ho">${wLens}</g><path class="wy-cl" d="${wPath(wIn.l2)}" stroke-width=".75"/>
+    <rect x="0" y="0" width="200" height="${cart?250:252}" fill="url(#${id}p)" clip-path="url(#${id}c)"/>
+    <g clip-path="url(#${id}c)">${tree}${cart?'':wBalai}</g>
+    ${cart?`<path class="wy-win" d="${wCart}"/><path class="wy-cl" d="${wCartIn}" stroke-width=".75"/><g class="wy-ho">${cd}</g>`:''}
+    <path class="wy-hide" d="M100 -4l5 8-5 9-5-9z"/><path class="wy-edge" d="M100 -4l5 8-5 9-5-9z"/>${wFoot}</svg>`}
+
+const wLay=th=>th.c.lay||'kelir';
+const wGlyph=K.uri(`<svg ${NS} viewBox="-14 -14 228 302"><path fill-rule="evenodd" d="${wPath(wOut)}${wFlames}M100 -4l5 8-5 9-5-9z${wPath(wIn.l2)}"/><path d="M97 250V40h6v210zM100 120l-38-30 4-5 34 27 34-27 4 5zM100 170l-50-36 4-5 46 33 46-33 4 5z"/><path d="M40 258H160V272H40Z"/></svg>`);
+const wV=c=>`--wyg:${wGlyph};--scr:${c.scr||c.ground};--wln:${c.ln||c.gold};--wshd:${c.shd||'#000'};--whol:${c.hol||c.scr||c.ground};--wglow:${c.glow||'transparent'};--wnm:${c.nm};--wlab:${c.lab};--pbl:${c.dk?'multiply':'soft-light'}`;
+const wDiv='<i class="wy-dv" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>';
+// the wording, in the order each layout reads it
+// names shrink with their length, so each stays on one line in the width its layout gives it
+const wCap={kelir:13.5,tatah:9.6,condong:11.5};
+function wWords(o,L,lay,tagN,cls){const [n1,n2]=coverNames(o),r=cls?' reveal':'';
+  const ln=Math.max(String(n1||'').length,String(n2||'').length+1.3),ns=Math.max(.6,Math.min(1,(wCap[lay]||12)/ln)).toFixed(3);
+  const names=`<div class="wy-head${r}"><${tagN} class="wy-names" style="--ns:${ns}"><span>${esc(n1)}</span><span><i>&amp;</i> ${esc(n2)}</span></${tagN}></div>`,
+    evp=`<p class="wy-ev${r}">${ev(o,L)}</p>`,dt=`<p class="wy-dt${r?' reveal d2':''}">${esc(fmtDate(o.date,o.lang))}</p>`;
+  return lay==='kelir'?names+`<div class="wy-sub${r?' reveal d2':''}">${wDiv}<p class="wy-ev">${ev(o,L)}</p><p class="wy-dt">${esc(fmtDate(o.date,o.lang))}</p></div>`
+    :evp+names+wDiv+dt}
+
 FAMILY({key:'wayang',name:'Wayang Kulit',meaning:'Shadow-play puppet',
-  blurb:'A gunungan made as a real shadow-play puppet: punched rawhide painted in gold, glowing in lamplight. It sweeps aside to open, and its shadow falls on the screen behind your names.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1400,
-  page(o,th,L){const [n1,n2]=coverNames(o),c=th.c,en=o.lang==='en';
-    return `<section class="page pg-wayang2" style="${wyVars(c)}"><i class="wy-dark"></i>
-      <div class="wy-screen reveal"><i class="wy-lamp"></i><i class="wy-shadow"></i>
-        <div class="wy-txt"><p class="wy-k kicker">${ev(o,L)}</p><h1 class="wy-names">${esc(n1)}<span>&amp;</span>${esc(n2)}</h1>
-        <i class="wy-rule"></i><p class="wy-date">${esc(fmtDate(o.date,o.lang))}</p>${o.venue?`<p class="wy-ven">${esc(o.venue)}</p>`:''}</div></div>
-      <a class="wy-pill reveal d2" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></section>`},
-  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),c=th.c,en=o.lang==='en';
-    return `<div class="cover cv-wayang2" style="${wyVars(c)}"><i class="wy-dark"></i><i class="wy-lamp"></i>
-      <div class="wy-head"><p class="wy-k">${ev(o,L)}</p><p class="wy-n">${esc(n1)} <span>&amp;</span> ${esc(n2)}</p></div>
-      <div class="wy-stage">${wyPuppet()}</div>
-      <div class="wy-foot">${guest?`<p class="wy-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="wy-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
-  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+wyVars(th.c);const sc=$('.scroller',el);
+  blurb:'The gunungan of the shadow play, punched hide drawn in fine line: as a shadow on the screen, as the frame, or leaning in from the edge.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1300,
+  page(o,th,L){const en=o.lang==='en',lay=wLay(th),tm=timeRange(o.start,o.end,o.lang),cart=lay==='tatah';
+    const ven=o.venue?`<p class="wy-ven reveal d2">${esc(o.venue)}</p>`:'';
+    return `<section class="page pg-wayang wy-${lay}${th.c.dk?' wy-dk':''}" style="${wV(th.c)}">
+      <div class="wy-fold"><i class="wy-gr"></i>
+        ${lay==='kelir'?`<div class="wy-cast reveal">${wKayon(false)}</div><div class="wy-txt">${wWords(o,L,lay,'h1',1)}${ven}</div>`
+        :cart?`<div class="wy-frame reveal">${wKayon(true)}<div class="wy-cart">${wWords(o,L,lay,'h1',1)}</div></div>${ven}`
+        :`<div class="wy-lean"><i class="wy-rod"></i>${wKayon(false)}</div><div class="wy-txt">${wWords(o,L,lay,'h1',1)}${ven}</div>`}
+      </div>
+      <div class="wy-more">
+        ${o.bismillah?'<p class="wy-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
+        ${wDiv}${o.hijri?`<p class="wy-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="wy-tm">${tm}</p>`:''}
+        <a class="wy-btn" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const en=o.lang==='en',lay=wLay(th);
+    const foot=`<div class="wy-foot">${guest?`<p class="wy-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="wy-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div>`;
+    return `<div class="cover cv-wayang wy-${lay}${th.c.dk?' wy-dk':''}" style="${wV(th.c)}"><i class="wy-gr"></i>
+      ${lay==='kelir'?`<div class="wy-cast">${wKayon(false)}</div><div class="wy-txt">${wWords(o,L,lay,'p')}</div>`
+      :lay==='tatah'?`<div class="wy-frame">${wKayon(true)}<div class="wy-cart">${wWords(o,L,lay,'p')}</div></div>`
+      :`<div class="wy-lean"><i class="wy-rod"></i>${wKayon(false)}</div><div class="wy-txt">${wWords(o,L,lay,'p')}</div>`}${foot}</div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+wV(th.c);el.classList.add('wy-'+wLay(th));const sc=$('.scroller',el),pg=$('.pg-wayang',el);
+    const ph=$('.couple-ph.front',el),more=$('.wy-more',el);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
     $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // same keys as before so published cards keep working; lay = which of the three layouts, dk = dark ground
   themes:[
-    {k:'merah',n:'Merah',desc:'Red-painted gunungan in lamplight',c:{ground:'#1a0f0a',sheet:'#f6e6c6',ink:'#2a170c',accent:'#8c1f1c',gold:'#d9a441',pagefg:'#f3e2c0',hide:'#c99a5a'}},
-    {k:'biru',n:'Biru',desc:'Indigo-painted gunungan, night blue',c:{ground:'#0b1323',sheet:'#f3e7cc',ink:'#141a2b',accent:'#24406e',gold:'#d6a64b',pagefg:'#eae2cf',hide:'#c69c62'}},
-    {k:'hijau',n:'Hijau',desc:'Green-painted gunungan, forest dark',c:{ground:'#0d1911',sheet:'#f1e6c6',ink:'#13200f',accent:'#2f5d3a',gold:'#cfa24a',pagefg:'#e9e2c8',hide:'#c49a5c'}},
-    {k:'senja',n:'Senja',desc:'Rose-painted gunungan at dusk',c:{ground:'#28101e',sheet:'#f8e2cc',ink:'#2a1220',accent:'#8a2c4c',gold:'#e0a65a',pagefg:'#f6e0d6',hide:'#cc9a66'}},
-    {k:'kunyit',n:'Kunyit',desc:'Turmeric light, umber ground',c:{ground:'#2e1c06',sheet:'#fbeab8',ink:'#2b1906',accent:'#8a4614',gold:'#e8b640',pagefg:'#fbedc9',hide:'#d1a050'}},
-    {k:'gading',n:'Gading',desc:'Pale hide on an ivory ground',c:{ground:'#e8dcc4',sheet:'#fff6e2',ink:'#2d2116',accent:'#7a3b22',gold:'#b88a3e',pagefg:'#2d2116',hide:'#c9a06a'}},
-    {k:'malam',n:'Malam',desc:'Black-and-gold gunungan, one lamp',c:{ground:'#070708',sheet:'#ecdcb4',ink:'#0d0b09',accent:'#2a211a',gold:'#d2a650',pagefg:'#e9dcc0',hide:'#b98c50'}},
-    {k:'ungu',n:'Ungu',desc:'Plum-painted gunungan in amber light',c:{ground:'#1c1028',sheet:'#f3e4cc',ink:'#1e1129',accent:'#5b2d7a',gold:'#d4a457',pagefg:'#ede0ee',hide:'#c89a62'}},
+    {k:'merah',n:'Merah',desc:'Maroon, the gunungan in gold line framing your names',c:{show:1,lay:'tatah',dk:1,ground:'#3a1116',scr:'#3a1116',sheet:'#fbf2e2',ink:'#33201a',accent:'#7d1f22',gold:'#c9a25a',pagefg:'#f5e6d0',ln:'#d4ad62',nm:'#f4dfb4',lab:'#dcb978'}},
+    {k:'biru',n:'Biru',desc:'Indigo, the gunungan leaning in from the edge in gold',c:{show:1,lay:'condong',dk:1,ground:'#131b31',scr:'#131b31',sheet:'#f8f3e6',ink:'#1f2536',accent:'#253a6b',gold:'#c7a35c',pagefg:'#eceef3',ln:'#cfac62',nm:'#f0dfb4',lab:'#d6b874'}},
+    {k:'hijau',n:'Hijau',desc:'Pale sage paper, the gunungan framing your names in green',c:{show:1,lay:'tatah',ground:'#eceee1',scr:'#eceee1',sheet:'#fbfcf5',ink:'#25302a',accent:'#2c5139',gold:'#8c7a44',pagefg:'#25302a',ln:'#2f5538',nm:'#22422c',lab:'#56684a'}},
+    {k:'senja',n:'Senja',desc:'Dusk, the shadow on a screen lit rose and amber',c:{lay:'kelir',dk:1,ground:'#241019',scr:'#241019',sheet:'#faf0e6',ink:'#2c1820',accent:'#842c4a',gold:'#dca35c',pagefg:'#f5e2da',shd:'#13070c',hol:'#f3b874',glow:'#c9663e',nm:'#f7dcbc',lab:'#e6ad82'}},
+    {k:'kunyit',n:'Kunyit',desc:'Turmeric paper, the gunungan leaning in, in umber ink',c:{show:1,lay:'condong',ground:'#f5e8c6',scr:'#f5e8c6',sheet:'#fffaea',ink:'#33230f',accent:'#7c4313',gold:'#a5772c',pagefg:'#33230f',ln:'#77461a',nm:'#5b3210',lab:'#88602a'}},
+    {k:'gading',n:'Gading',desc:'The lit screen, the gunungan cast on it in shadow',c:{show:1,lay:'kelir',ground:'#eee1c3',scr:'#f3e6c9',sheet:'#fffaf0',ink:'#2c2016',accent:'#7a3b22',gold:'#a8803e',pagefg:'#2c2016',shd:'#2a1c13',glow:'#fff3d6',nm:'#2a1c13',lab:'#7a3b22'}},
+    {k:'malam',n:'Malam',desc:'Night, one lamp shining through the punched hide',c:{show:1,lay:'kelir',dk:1,ground:'#0d0b0a',scr:'#0d0b0a',sheet:'#f6eedc',ink:'#1c1712',accent:'#4a3416',gold:'#d3a752',pagefg:'#ede1c6',shd:'#050404',hol:'#f2c46c',glow:'#b8691f',nm:'#f2deae',lab:'#d9b066'}},
+    {k:'ungu',n:'Ungu',desc:'Plum, the gunungan in gold line framing your names',c:{lay:'tatah',dk:1,ground:'#24142f',scr:'#24142f',sheet:'#f7f0f4',ink:'#271a2e',accent:'#5b2d7a',gold:'#cfa65e',pagefg:'#f1e6f0',ln:'#d6b06a',nm:'#f2e0b8',lab:'#d8b67c'}},
   ]});
