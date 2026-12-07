@@ -7957,6 +7957,177 @@ tr:last-child td{border-bottom:0}
 .inv .cv-kelip.klp-pohon .klp-txt:has(.cv-mono){top:auto}
 .inv .klp-pohon .klp-names.klp-long{font-size:clamp(38px,11cqi,44px);line-height:1.02}
 .inv .klp-tebing .klp-names.klp-long{font-size:clamp(40px,12cqi,48px)}
+/* ===== kenangan (2026-12-08): maroon satin, a collage of gilt frames, one big monogram initial ===== */
+.inv .cv-kenangan,.inv .pg-kenangan,.fam-kenangan{--kfoil:linear-gradient(118deg,var(--kfd) 0%,var(--kfo) 18%,var(--gold) 36%,var(--kfo) 52%,var(--kfd) 70%,var(--gold) 84%,var(--kfo) 100%);
+  --kmono:linear-gradient(160deg,var(--kmg1) 0%,var(--kmg3) 38%,var(--kmg2) 62%,var(--kmg1) 100%)}
+/* frames: gilt metal, a narrow mat with a hairline, then the photo or a soft tone with a line drawing */
+.inv .kng-col{position:absolute;left:0;right:0;pointer-events:none}
+.inv .kng-fr{position:absolute;display:block;box-sizing:border-box;padding:3.5px;background:var(--kfoil);rotate:var(--r);aspect-ratio:4/5;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 16px 26px -12px rgba(0,0,0,.6),0 3px 6px -2px rgba(0,0,0,.35);transition:translate 1.2s cubic-bezier(.4,0,.2,1),opacity .7s .4s}
+.inv .kng-mt{display:block;width:100%;height:100%;box-sizing:border-box;padding:6px;background:var(--kmt);outline:.8px solid var(--kfd);outline-offset:-3.5px}
+.inv .kng-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;box-sizing:border-box;
+  background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%),var(--kph);box-shadow:inset 0 0 0 .8px color-mix(in srgb,var(--kfd) 55%,transparent)}
+.inv .kng-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.inv .kng-ph svg{width:30%;height:auto;fill:none;stroke:var(--kpi);stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.inv .kng-rect,.inv .kng-rect .kng-mt,.inv .kng-rect .kng-ph{border-radius:1.5px}
+.inv .kng-arch{aspect-ratio:3/4}
+.inv .kng-arch,.inv .kng-arch .kng-mt,.inv .kng-arch .kng-ph{border-radius:50% 50% 2px 2px/38% 38% 2px 2px}
+.inv .kng-arch .kng-ph svg{margin-top:18%}
+.inv .kng-oval,.inv .kng-oval .kng-mt,.inv .kng-oval .kng-ph{border-radius:50%}
+
+/* the initial: Bodoni Moda, very large, gilt (or the ink of a light satin), with a thin echo of itself set off behind */
+.inv .kng-hero{position:absolute;z-index:4;pointer-events:none;transition:transform 1.2s cubic-bezier(.4,0,.2,1),opacity .8s .3s}
+.inv .kng-mono{display:inline-flex;align-items:flex-end;line-height:1;font-family:"Bodoni Moda",serif;font-weight:500;font-variation-settings:"opsz" 14;font-style:normal;--kmz:58cqi;font-size:calc(var(--kmz)*min(var(--ms,1),1.15))}
+.inv .kng-mono b{position:relative;display:block;font-weight:500;line-height:.78}
+.inv .kng-mono b .f{display:block;background:var(--kmono);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.inv .kng-mono b .e{position:absolute;left:.035em;top:.03em;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.8px var(--kmg1);opacity:.4}
+.inv .kng-mono small{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:.26em;line-height:1;margin:0 0 .02em -.04em;color:var(--knm)}
+.inv .kng-mono small i{font-size:.62em;margin-right:.08em;color:var(--klab)}
+.inv .kng-mono.own{font-family:"Amiri","Aref Ruqaa",serif;font-size:calc(clamp(64px,22cqi,92px)*min(var(--ms,1),1.4));line-height:1.3;color:var(--knm);white-space:nowrap}
+.inv .kng-mono.own .mono-img{width:calc(clamp(120px,40cqi,170px)*min(var(--ms,1),1.3));height:calc(clamp(120px,40cqi,170px)*min(var(--ms,1),1.3));background:var(--kmg1)}
+
+/* type: names in Cormorant italic, the event title in italic, the date in small caps-free roman */
+.inv .kng-names{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;letter-spacing:0;text-transform:none;color:var(--knm);
+  --kfs:clamp(38px,11.4cqi,46px);--kav:84cqi;font-size:min(var(--kfs),calc(var(--kav)/(var(--kl,7)*.44)));line-height:1.02;margin:0;display:flex;flex-direction:column;align-items:center}
+.inv .kng-names span{white-space:nowrap}
+.inv .kng-names i{font-family:"Bodoni Moda",serif;font-style:italic;font-size:.5em;line-height:1.15;color:var(--klab)}
+.inv .kng-ev{margin:16px 0 0;display:flex;flex-direction:column;align-items:center;font-family:"Cormorant Garamond",serif;color:var(--pagefg);line-height:1.3}
+.inv .kng-ev i{font-style:italic;font-size:18px;color:var(--klab)}
+.inv .kng-ev span{font-size:17px;font-weight:600;letter-spacing:.03em;font-variant-numeric:lining-nums;margin-top:3px;padding-top:9px;position:relative}
+.inv .kng-ev span::before{content:"";position:absolute;left:50%;top:0;width:44px;height:1px;margin-left:-22px;background:var(--kfoil)}
+.inv .kng-ev em{font-style:normal;font-size:16px;margin-top:2px;color:var(--pagefg);opacity:.92}
+.inv .kng-txt{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .45s .2s}
+
+/* ---- cover ---- */
+.inv .cv-kenangan{overflow:hidden;background:var(--ksat) 0 0/100% 100% no-repeat,var(--ground);color:var(--pagefg);transition:opacity .5s .8s}
+.inv .kng-foot{position:absolute;z-index:5;left:8%;right:8%;bottom:5%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .45s .2s}
+.inv .kng-to{margin:0 0 14px;color:var(--pagefg)}
+.inv .kng-to small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:var(--klab)}
+.inv .kng-to b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;line-height:1.2;margin-top:1px}
+.inv .kng-open,.inv .kng-btn{position:relative;cursor:pointer;padding:12px 30px;border:0;border-radius:2px;white-space:nowrap;text-decoration:none;display:inline-block;
+  background:var(--kfoil);color:#2a1410;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 0 0 1px var(--kfd),0 10px 20px -10px rgba(0,0,0,.6)}
+.inv .kng-open::after,.inv .kng-btn::after{content:"";position:absolute;inset:3px;border:.8px solid rgba(60,30,10,.45);border-radius:1px;pointer-events:none}
+.inv .kng-open:focus-visible,.inv .kng-btn:focus-visible{outline:2px solid var(--kfo);outline-offset:5px}
+
+/* kolaj: frames fanned across the head, the initial in front, the wording centred below */
+.inv .cv-kenangan.kng-kolaj .kng-col{top:3.5%;height:40%}
+.inv .kng-kolaj .kng-hero{left:0;right:0;display:flex;justify-content:center}
+.inv .cv-kenangan.kng-kolaj .kng-hero{top:23.5%}
+.inv .cv-kenangan.kng-kolaj .kng-txt{left:7%;right:7%;top:49%}
+/* susun: frames down the right, the initial on the left, the wording flush left */
+.inv .cv-kenangan.kng-susun .kng-col{top:3%;height:48%}
+.inv .kng-susun .kng-hero{left:5%}
+.inv .kng-susun .kng-mono{--kmz:70cqi}
+.inv .kng-susun .kng-mono small{display:none}
+.inv .cv-kenangan.kng-susun .kng-hero{top:5.5%}
+.inv .kng-susun .kng-txt{align-items:flex-start;text-align:left}
+.inv .cv-kenangan.kng-susun .kng-txt{left:9%;right:7%;top:46.5%}
+.inv .kng-susun .kng-names{align-items:flex-start;--kav:80cqi}
+.inv .kng-susun .kng-names i{margin-left:.9em}
+.inv .kng-susun .kng-ev{align-items:flex-start}
+.inv .kng-susun .kng-ev span::before{left:0;margin-left:0}
+.inv .cv-kenangan.kng-susun .kng-foot{left:9%;align-items:flex-start;text-align:left}
+
+/* cover options: the monogram is always drawn; with the names hidden it stands alone; the wording stays where the layout puts it */
+.inv .cv-kenangan .kng-txt[style*="top: 50%"]{top:49%!important;translate:none!important}
+.inv .cv-kenangan.kng-susun .kng-txt[style*="top: 50%"]{top:46.5%!important}
+.inv .cv-kenangan .kng-txt:has(.kng-names.cv-gone) .kng-ev{margin-top:0}
+
+/* the opening: the frames drift apart and fade, the initial grows a little and fades, then the card goes */
+.inv.opening .cv-kenangan .kng-fr:nth-child(1){translate:-14% -6%;opacity:0}
+.inv.opening .cv-kenangan .kng-fr:nth-child(2){translate:14% -8%;opacity:0}
+.inv.opening .cv-kenangan .kng-fr:nth-child(3){translate:0 -12%;opacity:0}
+.inv.opening .cv-kenangan .kng-hero{transform:scale(1.08);opacity:0}
+.inv.opening .cv-kenangan .kng-txt,.inv.opening .cv-kenangan .kng-foot{opacity:0}
+.inv.opening .cv-kenangan{opacity:0}
+
+/* ---- page: the first screen repeats the layout with more frames, then the time and a button ---- */
+.inv .pg-kenangan{background:transparent;color:var(--pagefg);justify-content:flex-start;padding:0 0 34px}
+.inv.thumb .pg-kenangan,.inv:not(.skin) .pg-kenangan{background:var(--ksat) 0 0/100% 100% no-repeat,var(--ground)}
+.inv .kng-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:600px;overflow:hidden}
+.inv.thumb .kng-fold{height:100%;min-height:0}
+.inv .pg-kenangan.kng-kolaj .kng-col{top:3%;height:46%}
+.inv .pg-kenangan.kng-kolaj .kng-hero{top:27%}
+.inv .pg-kenangan.kng-kolaj .kng-txt{left:7%;right:7%;top:55%}
+.inv .pg-kenangan.kng-susun .kng-col{top:2.5%;height:56%}
+.inv .pg-kenangan.kng-susun .kng-hero{top:8%}
+.inv .pg-kenangan.kng-susun .kng-txt{left:9%;right:7%;top:56%}
+.inv .kng-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 12% 8px;width:100%;box-sizing:border-box}
+.inv .kng-bis{font-family:"Amiri",serif;font-size:20px;color:var(--knm);margin:0 0 12px}
+.inv .kng-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;margin:0;color:var(--pagefg)}
+.inv .kng-tm{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:16px;letter-spacing:.06em;margin:6px 0 0;color:var(--klab)}
+.inv .kng-btn{margin-top:22px}
+.inv.fam-kenangan.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-kenangan.immersive .kng-fold{opacity:var(--fade,1)}
+
+/* ---- skin: satin that stays put while ivory cards scroll over it; each card held by four gilt photo corners ---- */
+.fam-kenangan .scroller{background:var(--ksat) 0 0/100% 100% no-repeat,var(--ground)}
+.fam-kenangan.cardsecs .sec{position:relative;background:var(--sheet);color:var(--ink);border-radius:1px;padding-top:46px;padding-bottom:42px;
+  box-shadow:inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--gold) 70%,transparent),0 18px 30px -18px rgba(0,0,0,.6)}
+.fam-kenangan.cardsecs .sec::before{content:"";position:absolute;inset:-3px;pointer-events:none;z-index:2;
+  background:linear-gradient(135deg,var(--gold) 0 50%,transparent 50%) 0 0/26px 26px no-repeat,linear-gradient(225deg,var(--gold) 0 50%,transparent 50%) 100% 0/26px 26px no-repeat,
+    linear-gradient(45deg,var(--gold) 0 50%,transparent 50%) 0 100%/26px 26px no-repeat,linear-gradient(315deg,var(--gold) 0 50%,transparent 50%) 100% 100%/26px 26px no-repeat;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.fam-kenangan .sec h2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;font-size:34px;line-height:1.15;color:var(--accent)}
+.fam-kenangan .sec h2::after{content:"";display:block;width:120px;height:12px;margin:10px auto 0;background:var(--kdiv) center/120px 12px no-repeat}
+.fam-kenangan .sec,.fam-kenangan .sec p,.fam-kenangan .info b{color:var(--ink)}
+.fam-kenangan .info,.fam-kenangan .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-kenangan .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent)!important;padding:12px 6px!important}
+.fam-kenangan .info > div:last-child{border-bottom:0!important}
+.fam-kenangan .info span{color:var(--accent);font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.02em;text-transform:none;font-size:15px!important;opacity:1!important}
+.fam-kenangan .count b{color:var(--accent);font-family:"Bodoni Moda",serif;font-weight:400}
+.fam-kenangan .count span{font-size:12px!important;opacity:1!important}
+.fam-kenangan .sec div>span{font-size:12.5px!important}
+.fam-kenangan .att span{opacity:.85!important}
+.fam-kenangan .ibtn{border-radius:2px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 75%,transparent)}
+.fam-kenangan form input,.fam-kenangan form select,.fam-kenangan form textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 3%,var(--sheet));border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-kenangan .seg button{border-radius:2px;color:var(--ink);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-kenangan .seg button[aria-pressed="true"],.fam-kenangan button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-kenangan button.submit{border-radius:2px}
+.fam-kenangan .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-kenangan .foot{color:var(--pagefg)}
+
+/* the venue plate: a drawn street map with a gilt pin, the venue set large beneath it */
+.fam-kenangan .kng-plate{margin:22px -6px 4px;padding:16px 14px 18px;background:color-mix(in srgb,var(--accent) 5%,var(--sheet));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 70%,transparent),inset 0 0 0 4px color-mix(in srgb,var(--accent) 5%,var(--sheet)),inset 0 0 0 5px color-mix(in srgb,var(--gold) 35%,transparent)}
+.fam-kenangan .kng-plh{margin:2px auto 12px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--accent)!important}
+.fam-kenangan .kng-map{position:relative;aspect-ratio:16/9.5;overflow:hidden;background:color-mix(in srgb,var(--gold) 9%,var(--sheet));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-kenangan .kng-streets{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fam-kenangan .kng-streets .rv{fill:color-mix(in srgb,var(--accent) 12%,var(--sheet));stroke:color-mix(in srgb,var(--accent) 30%,transparent);stroke-width:.8}
+.fam-kenangan .kng-streets .wv{stroke:color-mix(in srgb,var(--accent) 35%,transparent);stroke-width:.7}
+.fam-kenangan .kng-streets .pk{fill:color-mix(in srgb,var(--gold) 16%,var(--sheet));stroke:color-mix(in srgb,var(--gold) 60%,transparent);stroke-width:.7;stroke-dasharray:1.5 2}
+.fam-kenangan .kng-streets .r2 path{stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:9}
+.fam-kenangan .kng-streets .r1 path{stroke:var(--sheet);stroke-width:7.4}
+.fam-kenangan .kng-streets .r0 path{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:1}
+.fam-kenangan .kng-streets .bl path{fill:color-mix(in srgb,var(--ink) 6%,transparent);stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:.6}
+.fam-kenangan .kng-streets .cp circle{fill:var(--sheet);stroke:color-mix(in srgb,var(--gold) 80%,transparent);stroke-width:.8}
+.fam-kenangan .kng-streets .cp path{fill:none;stroke:var(--accent);stroke-width:.8}.fam-kenangan .kng-streets .cp .cpf{fill:var(--accent)}
+.fam-kenangan .kng-streets text{font-family:"Cormorant Garamond",serif;font-size:9px;font-weight:600;fill:var(--accent);stroke:none}
+.fam-kenangan .kng-streets .sb path{stroke:var(--ink);stroke-width:.8;opacity:.6}
+.fam-kenangan .kng-pin{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-34px 0 0 -15px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--kfoil);
+  box-shadow:0 0 0 1px var(--kfd),3px -3px 8px -2px rgba(0,0,0,.35)}
+.fam-kenangan .kng-pin i{position:absolute;inset:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--sheet)}
+.fam-kenangan .kng-map::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:14px;margin:-6px 0 0 -23px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 8%,transparent)}
+.fam-kenangan .kng-cap{margin-top:14px}
+.fam-kenangan .kng-cap .kng-vd{border:0!important;padding:0!important}
+.fam-kenangan .kng-cap .kng-vd > span{display:none}
+.fam-kenangan .kng-cap .kng-vd b{display:block;font-family:"Bodoni Moda",serif;font-weight:400;font-size:24px;line-height:1.2;color:var(--accent)}
+.fam-kenangan .kng-cap .kng-vd p{font-family:"Cormorant Garamond",serif;font-size:16px!important;line-height:1.4;color:var(--ink)}
+.fam-kenangan .kng-cap .ibtns{margin-top:14px}
+
+@media (prefers-reduced-motion: reduce){.inv .cv-kenangan,.inv .kng-fr,.inv .kng-hero,.inv .kng-txt,.inv .kng-foot{transition:none}
+  .inv.opening .cv-kenangan .kng-fr,.inv.opening .cv-kenangan .kng-hero{translate:none;transform:none}}
+/* the page's own small rule under the date heading: the heading already carries the gilt divider */
+.fam-kenangan .sec > .rule{display:none}
+.fam-kenangan .kng-plh{text-align:center}
+/* the monogram alone (names hidden): the initial grows into the room the names left */
+.inv .cv-kenangan:has(.kng-names.cv-gone) .kng-mono{--kmz:70cqi}
+.inv .cv-kenangan.kng-kolaj:has(.kng-names.cv-gone) .kng-hero{top:25%}
+.inv .cv-kenangan.kng-kolaj:has(.kng-names.cv-gone) .kng-txt{top:60%!important}
+.inv .cv-kenangan.kng-susun:has(.kng-names.cv-gone) .kng-mono{--kmz:84cqi}
+.inv .cv-kenangan.kng-susun:has(.kng-names.cv-gone) .kng-txt{top:56%!important}
 /* ===== kerang ===== */
 /* sand linen lit from the top left (a darker cloth on the night colourways) */
 .inv .ke-linen{position:absolute;inset:0;background:var(--ground);overflow:hidden}
@@ -18201,7 +18372,7 @@ const NAME_FONTS={italianno:['Italianno',"'Italianno',cursive",'s'],greatvibes:[
 // the monogram fully visible and clear of other text, centring that actually moves the wording without
 // running into anything, and the names found and still clear in another font. Families with their own
 // (custom) monogram or centring are always in.
-const COVER_OK={font:new Set('akhbar akrilik akuarel alhambra anggur angsa anyaman azulejo bahagia baroque batik bauhaus bingkai buku bulan bungaraya bungatelur catur cermin chinoiserie debos deco dongeng editorial foto garis gerbang herb hibiskus hutan inai istana iznik jam jianzhi jubin kaca kalendar kaligrafi kalkir kampung kaset kerang kering kerongsang kertas kipas kolam komik konservatori kotak kraft kubah kunci label ladang lakaran lanskap lengkung lentera liar lili lilin lukisan majalah mancis marmar mawarhitam merak mihrab monogram monoline mughal muzium neon nouveau origami pasport pawagam payung pelamin peranakan pergola permaidani peta piksel pisang popup poskad pulau qandil quilling rama renda renda2 resit retro rimba riso rococo sakura sampul santorini satin sianotip silangkata sireh skrol songket sutera taman tasik teh tekan tekat tembikar tenun tezhip tiket timbul tingkap tipografi tirai tropika tulle ukiran vinyl warkah washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap'.split(' ')),mono:new Set('anyaman bulan bungatelur catur cermin chinoiserie dongeng herb hibiskus hutan inai jianzhi jubin kaca kaligrafi kampung kastil kerang kering kerongsang kertas kipas komik konservatori kubah kunci ladang lengkung lentera lukisan marmar mawarhitam merak mihrab monoline mughal muzium neon origami orkid pawagam payung pelamin peranakan pisang renda renda2 resit retro rimba riso sakura santorini satin sianotip sireh skrol tasik teh tekan telegram tembikar timbul tingkap tipografi tirai tulle ukiran washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap'.split(' ')),mid:new Set('anggur anyaman batik bungaraya catair catur cermin debos deco dongeng gerbang herb hutan jubin kaca kaligrafi kampung kastil kerang kerongsang kertas kolam komik konservatori kubah kunci ladang lakaran lanskap lengkung lili lilin lukisan marmar merak mihrab muzium nouveau orkid pawagam payung pelamin permaidani piksel pisang popup qandil renda renda2 resit riso rococo sakura satin sianotip songket taman tasik teh tekan tekat tembikar tezhip timbul tingkap tirai ukiran vinyl wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap'.split(' '))};
+const COVER_OK={font:new Set('akhbar akrilik akuarel alhambra anggur angsa anyaman azulejo bahagia baroque batik bauhaus bingkai buku bulan bungaraya bungatelur catur cermin chinoiserie debos deco dongeng editorial foto garis gerbang herb hibiskus hutan inai istana iznik jam jianzhi jubin kaca kalendar kaligrafi kalkir kampung kaset kerang kering kerongsang kertas kipas kolam komik konservatori kotak kraft kubah kunci label ladang lakaran lanskap lengkung lentera liar lili lilin lukisan majalah mancis marmar mawarhitam merak mihrab monogram monoline mughal muzium neon nouveau origami pasport pawagam payung pelamin peranakan pergola permaidani peta piksel pisang popup poskad pulau qandil quilling rama renda renda2 resit retro rimba riso rococo sakura sampul santorini satin sianotip silangkata sireh skrol songket sutera taman tasik teh tekan tekat tembikar tenun tezhip tiket timbul tingkap tipografi tirai tropika tulle ukiran vinyl warkah washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan'.split(' ')),mono:new Set('anyaman bulan bungatelur catur cermin chinoiserie dongeng herb hibiskus hutan inai jianzhi jubin kaca kaligrafi kampung kastil kerang kering kerongsang kertas kipas komik konservatori kubah kunci ladang lengkung lentera lukisan marmar mawarhitam merak mihrab monoline mughal muzium neon origami orkid pawagam payung pelamin peranakan pisang renda renda2 resit retro rimba riso sakura santorini satin sianotip sireh skrol tasik teh tekan telegram tembikar timbul tingkap tipografi tirai tulle ukiran washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan'.split(' ')),mid:new Set('anggur anyaman batik bungaraya catair catur cermin debos deco dongeng gerbang herb hutan jubin kaca kaligrafi kampung kastil kerang kerongsang kertas kolam komik konservatori kubah kunci ladang lakaran lanskap lengkung lili lilin lukisan marmar merak mihrab muzium nouveau orkid pawagam payung pelamin permaidani piksel pisang popup qandil renda renda2 resit riso rococo sakura satin sianotip songket taman tasik teh tekan tekat tembikar tezhip timbul tingkap tirai ukiran vinyl wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan'.split(' '))};
 const coverOk=(fam,opt)=>!!(FAMILIES[fam]?.custom?.[opt]||COVER_OK[opt].has(fam));
 // the couple's monogram as HTML: their own initials (o.jawi, any script) or the first letters of the cover names
 // the couple's own monogram artwork (an uploaded transparent PNG). It is drawn as a mask filled with the colour
@@ -25148,6 +25319,136 @@ FAMILY({key:'kelip',name:'Kelip-kelip',meaning:'Fireflies',
   ]});
 
 })()}catch(e){console.error("family kelip failed",e)}
+
+/* ===== family: kenangan ===== */
+try{(()=>{
+/* kenangan (2026-12-08): maroon satin, a collage of framed photos, and one big monogram initial as the hero.
+   The satin is drawn in SVG: soft folds of highlight and shadow, blurred, with a few crisp crest lines, so it reads
+   as fabric without any bitmap. The frames are gilt metal with a narrow mat, in three shapes (rectangle, arch, oval),
+   tilted and overlapping. They hold the couple's photo and gallery photos; an empty frame shows a soft tone with
+   a small line drawing (rings, a sprig, hills, a crescent, a flower), never a stock face.
+   Two layouts, each in dark and light satin:
+     kolaj  the frames fanned across the head of the card, the initial in front of them, the wording centred below;
+     susun  the frames cascading down the right, a very large initial on the left in front of them, the wording flush left.
+   Cover: tap "Buka Jemputan"; the frames drift apart and fade, the initial grows a little and fades, then the card goes.
+   Skin: satin ground that stays put while ivory cards scroll over it, each card held by four gilt photo corners;
+   the venue becomes a drawn map plate with a gilt pin. */
+needFont('Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900');
+const kLay=th=>th.c.lay||'kolaj';
+const kC={};
+/* a band around a cubic curve [x0,y0,c1x,c1y,c2x,c2y,x1,y1], w wide, for the satin folds */
+const kBand=(p,w,dx=0)=>{const [a,b,c,d,e,f,g,h]=p.map((v,i)=>i%2?v:v+dx);
+  return `M${a-w} ${b}C${c-w} ${d} ${e-w} ${f} ${g-w} ${h}L${g+w} ${h}C${e+w} ${f} ${c+w} ${d} ${a+w} ${b}Z`};
+const kFolds=[[-110,-20,40,170,70,390,270,820],[60,-20,210,140,170,420,440,770],[230,-20,340,110,300,300,470,520],[-150,300,-40,480,20,630,130,820]];
+const kSatin=c=>{const k='s'+c.sat+c.hi+c.lo+c.vg;if(kC[k])return kC[k];
+  const hi=kFolds.map((p,i)=>`<path d="${kBand(p,[40,52,40,34][i])}" fill="${c.hi}" opacity="${[.75,.95,.8,.7][i]}"/>`).join('');
+  const lo=kFolds.map((p,i)=>`<path d="${kBand(p,[34,30,32,30][i],92)}" fill="${c.lo}" opacity=".85"/>`).join('');
+  const crest=kFolds.map((p,i)=>`<path d="${kBand(p,4.5,-6)}" fill="${c.hi}" opacity="${i%2?.75:.55}"/>`).join('');
+  const line=kFolds.map((p,i)=>`<path d="M${p[0]-9} ${p[1]}C${p[2]-9} ${p[3]} ${p[4]-9} ${p[5]} ${p[6]-9} ${p[7]}" stroke="${c.hi}" stroke-width="1.2" fill="none" opacity="${i%2?.6:.4}"/>`).join('');
+  const svg=`<svg ${NS} viewBox="0 0 400 800" preserveAspectRatio="none"><defs>
+    <filter id="a" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="b" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="d" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.lo}"/><stop offset=".42" stop-color="${c.sat}"/><stop offset=".7" stop-color="${c.sat}"/><stop offset="1" stop-color="${c.lo}"/></linearGradient>
+    <radialGradient id="v" cx=".5" cy=".4" r=".8"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${c.vg}"/></radialGradient></defs>
+    <rect width="400" height="800" fill="url(#g)"/><g filter="url(#a)">${lo}${hi}</g><g filter="url(#b)">${crest}</g><g filter="url(#d)">${line}</g><rect width="400" height="800" fill="url(#v)"/></svg>`;
+  return kC[k]=K.uri(svg)};
+/* the gilt divider under each heading: two hairlines and a lozenge */
+const kDiv=c=>{const k='d'+c.gold;return kC[k]||(kC[k]=K.uri(`<svg ${NS} width="120" height="12" viewBox="0 0 120 12"><g fill="none" stroke="${c.gold}" stroke-width="1"><path d="M4 6H48M72 6H116"/><path d="M60 1.5L64.5 6L60 10.5L55.5 6Z"/><path d="M52 6H54M66 6H68"/></g><circle cx="60" cy="6" r="1.2" fill="${c.gold}"/></svg>`))};
+const kV=c=>`--ksat:${kSatin(c)};--kdiv:${kDiv(c)};--kfo:${c.fo};--kfd:${c.fd};--knm:${c.nm};--klab:${c.lab};--kmt:${c.mt};--kph:${c.ph};--kpi:${c.pi};--kmg1:${c.mg1||c.fo};--kmg2:${c.mg2||c.fd};--kmg3:${c.mg3||c.gold}`;
+/* small line drawings for an empty frame */
+const kIco={
+  cincin:'<circle cx="9.5" cy="14.5" r="5.2"/><circle cx="14.8" cy="14.5" r="5.2"/><path d="M9.5 9.3L8 7.2L9.5 5.4L11 7.2Z"/>',
+  ranting:'<path d="M12 21.5C12 15.5 11.2 10 13 3.5"/><path d="M11.9 15.6C8.8 15 7.6 12.6 7.8 10.4C10.3 10.6 11.9 12.4 11.9 15.6Z"/><path d="M12.3 11.2C15.3 10.4 16.4 8 16.1 5.8C13.6 6.1 12.2 8 12.3 11.2Z"/><path d="M12 19C14.6 18.6 16 16.9 16.2 14.9"/>',
+  bukit:'<path d="M2.5 19L8.5 11.5L12.5 15.5L15.5 12.5L21.5 19Z"/><circle cx="16.5" cy="6.8" r="2.3"/><path d="M2.5 21H21.5"/>',
+  sabit:'<path d="M14.2 4.2A8 8 0 1 0 19.6 17.4A6.4 6.4 0 1 1 14.2 4.2Z"/><path d="M17.6 7.2L18.2 8.8L19.9 8.9L18.6 10L19 11.6L17.6 10.7L16.2 11.6L16.6 10L15.3 8.9L17 8.8Z"/>',
+  bunga:'<circle cx="12" cy="12" r="2"/>'+[0,72,144,216,288].map(a=>`<ellipse cx="12" cy="7" rx="2.6" ry="4" transform="rotate(${a} 12 12)"/>`).join('')};
+/* every usable photo: the couple photo first, then the gallery */
+const kPhotos=o=>{const ok=p=>typeof couplePhotoOf==='function'?couplePhotoOf({couplePhoto:p}):'';const out=[];
+  [o.couplePhoto,...(Array.isArray(o.photos)?o.photos:[])].forEach(p=>{const u=ok(p);if(u&&!out.includes(u))out.push(u)});return out};
+/* frames: [shape, left %, top %, width %, turn, layer, icon, main] in % of the collage box; main takes the first photo */
+const kF={
+  kolaj:{cv:[['arch',5,11,32,-8,1,'ranting'],['oval',64,6,31,7,1,'cincin'],['rect',31,0,37,-2,2,'bukit',1]],
+    pg:[['arch',3,15,30,-9,1,'ranting'],['oval',67,11,29,8,1,'cincin'],['rect',31,1,37,-2.5,3,'bukit',1],['rect',8,55,22,6,2,'bunga'],['oval',72,58,21,-6,2,'sabit']]},
+  susun:{cv:[['rect',52,1,42,4.5,1,'bukit',1],['arch',37,40,27,-6,2,'ranting'],['oval',67,47,28,8,3,'cincin']],
+    pg:[['rect',51,1,43,4.5,1,'bukit',1],['arch',35,38,28,-6,2,'ranting'],['oval',67,45,28,8,3,'cincin'],['rect',7,64,22,-5,2,'sabit']]}};
+const kFrames=(o,lay,at)=>{const ph=kPhotos(o),spec=kF[lay][at];let n=1;
+  return spec.map(([s,x,y,w,r,z,ic,m])=>{const src=m?ph[0]:ph[n++];
+    const inner=src?`<img src="${esc(src)}" alt="" decoding="async">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${kIco[ic]}</svg>`;
+    return `<span class="kng-fr kng-${s}${src?' has':''}" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;z-index:${z}"><span class="kng-mt"><span class="kng-ph">${inner}</span></span></span>`}).join('')};
+/* the hero: the first initial very large, the second small beside it; or the couple's own monogram */
+const kMono=(o,n1,n2)=>{const j=monoJ(o);
+  if(j||monoImgOk(o.monoImg))return `<span class="kng-mono own" aria-hidden="true">${monoJH(o,j)}</span>`;
+  const a=esc((String(n1||'A').trim()[0]||'A').toUpperCase()),b=esc((String(n2||'A').trim()[0]||'A').toUpperCase());
+  return `<span class="kng-mono" aria-hidden="true"><b><span class="e">${a}</span><span class="f">${a}</span></b><small><i>&amp;</i>${b}</small></span>`};
+const kWhen=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';const l=o.lang==='en'?'en':'ms';
+  return `${esc(DAYS[l][d.getDay()])}, ${d.getDate()} ${esc(MONTHS[l][d.getMonth()])} ${d.getFullYear()}`};
+const kNames=(n1,n2,tag)=>`<${tag} class="kng-names" style="--kl:${Math.max(7,String(n1).length,String(n2).length)}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`;
+const kInfo=(o,L,cls='')=>`<p class="kng-ev${cls}"><i>${ev(o,L)}</i><span>${kWhen(o)}</span>${o.venue?`<em>${esc(o.venue)}</em>`:''}</p>`;
+/* the venue plate: a street map drawn in fine line round a gilt pin */
+const kMap=en=>`<svg class="kng-streets" viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="rv" d="M-10 150C40 132 70 160 120 150S210 104 250 118S310 150 330 140L330 168C300 178 270 150 248 146S170 178 122 178S40 160 -10 176Z"/>
+  <path class="wv" d="M20 160C40 154 52 160 64 158M150 160C170 152 186 150 200 144M262 154C280 158 296 156 306 152"/>
+  <path class="pk" d="M196 22H262V70H196Z"/>
+  <g class="r2"><path d="M-10 64L330 40M-10 112L330 92M58 -10L86 200M150 -10L170 200M236 -10L248 200"/></g>
+  <g class="r1"><path d="M-10 64L330 40M-10 112L330 92M58 -10L86 200M150 -10L170 200M236 -10L248 200"/></g>
+  <g class="r0"><path d="M-10 20C60 30 110 10 170 22M100 64L112 112M196 22L190 0M200 86L206 134M290 40L300 120M18 90L28 160M110 140L300 124M-10 140L60 132"/></g>
+  <g class="bl"><path d="M70 72H96V104H72ZM118 68H142V84H120ZM120 92H144V108H122ZM172 50H226V60H174ZM176 100H198V118H178ZM214 98H236V116H214ZM258 52H282V86H262ZM4 72H50V104H6Z"/></g>
+  <g class="cp" transform="translate(292 28)"><circle r="12"/><path d="M0 -10L3 0L0 10L-3 0Z"/><path class="cpf" d="M0 -10L3 0L-3 0Z"/><text y="-15" text-anchor="middle">${en?'N':'U'}</text></g>
+  <g class="sb" transform="translate(16 18)"><path d="M0 0H40M0 -3V3M20 -2V2M40 -3V3"/><text x="44" y="3">200 m</text></g></svg>
+  <span class="kng-pin" aria-hidden="true"><i></i></span>`;
+
+FAMILY({key:'kenangan',name:'Kenangan',meaning:'Satin and keepsakes',
+  blurb:'Maroon satin with a collage of framed photos and one big monogram initial.',
+  fonts:{d:"'Bodoni Moda', serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1300,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=timeRange(o.start,o.end,o.lang),lay=kLay(th);
+    return `<section class="page pg-kenangan kng-${lay}" style="${kV(th.c)}">
+      <div class="kng-fold"><div class="kng-col">${kFrames(o,lay,'pg')}</div>
+        <div class="kng-hero reveal">${kMono(o,n1,n2)}</div>
+        <div class="kng-txt"><div class="reveal d1">${kNames(n1,n2,'h1')}</div><div class="reveal d2">${kInfo(o,L)}</div></div></div>
+      <div class="kng-more">
+        ${o.bismillah?'<p class="kng-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
+        ${o.hijri?`<p class="kng-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="kng-tm">${tm}</p>`:''}
+        <a class="kng-btn" data-go="when" href="#">${en?'Date & location':'Tarikh & lokasi'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=kLay(th);
+    return `<div class="cover cv-kenangan kng-${lay}" style="${kV(th.c)}"><div class="kng-col">${kFrames(o,lay,'cv')}</div>
+      <div class="kng-hero">${kMono(o,n1,n2)}</div>
+      <div class="kng-txt">${kNames(n1,n2,'p')}${kInfo(o,L)}</div>
+      <div class="kng-foot">${guest?`<p class="kng-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="kng-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+kV(th.c);const sc=$('.scroller',el),pg=$('.pg-kenangan',el),en=o.lang==='en';
+    // the couple photo is already in the collage: no second copy above the names
+    if(pg&&kPhotos(o).length)$$('.couple-ph.front',el).forEach(f=>f.remove());
+    const fit=()=>{if(sc&&pg&&sc.clientHeight>300)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    // the venue as a featured map plate inside the date-and-place card; the Maps and Waze buttons move into it
+    const wh=$('[data-s="when"]',el),info=wh&&$('.info',wh),ven=String(o.venue||'').trim();
+    if(info&&(ven||o.address)){const vd=$$(':scope > div',info).find(d=>($('b',d)?.textContent||'').trim()===ven);
+      const plate=document.createElement('div');plate.className='kng-plate';
+      plate.innerHTML=`<p class="kng-plh">${en?'Where we gather':'Di sini kita bertemu'}</p><div class="kng-map">${kMap(en)}</div><div class="kng-cap"></div>`;
+      const cap=$('.kng-cap',plate);
+      if(vd){vd.classList.add('kng-vd');cap.append(vd)}else cap.innerHTML=`<div class="full kng-vd"><b>${esc(ven)}</b><p class="small">${esc(o.address||'')}</p></div>`;
+      info.after(plate);const bt=$(':scope > .ibtns',wh);if(bt)cap.append(bt)}
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // lay = which layout; sat/hi/lo = the satin, its sheen and its folds; vg = the darkening at the edges;
+  // fo/fd = the light and dark of the gilt; nm = the names, lab = the quieter wording on the satin;
+  // mt = the frame mat, ph/pi = an empty frame's tone and its line drawing; mg1-3 = the monogram's fill
+  themes:[
+    {k:'marun',n:'Satin Marun',desc:'Maroon satin, gilt frames fanned above the initial',c:{show:1,lay:'kolaj',ground:'#5c1121',sheet:'#fbf4ee',ink:'#3a1a1f',accent:'#7a1b2c',gold:'#c9a464',pagefg:'#f8ece4',
+      sat:'#5e1222',hi:'#a14457',lo:'#2a0610',vg:.45,fo:'#f3dfad',fd:'#8a6a33',nm:'#f8e9dc',lab:'#e6c7b8',mt:'#f6ede2',ph:'#ead8cd',pi:'#8c4a55'}},
+    {k:'emas',n:'Emas Marun',desc:'Champagne gilt on deep maroon satin, frames down the side',c:{show:1,lay:'susun',ground:'#4f0d1a',sheet:'#fbf5ea',ink:'#3a1c1c',accent:'#6e1424',gold:'#e0c896',pagefg:'#f4e4c4',
+      sat:'#520e1b',hi:'#8e3a48',lo:'#22040a',vg:.5,fo:'#fcf1d4',fd:'#a08656',nm:'#f5e2b9',lab:'#dec49c',mt:'#f6ecdb',ph:'#ecdec6',pi:'#8f6f4a'}},
+    {k:'plum',n:'Plum',desc:'Plum satin, frames down the side',c:{show:1,lay:'susun',ground:'#3e1631',sheet:'#faf3f5',ink:'#33202c',accent:'#5e2350',gold:'#cfae78',pagefg:'#f6eaf1',
+      sat:'#401733',hi:'#844672',lo:'#1a0614',vg:.45,fo:'#f3e1b8',fd:'#86683c',nm:'#f7e8f0',lab:'#dcc3d2',mt:'#f5ecef',ph:'#e7d5df',pi:'#7a4a69'}},
+    {k:'mawar',n:'Mawar Tua',desc:'Deep rose satin, frames fanned above the initial',c:{show:1,lay:'kolaj',ground:'#7b2a3d',sheet:'#fdf5f1',ink:'#3e1d24',accent:'#8a2c42',gold:'#d4ae7a',pagefg:'#fdf0ea',
+      sat:'#7c2b3e',hi:'#b25d6d',lo:'#3d0e1b',vg:.42,fo:'#f8e6c4',fd:'#94703f',nm:'#fff2ea',lab:'#f2d4cc',mt:'#f9efe9',ph:'#f0dad6',pi:'#9a4d5c'}},
+    {k:'gading',n:'Gading',desc:'Ivory satin with maroon ink and gilt frames',c:{show:1,lay:'kolaj',ground:'#efe5d8',sheet:'#fffaf4',ink:'#3a1d22',accent:'#6e1526',gold:'#b08d55',pagefg:'#4a1520',
+      sat:'#efe4d6',hi:'#fffcf6',lo:'#c9b39b',vg:.14,fo:'#ecd7a6',fd:'#7e5f2e',nm:'#6a1424',lab:'#7d4e52',mt:'#fffaf4',ph:'#ecdcd2',pi:'#8a4652',mg1:'#9a2a3e',mg2:'#4e0b18',mg3:'#6e1526'}},
+    {k:'krim',n:'Krim Mawar',desc:'Blush cream satin with maroon ink, frames down the side',c:{show:1,lay:'susun',ground:'#f2e4de',sheet:'#fffaf7',ink:'#3c1c22',accent:'#721a2c',gold:'#b38a5c',pagefg:'#521824',
+      sat:'#f1e2dc',hi:'#fffaf8',lo:'#cfb0a6',vg:.14,fo:'#eed6ae',fd:'#80603a',nm:'#6e1628',lab:'#80505a',mt:'#fffaf7',ph:'#efdcd6',pi:'#8e4a58',mg1:'#a0304a',mg2:'#50101e',mg3:'#721a2c'}},
+    {k:'wain',n:'Merah Wain',desc:'Wine-red satin, frames fanned above the initial',c:{lay:'kolaj',ground:'#4a0f1c',sheet:'#fbf3ee',ink:'#391a1e',accent:'#6b1626',gold:'#c39a5e',pagefg:'#f6e8e0',
+      sat:'#4b101d',hi:'#7f3040',lo:'#1f040a',vg:.5,fo:'#efd7a2',fd:'#846232',nm:'#f6e6d8',lab:'#dcbcae',mt:'#f5ebe2',ph:'#e6d3c9',pi:'#844652'}},
+  ]});
+
+})()}catch(e){console.error("family kenangan failed",e)}
 
 /* ===== family: kerang ===== */
 try{(()=>{
@@ -34138,7 +34439,7 @@ THEMES.forEach(t=>{THEME[t.id]=t});
 /* round-11 designs taken out of the gallery (2026-12-05), kept hidden as before */
 (()=>{const HIDE=['astrolab','pamor','saji','perahu','ufuk','guntingan','aura','fasad','sayong','mozek'];
   for(let i=THEMES.length;i--;)if(HIDE.includes(THEMES[i].fam))THEMES.splice(i,1)})();
-(()=>{const FIRST=['kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
+(()=>{const FIRST=['kenangan','kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
     'muqarnas','timbul','embun','bayang','bugenvil','cap','kerawang','manggar','kantan','tanjak','khatam','diorama','rampai','bungaemas','awan','rotan','kelip','ebru'];
   const marks=new Set(THEMES.filter(t=>t.c&&t.c.show).map(t=>t.fam));
   for(let i=THEMES.length;i--;){const t=THEMES[i];if(marks.has(t.fam)&&!(t.c&&t.c.show))THEMES.splice(i,1)}

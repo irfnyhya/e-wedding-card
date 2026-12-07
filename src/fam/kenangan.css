@@ -1,0 +1,171 @@
+/* ===== kenangan (2026-12-08): maroon satin, a collage of gilt frames, one big monogram initial ===== */
+.inv .cv-kenangan,.inv .pg-kenangan,.fam-kenangan{--kfoil:linear-gradient(118deg,var(--kfd) 0%,var(--kfo) 18%,var(--gold) 36%,var(--kfo) 52%,var(--kfd) 70%,var(--gold) 84%,var(--kfo) 100%);
+  --kmono:linear-gradient(160deg,var(--kmg1) 0%,var(--kmg3) 38%,var(--kmg2) 62%,var(--kmg1) 100%)}
+/* frames: gilt metal, a narrow mat with a hairline, then the photo or a soft tone with a line drawing */
+.inv .kng-col{position:absolute;left:0;right:0;pointer-events:none}
+.inv .kng-fr{position:absolute;display:block;box-sizing:border-box;padding:3.5px;background:var(--kfoil);rotate:var(--r);aspect-ratio:4/5;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 16px 26px -12px rgba(0,0,0,.6),0 3px 6px -2px rgba(0,0,0,.35);transition:translate 1.2s cubic-bezier(.4,0,.2,1),opacity .7s .4s}
+.inv .kng-mt{display:block;width:100%;height:100%;box-sizing:border-box;padding:6px;background:var(--kmt);outline:.8px solid var(--kfd);outline-offset:-3.5px}
+.inv .kng-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;box-sizing:border-box;
+  background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%),var(--kph);box-shadow:inset 0 0 0 .8px color-mix(in srgb,var(--kfd) 55%,transparent)}
+.inv .kng-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.inv .kng-ph svg{width:30%;height:auto;fill:none;stroke:var(--kpi);stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.inv .kng-rect,.inv .kng-rect .kng-mt,.inv .kng-rect .kng-ph{border-radius:1.5px}
+.inv .kng-arch{aspect-ratio:3/4}
+.inv .kng-arch,.inv .kng-arch .kng-mt,.inv .kng-arch .kng-ph{border-radius:50% 50% 2px 2px/38% 38% 2px 2px}
+.inv .kng-arch .kng-ph svg{margin-top:18%}
+.inv .kng-oval,.inv .kng-oval .kng-mt,.inv .kng-oval .kng-ph{border-radius:50%}
+
+/* the initial: Bodoni Moda, very large, gilt (or the ink of a light satin), with a thin echo of itself set off behind */
+.inv .kng-hero{position:absolute;z-index:4;pointer-events:none;transition:transform 1.2s cubic-bezier(.4,0,.2,1),opacity .8s .3s}
+.inv .kng-mono{display:inline-flex;align-items:flex-end;line-height:1;font-family:"Bodoni Moda",serif;font-weight:500;font-variation-settings:"opsz" 14;font-style:normal;--kmz:58cqi;font-size:calc(var(--kmz)*min(var(--ms,1),1.15))}
+.inv .kng-mono b{position:relative;display:block;font-weight:500;line-height:.78}
+.inv .kng-mono b .f{display:block;background:var(--kmono);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.inv .kng-mono b .e{position:absolute;left:.035em;top:.03em;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.8px var(--kmg1);opacity:.4}
+.inv .kng-mono small{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:.26em;line-height:1;margin:0 0 .02em -.04em;color:var(--knm)}
+.inv .kng-mono small i{font-size:.62em;margin-right:.08em;color:var(--klab)}
+.inv .kng-mono.own{font-family:"Amiri","Aref Ruqaa",serif;font-size:calc(clamp(64px,22cqi,92px)*min(var(--ms,1),1.4));line-height:1.3;color:var(--knm);white-space:nowrap}
+.inv .kng-mono.own .mono-img{width:calc(clamp(120px,40cqi,170px)*min(var(--ms,1),1.3));height:calc(clamp(120px,40cqi,170px)*min(var(--ms,1),1.3));background:var(--kmg1)}
+
+/* type: names in Cormorant italic, the event title in italic, the date in small caps-free roman */
+.inv .kng-names{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;letter-spacing:0;text-transform:none;color:var(--knm);
+  --kfs:clamp(38px,11.4cqi,46px);--kav:84cqi;font-size:min(var(--kfs),calc(var(--kav)/(var(--kl,7)*.44)));line-height:1.02;margin:0;display:flex;flex-direction:column;align-items:center}
+.inv .kng-names span{white-space:nowrap}
+.inv .kng-names i{font-family:"Bodoni Moda",serif;font-style:italic;font-size:.5em;line-height:1.15;color:var(--klab)}
+.inv .kng-ev{margin:16px 0 0;display:flex;flex-direction:column;align-items:center;font-family:"Cormorant Garamond",serif;color:var(--pagefg);line-height:1.3}
+.inv .kng-ev i{font-style:italic;font-size:18px;color:var(--klab)}
+.inv .kng-ev span{font-size:17px;font-weight:600;letter-spacing:.03em;font-variant-numeric:lining-nums;margin-top:3px;padding-top:9px;position:relative}
+.inv .kng-ev span::before{content:"";position:absolute;left:50%;top:0;width:44px;height:1px;margin-left:-22px;background:var(--kfoil)}
+.inv .kng-ev em{font-style:normal;font-size:16px;margin-top:2px;color:var(--pagefg);opacity:.92}
+.inv .kng-txt{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .45s .2s}
+
+/* ---- cover ---- */
+.inv .cv-kenangan{overflow:hidden;background:var(--ksat) 0 0/100% 100% no-repeat,var(--ground);color:var(--pagefg);transition:opacity .5s .8s}
+.inv .kng-foot{position:absolute;z-index:5;left:8%;right:8%;bottom:5%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .45s .2s}
+.inv .kng-to{margin:0 0 14px;color:var(--pagefg)}
+.inv .kng-to small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:var(--klab)}
+.inv .kng-to b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;line-height:1.2;margin-top:1px}
+.inv .kng-open,.inv .kng-btn{position:relative;cursor:pointer;padding:12px 30px;border:0;border-radius:2px;white-space:nowrap;text-decoration:none;display:inline-block;
+  background:var(--kfoil);color:#2a1410;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 0 0 1px var(--kfd),0 10px 20px -10px rgba(0,0,0,.6)}
+.inv .kng-open::after,.inv .kng-btn::after{content:"";position:absolute;inset:3px;border:.8px solid rgba(60,30,10,.45);border-radius:1px;pointer-events:none}
+.inv .kng-open:focus-visible,.inv .kng-btn:focus-visible{outline:2px solid var(--kfo);outline-offset:5px}
+
+/* kolaj: frames fanned across the head, the initial in front, the wording centred below */
+.inv .cv-kenangan.kng-kolaj .kng-col{top:3.5%;height:40%}
+.inv .kng-kolaj .kng-hero{left:0;right:0;display:flex;justify-content:center}
+.inv .cv-kenangan.kng-kolaj .kng-hero{top:23.5%}
+.inv .cv-kenangan.kng-kolaj .kng-txt{left:7%;right:7%;top:49%}
+/* susun: frames down the right, the initial on the left, the wording flush left */
+.inv .cv-kenangan.kng-susun .kng-col{top:3%;height:48%}
+.inv .kng-susun .kng-hero{left:5%}
+.inv .kng-susun .kng-mono{--kmz:70cqi}
+.inv .kng-susun .kng-mono small{display:none}
+.inv .cv-kenangan.kng-susun .kng-hero{top:5.5%}
+.inv .kng-susun .kng-txt{align-items:flex-start;text-align:left}
+.inv .cv-kenangan.kng-susun .kng-txt{left:9%;right:7%;top:46.5%}
+.inv .kng-susun .kng-names{align-items:flex-start;--kav:80cqi}
+.inv .kng-susun .kng-names i{margin-left:.9em}
+.inv .kng-susun .kng-ev{align-items:flex-start}
+.inv .kng-susun .kng-ev span::before{left:0;margin-left:0}
+.inv .cv-kenangan.kng-susun .kng-foot{left:9%;align-items:flex-start;text-align:left}
+
+/* cover options: the monogram is always drawn; with the names hidden it stands alone; the wording stays where the layout puts it */
+.inv .cv-kenangan .kng-txt[style*="top: 50%"]{top:49%!important;translate:none!important}
+.inv .cv-kenangan.kng-susun .kng-txt[style*="top: 50%"]{top:46.5%!important}
+.inv .cv-kenangan .kng-txt:has(.kng-names.cv-gone) .kng-ev{margin-top:0}
+
+/* the opening: the frames drift apart and fade, the initial grows a little and fades, then the card goes */
+.inv.opening .cv-kenangan .kng-fr:nth-child(1){translate:-14% -6%;opacity:0}
+.inv.opening .cv-kenangan .kng-fr:nth-child(2){translate:14% -8%;opacity:0}
+.inv.opening .cv-kenangan .kng-fr:nth-child(3){translate:0 -12%;opacity:0}
+.inv.opening .cv-kenangan .kng-hero{transform:scale(1.08);opacity:0}
+.inv.opening .cv-kenangan .kng-txt,.inv.opening .cv-kenangan .kng-foot{opacity:0}
+.inv.opening .cv-kenangan{opacity:0}
+
+/* ---- page: the first screen repeats the layout with more frames, then the time and a button ---- */
+.inv .pg-kenangan{background:transparent;color:var(--pagefg);justify-content:flex-start;padding:0 0 34px}
+.inv.thumb .pg-kenangan,.inv:not(.skin) .pg-kenangan{background:var(--ksat) 0 0/100% 100% no-repeat,var(--ground)}
+.inv .kng-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:600px;overflow:hidden}
+.inv.thumb .kng-fold{height:100%;min-height:0}
+.inv .pg-kenangan.kng-kolaj .kng-col{top:3%;height:46%}
+.inv .pg-kenangan.kng-kolaj .kng-hero{top:27%}
+.inv .pg-kenangan.kng-kolaj .kng-txt{left:7%;right:7%;top:55%}
+.inv .pg-kenangan.kng-susun .kng-col{top:2.5%;height:56%}
+.inv .pg-kenangan.kng-susun .kng-hero{top:8%}
+.inv .pg-kenangan.kng-susun .kng-txt{left:9%;right:7%;top:56%}
+.inv .kng-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 12% 8px;width:100%;box-sizing:border-box}
+.inv .kng-bis{font-family:"Amiri",serif;font-size:20px;color:var(--knm);margin:0 0 12px}
+.inv .kng-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;margin:0;color:var(--pagefg)}
+.inv .kng-tm{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:16px;letter-spacing:.06em;margin:6px 0 0;color:var(--klab)}
+.inv .kng-btn{margin-top:22px}
+.inv.fam-kenangan.immersive .scroller > .page{transform:none;opacity:1}
+.inv.fam-kenangan.immersive .kng-fold{opacity:var(--fade,1)}
+
+/* ---- skin: satin that stays put while ivory cards scroll over it; each card held by four gilt photo corners ---- */
+.fam-kenangan .scroller{background:var(--ksat) 0 0/100% 100% no-repeat,var(--ground)}
+.fam-kenangan.cardsecs .sec{position:relative;background:var(--sheet);color:var(--ink);border-radius:1px;padding-top:46px;padding-bottom:42px;
+  box-shadow:inset 0 0 0 9px var(--sheet),inset 0 0 0 10px color-mix(in srgb,var(--gold) 70%,transparent),0 18px 30px -18px rgba(0,0,0,.6)}
+.fam-kenangan.cardsecs .sec::before{content:"";position:absolute;inset:-3px;pointer-events:none;z-index:2;
+  background:linear-gradient(135deg,var(--gold) 0 50%,transparent 50%) 0 0/26px 26px no-repeat,linear-gradient(225deg,var(--gold) 0 50%,transparent 50%) 100% 0/26px 26px no-repeat,
+    linear-gradient(45deg,var(--gold) 0 50%,transparent 50%) 0 100%/26px 26px no-repeat,linear-gradient(315deg,var(--gold) 0 50%,transparent 50%) 100% 100%/26px 26px no-repeat;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.fam-kenangan .sec h2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;font-size:34px;line-height:1.15;color:var(--accent)}
+.fam-kenangan .sec h2::after{content:"";display:block;width:120px;height:12px;margin:10px auto 0;background:var(--kdiv) center/120px 12px no-repeat}
+.fam-kenangan .sec,.fam-kenangan .sec p,.fam-kenangan .info b{color:var(--ink)}
+.fam-kenangan .info,.fam-kenangan .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-kenangan .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent)!important;padding:12px 6px!important}
+.fam-kenangan .info > div:last-child{border-bottom:0!important}
+.fam-kenangan .info span{color:var(--accent);font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.02em;text-transform:none;font-size:15px!important;opacity:1!important}
+.fam-kenangan .count b{color:var(--accent);font-family:"Bodoni Moda",serif;font-weight:400}
+.fam-kenangan .count span{font-size:12px!important;opacity:1!important}
+.fam-kenangan .sec div>span{font-size:12.5px!important}
+.fam-kenangan .att span{opacity:.85!important}
+.fam-kenangan .ibtn{border-radius:2px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 75%,transparent)}
+.fam-kenangan form input,.fam-kenangan form select,.fam-kenangan form textarea{color:var(--ink);background:color-mix(in srgb,var(--ink) 3%,var(--sheet));border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-kenangan .seg button{border-radius:2px;color:var(--ink);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-kenangan .seg button[aria-pressed="true"],.fam-kenangan button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-kenangan button.submit{border-radius:2px}
+.fam-kenangan .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-kenangan .foot{color:var(--pagefg)}
+
+/* the venue plate: a drawn street map with a gilt pin, the venue set large beneath it */
+.fam-kenangan .kng-plate{margin:22px -6px 4px;padding:16px 14px 18px;background:color-mix(in srgb,var(--accent) 5%,var(--sheet));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 70%,transparent),inset 0 0 0 4px color-mix(in srgb,var(--accent) 5%,var(--sheet)),inset 0 0 0 5px color-mix(in srgb,var(--gold) 35%,transparent)}
+.fam-kenangan .kng-plh{margin:2px auto 12px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--accent)!important}
+.fam-kenangan .kng-map{position:relative;aspect-ratio:16/9.5;overflow:hidden;background:color-mix(in srgb,var(--gold) 9%,var(--sheet));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-kenangan .kng-streets{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fam-kenangan .kng-streets .rv{fill:color-mix(in srgb,var(--accent) 12%,var(--sheet));stroke:color-mix(in srgb,var(--accent) 30%,transparent);stroke-width:.8}
+.fam-kenangan .kng-streets .wv{stroke:color-mix(in srgb,var(--accent) 35%,transparent);stroke-width:.7}
+.fam-kenangan .kng-streets .pk{fill:color-mix(in srgb,var(--gold) 16%,var(--sheet));stroke:color-mix(in srgb,var(--gold) 60%,transparent);stroke-width:.7;stroke-dasharray:1.5 2}
+.fam-kenangan .kng-streets .r2 path{stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:9}
+.fam-kenangan .kng-streets .r1 path{stroke:var(--sheet);stroke-width:7.4}
+.fam-kenangan .kng-streets .r0 path{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:1}
+.fam-kenangan .kng-streets .bl path{fill:color-mix(in srgb,var(--ink) 6%,transparent);stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:.6}
+.fam-kenangan .kng-streets .cp circle{fill:var(--sheet);stroke:color-mix(in srgb,var(--gold) 80%,transparent);stroke-width:.8}
+.fam-kenangan .kng-streets .cp path{fill:none;stroke:var(--accent);stroke-width:.8}.fam-kenangan .kng-streets .cp .cpf{fill:var(--accent)}
+.fam-kenangan .kng-streets text{font-family:"Cormorant Garamond",serif;font-size:9px;font-weight:600;fill:var(--accent);stroke:none}
+.fam-kenangan .kng-streets .sb path{stroke:var(--ink);stroke-width:.8;opacity:.6}
+.fam-kenangan .kng-pin{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-34px 0 0 -15px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--kfoil);
+  box-shadow:0 0 0 1px var(--kfd),3px -3px 8px -2px rgba(0,0,0,.35)}
+.fam-kenangan .kng-pin i{position:absolute;inset:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--sheet)}
+.fam-kenangan .kng-map::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:14px;margin:-6px 0 0 -23px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 8%,transparent)}
+.fam-kenangan .kng-cap{margin-top:14px}
+.fam-kenangan .kng-cap .kng-vd{border:0!important;padding:0!important}
+.fam-kenangan .kng-cap .kng-vd > span{display:none}
+.fam-kenangan .kng-cap .kng-vd b{display:block;font-family:"Bodoni Moda",serif;font-weight:400;font-size:24px;line-height:1.2;color:var(--accent)}
+.fam-kenangan .kng-cap .kng-vd p{font-family:"Cormorant Garamond",serif;font-size:16px!important;line-height:1.4;color:var(--ink)}
+.fam-kenangan .kng-cap .ibtns{margin-top:14px}
+
+@media (prefers-reduced-motion: reduce){.inv .cv-kenangan,.inv .kng-fr,.inv .kng-hero,.inv .kng-txt,.inv .kng-foot{transition:none}
+  .inv.opening .cv-kenangan .kng-fr,.inv.opening .cv-kenangan .kng-hero{translate:none;transform:none}}
+/* the page's own small rule under the date heading: the heading already carries the gilt divider */
+.fam-kenangan .sec > .rule{display:none}
+.fam-kenangan .kng-plh{text-align:center}
+/* the monogram alone (names hidden): the initial grows into the room the names left */
+.inv .cv-kenangan:has(.kng-names.cv-gone) .kng-mono{--kmz:70cqi}
+.inv .cv-kenangan.kng-kolaj:has(.kng-names.cv-gone) .kng-hero{top:25%}
+.inv .cv-kenangan.kng-kolaj:has(.kng-names.cv-gone) .kng-txt{top:60%!important}
+.inv .cv-kenangan.kng-susun:has(.kng-names.cv-gone) .kng-mono{--kmz:84cqi}
+.inv .cv-kenangan.kng-susun:has(.kng-names.cv-gone) .kng-txt{top:56%!important}
