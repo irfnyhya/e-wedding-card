@@ -6,10 +6,16 @@
   const all=Object.entries(FAMILIES);all.forEach(([k])=>delete FAMILIES[k]);
   [...all.filter(([k])=>FIRST.includes(k)).sort((a,b)=>rank(a[0])-rank(b[0])),...all.filter(([k])=>!FIRST.includes(k))].forEach(([k,v])=>{FAMILIES[k]=v})})();
 THEMES.forEach(t=>{THEME[t.id]=t});
-/* round-11 designs taken out of the gallery (2026-12-05): their code stays and a card on one still renders by id,
-   but they are no longer offered (THEMES drives the gallery, the editor and the template check) */
-(()=>{const HIDE=['astrolab','pamor','saji','perahu','ufuk','guntingan','aura','fasad','sayong','mozek'];
-  for(let i=THEMES.length;i--;)if(HIDE.includes(THEMES[i].fam))THEMES.splice(i,1)})();
+/* the gallery cut to six families (2026-12-07, owner's call: the rest read as generated volume, not curation).
+   Every other family's code stays: THEME still holds every id, so a card or draft on a hidden design still renders and checks out,
+   but THEMES (the gallery, the editor's design list, the counts) only offers these six, and within them only the colourways
+   marked show:1 (each family's variants, light and dark) when the family marks any. */
+(()=>{const KEEP=['kompang','limar','bungatelur','kaligrafi','tipografi','debos'];
+  const marks=new Set(THEMES.filter(t=>KEEP.includes(t.fam)&&t.c&&t.c.show).map(t=>t.fam));
+  for(let i=THEMES.length;i--;){const t=THEMES[i];if(!KEEP.includes(t.fam)||(marks.has(t.fam)&&!(t.c&&t.c.show)))THEMES.splice(i,1)}
+  THEMES.sort((a,b)=>KEEP.indexOf(a.fam)-KEEP.indexOf(b.fam));
+  const all=Object.entries(FAMILIES);all.forEach(([k])=>delete FAMILIES[k]);
+  [...all.filter(([k])=>KEEP.includes(k)).sort((a,b)=>KEEP.indexOf(a[0])-KEEP.indexOf(b[0])),...all.filter(([k])=>!KEEP.includes(k))].forEach(([k,v])=>{FAMILIES[k]=v})})();
 if(FAM_FONTS.size){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+[...FAM_FONTS].map(f=>'family='+f).join('&')+'&display=swap';document.head.appendChild(l)}
 /* live counts in the marketing copy */
 (()=>{const fams=new Set(THEMES.map(t=>t.fam)).size;const W=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],T10=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];

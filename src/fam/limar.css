@@ -1,114 +1,138 @@
-/* ===== limar (round 11): a folded length of Terengganu weft-ikat silk ===== */
-.inv .lmr-cloth{position:absolute;inset:0;overflow:hidden}
-.inv .lmr-cloth > i{position:absolute;inset:0}
-.inv .lmr-silk{background:url(assets/silk.jpg) 0 0/560px,var(--accent);background-blend-mode:soft-light}
-.inv .lmr-ik,.inv .lmr-ik2{-webkit-mask-size:46px 69px;mask-size:46px 69px;-webkit-mask-repeat:repeat;mask-repeat:repeat;-webkit-mask-position:50% 0;mask-position:50% 0}
-.inv .lmr-ik{-webkit-mask-image:var(--lm1);mask-image:var(--lm1);background:url(assets/silk.jpg) 0 0/420px,var(--ik);background-blend-mode:soft-light;opacity:.9}
-.inv .lmr-ik2{-webkit-mask-image:var(--lm2);mask-image:var(--lm2);background:url(assets/silk.jpg) 0 0/420px,var(--m2);background-blend-mode:soft-light;opacity:.95}
-/* the light running across the silk: a broad diagonal sheen and a slight fall-off at the edges */
-.inv .lmr-sheen{background:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.16) 34%,rgba(255,255,255,0) 48%,rgba(0,0,0,.12) 72%,rgba(255,255,255,.08) 90%),
-  radial-gradient(ellipse 90% 70% at 50% 45%,transparent 55%,rgba(0,0,0,.22))}
+/* ===== limar (round 12): a length of woven songket; the wording in the plain field between its borders ===== */
+/* the cloth: silk ground, warp and weft, slubs along the weft, light falling across it */
+.inv .lmr-cl,.inv .lmr-rev{position:absolute;inset:0;overflow:hidden;background:url(assets/silk.jpg) 0 0/520px,var(--cl);background-blend-mode:soft-light}
+.inv .lmr-cl > i,.inv .lmr-rev > i{position:absolute;left:0;right:0;pointer-events:none}
+.inv .lmr-wv{top:0;bottom:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,var(--wl)) 0 1px,transparent 1px 2px),repeating-linear-gradient(0deg,rgba(0,0,0,var(--wd)) 0 1px,transparent 1px 2px)}
+.inv .lmr-wv::after{content:"";position:absolute;inset:0;background:var(--lsl) 0 0/300px 300px;opacity:var(--slo)}
+.inv .lmr-sh{top:0;bottom:0;background:linear-gradient(112deg,rgba(255,255,255,0) 12%,rgba(255,255,255,.13) 30%,rgba(255,255,255,0) 46%,rgba(0,0,0,.09) 68%,rgba(255,255,255,.06) 88%),radial-gradient(ellipse 110% 85% at 50% 45%,transparent 62%,rgba(0,0,0,.2))}
+.inv .lmr-b{background-repeat:repeat-x}
+/* kepala: pucuk rebung pointing in from head and foot */
+.inv .lmr-b.kt{top:0;height:136px;background-image:var(--lk);background-position:50% 0;background-size:46px 136px}
+.inv .lmr-b.kb{bottom:0;height:136px;background-image:var(--lkb);background-position:50% 0;background-size:46px 136px}
+/* kain: a selvedge at the head, bunga tabur on the body, the kaki border at the foot */
+.inv .lmr-b.sv{top:0;height:22px;background-image:var(--lsv);background-position:50% 0;background-size:26px 22px}
+.inv .lmr-b.tb{top:22px;bottom:212px;left:auto;width:104px;background-image:var(--ltb);background-repeat:repeat-y;background-position:0 8px;background-size:104px 104px}
+.inv .lmr-b.kk{bottom:0;height:212px;background-image:var(--lkk);background-position:50% 0;background-size:52px 212px}
+/* lipat: a short kepala across the head, a narrow foot */
+.inv .lmr-b.lt{top:0;height:108px;background-image:var(--llt);background-position:50% 0;background-size:46px 108px}
+.inv .lmr-b.lb{bottom:0;height:52px;background-image:var(--llb);background-position:50% 0;background-size:30px 52px}
+
+/* type: the names in Cormorant italic, then a woven rule, the occasion, the date */
+.inv .lmr-n{--nfs:clamp(46px,14.6cqi,58px);--nw:84;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:min(var(--nfs),calc(var(--nw) * 1cqi / (var(--nl,8) * .45)));line-height:1;margin:0;color:var(--nm);display:flex;flex-direction:column;align-items:center;letter-spacing:-.005em}
+.inv .lmr-n b{font-weight:inherit;white-space:nowrap}
+.inv .lmr-n span{font-style:normal;font-weight:400;font-size:.36em;line-height:1;margin:.3em 0 .32em;color:var(--sub);letter-spacing:.04em}
+.inv .lmr-rule{display:block;width:160px;height:22px;margin:18px auto 12px;background:var(--lru) 50% 0/160px 22px no-repeat}
+.inv .lmr-ev{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.2;margin:0;color:var(--sub)}
+.inv .lmr-d{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px;line-height:1.3;margin:6px 0 0;color:var(--fg);letter-spacing:.02em;font-variant-numeric:lining-nums}
+.inv .lmr-d i{font-style:italic}
+.inv .lmr-dk .lmr-n,.inv .lmr-dk .lmr-ev,.inv .lmr-dk .lmr-d,.inv .lmr-dk .lmr-to,.inv .lmr-dk .lmr-tm,.inv .lmr-dk .lmr-ven,.inv .lmr-dk .lmr-hj{text-shadow:0 1px 2px rgba(0,0,0,.45),0 0 14px color-mix(in srgb,var(--cl) 80%,transparent)}
+.inv .lmr-kain .lmr-n{align-items:flex-start;--nw:60}
+.inv .lmr-kain .lmr-n span{margin-left:.55em}
+.inv .lmr-kain .lmr-rule{margin-left:-2px}
 
 /* cover */
-.inv .cv-limar{background:var(--ground);overflow:hidden;transition:opacity .45s .95s}
-.inv .lmr-table{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 40%,rgba(255,255,255,.12),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.25)),url(assets/linen.jpg) 0 0/260px,var(--ground);background-blend-mode:normal,normal,soft-light,normal}
-.inv .lmr-body{position:absolute;left:7%;right:7%;top:3.5%;bottom:6.5%;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 22px 30px -14px rgba(0,0,0,.55),0 3px 6px rgba(0,0,0,.25)}
-/* the songket foot: deep silk with a gold pucuk rebung band */
-.inv .lmr-band{position:absolute;left:0;right:0;bottom:2.2%;height:11.5%;background:url(assets/silk.jpg) 0 0/320px,var(--deep);background-blend-mode:overlay;box-shadow:0 -1px 0 rgba(0,0,0,.15)}
-.inv .lmr-band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.35),transparent 35%,rgba(0,0,0,.2) 60%,rgba(255,255,255,.25)),url(assets/foil.jpg) 0 0/200px,var(--gold);background-blend-mode:normal,overlay,normal;
-  -webkit-mask:var(--lmrb) 0 0/100% 100% no-repeat;mask:var(--lmrb) 0 0/100% 100% no-repeat}
-.inv .lmr-fringe{position:absolute;left:1.5%;right:1.5%;bottom:-15px;height:16px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent) 85%,#000) 0 1.1px,transparent 1.1px 2.6px);
-  -webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
-/* the selvedge label stitched on above the border */
-.inv .lmr-sel{position:absolute;left:50%;bottom:16.5%;transform:translateX(-50%);width:70%;padding:12px 12px 14px;text-align:center;
-  background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 40%,rgba(0,0,0,.04)),url(assets/silk.jpg) 0 0/360px,var(--sheet);background-blend-mode:normal,soft-light,normal;
-  box-shadow:inset 0 0 0 4px var(--sheet),inset 0 0 0 5px color-mix(in srgb,var(--gold) 70%,transparent),0 6px 10px -4px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.3);color:var(--ink);transition:opacity .3s}
-.inv .lmr-sel::before{content:"";position:absolute;inset:8px;border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);pointer-events:none}
-.inv .lmr-to small{display:block;font-family:"Cinzel",serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 80%,transparent)}
-.inv .lmr-to b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:23px;line-height:1.25;margin:2px 0 10px}
-.inv .lmr-open{position:relative;border:0;cursor:pointer;padding:12px 30px;border-radius:999px;color:var(--sheet);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.15)),color-mix(in srgb,var(--accent) 80%,#000);
-  font-family:"Cinzel",serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 80%,transparent),0 0 0 3px var(--sheet),0 0 0 4px color-mix(in srgb,var(--gold) 50%,transparent),0 6px 12px -4px rgba(0,0,0,.4)}
-/* the turned-back head panel: it flips up and away on opening */
-.inv .lmr-flapw{position:absolute;left:7%;right:7%;top:3.5%;height:59%;perspective:1500px;z-index:2}
-.inv .lmr-flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.55,.05,.3,1)}
-.inv .lmr-face,.inv .lmr-under{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.inv .lmr-face{filter:drop-shadow(0 12px 10px rgba(0,0,0,.4)) drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.inv .lmr-under{transform:rotateX(180deg)}
-.inv .lmr-face > i{position:absolute;inset:0}
-.inv .lmr-panel{position:absolute;inset:5.5% 9% 11% 9%;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 14px rgba(0,0,0,.35)}
-.inv .lmr-panel > i{position:absolute;inset:0}
-.inv .lmr-back{background:linear-gradient(115deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.12) 38%,rgba(255,255,255,0) 52%,rgba(0,0,0,.14) 80%),url(assets/silk.jpg) 30px 0/560px,var(--deep);background-blend-mode:normal,soft-light,normal}
-.inv .lmr-kep{inset:2.5% 3.5%!important;background:linear-gradient(110deg,rgba(255,255,255,.4),transparent 30%,rgba(0,0,0,.2) 55%,rgba(255,255,255,.3) 80%),url(assets/foil.jpg) 0 0/200px,var(--gold);background-blend-mode:normal,overlay,normal;
-  -webkit-mask:var(--lmk) 0 0/100% 100% no-repeat;mask:var(--lmk) 0 0/100% 100% no-repeat}
-/* the fold: a rounded edge catching the light, with the cloth's thickness under it */
-.inv .lmr-fold{top:auto!important;height:7%;background:linear-gradient(180deg,transparent,rgba(255,255,255,.1) 45%,rgba(255,255,255,.22) 62%,rgba(0,0,0,.35) 92%,rgba(0,0,0,.5))}
-.inv .lmr-zone{position:absolute;left:17%;right:17%;top:7.5%;height:48%;z-index:3;pointer-events:none}
-.inv .lmr-txt{position:absolute;left:0;right:0;top:13%;text-align:center;color:var(--fg);transition:opacity .35s}
-.inv .lmr-k{font-family:"Cinzel",serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.92}
-.inv .lmr-n{font-family:"Pinyon Script",cursive;font-size:clamp(42px,13.5cqi,56px);line-height:1.08;margin:18px 0 14px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.inv .lmr-n span{display:block;font-family:"Cinzel",serif;font-size:.34em;line-height:1.6;letter-spacing:.1em;color:color-mix(in srgb,var(--gold) 60%,var(--fg))}
-.inv .lmr-d{font-family:"Cinzel",serif;font-size:13px;letter-spacing:.3em}
-.inv .lmr-d::before,.inv .lmr-d::after{content:"";display:inline-block;width:26px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 10px}
-.inv .lmr-txt:has(.cv-mono){top:2%}
-.inv .lmr-txt:has(.cv-mono:not(.solo)) .lmr-n{font-size:clamp(34px,10cqi,42px);margin:8px 0 8px}
-.inv .lmr-txt .cv-mono{margin-bottom:6px}
-.inv .lmr-txt .cv-mono:not(.solo){margin-top:calc(6px + 6px*var(--ms,1))}
-/* monogram alone: centred in the panel instead of hanging at the top of an empty frame */
-.inv .lmr-txt:has(.cv-mono.solo){top:50%;translate:0 -50%}
-.inv.opening .lmr-txt,.inv.opening .lmr-sel{opacity:0}
-.inv.opening .lmr-flap{transform:rotateX(-176deg)}
+.inv .cv-limar{overflow:hidden;background:url(assets/linen.jpg) 0 0/260px,var(--tb);background-blend-mode:soft-light;color:var(--fg);transition:opacity .5s .85s}
+.inv .lmr-table{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0,rgba(255,255,255,.12),transparent 60%)}
+.inv .cv-limar .lmr-cl{transition:transform 1.2s cubic-bezier(.6,.05,.3,1)}
+.inv .cv-limar .lmr-b{transition:transform 1.2s cubic-bezier(.6,.05,.3,1)}
+.inv .lmr-txt{position:absolute;left:8%;right:8%;top:22%;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:3;transition:opacity .45s}
+.inv .lmr-foot{position:absolute;left:8%;right:8%;z-index:3;text-align:center;transition:opacity .45s}
+.inv .lmr-to{margin:0;color:var(--fg)}
+.inv .lmr-to small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;color:var(--sub)}
+.inv .lmr-to b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:23px;line-height:1.2;margin-top:2px}
+/* the open control: a woven band (jalur) across the cloth, deeper ground, gold weft stripes above and below */
+.inv .lmr-open{position:absolute;left:0;right:0;height:48px;z-index:3;display:flex;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer;
+  background:url(assets/silk.jpg) 0 0/420px,var(--lane);background-blend-mode:soft-light;color:var(--ot,var(--nm));transition:opacity .45s}
+.inv .lmr-open::before,.inv .lmr-open::after{content:"";position:absolute;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--g) 0 5.4px,transparent 5.4px 6px)}
+.inv .lmr-open::before{top:3px}.inv .lmr-open::after{bottom:3px}
+.inv .lmr-open span{display:flex;align-items:center;gap:14px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase}
+.inv .lmr-open span::before,.inv .lmr-open span::after{content:"";width:20px;height:20px;background:var(--lmk) center/20px 20px no-repeat}
+.inv .lmr-open:focus-visible{outline:2px solid var(--g);outline-offset:-6px}
+.inv .cv-limar:not(.lmr-dk){--ot:#fbf3e2}
+
+/* kepala layout */
+.inv .cv-limar.lmr-kepala .lmr-txt{top:calc(136px + 6%)}
+.inv .cv-limar.lmr-kepala .lmr-open{bottom:144px}
+.inv .cv-limar.lmr-kepala .lmr-foot{bottom:206px}
+/* kain layout: flush left */
+.inv .cv-limar.lmr-kain .lmr-txt{left:10%;right:8%;top:calc(22px + 11%);align-items:flex-start;text-align:left}
+.inv .cv-limar.lmr-kain .lmr-b.kk{bottom:118px}
+.inv .cv-limar.lmr-kain .lmr-b.tb{bottom:330px}
+.inv .cv-limar.lmr-kain .lmr-open{bottom:0}
+/* the guest on the plain end of the cloth, between the kaki and the woven band */
+.inv .cv-limar.lmr-kain .lmr-foot{left:10%;text-align:left;bottom:56px;height:62px;display:flex;flex-direction:column;justify-content:center}
+/* lipat layout: the head corner folded back, the reverse showing */
+.inv .cv-limar.lmr-lipat{--a:min(56cqi,236px)}
+.inv .cv-limar.lmr-lipat > .lmr-cl{clip-path:polygon(0 0,calc(100% - var(--a)) 0,100% var(--a),100% 100%,0 100%)}
+.inv .cv-limar.lmr-lipat .lmr-b.lb{bottom:48px}
+.inv .cv-limar.lmr-lipat .lmr-open{bottom:0}
+.inv .cv-limar.lmr-lipat .lmr-txt{top:calc(var(--a) + 4.5%)}
+.inv .cv-limar.lmr-lipat .lmr-foot{bottom:132px}
+.inv .lmr-flapw{position:absolute;top:0;right:0;width:var(--a);height:var(--a);z-index:2;perspective:1400px;filter:drop-shadow(-4px 7px 6px rgba(0,0,0,.35)) drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.inv .lmr-flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 100%,0 100%);transform-origin:0 0;transition:transform 1.15s cubic-bezier(.55,.05,.3,1),opacity .4s .55s}
+/* the reverse: the same cloth seen from behind, axes swapped by the fold, a little duller */
+.inv .lmr-rev{width:var(--a);height:var(--a);right:auto;bottom:auto;transform:matrix(0,1,1,0,0,0);transform-origin:0 0;filter:saturate(.8) brightness(.93)}
+.inv .lmr-crease{position:absolute;inset:0;background:linear-gradient(225deg,transparent 49.5%,rgba(255,255,255,.3) 50.5%,rgba(255,255,255,.06) 56%,transparent 66%,rgba(0,0,0,.18) 100%)}
+
+/* cover options: monogram, wording in the middle */
+.inv .lmr-txt .cv-mono{margin:0 auto 14px;color:var(--nm)}
+.inv .lmr-kain .lmr-txt .cv-mono{margin-left:0}
+.inv .lmr-kain .lmr-txt:has(.cv-mono:not(.solo)) .lmr-rule{margin-left:-2px}
+.inv .lmr-txt:has(.cv-mono:not(.solo)) .lmr-n{--nfs:clamp(40px,12cqi,48px)}
+.inv .lmr-txt:has(.cv-mono:not(.solo)) .lmr-rule{margin:12px auto 8px}
+.inv .cv-limar .cv-mono{--mw:clamp(62px,18cqi,76px);width:calc(var(--mw)*min(var(--ms,1),1.35));font-size:calc(clamp(28px,8cqi,34px)*min(var(--ms,1),1.35)*var(--mfz,1))}
+.inv .cv-limar.lmr-kepala .lmr-txt:has(.cv-mono:not(.solo)){top:calc(136px + 1%)}
+.inv .cv-limar .lmr-txt[style*="top: 50%"]{translate:0 -56% !important}
+.inv .cv-limar.lmr-kepala .lmr-txt[style*="top: 50%"]{top:calc(50% - 64px) !important;translate:0 -50% !important}
+.inv .cv-limar.lmr-kain .lmr-txt[style*="top: 50%"]{top:calc(50% - 150px) !important;translate:0 -50% !important}
+.inv .cv-limar.lmr-lipat .lmr-txt:has(.cv-mono:not(.solo)){top:calc(var(--a) + 2.5%)}
+
+/* the opening: kepala parts its borders, kain draws down off the table, lipat unfolds its corner */
+.inv.opening .cv-limar .lmr-txt,.inv.opening .cv-limar .lmr-foot,.inv.opening .cv-limar .lmr-open{opacity:0}
+.inv.opening .cv-limar.lmr-kepala .lmr-b.kt{transform:translateY(-110%)}
+.inv.opening .cv-limar.lmr-kepala .lmr-b.kb{transform:translateY(110%)}
+.inv.opening .cv-limar.lmr-kain .lmr-cl{transform:translateY(100%)}
+.inv.opening .cv-limar .lmr-flap{transform:rotate3d(1,1,0,180deg);opacity:0}
 .inv.opening .cv-limar{opacity:0}
 
-/* page: the cloth laid out flat, songket ends top and bottom, a cream card on it */
-.inv .pg-limar{background:var(--accent);color:var(--ink);padding:96px 20px 120px;overflow:hidden}
-.inv .pg-limar > .lmr-cloth{z-index:0}
-.inv .lmr-pband{position:absolute;left:0;right:0;height:84px;z-index:1;background:url(assets/silk.jpg) 0 0/320px,var(--deep);background-blend-mode:overlay;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.inv .lmr-pband.top{top:0}.inv .lmr-pband.bot{bottom:0;box-shadow:0 -2px 6px rgba(0,0,0,.25)}
-.inv .lmr-pband::after{content:"";position:absolute;inset:6px 0;background:linear-gradient(100deg,rgba(255,255,255,.35),transparent 35%,rgba(0,0,0,.2) 60%,rgba(255,255,255,.25)),url(assets/foil.jpg) 0 0/200px,var(--gold);background-blend-mode:normal,overlay,normal;
-  -webkit-mask:var(--lmrt) 0 0/50% 100% repeat-x;mask:var(--lmrt) 0 0/50% 100% repeat-x}
-.inv .lmr-pband.bot::after{-webkit-mask-image:var(--lmrb);mask-image:var(--lmrb)}
-.inv .pg-limar > :not(.lmr-cloth):not(.lmr-pband){position:relative;z-index:2}
-.inv .lmr-card{width:88%;max-width:350px;padding:30px 22px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;
-  background:url(assets/paper.jpg) 0 0/260px,var(--sheet);background-blend-mode:multiply;box-shadow:inset 0 0 0 7px var(--sheet),inset 0 0 0 8px color-mix(in srgb,var(--gold) 70%,transparent),inset 0 0 0 11px var(--sheet),inset 0 0 0 11.6px color-mix(in srgb,var(--gold) 45%,transparent),0 18px 26px -12px rgba(0,0,0,.55)}
-.inv .lmr-card .lmr-k{color:color-mix(in srgb,var(--accent) 75%,#000);font-size:10.5px;margin-top:4px}
-.inv .lmr-names{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(40px,12cqi,50px);line-height:1.1;margin:10px 0 4px;color:var(--ink)}
-.inv .lmr-names span{display:block;font-family:"Cinzel",serif;font-size:.3em;letter-spacing:.12em;line-height:1.5;color:color-mix(in srgb,var(--gold) 70%,#000)}
-.inv .lmr-rule{display:block;width:150px;height:15px;margin:12px 0 10px;background:color-mix(in srgb,var(--gold) 80%,#000);-webkit-mask:var(--lmrule) center/contain no-repeat;mask:var(--lmrule) center/contain no-repeat}
-.inv .lmr-date{font-family:"Cinzel",serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--accent) 75%,#000)}
-.inv .lmr-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;margin-top:3px}
-.inv .lmr-ven{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;margin-top:8px}
-.inv .lmr-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-.inv .lmr-links a{padding:10px 16px;border-radius:999px;text-decoration:none;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--accent) 75%,#000);
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 75%,transparent)}
-.inv .lmr-links a:last-child{background:color-mix(in srgb,var(--accent) 80%,#000);color:var(--sheet);box-shadow:none}
+/* page: the same cloth as a full first screen */
+.inv .pg-limar{background:repeating-linear-gradient(0deg,rgba(0,0,0,var(--wd)) 0 1px,transparent 1px 2px),url(assets/silk.jpg) 0 0/520px,var(--cl);background-blend-mode:normal,soft-light,normal;color:var(--fg);justify-content:flex-start;padding:0 0 0}
+.inv .lmr-fold{position:relative;width:100%;min-height:calc(var(--fh,760px) - 58px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:150px 9% 150px;overflow:hidden}
+.inv .lmr-fold > .lmr-cl{z-index:0}
+.inv .lmr-front{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.inv .pg-limar.lmr-kain .lmr-fold{padding:64px 8% 236px 10%;align-items:stretch}
+.inv .pg-limar.lmr-kain .lmr-front{align-items:flex-start;text-align:left}
+.inv .pg-limar.lmr-lipat .lmr-fold{padding:128px 9% 80px}
+.inv .lmr-tm{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 0;color:var(--sub)}
+.inv .lmr-ven{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:20px;line-height:1.3;margin:16px 0 0;color:var(--fg);max-width:300px}
+.inv .lmr-hj{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;margin:4px 0 0;color:var(--sub)}
+.inv .lmr-go{position:relative;display:inline-block;margin-top:26px;padding:12px 4px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--nm)}
+.inv .lmr-go::before,.inv .lmr-go::after{content:"";position:absolute;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--g) 0 5.4px,transparent 5.4px 6px)}
+.inv .lmr-go::before{top:2px}.inv .lmr-go::after{bottom:2px}
 
-/* skin: ivory silk cards with an ikat selvedge strip along the top and a rebung rule under each heading */
-.fam-limar .scroller{background:url(assets/linen.jpg) 0 0/260px,var(--ground);background-blend-mode:soft-light}
-.fam-limar.cardsecs .sec{position:relative;color:var(--ink);border-radius:1px;padding-top:50px!important;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%),url(assets/silk.jpg) 0 0/280px,var(--sheet);background-blend-mode:normal,soft-light,normal;
-  box-shadow:inset 0 0 0 6px var(--sheet),inset 0 0 0 7px color-mix(in srgb,var(--gold) 55%,transparent),0 14px 24px -12px rgba(0,0,0,.4);overflow:hidden}
-.fam-limar.cardsecs .sec::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:url(assets/silk.jpg) 0 0/280px,var(--accent);background-blend-mode:overlay}
-.fam-limar.cardsecs .sec::after{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:var(--ik);opacity:.85;-webkit-mask:var(--lm1) 50% -24px/23px 34.5px repeat-x;mask:var(--lm1) 50% -24px/23px 34.5px repeat-x}
-.fam-limar .sec h2{font-family:"Cinzel",serif;font-weight:400;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--accent) 72%,#000)}
-.fam-limar .sec h2::after{content:"";display:block;width:130px;height:13px;margin:10px auto 0;background:color-mix(in srgb,var(--gold) 80%,#000);-webkit-mask:var(--lmrule) center/contain no-repeat;mask:var(--lmrule) center/contain no-repeat}
-.fam-limar .sec,.fam-limar .sec p,.fam-limar .info b{color:var(--ink)}
+/* below the first screen: the couple's photo in a thin woven frame */
+.inv .lmr-more{display:flex;justify-content:center;padding:34px 0 30px;width:100%}
+.inv .lmr-more .couple-ph{margin:0;width:min(62%,230px);box-shadow:0 0 0 1px var(--g),0 0 0 6px var(--cl),0 0 0 7px color-mix(in srgb,var(--g) 60%,transparent),0 16px 26px -14px rgba(0,0,0,.5)}
+/* skin: cream cards with a woven pucuk rebung hem, italic headings under a small tampuk manggis */
+.fam-limar .scroller{background:url(assets/silk.jpg) 0 0/520px,var(--cl);background-blend-mode:soft-light}
+.fam-limar.cardsecs .sec{position:relative;color:var(--ink);border-radius:0;padding-top:46px;padding-bottom:40px;background:url(assets/paper.jpg) 0 0/280px,var(--sheet);background-blend-mode:multiply;
+  box-shadow:0 14px 26px -16px rgba(0,0,0,.5)}
+.fam-limar.cardsecs .sec::before,.fam-limar.cardsecs .sec::after{content:"";position:absolute;left:0;right:0;height:15px;pointer-events:none;background:var(--lhm) 50% 0/24px 15px repeat-x}
+.fam-limar.cardsecs .sec::before{top:4px}
+.fam-limar.cardsecs .sec::after{bottom:4px;transform:scaleY(-1)}
+.fam-limar .sec h2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;font-size:31px;color:var(--accent)}
+.fam-limar .sec h2::before{content:"";display:block;width:26px;height:26px;margin:0 auto 8px;background:var(--lmk) center/26px 26px no-repeat}
 .fam-limar .info,.fam-limar .info > div{border:0!important;background:none!important;box-shadow:none!important}
 .fam-limar .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:13px 6px!important}
 .fam-limar .info > div:last-child{border-bottom:0!important}
-.fam-limar .info span{color:color-mix(in srgb,var(--accent) 72%,#000);font-family:"Cinzel",serif;letter-spacing:.16em}
-.fam-limar .ibtn{color:color-mix(in srgb,var(--accent) 72%,#000);border-color:color-mix(in srgb,var(--gold) 60%,transparent);border-radius:999px;background:transparent}
-.fam-limar form input,.fam-limar form select,.fam-limar form textarea{color:var(--ink);background:rgba(255,255,255,.45);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
-.fam-limar .seg button{border-radius:999px}
-.fam-limar .seg button[aria-pressed="true"],.fam-limar button.submit{background:color-mix(in srgb,var(--accent) 72%,#000)!important;color:var(--sheet)!important;border-color:transparent!important}
-.fam-limar .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:color-mix(in srgb,var(--accent) 72%,#000);backdrop-filter:blur(6px)}
+.fam-limar .info span{color:var(--accent);font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.12em;font-size:12.5px!important;opacity:1!important}
+.fam-limar .ibtn{border-radius:0;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.fam-limar .seg button{border-radius:0}
+.fam-limar .seg button[aria-pressed="true"],.fam-limar button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important;border-radius:0}
+.fam-limar form input,.fam-limar form select,.fam-limar form textarea{color:var(--ink);background:rgba(255,255,255,.5);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fam-limar .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
 .fam-limar .foot{color:var(--pagefg)}
-@media (prefers-reduced-motion: reduce){.inv .lmr-flap,.inv .lmr-txt,.inv .lmr-sel{transition:none}.inv .cv-limar{transition:opacity .4s}}
-/* lead fix: the kicker clears the corner ornaments; the guest tag sits above the fold shadow */
-.inv .lmr-txt:not(:has(.cv-mono)){top:15.5%}
-.inv .lmr-txt:not(:has(.cv-mono)) .lmr-k{letter-spacing:.22em;padding:0 22%}
-.inv .lmr-sel{z-index:4}
-.inv .lmr-txt:has(.cv-mono){--msc:min(var(--ms,1),1.25)}
-.inv .lmr-txt .cv-mono:not(.solo){--mw:clamp(70px,21cqi,90px);width:calc(var(--mw)*var(--msc));font-size:calc(clamp(30px,9cqi,40px)*var(--msc)*var(--mfz,1))}
-.inv .lmr-txt .cv-mono:not(.solo) .mono-img{width:calc(var(--mw)*var(--msc)*var(--mk));height:calc(var(--mw)*var(--msc)*var(--mk))}
-.inv.mono-noring .lmr-txt .cv-mono{width:auto}
-/* lead fix: the labels in the section cards at full strength */
-.fam-limar .count span,.fam-limar .info span,.fam-limar .info .small{opacity:1!important}
+.fam-limar .count span{font-size:12px!important;opacity:1!important}
+.inv.fam-limar.immersive .scroller > .page{transform:none;opacity:1}
+@media (prefers-reduced-motion: reduce){.inv .cv-limar,.inv .cv-limar .lmr-cl,.inv .cv-limar .lmr-b,.inv .lmr-txt,.inv .lmr-foot,.inv .lmr-open,.inv .lmr-flap{transition:none}
+  .inv.opening .cv-limar .lmr-b,.inv.opening .cv-limar .lmr-cl,.inv.opening .cv-limar .lmr-flap{transform:none}.inv .cv-limar{transition:opacity .4s}}

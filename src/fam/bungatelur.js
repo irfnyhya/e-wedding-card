@@ -1,101 +1,185 @@
-/* bungatelur: the egg-flower stand. A brass pahar holds a domed songket base; dozens of fine gold stems
-   fan out like fireworks, each tipped with a paper flower and an egg in its cup. Fine foil linework on paper.
-   Cover: the arrangement on a stationery card; touching it lifts the spray away. Page: egg-flower stems as
-   side borders. Skin: paper cards, egg-flower bullets on headings, dotted gold dividers. */
-let uid=0;
-const f1=v=>(+v).toFixed(1);
-// one egg in its cup above a ring of paper petals, drawn pointing up at 0,0
-function tip(s,petals){const P=K.ring(petals,3.6*s,0,0).map(([x,y,a])=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(1.7*s)}" ry="${f1(3.6*s)}" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(x)} ${f1(y)})"/>`).join('');
-  return `<g class="bt-pt">${P}</g><circle r="${f1(1.6*s)}" class="bt-gd"/>
-   <path d="M${f1(-2.6*s)} ${f1(-2.4*s)}h${f1(5.2*s)}l${f1(-.9*s)} ${f1(2.6*s)}h${f1(-3.4*s)}z" class="bt-gd"/>
-   <ellipse cy="${f1(-6.4*s)}" rx="${f1(2.9*s)}" ry="${f1(3.9*s)}" class="bt-egg"/><path d="M${f1(-1.2*s)} ${f1(-8.6*s)}q${f1(-.9*s)} ${f1(1.6*s)} 0 ${f1(3.4*s)}" class="bt-hi"/>`}
-// the full spray. full=false gives just the fan of stems, for the page crest
-function spray(full){const id=++uid,R=rng(7),stems=[],tips=[],leaves=[];
-  const ox=150,oy=full?262:200;
-  const tier=(n,a0,a1,L0,L1,s,pet)=>{for(let i=0;i<n;i++){const t=n===1?.5:i/(n-1),th=(a0+(a1-a0)*t+(R()-.5)*4)*Math.PI/180,L=(L0+(L1-L0)*R())*(.55+.6*Math.cos(th));
-    const sx=ox+Math.sin(th)*22,sy=oy+(1-Math.cos(th))*30+8,ex=sx+Math.sin(th)*L,ey=sy-Math.cos(th)*L+Math.pow(Math.sin(th),2)*L*.22;
-    const cx=sx+Math.sin(th)*L*.55,cy=sy-Math.cos(th)*L*.78;
-    stems.push(`M${f1(sx)} ${f1(sy)}Q${f1(cx)} ${f1(cy)} ${f1(ex)} ${f1(ey)}`);
-    const ang=Math.atan2(ey-cy,ex-cx)*180/Math.PI+90;
-    tips.push(`<g transform="translate(${f1(ex)} ${f1(ey)}) rotate(${f1(ang)})">${tip(s,pet)}</g>`);
-    if(L>90){const mx=(sx+2*cx+ex)/4,my=(sy+2*cy+ey)/4;leaves.push(`<path d="M${f1(mx)} ${f1(my)}l-3.6 -4.4M${f1(mx)} ${f1(my)}l3.6 -4.4" transform="rotate(${f1(ang)} ${f1(mx)} ${f1(my)})"/>`)}}};
-  tier(17,-76,76,170,192,1.05,8);tier(14,-66,66,118,136,.95,8);tier(9,-52,52,72,84,.85,6);tier(3,-14,14,34,38,.8,6);
-  const tinsel=Array.from({length:22},(_,i)=>{const th=(-80+160*i/21)*Math.PI/180,L=40+R()*30,sx=ox+Math.sin(th)*24,sy=oy+(1-Math.cos(th))*30+6;
-    return `M${f1(sx)} ${f1(sy)}l${f1(Math.sin(th)*L)} ${f1(-Math.cos(th)*L)}`}).join('');
-  const defs=`<defs><linearGradient id="btm${id}" x1="0" x2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--gold) 55%,#000)"/><stop offset=".3" style="stop-color:color-mix(in srgb,var(--gold) 60%,#fff)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset=".8" style="stop-color:color-mix(in srgb,var(--gold) 70%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--gold) 50%,#000)"/></linearGradient>
-   <pattern id="bts${id}" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M5 1.2l2.6 3.8-2.6 3.8-2.6-3.8z" fill="none" style="stroke:var(--gold)" stroke-width=".6"/><circle cx="5" cy="5" r=".7" style="fill:var(--gold)"/><circle cx="0" cy="0" r=".5" style="fill:var(--gold)"/><circle cx="10" cy="10" r=".5" style="fill:var(--gold)"/></pattern>
-   <radialGradient id="btr${id}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><pattern id="btf${id}" width="200" height="200" patternUnits="userSpaceOnUse"><image href="assets/foil.jpg" width="200" height="200"/></pattern></defs>`;
-  const fan=`<path class="bt-tin" d="${tinsel}"/><path class="bt-st" d="${stems.join('')}"/><g class="bt-lf">${leaves.join('')}</g>${tips.join('')}`;
-  if(!full)return `<svg class="bt-fan" viewBox="0 0 300 226">${defs}${fan}<circle cx="150" cy="208" r="12" class="bt-pt"/><circle cx="150" cy="208" r="8" class="bt-gd"/></svg>`;
-  // dome base wrapped in songket, with a gold band, on the pahar
-  const dome='M96 334C94 290 118 256 150 250C182 256 206 290 204 334Z';
-  const rimSc=Array.from({length:21},(_,i)=>{const x=52+i*9.8;return `<path d="M${f1(x)} 0q4.9 6 9.8 0"/>`}).join('');
-  const rebung=Array.from({length:18},(_,i)=>{const x=-6+i*17.4;return `<path d="M${x} 404l8.5-9 8.5 9z"/><path d="M${x+4} 404l4.5-4.6 4.5 4.6" class="bt-in"/>`}).join('');
-  const fringe=Array.from({length:76},(_,i)=>`M${f1(-4+i*4.1)} 414v${f1(4+(i%3))}`).join('');
-  return `<svg class="bt-art" viewBox="0 -8 300 432">${defs}
-   <ellipse cx="150" cy="404" rx="128" ry="9" class="bt-sh"/>
-   <g class="bt-run"><path d="M-6 392H306V414H-6Z" class="bt-runf"/><path d="M-6 395.5H306M-6 410.5H306" class="bt-ln"/><g class="bt-reb">${rebung}</g><path d="${fringe}" class="bt-fr"/></g>
-   ${fan}
-   <g class="bt-metal">
-    <path d="M128 360C130 374 112 386 98 398H202C188 386 170 374 172 360Z" fill="url(#btm${id})"/>
-    <ellipse cx="150" cy="398" rx="52" ry="5" fill="url(#btm${id})"/><path d="M100 398.5Q150 404 200 398.5" class="bt-eng"/>
-    <path d="M110 390H190M119 383.5H181" class="bt-eng"/>
-    <ellipse cx="150" cy="360" rx="23" ry="5.5" fill="url(#btm${id})"/><ellipse cx="150" cy="360" rx="23" ry="5.5" class="bt-eng"/>
-    <path d="M52 336C62 356 238 356 248 336Z" fill="url(#btm${id})"/>
-    <path d="${Array.from({length:15},(_,i)=>{const t=(i+1)/16,a=Math.PI*t,x=150-Math.cos(a)*96,y=336+Math.sin(a)*8.5,bx=150-Math.cos(a)*22,by=354;return `M${f1(x)} ${f1(y)}Q${f1((x+bx)/2)} ${f1(Math.max(y,by)+1)} ${f1(bx)} ${f1(by)}`}).join('')}" class="bt-eng"/>
-    <path d="${Array.from({length:9},(_,i)=>{const k=i-4;return `M${f1(150+k*4.4)} 365L${f1(150+k*10.5)} 396`}).join('')}" class="bt-eng"/>
-    <path d="${Array.from({length:24},(_,i)=>{const P=a=>[150-Math.cos(a)*98,336+Math.sin(a)*9],a0=Math.PI*i/24,a1=Math.PI*(i+1)/24,am=(a0+a1)/2,[x0,y0]=P(a0),[x1,y1]=P(a1);return `M${f1(x0)} ${f1(y0)}Q${f1(150-Math.cos(am)*101)} ${f1(336+Math.sin(am)*9+3.2)} ${f1(x1)} ${f1(y1)}Z`}).join('')}" fill="url(#btm${id})" class="bt-lip"/>
-    <path d="M70 346Q150 360 230 346M84 351.5Q150 361 216 351.5" class="bt-eng"/>
-    ${Array.from({length:25},(_,i)=>{const a=Math.PI*(i+.5)/25;return `<circle cx="${f1(150-Math.cos(a)*95)}" cy="${f1(336+Math.sin(a)*7.8)}" r=".9" class="bt-bead"/>`}).join('')}
-    <ellipse cx="150" cy="336" rx="98" ry="9" fill="url(#btm${id})"/><ellipse cx="150" cy="336" rx="92" ry="6.6" class="bt-dish"/>
-    <clipPath id="btc${id}"><path d="M128 360C130 374 112 386 98 398H202C188 386 170 374 172 360Z"/><ellipse cx="150" cy="398" rx="52" ry="5"/><ellipse cx="150" cy="360" rx="23" ry="5.5"/><path d="M52 336C62 356 238 356 248 336Z"/><ellipse cx="150" cy="336" rx="98" ry="9"/></clipPath>
-    <rect x="40" y="320" width="220" height="90" fill="url(#btf${id})" class="bt-foil" clip-path="url(#btc${id})"/>
-   </g>
-   <path d="${dome}" class="bt-dome"/><path d="${dome}" fill="url(#bts${id})" opacity=".8"/>
-   <path d="M96 334C96 322 98 312 101 304H199C202 312 204 322 204 334Z" class="bt-band"/>
-   <path d="M101 304H199M98 316H202M97 326H203" class="bt-ln"/>
-   ${Array.from({length:9},(_,i)=>`<path d="M${108+i*10.5} 310l3 -3 3 3 -3 3z" class="bt-gd"/>`).join('')}
-   <path d="${dome}" fill="url(#btr${id})"/><path d="${dome}" class="bt-domeo"/>
-   <circle cx="150" cy="250" r="7" class="bt-pt"/><circle cx="150" cy="250" r="4" class="bt-gd"/>
+/* bungatelur (redrawn): the bunga telur, the egg-flower gift handed to guests, drawn as a flat illustration:
+   fine ink line over a few flat fills, like a textile print. Each head is a crepe-paper flower cradling an egg,
+   on a taped wire stem with paper leaves. The flowers are the composition, not a prop under the text.
+   Three layouts, spread over light and dark colourways:
+     pahar      a brass pahar holding a songket-wrapped core; its stems rise up both edges of the card and meet
+                over the top, an arch of flowers framing the names;
+     barisan    a frieze of five single bunga telur, each egg in its footed cup, standing along a songket hem
+                at the foot of the card;
+     setangkai  one stem drawn large up the right of the card, tied with a ribbon; the wording set flush left.
+   Cover: tap the button; the wording fades and the flowers lift away into the opened page.
+   Skin: paper cards, each heading under a small egg-flower, egg-and-line dividers. */
+needFont('Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600');
+const F=v=>(+v).toFixed(1);
+const R2D=180/Math.PI,D2R=Math.PI/180;
+let btUid=0;
+
+/* a wavy (crepe) edge from x0,y0 to x1,y1: n bumps bulging to the left of the direction of travel */
+function frill(x0,y0,x1,y1,n,amp){const dx=(x1-x0)/n,dy=(y1-y0)/n,l=Math.hypot(dx,dy)||1,nx=dy/l*amp,ny=-dx/l*amp;let d='';
+  for(let i=0;i<n;i++){const ax=x0+dx*i,ay=y0+dy*i;d+=`Q${F(ax+dx/2+nx)} ${F(ay+dy/2+ny)} ${F(ax+dx)} ${F(ay+dy)}`}return d}
+/* one crepe petal from base bx,by, leaning a degrees from upright, L long and W wide at its frilled top, with crepe creases */
+function petal(bx,by,a,L,W,cls,n=4){const s=Math.sin(a*D2R),c=Math.cos(a*D2R),tx=bx+s*L,ty=by-c*L,px=c,py=s;
+  const ax=tx-px*W/2,ay=ty-py*W/2,cx=tx+px*W/2,cy=ty+py*W/2;
+  const q1x=bx-px*W*.55+s*L*.55,q1y=by-py*W*.55-c*L*.55,q2x=bx+px*W*.55+s*L*.55,q2y=by+py*W*.55-c*L*.55;
+  let v='';for(let k=1;k<=n;k++){const t=k/(n+1),ex=ax+(cx-ax)*t,ey=ay+(cy-ay)*t;v+=`M${F(bx+(ex-bx)*.3)} ${F(by+(ey-by)*.3)}L${F(bx+(ex-bx)*.84)} ${F(by+(ey-by)*.84)}`}
+  return `<path class="${cls}" d="M${F(bx)} ${F(by)}Q${F(q1x)} ${F(q1y)} ${F(ax)} ${F(ay)}${frill(ax,ay,cx,cy,Math.max(3,Math.round(W/4)),1.6)}Q${F(q2x)} ${F(q2y)} ${F(bx)} ${F(by)}Z"/><path class="b-fl" d="${v}"/>`}
+const EGG='M0 -32.5C5.6 -32.5 8.6 -24.6 8.6 -19.6C8.6 -13.6 4.9 -10 0 -10C-4.9 -10 -8.6 -13.6 -8.6 -19.6C-8.6 -24.6 -5.6 -32.5 0 -32.5Z';
+/* the head of a bunga telur, pointing up, the stem joining at 0,0: an egg cradled in crepe petals over a leaf calyx */
+const calyx=`<path class="b-f" d="M0 -2C-4 -2 -9 1 -12 5C-7 5 -3 3 0 0C3 3 7 5 12 5C9 1 4 -2 0 -2Z"/>`;
+const HEAD=(()=>[petal(0,-4,-56,22,16,'b-p2'),petal(0,-4,56,22,16,'b-p2'),petal(0,-4,-24,27,17,'b-p2'),petal(0,-4,24,27,17,'b-p2')].join('')+
+  `<path class="b-e" d="${EGG}"/><path class="b-fl b-hi" d="M-4.6 -27.4Q-6.4 -23.6 -5.6 -19.4"/>`+
+  [petal(0,-2.5,-38,15,15,'b-p',3),petal(0,-2.5,38,15,15,'b-p',3),petal(0,-2.5,0,14.5,17,'b-p',3)].join('')+calyx)();
+/* a paper flower on its own (no egg): back petals, a furled bud, front petals */
+const BLOOM=(()=>[petal(0,-4,-58,21,15,'b-p2'),petal(0,-4,58,21,15,'b-p2'),petal(0,-4,-26,25,16,'b-p2'),petal(0,-4,26,25,16,'b-p2')].join('')+
+  `<path class="b-p" d="M0 -29C6 -29 9 -22 9 -16C9 -11 5 -8 0 -8C-5 -8 -9 -11 -9 -16C-9 -22 -6 -29 0 -29Z"/><path class="b-fl" d="M-5 -21Q0 -27 5 -21M-6.5 -16Q0 -24 6.5 -16M-3 -25Q1 -28 3.5 -24"/>`+
+  [petal(0,-2.5,-40,15,15,'b-p',3),petal(0,-2.5,40,15,15,'b-p',3),petal(0,-2.5,0,13,17,'b-p',3)].join('')+calyx)();
+const head=(x,y,a,s,bloom,k=1)=>`<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a)}) scale(${s})" style="--bs:${F(s*k*100)/100}">${bloom?BLOOM:HEAD}</g>`;
+/* a paper leaf along +x, L long, with a midrib and veins */
+function leaf(x,y,a,L){let v='';for(let k=1;k<=3;k++){const t=k/4.4;v+=`M${F(L*t)} 0L${F(L*(t+.13))} ${F(-L*.13)}M${F(L*t)} 0L${F(L*(t+.13))} ${F(L*.12)}`}
+  return `<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a)})"><path class="b-f" d="M0 0C${F(L*.25)} ${F(-L*.3)} ${F(L*.7)} ${F(-L*.27)} ${F(L)} 0C${F(L*.7)} ${F(L*.22)} ${F(L*.25)} ${F(L*.25)} 0 0Z"/><path class="b-fl" d="M${F(L*.04)} 0Q${F(L*.5)} ${F(-L*.03)} ${F(L*.9)} 0${v}"/></g>`}
+/* a taped wire stem: ink outline, leaf-green tape */
+const stem=(d,w)=>`<path class="b-so" d="${d}"${w?` style="--sw:${w}"`:''}/><path class="b-si" d="${d}"${w?` style="--sw:${w}"`:''}/>`;
+/* point and heading (degrees from upright) at t on a cubic */
+function onC(p,t){const [x0,y0,x1,y1,x2,y2,x3,y3]=p,u=1-t;
+  const x=u*u*u*x0+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x3,y=u*u*u*y0+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y3;
+  const dx=3*u*u*(x1-x0)+6*u*t*(x2-x1)+3*t*t*(x3-x2),dy=3*u*u*(y1-y0)+6*u*t*(y2-y1)+3*t*t*(y3-y2);return [x,y,Math.atan2(dx,-dy)*R2D]}
+const cub=p=>`M${F(p[0])} ${F(p[1])}C${p.slice(2).map(F).join(' ')}`;
+/* pucuk rebung triangles between x0 and x1, base on y, h high */
+const rebung=(x0,x1,y,h,n,cls)=>{const w=(x1-x0)/n;let d='';for(let i=0;i<n;i++){const x=x0+i*w;d+=`M${F(x)} ${F(y)}L${F(x+w/2)} ${F(y-h)}L${F(x+w)} ${F(y)}M${F(x+w*.27)} ${F(y)}L${F(x+w/2)} ${F(y-h*.5)}L${F(x+w*.73)} ${F(y)}`}return `<path class="${cls}" d="${d}"/>`};
+/* a songket hem: two rules with a row of four-petal cengkih flowers between */
+const hem=(y,x0=0,x1=300)=>{let d='';const n=Math.round((x1-x0)/14);for(let i=0;i<n;i++){const x=x0+7+i*(x1-x0)/n;d+=`M${F(x)} ${F(y-4)}Q${F(x+1.6)} ${F(y-1.6)} ${F(x)} ${F(y)}Q${F(x-1.6)} ${F(y-1.6)} ${F(x)} ${F(y-4)}M${F(x)} ${F(y+4)}Q${F(x+1.6)} ${F(y+1.6)} ${F(x)} ${F(y)}Q${F(x-1.6)} ${F(y+1.6)} ${F(x)} ${F(y+4)}M${F(x-4)} ${F(y)}Q${F(x-1.6)} ${F(y-1.6)} ${F(x)} ${F(y)}Q${F(x-1.6)} ${F(y+1.6)} ${F(x-4)} ${F(y)}M${F(x+4)} ${F(y)}Q${F(x+1.6)} ${F(y-1.6)} ${F(x)} ${F(y)}Q${F(x+1.6)} ${F(y+1.6)} ${F(x+4)} ${F(y)}`}
+  return `<path class="b-l b-th" d="M${x0} ${F(y-8)}H${x1}M${x0} ${F(y+8)}H${x1}M${x0} ${F(y-10.5)}H${x1}M${x0} ${F(y+10.5)}H${x1}"/><path class="b-m b-thin" d="${d}"/>`};
+
+/* ---------- pahar: the stand, stems rising up both edges and arching over the names ---------- */
+function artPahar(){const id=++btUid;
+  // one half (the left), mirrored for the right
+  let back='',front='';
+  const lane=i=>13+i*8.4, tipY=[0,132,198,262,324];
+  for(let i=4;i>=0;i--){const th=(-62+i*12)*D2R,sx=150+58*Math.sin(th),sy=488-66*Math.cos(th),nx=Math.sin(th),ny=-Math.cos(th),x=lane(i),yb=420-10*i;
+    const s1=[sx,sy,sx+nx*26,sy+ny*26,x,yb+32,x,yb];
+    if(i===0){const s2=[x,yb,x,320,x-2,210,x+2,150],s3=[x+2,150,x+8,92,84,60,140,72];
+      back+=stem(cub(s1)+cub(s2).replace(/^M[^C]+/,'')+cub(s3).replace(/^M[^C]+/,''));
+      // two short shoots off the arch
+      const [ax,ay]=onC(s3,.3),[bx,by]=onC(s3,.66);
+      back+=stem(`M${F(ax)} ${F(ay)}Q${F(ax-3)} ${F(ay-9)} ${F(ax-1)} ${F(ay-17)}`)+stem(`M${F(bx)} ${F(by)}Q${F(bx-1)} ${F(by-8)} ${F(bx+2)} ${F(by-15)}`);
+      front+=leaf(...onC(s3,.48).slice(0,2),-62,15);
+      front+=head(ax-1,ay-17,-10,.8)+head(bx+2,by-15,6,.8);
+    }else{const ty=tipY[i],tx=x+5,s2=[x,yb,x,ty+46,x,ty+16,tx,ty];
+      back+=stem(cub(s1)+cub(s2).replace(/^M[^C]+/,''));
+      front+=head(tx,ty,onC(s2,1)[2]+(i%2?-4:3),.8);}
+  }
+  // paper leaves low on the outer stems, clear of the wording
+  front+=leaf(13,392,236,19)+leaf(21.4,352,232,17)+leaf(13,250,240,15);
+  const half=back+front;
+  const dome='M92 488C92 450 118 424 150 422C182 424 208 450 208 488Z';
+  let tabur='';for(let r=0;r<5;r++)for(let c=0;c<9;c++){const x=96+c*14+(r%2)*7,y=438+r*9;tabur+=`M${x} ${y-2.6}L${x+2.2} ${y}L${x} ${y+2.6}L${x-2.2} ${y}Z`}
+  let sc='';for(let i=0;i<20;i++){const x=68+i*8.2;sc+=`M${F(x)} 491q4.1 4.6 8.2 0`}
+  return `<svg class="bt-art" viewBox="0 0 300 580" aria-hidden="true"><defs><clipPath id="btd${id}"><path d="${dome}"/></clipPath></defs>
+    <g>${half}</g><g transform="translate(300 0) scale(-1 1)">${half}</g>
+    ${head(150,74,0,1)}
+    <path class="b-c" d="${dome}"/>
+    <g clip-path="url(#btd${id})"><path class="b-m b-thin" d="${tabur}"/><path class="b-cd" d="M80 474H220V488H80Z"/>${rebung(86,214,486,9,14,'b-m b-thin')}<path class="b-l b-th" d="M80 474H220"/></g>
+    <path class="b-l" d="${dome}"/><path class="b-l b-th" d="M118 432Q150 418 182 432"/>
+    <path class="b-m" d="M66 488H234C228 500 205 512 178 516Q166 518 157 521H143Q134 518 122 516C95 512 72 500 66 488Z"/>
+    ${rebung(98,202,512,7,12,'b-l b-th')}<path class="b-l b-th" d="${sc}"/>
+    <path class="b-m" d="M62 488Q62 484 66 484H234Q238 484 238 488Q238 491.5 234 491.5H66Q62 491.5 62 488Z"/>
+    <path class="b-m" d="M143 521H157L155 532H145Z"/><path class="b-m" d="M135 536A15 5 0 0 0 165 536A15 5 0 0 0 135 536Z"/>
+    <path class="b-m" d="M141 540H159C166 552 184 556 190 566H110C116 556 134 552 141 540Z"/><path class="b-m" d="M104 566H196V571H104Z"/>
+    <path class="b-l" d="M66 488H234C228 500 205 512 178 516Q166 518 157 521H143Q134 518 122 516C95 512 72 500 66 488ZM62 488Q62 484 66 484H234Q238 484 238 488Q238 491.5 234 491.5H66Q62 491.5 62 488ZM143 521H157L155 532H145ZM135 536A15 5 0 0 0 165 536A15 5 0 0 0 135 536ZM141 540H159C166 552 184 556 190 566H110C116 556 134 552 141 540ZM104 566H196V571H104Z"/>
+    <path class="b-l b-th" d="M126 556H174M118 561H182M146 545V562M154 545V562"/>
   </svg>`}
-const EGG=c=>svgUriSq(`<svg ${NS} viewBox="-12 -16 24 24"><g fill="${c.bloom||c.accent}">${K.ring(8,3.8,0,0).map(([x,y,a])=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="1.8" ry="3.8" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(x)} ${f1(y)})"/>`).join('')}</g><circle r="1.7" fill="${c.gold}"/><path d="M-2.7-2.4h5.4l-.9 2.6h-3.6z" fill="${c.gold}"/><ellipse cy="-6.6" rx="3" ry="4" fill="${c.sheet}" stroke="${c.gold}" stroke-width=".7"/></svg>`);
-// a tall stem with alternating egg-flower branches, tiled down the page edges
-const BORDER=c=>svgUriSq(`<svg ${NS} width="56" height="96" viewBox="0 0 56 96"><g fill="none" stroke="${c.gold}" stroke-width=".9" stroke-linecap="round"><path d="M28 0V96"/><path d="M28 30Q28 18 14 12M28 78Q28 66 42 60"/><path d="M28 48l-4-5M28 48l4-5M28 4l-3-4M28 4l3-4" stroke-width=".7"/></g>
-  <g transform="translate(14 12) rotate(-52)">${tipFlat(c)}</g><g transform="translate(42 60) rotate(52)">${tipFlat(c)}</g><circle cx="28" cy="48" r="1.4" fill="${c.gold}"/></svg>`);
-function tipFlat(c){return `<g fill="${c.bloom||c.accent}">${K.ring(8,3.4,0,0).map(([x,y,a])=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="1.6" ry="3.4" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(x)} ${f1(y)})"/>`).join('')}</g><circle r="1.5" fill="${c.gold}"/><path d="M-2.4-2.2h4.8l-.8 2.4h-3.2z" fill="${c.gold}"/><ellipse cy="-6" rx="2.7" ry="3.6" fill="${c.sheet}" stroke="${c.gold}" stroke-width=".6"/>`}
-const DOTS=c=>svgUriSq(`<svg ${NS} width="7" height="4" viewBox="0 0 7 4"><circle cx="3.5" cy="2" r=".9" fill="${c.gold}"/></svg>`);
-const corner=c=>`<svg viewBox="0 0 40 40"><path d="M2 38V10Q2 2 10 2H38" fill="none" stroke="${c.gold}" stroke-width=".8"/><path d="M6 38V12Q6 6 12 6H38" fill="none" stroke="${c.gold}" stroke-width=".5" stroke-dasharray="1 2"/><g transform="translate(15 15) rotate(-45)">${tipFlat(c)}</g></svg>`;
-const vars=c=>`--cloth:${c.cloth||c.accent};--bloom:${c.bloom||c.accent};--bt-egg:${EGG(c)};--bt-dots:${DOTS(c)};--bt-bord:${BORDER(c)}`;
-FAMILY({key:'bungatelur',name:'Bunga Telur',meaning:'Egg-flower stand',
-  blurb:'A brass pahar holding a tall spray of gold stems, each tipped with a paper flower and an egg in its cup, fanning out like fireworks.',
-  fonts:{d:"'Cormorant Garamond', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1400,
-  page(o,th,L){const [n1,n2]=coverNames(o),c=th.c,en=o.lang==='en';
-    return `<section class="page pg-bungatelur ${c.dk?'bt-dk':''}" style="${vars(c)}"><div class="bt-card">
-     <i class="bt-side l"></i><i class="bt-side r"></i><i class="bt-c tl">${corner(c)}</i><i class="bt-c tr">${corner(c)}</i><i class="bt-c bl">${corner(c)}</i><i class="bt-c br">${corner(c)}</i>
-     <div class="bt-crest reveal">${spray(false)}</div>
-     <p class="kicker reveal d1">${ev(o,L)}</p>
-     <h1 class="names reveal d1">${esc(n1)}<span class="amp">&amp;</span>${esc(n2)}</h1>
-     <div class="bt-dot reveal d2"><i></i><b></b><i></i></div>
-     <p class="bt-date reveal d2">${esc(fmtDate(o.date,o.lang))}</p>
-     <p class="bt-time reveal d3">${en?'from':'jam'} ${esc(fmtTime(o.start,o.lang))}</p>
-     <p class="bt-ven reveal d3">${esc(o.venue)}</p></div></section>`},
-  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),c=th.c,en=o.lang==='en';
-    return `<div class="cover cv-bungatelur ${c.dk?'bt-dk':''}" style="${vars(c)}"><div class="bt-paper"></div><i class="bt-fr1"></i><i class="bt-fr2"></i>
-     <i class="bt-c tl">${corner(c)}</i><i class="bt-c tr">${corner(c)}</i><i class="bt-c bl">${corner(c)}</i><i class="bt-c br">${corner(c)}</i>
-     <div class="bt-head"><p class="bt-k">${ev(o,L)}</p><p class="bt-n">${esc(n1)}<span>&amp;</span>${esc(n2)}</p>
-      <div class="bt-dot"><i></i><b></b><i></i></div><p class="bt-d">${esc(fmtDate(o.date,o.lang))}</p></div>
-     <${tag} class="bt-arr" ${attr} aria-label="${L.open}">${spray(true)}</${tag}>
-     <div class="bt-foot">${guest?`<p class="bt-to">${L.dear}<b>${esc(guest)}</b></p>`:''}<p class="bt-hint">${en?'Open invitation':'Buka Jemputan'}</p></div></div>`},
-  skin(el,o,th){K.cards(el);const c=th.c;el.style.cssText+=';'+vars(c);if(c.dk)el.classList.add('bt-dk');
-    $$('.sec h2',el).forEach(h=>{h.insertAdjacentHTML('afterbegin','<i class="bt-hb"></i>');h.insertAdjacentHTML('beforeend','<i class="bt-hb"></i>')});
-    $$('.sec .rule',el).forEach(r=>r.outerHTML='<div class="bt-dot"><i></i><b></b><i></i></div>')},
+
+/* ---------- barisan: five single bunga telur, each egg in a footed cup, along a songket hem ---------- */
+function unit(H,lean,bloomLeft){
+  const cup=`<path class="b-m" d="M-8 0H8L6 -3Q2 -4.5 2 -8H-2Q-2 -4.5 -6 -3Z"/><path class="b-m" d="M-15 -19Q-14 -9 -2 -8H2Q14 -9 15 -19Z"/>`;
+  const rim=`<path class="b-m" d="M-16 -19.5H16V-22H-16Z"/><path class="b-l b-th" d="${Array.from({length:8},(_,i)=>`M${F(-16+i*4)} -19.5q2 3 4 0`).join('')}M-11 -14H11"/>`;
+  const st=[0,-30,lean*.3,-H*.45,lean,-H*.7,lean,-H];
+  const [l1x,l1y]=onC(st,.38),[l2x,l2y]=onC(st,.62);
+  return `${stem(cub(st))}${leaf(l1x,l1y,bloomLeft?200:-20,19)}${leaf(l2x,l2y,bloomLeft?-24:204,16)}
+    ${head(lean,-H,lean*.6,1,true,1.22)}
+    <g transform="translate(0 -12) scale(.92)" style="--bs:1.12"><path class="b-e" d="${EGG}"/><path class="b-fl b-hi" d="M-4.6 -27.4Q-6.4 -23.6 -5.6 -19.4"/></g>
+    ${cup}${rim}<path class="b-l" d="M-8 0H8L6 -3Q2 -4.5 2 -8H-2Q-2 -4.5 -6 -3ZM-15 -19Q-14 -9 -2 -8H2Q14 -9 15 -19ZM-16 -19.5H16V-22H-16Z"/>`}
+function artBaris(){
+  const U=[[37,92,-3],[93.5,124,3],[150,146,0],[206.5,124,-3],[263,92,3]];
+  return `<svg class="bt-art" viewBox="0 0 300 580" aria-hidden="true">
+    ${hem(14)}
+    ${U.map(([x,h,l],i)=>`<g transform="translate(${x} 548) scale(1.22)" style="--bs:1.22">${unit(h,l,i%2===0)}</g>`).join('')}
+    <path class="b-l" d="M0 549H300"/>${hem(563)}
+  </svg>`}
+
+/* ---------- setangkai: one stem, large, up the right of the card, tied with a ribbon ---------- */
+function artTangkai(){
+  const st=[238,600,242,470,212,330,212,196];
+  const [b1x,b1y]=onC(st,.55),[r1x,r1y]=onC(st,.25);
+  const bud=[b1x,b1y,b1x+14,b1y-6,b1x+32,b1y-14,b1x+40,b1y-38];
+  // the ribbon: two loops and two tails, flat, with fold lines
+  const rb=`<g transform="translate(${F(r1x)} ${F(r1y)}) rotate(-6)">
+    <path class="b-c" d="M0 0C-8 -16 -34 -22 -38 -10C-41 0 -18 4 0 0Z"/><path class="b-c" d="M0 0C8 -18 36 -24 40 -11C43 0 18 4 0 0Z"/>
+    <path class="b-c" d="M-1 1C-8 14 -16 30 -26 44L-18 42L-14 50C-6 34 -1 18 2 2Z"/><path class="b-c" d="M1 1C6 16 10 34 18 50L22 42L30 44C20 30 10 14 2 0Z"/>
+    <path class="b-l" d="M0 0C-8 -16 -34 -22 -38 -10C-41 0 -18 4 0 0ZM0 0C8 -18 36 -24 40 -11C43 0 18 4 0 0ZM-1 1C-8 14 -16 30 -26 44L-18 42L-14 50C-6 34 -1 18 2 2ZM1 1C6 16 10 34 18 50L22 42L30 44C20 30 10 14 2 0Z"/>
+    <path class="b-fl" d="M-6 -4Q-20 -12 -32 -10M6 -4Q22 -14 34 -11M-4 8Q-10 24 -19 38M4 8Q8 24 22 40"/>
+    <path class="b-c" d="M-5 -4H5V5H-5Z"/><path class="b-l" d="M-5 -4H5V5H-5Z"/></g>`;
+  return `<svg class="bt-art" viewBox="0 0 300 580" aria-hidden="true">
+    <g style="--sw:3.4">${stem(cub(st),3.4)}${stem(cub(bud),2)}</g>
+    ${leaf(...onC(st,.42).slice(0,2),-18,58)}${leaf(...onC(st,.7).slice(0,2),198,44)}${leaf(...onC(st,.86).slice(0,2),-34,40)}${leaf(...onC(bud,.5).slice(0,2),-70,22)}
+    ${head(bud[6],bud[7],34,1.25,true)}
+    ${rb}
+    ${head(212,198,-12,3.3)}
+  </svg>`}
+
+const ICON=K.uri(`<svg ${NS} viewBox="-22 -36 44 44"><g fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round">${HEAD}</g></svg>`);
+const ART={pahar:artPahar,barisan:artBaris,setangkai:artTangkai};
+const bLay=th=>ART[th.c.lay]?th.c.lay:'pahar';
+const bDark=c=>parseInt(c.ground.slice(1,3),16)<110;
+const bV=c=>`--bln:${c.ln};--bbl:${c.bl};--bbl2:${c.bl2};--begg:${c.egg};--blf:${c.lf};--bcl:${c.cl||c.bl2};--bmt:${c.mt};--bnm:${c.nm};--blab:${c.lab};--pbl:${bDark(c)?'multiply':'soft-light'};--bpo:${bDark(c)?.35:.55};--begm:${ICON}`;
+/* names longer than 8 letters are set smaller so each still fits on one line */
+const nk=(o,lay)=>{const m=Math.max(...coverNames(o).map(s=>String(s||'').length));return (Math.min(1,(lay==='barisan'?12:8.6)/Math.max(m,1))).toFixed(2)};
+const when=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';
+  return `<p class="bt-date"><i>${esc(DAYS[o.lang][d.getDay()])},</i> ${d.getDate()} ${esc(MONTHS[o.lang][d.getMonth()])} ${d.getFullYear()}</p>`};
+const names=(o,tagN,cls='')=>{const [n1,n2]=coverNames(o);return `<${tagN} class="bt-names${cls}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tagN}>`};
+const egg='<i class="bt-egg" aria-hidden="true"></i>';
+/* the wording: the event title is set in italic under the names (pahar, barisan) or above them (setangkai) */
+const words=(o,L,lay,tagN,rv)=>{const r=c=>rv?` reveal ${c}`:'';
+  return lay==='setangkai'
+    ?`<p class="bt-ev${r('')}">${ev(o,L)}</p>${names(o,tagN,r('d1'))}<div class="bt-rule${r('d1')}">${egg}</div>${when(o)}`
+    :`${names(o,tagN,r(''))}<div class="bt-rule${r('d1')}">${egg}</div><p class="bt-ev${r('d1')}">${ev(o,L)}</p>${when(o)}`};
+
+FAMILY({key:'bungatelur',name:'Bunga Telur',meaning:'Egg-flower gift',
+  blurb:'The bunga telur drawn in fine line and flat colour: an arch of stems from a pahar, a row of five in their cups, or one tall stem.',
+  fonts:{d:"'Cormorant Garamond', serif",s:"'Cormorant Garamond', serif",b:"'Cormorant Garamond', serif"},ms:1300,
+  page(o,th,L){const en=o.lang==='en',lay=bLay(th),tm=timeRange(o.start,o.end,o.lang);
+    return `<section class="page pg-bungatelur bt-${lay}" style="${bV(th.c)};--nk:${nk(o,lay)}">
+      <div class="bt-fold"><div class="bt-plate">${ART[lay]()}
+        <div class="bt-txt">${words(o,L,lay,'h1',1)}${o.venue?`<p class="bt-ven reveal d2">${esc(o.venue)}</p>`:''}</div></div></div>
+      <div class="bt-more">
+        ${o.bismillah?'<p class="bt-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}
+        ${egg}${o.hijri?`<p class="bt-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="bt-tm">${tm}</p>`:''}
+        <a class="bt-btn" data-go="when" href="#">${en?'Event details':'Maklumat Majlis'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const en=o.lang==='en',lay=bLay(th);
+    return `<div class="cover cv-bungatelur bt-${lay}" style="${bV(th.c)};--nk:${nk(o,lay)}"><div class="bt-plate">${ART[lay]()}
+      <div class="bt-txt">${words(o,L,lay,'p')}</div>
+      <div class="bt-foot">${guest?`<p class="bt-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="bt-open" ${attr}>${en?'Open invitation':'Buka Jemputan'}</${tag}></div></div></div>`},
+  skin(el,o,th){K.cards(el);el.style.cssText+=';'+bV(th.c);const sc=$('.scroller',el),pg=$('.pg-bungatelur',el);
+    const ph=$('.couple-ph.front',el),more=$('.bt-more',el);if(ph&&more)more.prepend(ph);
+    const fit=()=>{if(sc&&pg)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}));
+    $$('.sec .rule',el).forEach(r=>r.outerHTML=`<div class="bt-rule">${egg}</div>`)},
+  // same keys as before so published cards keep working; lay = which of the three layouts
   themes:[
-    {k:'merah',n:'Merah',desc:'Red paper flowers, brass pahar, ivory card',c:{ground:'#6a1820',sheet:'#fbf3e4',ink:'#2e221c',accent:'#a3212d',gold:'#b8893a',pagefg:'#f7ead2'}},
-    {k:'jambu',n:'Jambu',desc:'Rose-pink flowers on blush paper',c:{ground:'#e8cbc4',sheet:'#fff8f2',ink:'#3d2b2b',accent:'#c4566d',gold:'#b08a4c',pagefg:'#3d2b2b'}},
-    {k:'zamrud',n:'Zamrud',desc:'Gold on deep emerald',c:{ground:'#0c241d',sheet:'#143a2f',ink:'#f1e7cf',accent:'#f0cf86',gold:'#d6ae5c',pagefg:'#efe4c9',line:'rgba(240,225,190,.22)',dk:1,cloth:'#7a1f2b',bloom:'#f3d79a'}},
-    {k:'gading',n:'Gading',desc:'Ivory, champagne and antique gold',c:{ground:'#d8ccb2',sheet:'#fffaf0',ink:'#3a3027',accent:'#8c6a32',gold:'#b8953f',pagefg:'#3a3027',bloom:'#c0837b'}},
-    {k:'nila',n:'Nila',desc:'Blush flowers on midnight indigo',c:{ground:'#0f1730',sheet:'#1a2448',ink:'#eee6d6',accent:'#f2b9c2',gold:'#d2aa5e',pagefg:'#eee6d6',line:'rgba(238,230,214,.2)',dk:1,cloth:'#9c4a62'}},
-    {k:'sage',n:'Sage',desc:'Soft sage with olive-gold stems',c:{ground:'#a9b5a0',sheet:'#f8f6ee',ink:'#2e3429',accent:'#6b7d55',gold:'#a88c4c',pagefg:'#262b22',bloom:'#b2675a'}},
-    {k:'ungu',n:'Ungu',desc:'Violet flowers on lilac-white',c:{ground:'#3d2849',sheet:'#fbf6fb',ink:'#2f2433',accent:'#7a3f86',gold:'#b49152',pagefg:'#f3e9f5'}},
-    {k:'hitam',n:'Hitam',desc:'Gold foil on black card',c:{ground:'#0b0b0c',sheet:'#181614',ink:'#eee4d0',accent:'#e0bd72',gold:'#c9a257',pagefg:'#eee4d0',line:'rgba(238,228,208,.2)',dk:1,cloth:'#7d1b26'}},
+    {k:'merah',n:'Merah',desc:'Deep red, an arch of flowers from a brass pahar.',c:{lay:'pahar',show:1,ground:'#5c1820',sheet:'#fbf3e6',ink:'#35221e',accent:'#8a2430',gold:'#b8914a',pagefg:'#f6e6d2',
+      ln:'#ecd29a',bl:'#f4e3cb',bl2:'#d98a80',egg:'#fbf2e2',lf:'#a9a46a',cl:'#a8353a',mt:'#d7b36a',nm:'#f6e2bc',lab:'#e2c58c'}},
+    {k:'gading',n:'Gading',desc:'Ivory paper, an arch of rose flowers from a brass pahar.',c:{lay:'pahar',show:1,ground:'#f6efe1',sheet:'#fffaf1',ink:'#3a2b20',accent:'#8a2a24',gold:'#a8844a',pagefg:'#3a2b20',
+      ln:'#4e3020',bl:'#eea79c',bl2:'#c75f57',egg:'#fffaf2',lf:'#a3ad80',cl:'#a33a36',mt:'#dcbc78',nm:'#7c2620',lab:'#6e5232'}},
+    {k:'hitam',n:'Hitam',desc:'Black card, the pahar and its flowers in gold line.',c:{lay:'pahar',ground:'#151413',sheet:'#f8f2e4',ink:'#24201b',accent:'#6b4a1a',gold:'#c4a05a',pagefg:'#eee6d4',
+      ln:'#d8ba78',bl:'#ece0c8',bl2:'#b04a44',egg:'#f7efde',lf:'#7f8556',cl:'#7d1f26',mt:'#c9a35a',nm:'#efd9a6',lab:'#cdb072'}},
+    {k:'zamrud',n:'Zamrud',desc:'Deep green, five bunga telur in their cups.',c:{lay:'barisan',show:1,ground:'#15342a',sheet:'#fbf6ea',ink:'#26302a',accent:'#1f5a44',gold:'#b9975a',pagefg:'#eef0e4',
+      ln:'#e6cf98',bl:'#f3c0b6',bl2:'#d9786f',egg:'#fbf3e3',lf:'#96ad74',mt:'#dcbb70',nm:'#f2e0b2',lab:'#d6be80'}},
+    {k:'sage',n:'Sage',desc:'Sage paper, five bunga telur in their cups.',c:{lay:'barisan',show:1,ground:'#e7ecdd',sheet:'#fbfcf6',ink:'#2b3329',accent:'#36543a',gold:'#9c8550',pagefg:'#2b3329',
+      ln:'#2f4430',bl:'#f3c9bf',bl2:'#d98476',egg:'#fffaf0',lf:'#9aac84',mt:'#d4b97e',nm:'#2c4a32',lab:'#5b6b4b'}},
+    {k:'ungu',n:'Ungu',desc:'Lilac paper, five bunga telur in violet.',c:{lay:'barisan',ground:'#f0e9f1',sheet:'#fdf9fc',ink:'#2f2433',accent:'#5e3470',gold:'#a88a56',pagefg:'#2f2433',
+      ln:'#3f2a4a',bl:'#d6b6e0',bl2:'#9a68ac',egg:'#fffaf3',lf:'#a4b090',mt:'#d6bb80',nm:'#58306a',lab:'#6d5876'}},
+    {k:'jambu',n:'Jambu',desc:'Blush paper, one tall stem tied with a ribbon.',c:{lay:'setangkai',show:1,ground:'#f7e6e0',sheet:'#fffaf6',ink:'#3d2b2b',accent:'#9a3348',gold:'#b08a5a',pagefg:'#3d2b2b',
+      ln:'#4a2a2c',bl:'#f0a0a8',bl2:'#cc5a70',egg:'#fffaf2',lf:'#9fae86',cl:'#cc5a70',mt:'#d2ae6c',nm:'#922e44',lab:'#6e4a48'}},
+    {k:'nila',n:'Nila',desc:'Midnight indigo, one tall stem in pink and gold.',c:{lay:'setangkai',show:1,ground:'#1a2140',sheet:'#fbf6ea',ink:'#252a38',accent:'#2b3f78',gold:'#c4a259',pagefg:'#eef0f5',
+      ln:'#e2ca92',bl:'#f4bcc4',bl2:'#cc6f87',egg:'#fbf3e4',lf:'#8aa48f',cl:'#cc6f87',mt:'#d2aa5e',nm:'#f4ddb0',lab:'#cfb57c'}},
   ]});

@@ -61,7 +61,7 @@ export const EVENT_TITLES = ['walimah', 'kahwin', 'bertandang', 'resepsi', 'tuna
 export const SECTION_KEYS = ['when', 'count', 'sched', 'gallery', 'doa', 'rsvp', 'wishes', 'gift', 'wishlist', 'contact'];
 /** Own-design front page add-on, on top of the package price. */
 export const ADDON_OWN = 10;
-/** Families are what the site calls designs; each has several colourways (the "thousands of choices"). */
+/** Families are what the site calls designs; each has several colourways (its layouts and colours). */
 export const DESIGN_COUNT = Object.keys(FAMILIES).filter((k) => THEMES.some((t) => t.fam === k)).length;
 export type PackageId = 'asas' | 'premium' | 'diraja';
 

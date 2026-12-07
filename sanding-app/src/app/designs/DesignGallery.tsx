@@ -48,7 +48,7 @@ export default function DesignGallery() {
         {TONES.map(([k, l]) => <button key={k} type="button" className="chip" aria-pressed={k === tone} onClick={() => setTone(k)}>
           {k !== 'all' && <i style={{ width: 10, height: 10, borderRadius: '50%', display: 'inline-block', background: TONE_DOT[k], border: '1px solid var(--line)' }} />}{l}</button>)}
       </div>
-      <p className="muted" style={{ marginTop: 14, fontSize: 13 }}>{shown === THEMES.length ? 'Thousands of choices' : `${shown} choices`}</p>
+      <p className="muted" style={{ marginTop: 14, fontSize: 13 }}>{`${shown} choices`}</p>
       <div className="design-grid" style={{ marginTop: 28 }}>
         {families().filter(([k]) => THEMES.some((t) => t.fam === k && pick(t))).map(([k, f]) => (
           <section className="fam-block" key={k}>
@@ -57,9 +57,7 @@ export default function DesignGallery() {
               {THEMES.filter((t) => t.fam === k && pick(t)).map((t) => (
                 <article className="dcard" key={t.id}>
                   <div className="slot">
-                    <Mini template={t.id} face={k === 'sampul' ? 'cover' : 'page'} label={`Preview ${t.name}`} onOpen={() => setOpen(t.id)} extra={extra}>
-                      <div className="hover"><span className="btn btn-sm" style={{ background: '#fbf8f2', color: '#221b17' }}>Open card</span></div>
-                    </Mini>
+                    <Mini template={t.id} face={k === 'sampul' ? 'cover' : 'page'} label={`Preview ${t.name}`} onOpen={() => setOpen(t.id)} extra={extra} />
                   </div>
                   <div className="meta">
                     <div style={{ minWidth: 0 }}><h3>{t.name}</h3><p>{t.desc}</p></div>
