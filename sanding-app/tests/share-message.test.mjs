@@ -53,8 +53,8 @@ test('full names follow the card order, each on its own line', () => {
   assert.equal(shareValues(card, url).pengantin_penuh, 'Nur Aisyah binti Ahmad\n&\nMuhammad Aiman bin Ali');
   assert.equal(shareValues({ ...card, side: 'groom' }, url).pengantin_penuh, 'Muhammad Aiman bin Ali\n&\nNur Aisyah binti Ahmad');
 });
-test('the general link (no guest) addresses tuan/puan', () => {
-  assert.equal(shareText({ ...card, shareMsg: 'Kepada {tetamu}, {pautan}' }, url), `Kepada tuan/puan, ${url}`);
+test('the general link (no guest) addresses every title', () => {
+  assert.equal(shareText({ ...card, shareMsg: 'menjemput {tetamu} ke majlis, {pautan}' }, url), `menjemput Dato'/Datin/Tuan/Puan/Encik/Cik ke majlis, ${url}`);
   assert.equal(shareText({ ...card, lang: 'en', shareMsg: 'Dear {tetamu}, {pautan}' }, url), `Dear our guest, ${url}`);
 });
 test('a guest name containing a placeholder is not expanded again', () => {
@@ -79,7 +79,8 @@ test('the formal template fills cleanly for a full card', () => {
   const t = shareText({ ...card, shareMsg: SHARE_TEMPLATES.ms.find((x) => x.id === 'formal').text }, url, 'Dato Rahim & keluarga');
   assert.ok(!/\{[a-z_]+\}/.test(t), t);
   assert.ok(t.startsWith('*JEMPUTAN WALIMATULURUS*'));
-  assert.ok(t.includes('Kepada Dato Rahim & keluarga,'));
+  assert.ok(t.includes('menjemput Dato Rahim & keluarga ke majlis perkahwinan anakanda kami:'));
+  assert.equal(t.split('Dato Rahim').length, 2, 'the guest name appears once');
   assert.ok(t.includes('🗓️ *Sabtu, 23 Januari 2027*'));
   assert.ok(t.includes('Sila RSVP kehadiran anda sebelum *Ahad, 10 Januari 2027*'));
   assert.ok(t.includes(`Tekan link di bawah untuk buka ekad\n${url}`));

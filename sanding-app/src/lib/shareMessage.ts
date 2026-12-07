@@ -33,9 +33,9 @@ export const SHARE_TEMPLATES: Record<'ms' | 'en', { id: string; name: string; te
     { id: 'ringkas', name: 'Ringkas', text: 'Kepada {tetamu}, dengan segala hormatnya kami menjemput anda ke majlis kami. Kad jemputan: {pautan}' },
     {
       id: 'formal', name: 'Formal', text: [
-        '*JEMPUTAN WALIMATULURUS*', '', 'Assalamualaikum & Salam Sejahtera', '', 'Kepada {tetamu},', '',
+        '*JEMPUTAN WALIMATULURUS*', '', 'Assalamualaikum & Salam Sejahtera', '',
         'Dengan penuh kesyukuran, kami', '', '*{tuan_rumah}*', '',
-        "menjemput Dato'/Datin/Tuan/Puan/Encik/Cik ke majlis perkahwinan anakanda kami:", '', '*{pengantin_penuh}*', '',
+        "menjemput {tetamu} ke majlis perkahwinan anakanda kami:", '', '*{pengantin_penuh}*', '',
         'yang akan berlangsung pada', '', '🗓️ *{tarikh}*', '⏰ *{masa}*', '📍 *{tempat}*', '{alamat}', '',
         'Sila RSVP kehadiran anda sebelum *{rsvp_tarikh}*', '', 'Tekan link di bawah untuk buka ekad', '{pautan}', '',
         'Kehadiran dan doa restu tuan/puan amat kami hargai bagi menyerikan lagi majlis ini. Terima kasih.',
@@ -62,7 +62,7 @@ export function shareValues(card: ShareCard, url: string, guest = ''): Record<st
   const full = groomFirst(card) ? [card.groomFull || card.groomShort, card.brideFull || card.brideShort] : [card.brideFull || card.brideShort, card.groomFull || card.groomShort];
   const start = fmtTime(card.start, lang), end = fmtTime(card.end, lang);
   return {
-    tetamu: guest.trim() || (lang === 'en' ? 'our guest' : 'tuan/puan'),
+    tetamu: guest.trim() || (lang === 'en' ? 'our guest' : NO_GUEST_MS),
     pautan: url,
     pengantin: coverNames(card).filter(Boolean).join(' & '),
     pengantin_penuh: full.filter(Boolean).join('\n&\n'),
@@ -75,6 +75,9 @@ export function shareValues(card: ShareCard, url: string, guest = ''): Record<st
     rsvp_tarikh: fmtDate(card.deadline, lang),
   };
 }
+
+/** {tetamu} on a link that is not for one named guest: every title, as printed invitations write it. */
+export const NO_GUEST_MS = "Dato'/Datin/Tuan/Puan/Encik/Cik";
 
 const PH = /\{([a-z_]+)\}/g;
 /** A placeholder, with the WhatsApp mark around it if it has one: *{x}*, _{x}_, ~{x}~ or plain {x}. */
