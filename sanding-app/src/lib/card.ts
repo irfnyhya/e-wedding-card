@@ -3,6 +3,7 @@
 import { EFFECTS, FAMILIES, NAME_FONTS, THEMES } from '@/lib/invite/engine';
 import { sanitizeEvents, type EventItem } from '@/lib/events';
 import { templateId } from './templates';
+import { cleanShareMsg } from './shareMessage';
 
 export type { EventItem };
 
@@ -55,6 +56,8 @@ export type Card = {
   couplePhoto: string;
   /** The couple's own monogram artwork: a transparent PNG drawn in the design's colour wherever the monogram shows. */
   monoImg: string;
+  /** The couple's own WhatsApp invite text with {tetamu}, {pautan}... placeholders; absent = the old fixed text. */
+  shareMsg?: string;
   /** true once the couple has uploaded or removed a photo themselves; until then drafts show the sample */
   photoChosen?: boolean;
 };
@@ -224,6 +227,8 @@ export function sanitizeCard(input: unknown): Card {
     couplePhoto: mediaUrl(o.couplePhoto) || (/^\/?assets\/[\w.-]+$/.test(String(o.couplePhoto ?? '')) ? String(o.couplePhoto) : ''),
     ogImage: mediaUrl(o.ogImage),
     monoImg: mediaUrl(o.monoImg),
+    // only kept when the couple wrote one, so cards without it save exactly as before
+    ...(cleanShareMsg(o.shareMsg) ? { shareMsg: cleanShareMsg(o.shareMsg) } : {}),
   };
 }
 

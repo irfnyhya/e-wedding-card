@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { coverNames, fmtDate, fmtTime, greetingFor, rsvpCode, swatchBg, T, themeOf, waNum } from '@/lib/invite/engine';
 import { PKG, SITE_URL, rank, displayLink, needPkg, needsPayment, type Card, type PackageId } from '@/lib/card';
 import { supabaseBrowser } from '@/lib/supabase/client';
+import { shareText, waShareUrl } from '@/lib/shareMessage';
 import QrScanner, { canScan } from './QrScanner';
 
 export type DashOrder = {
@@ -317,9 +318,11 @@ export default function Dashboard({ orders: initial, initialId }: { orders: Dash
           <div className="rows" style={{ marginTop: 14 }}>
             {guests.length ? guests.map((g) => {
               const url = `${SITE_URL}/${o.slug}/${g.token}`;
-              const wa = `https://wa.me/?text=${encodeURIComponent(`Kepada ${g.name}, dengan segala hormatnya kami menjemput anda ke majlis kami. Kad jemputan: ${url}`)}`;
+              const text = shareText(o.content, url, g.name);
               return <div className="order-item" style={{ cursor: 'default' }} key={g.id}><span className="t"><b>{g.name}</b><span>{displayLink(`${o.slug}/${g.token}`)}</span></span>
-                <Link className="btn btn-ghost btn-sm" href={`/${o.slug}/${g.token}`} target="_blank">Preview</Link><a className="btn btn-ghost btn-sm" href={wa} target="_blank" rel="noopener">WhatsApp</a></div>;
+                <Link className="btn btn-ghost btn-sm" href={`/${o.slug}/${g.token}`} target="_blank">Preview</Link>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigator.clipboard?.writeText(text).then(() => flash('Message copied'), () => flash('Could not copy'))}>Copy</button>
+                <a className="btn btn-ghost btn-sm" href={waShareUrl(text)} target="_blank" rel="noopener">WhatsApp</a></div>;
             }) : <p className="muted" style={{ fontSize: 13 }}>Type names above and save to get a link for each guest.</p>}
           </div>
         </> : <div className="empty"><span className="tag">Permata</span><b>Personal guest links</b><p className="muted" style={{ maxWidth: '46ch' }}>Put each guest&apos;s name on the cover of their card. Turn on Personal guest links in Edit, then Extras, and pay the upgrade.</p></div>)}

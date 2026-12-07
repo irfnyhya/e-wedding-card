@@ -7,7 +7,8 @@ import { CARD_SECTIONS, copyFor, coverNames, defaultCopy, EFFECTS, FAMILIES, Mus
 import Mini from '@/components/Mini';
 import JawiField from './JawiField';
 import TranslatePanel from './TranslatePanel';
-import { ADDON_OWN, BANKS, PKG, displayLink, missingField, needPkg, needsPayment, type Card, type GiftAccount, type PackageId, type WishItem } from '@/lib/card';
+import ShareMessageField from './ShareMessageField';
+import { ADDON_OWN, BANKS, PKG, SITE_URL, displayLink, missingField, needPkg, needsPayment, type Card, type GiftAccount, type PackageId, type WishItem } from '@/lib/card';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import { blankEvent, MAX_EXTRA_EVENTS, type EventItem } from '@/lib/events';
 
@@ -327,6 +328,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
                   {c.ogImage ? <><img src={c.ogImage} alt="Link preview" /><button type="button" className="icon-btn" aria-label="Remove link preview image" onClick={() => removeMedia(c.ogImage, 'og')}>✕</button></>
                     : <label className="add" style={{ height: '100%', width: '100%' }}>{uploading === 'og' ? 'Uploading…' : 'Upload preview image'}<input type="file" accept="image/*" disabled={!!uploading} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) upload(f, 'og'); }} /></label>}
                 </div></div></div>
+              <ShareMessageField c={c} set={(v) => set('shareMsg', v)} guest={sampleGuest(c)} link={`${SITE_URL}/${slug || 'nama-anda'}${c.x_guestlinks ? '/k7m2qx' : ''}`} />
               </div>
             </div>}
 
