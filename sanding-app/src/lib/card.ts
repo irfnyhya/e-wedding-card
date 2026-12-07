@@ -1,7 +1,8 @@
 // Card content shape, packages and the rules both the editor and the server agree on.
 // The server is the source of truth: prices, package gating and content sanitising all run here.
-import { EFFECTS, FAMILIES, LEGACY, NAME_FONTS, THEMES } from '@/lib/invite/engine';
+import { EFFECTS, FAMILIES, NAME_FONTS, THEMES } from '@/lib/invite/engine';
 import { sanitizeEvents, type EventItem } from '@/lib/events';
+import { templateId } from './templates';
 
 export type { EventItem };
 
@@ -113,11 +114,7 @@ export function quote(content: Partial<Card>, paidPkg: string | null, promoCode?
 }
 
 export const BANKS = ['Maybank', 'CIMB Bank', 'Bank Islam', 'Public Bank', 'RHB Bank', 'Hong Leong Bank', 'AmBank', 'Bank Rakyat', 'BSN', 'Bank Muamalat', 'Affin Bank', 'Alliance Bank', 'Touch ’n Go eWallet'];
-/** Every colourway id, straight from the design engine. */
-export const TEMPLATE_IDS = THEMES.map((t) => t.id);
-/** Ids from the first collection; existing orders keep rendering through this map. */
-export const LEGACY_TEMPLATES: Record<string, string> = LEGACY;
-export const templateId = (v: unknown) => (typeof v === 'string' && TEMPLATE_IDS.includes(v) ? v : typeof v === 'string' && LEGACY_TEMPLATES[v] ? LEGACY_TEMPLATES[v] : null);
+export { LEGACY_TEMPLATES, TEMPLATE_IDS, templateId } from './templates';
 export const MUSIC_IDS = ['sax'];
 
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
