@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { PKG, type PackageId } from '@/lib/card';
+import { PKG, slugify, type PackageId } from '@/lib/card';
+import { isComp } from '@/lib/comp';
 
 export type AdminOrder = {
   id: string; slug: string | null; status: string; package: string | null; paidCents: number;
@@ -18,6 +19,18 @@ const isSandbox = (p: AdminPayment) => p.provider !== 'toyyibpay' || Date.parse(
 const rm = (cents: number) => `RM${(cents / 100).toFixed(2)}`;
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '');
 const pkgName = (p: string | null) => (p && p in PKG ? PKG[p as PackageId].name : '');
+
+// owner-only: publish one draft for free (RM0); its content is not changed
+async function publishFree(o: AdminOrder) {
+  const slug = o.slug || window.prompt(`Publish "${o.names}" (${o.email}) for free.
+Link for the card:`, slugify(o.names.replace('&', ' ')));
+  if (!slug || !window.confirm(`Publish ${o.names} for free at /${slug}? No payment is taken.`)) return;
+  const r = await fetch(`/api/admin/orders/${o.id}/comp`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { window.alert(d.error || 'Could not publish.'); return; }
+  window.alert(`Live at /${d.slug}`);
+  window.location.reload();
+}
 const matches = (q: string, ...fields: (string | number | null | undefined)[]) => fields.some((f) => String(f ?? '').toLowerCase().includes(q));
 
 export default function Admin({ orders, payments, users }: { orders: AdminOrder[]; payments: AdminPayment[]; users: number }) {
@@ -69,7 +82,7 @@ export default function Admin({ orders, payments, users }: { orders: AdminOrder[
               {cardRows.map((o) => (
                 <tr key={o.id}>
                   <td><b>{o.names}</b>{o.slug && <><br /><a href={`/${o.slug}`} target="_blank" rel="noopener" className="muted" style={{ fontSize: 12 }}>/{o.slug}</a></>}</td>
-                  <td><span className={`pill ${o.status === 'live' ? 'yes' : ''}`}>{o.status}</span></td>
+                  <td><span className={`pill ${o.status === 'live' ? 'yes' : ''}`}>{o.status}</span>{o.status === 'draft' && <><br /><button type="button" className="chip" style={{ marginTop: 6, fontSize: 12 }} onClick={() => publishFree(o)}>Publish free</button></>}</td>
                   <td>{pkgName(o.package)}</td>
                   <td>{o.paidCents ? rm(o.paidCents) : ''}</td>
                   <td>{o.date}{o.venue && <><br /><span className="muted" style={{ fontSize: 12 }}>{o.venue}</span></>}</td>
@@ -91,7 +104,7 @@ export default function Admin({ orders, payments, users }: { orders: AdminOrder[
               {payRows.map((p) => (
                 <tr key={p.id}>
                   <td>{when(p.createdAt)}</td>
-                  <td><span className={`pill ${p.status === 'paid' ? 'yes' : p.status === 'failed' ? 'no' : ''}`}>{p.status}</span>{isSandbox(p) && <span className="muted" style={{ fontSize: 12 }}> test</span>}</td>
+                  <td><span className={`pill ${p.status === 'paid' ? 'yes' : p.status === 'failed' ? 'no' : ''}`}>{p.status}</span>{isComp(p) ? <span className="muted" style={{ fontSize: 12 }}> free</span> : isSandbox(p) && <span className="muted" style={{ fontSize: 12 }}> test</span>}</td>
                   <td>{rm(p.amountCents)}</td>
                   <td>{pkgName(p.package)}</td>
                   <td><a href={`/${p.slug}`} target="_blank" rel="noopener">/{p.slug}</a></td>
