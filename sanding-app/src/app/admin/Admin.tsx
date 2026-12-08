@@ -20,15 +20,16 @@ const rm = (cents: number) => `RM${(cents / 100).toFixed(2)}`;
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '');
 const pkgName = (p: string | null) => (p && p in PKG ? PKG[p as PackageId].name : '');
 
-// owner-only: publish one draft for free (RM0); its content is not changed
-async function publishFree(o: AdminOrder) {
+// owner-only: publish a draft, or upgrade a live card, for free (RM0); its content is not changed
+async function publishFree(o: AdminOrder, pkg?: PackageId) {
   const slug = o.slug || window.prompt(`Publish "${o.names}" (${o.email}) for free.
 Link for the card:`, slugify(o.names.replace('&', ' ')));
-  if (!slug || !window.confirm(`Publish ${o.names} for free at /${slug}? No payment is taken.`)) return;
-  const r = await fetch(`/api/admin/orders/${o.id}/comp`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug }) });
+  const what = o.status === 'live' ? `Upgrade ${o.names} (/${slug}) to ${pkgName(pkg || null)}` : `Publish ${o.names} at /${slug}${pkg ? ` as ${pkgName(pkg)}` : ''}`;
+  if (!slug || !window.confirm(`${what} for free? No payment is taken.`)) return;
+  const r = await fetch(`/api/admin/orders/${o.id}/comp`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug, pkg }) });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) { window.alert(d.error || 'Could not publish.'); return; }
-  window.alert(`Live at /${d.slug}`);
+  window.alert(`Done: /${d.slug}`);
   window.location.reload();
 }
 const matches = (q: string, ...fields: (string | number | null | undefined)[]) => fields.some((f) => String(f ?? '').toLowerCase().includes(q));
@@ -82,7 +83,8 @@ export default function Admin({ orders, payments, users }: { orders: AdminOrder[
               {cardRows.map((o) => (
                 <tr key={o.id}>
                   <td><b>{o.names}</b>{o.slug && <><br /><a href={`/${o.slug}`} target="_blank" rel="noopener" className="muted" style={{ fontSize: 12 }}>/{o.slug}</a></>}</td>
-                  <td><span className={`pill ${o.status === 'live' ? 'yes' : ''}`}>{o.status}</span>{o.status === 'draft' && <><br /><button type="button" className="chip" style={{ marginTop: 6, fontSize: 12 }} onClick={() => publishFree(o)}>Publish free</button></>}</td>
+                  <td><span className={`pill ${o.status === 'live' ? 'yes' : ''}`}>{o.status}</span>{o.status === 'draft' && <><br /><button type="button" className="chip" style={{ marginTop: 6, fontSize: 12 }} onClick={() => publishFree(o)}>Publish free</button></>}
+                    {o.package !== 'diraja' && <><br /><button type="button" className="chip" style={{ marginTop: 6, fontSize: 12 }} onClick={() => publishFree(o, 'diraja')}>{o.status === 'live' ? 'Upgrade to Diraja free' : 'Publish free as Diraja'}</button></>}</td>
                   <td>{pkgName(o.package)}</td>
                   <td>{o.paidCents ? rm(o.paidCents) : ''}</td>
                   <td>{o.date}{o.venue && <><br /><span className="muted" style={{ fontSize: 12 }}>{o.venue}</span></>}</td>
