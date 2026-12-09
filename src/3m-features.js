@@ -91,7 +91,7 @@ function applyContent(el,o){const sec=k=>el.querySelector(`.sheet [data-s="${k}"
   const anchor=sec('rsvp')||sec('wishes')||el.querySelector('.sheet .foot');
   extra.forEach((x,i)=>{const h=`<section class="sec" data-s="custom${i}">${String(x.title||'').trim()?`<h2>${esc(String(x.title).trim())}</h2>`:''}<p>${esc(String(x.text||'').trim()).replace(/\n/g,'<br>')}</p></section>`;anchor?anchor.insertAdjacentHTML('beforebegin',h):el.querySelector('.sheet')?.insertAdjacentHTML('beforeend',h)});
   CARD_SECTIONS.forEach(([k])=>{const s=sec(k);if(!s)return;
-    if(hide.has(k)){s.remove();const d=DOCK_FOR[k]&&el.querySelector(`.dock [data-dock="${DOCK_FOR[k]}"]`);if(d){d.remove();const n=el.querySelectorAll('.dock button').length;const dk=el.querySelector('.dock');if(dk)dk.style.gridTemplateColumns=`repeat(${n},1fr)`}return}
+    if(hide.has(k)){s.remove();const d=DOCK_FOR[k]&&el.querySelector(`.dock [data-dock="${DOCK_FOR[k]}"]`);if(d){d.remove();const n=el.querySelectorAll('.dock button:not(.dock-off)').length;const dk=el.querySelector('.dock');if(dk){dk.style.gridTemplateColumns=`repeat(${n},1fr)`;if(!n)dk.style.display='none'}}return}
     const t=String(titles[k]||'').trim(),h=s.querySelector('h2');if(t&&h)h.textContent=t})}
 /* ---------- the hook renderInvite calls before the family skin ---------- */
 /* where the couple photo goes on the front page: before the element showing the names (and its kicker), or null */
@@ -106,15 +106,38 @@ function frontPhotoSpot(el,o){
   const prev=hit.previousElementSibling;
   return prev&&prev.matches('.kicker,p.caps,p.small')&&!prev.textContent.includes(n1)?prev:hit;
 }
+/* ---------- the couple's own colours (Diraja): headings and names, body text, buttons ----------
+   Invitation pages only, never the cover. Design audit 2026-12-10 (tools/uc-backs.mjs + uc-decide.mjs): the overrides reach
+   every heading, text line and button on all 162 gallery families; families in UC_OFF ignore them. */
+// family -> groups that stay as designed: h headings and names, t body text, b buttons. From tools/uc-decide.mjs:
+// every gallery family takes all three; the families hidden from the gallery were not measured, so they keep their own.
+const UC_OFF={"ufuk":"htb","astrolab":"htb","mozek":"htb","sayong":"htb","saji":"htb","perahu":"htb","aura":"htb","pamor":"htb","fasad":"htb","guntingan":"htb"};
+const ucOk=(fam,g)=>!!FAMILIES[fam]&&!(UC_OFF[fam]||'').includes(g);
+const hex6=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():'';
+function ucApply(el,o,th){
+  const f=th.fam,h=ucOk(f,'h')&&hex6(o.colHead),t=ucOk(f,'t')&&hex6(o.colText),b=ucOk(f,'b')&&hex6(o.colBtn),fill=ucOk(f,'b')&&(o.btnFill==='solid'||o.btnFill==='outline')?o.btnFill:'';
+  if(h){el.classList.add('uc-h');el.style.setProperty('--uH',h)}
+  if(t){el.classList.add('uc-t');el.style.setProperty('--uT',t)}
+  if(b||fill){el.classList.add('uc-b');if(fill)el.classList.add('ub-'+fill);
+    el.style.setProperty('--uB',b||'var(--accent)');el.style.setProperty('--uBT',hex6(o.colBtnText)||(b?ucInk(b):'var(--sheet)'))}
+}
+const rgbOf=c=>{const n=parseInt(String(c).slice(1),16);return[n>>16&255,n>>8&255,n&255]};
+const ucInk=hex=>lumOf(rgbOf(hex))>.36?'#1d1a17':'#ffffff';
+/* the headings, text and buttons the couple's colours reach; tools/uc-backs.mjs measures what is painted behind them */
+function ucParts(el){
+  const vis=x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'&&(x.textContent||'').trim();
+  const pick=sel=>$$(sel,el).filter(vis);
+  return{h:pick('.sheet .sec h2,.sheet .person'),t:pick('.sheet .sec p:not(.person),.sheet .sec .info span,.sheet .sec .info b,.sheet .sec li'),b:pick('.sheet .ibtn,.sheet .submit')}}
 function FEATURES(el,o,th,L,mode,opts){
   const sheet=$('.sheet',el),sec=k=>$(`[data-s="${k}"]`,el),en=o.lang==='en';
+  ucApply(el,o,th);
   // own design as the front page
   if(o.ownDesign){const pg=$('.scroller > .page',el);if(pg)pg.outerHTML=`<section class="page pg-own"><img src="${esc(o.ownDesign)}" alt="${esc(coverNames(o).join(' & '))}"></section>`}
   // Jawi initials on every design: designs that already show them are left alone; the rest get a small seal in the invitation text
   const jw=String(o.jawi||'').trim();
   if(jw&&!monoImg(o)&&!(el.textContent||'').includes(jw)){const intro=sec('intro');if(intro)intro.insertAdjacentHTML('afterbegin',`<div class="jawi-seal" aria-label="Jawi initials"><span>${esc(jw)}</span></div>`)}
   // calendar: add the .ics button next to Google
-  const ib=$('[data-s="when"] .ibtns',el);if(ib)ib.insertAdjacentHTML('beforeend',`<button type="button" class="ibtn" data-ics>${ICON.cal}${L.appleCal}</button>`);
+  const ib=$('[data-s="when"] .ibtns',el);if(ib&&btnOn(o,'ics'))ib.insertAdjacentHTML('beforeend',`<button type="button" class="ibtn" data-ics>${ICON.cal}${L.appleCal}</button>`);
   // livestream
   const live=safeUrl(o.livestream);if(live)sec('when')?.insertAdjacentHTML('beforeend',`<div class="live-box"><p class="small it">${L.liveSub}</p><a class="ibtn solid" href="${esc(live)}" target="_blank" rel="noopener">${ICON.play}${L.live}</a></div>`);
   // gallery: swipe strip with dots and a lightbox

@@ -2320,6 +2320,17 @@ tr:last-child td{border-bottom:0}
 .inv.opened .scroll-cue{opacity:.8;transition-delay:1.6s}
 .inv.opened .scroll-cue.gone{opacity:0;transition-delay:0s}
 @media (prefers-reduced-motion: reduce){.inv .scroll-cue i{animation:none}}
+/* buttons the couple switched off: kept in the DOM (front-page links open their sheets) but not shown */
+.inv .dock .dock-off{display:none!important}
+/* the couple's own colours (Diraja). Invitation pages only, never the cover; the classes are only set when a colour is chosen.
+   Doubled classes so they win over family rules that use !important themselves. */
+.inv.uc-h.uc-h .sheet :is(.sec h2,.sec h2 *,.person,.person *),.inv.uc-h.uc-h .sheet-pop h3{color:var(--uH)!important;-webkit-text-fill-color:var(--uH)!important}
+.inv.uc-t.uc-t .sheet .sec,.inv.uc-t.uc-t .sheet .sec :where(p,span,b,i,em,strong,small,li,dt,dd,label,time,div,a,td,th,figcaption,blockquote,q,cite,h3,h4,h5):not(:where(h2,h2 *,.person,.person *,.ibtn,.ibtn *,.submit,.submit *,input,textarea,select,option,button,button *,svg *)),.inv.uc-t.uc-t .sheet-pop :where(p,span,b,small):not(:where(.ibtn *)){color:var(--uT)!important;-webkit-text-fill-color:var(--uT)!important}
+.inv.uc-b.uc-b :is(.sheet,.sheet-pop) :is(.ibtn,.submit){color:var(--uB)!important;-webkit-text-fill-color:var(--uB)!important;border-color:var(--uB)!important}
+.inv.uc-b.uc-b :is(.sheet,.sheet-pop) :is(.ibtn.solid,.submit),.inv.uc-b.uc-b.ub-solid :is(.sheet,.sheet-pop) .ibtn{background:var(--uB)!important;color:var(--uBT)!important;-webkit-text-fill-color:var(--uBT)!important}
+.inv.uc-b.uc-b.ub-outline :is(.sheet,.sheet-pop) :is(.ibtn,.submit){background:transparent!important;color:var(--uB)!important;-webkit-text-fill-color:var(--uB)!important;border-style:solid!important;border-width:1px!important}
+.inv.uc-b.uc-b :is(.sheet,.sheet-pop) :is(.ibtn,.submit) :not(svg,svg *){color:inherit!important;-webkit-text-fill-color:inherit!important}
+.inv.uc-b.uc-b :is(.sheet,.sheet-pop) :is(.ibtn,.submit) svg{color:inherit!important}
 </style>
 <style>
 /* ===== akad: tall cotton card in a vellum jacket, gilt edge, embossed lattice, pearls on linen ===== */
@@ -18513,6 +18524,10 @@ function coverHTML(o,th,L,guest,mode){
 }
 
 /* extra sessions after the main one (akad nikah, bertandang, a second venue): each with its own date, time and Maps/Waze */
+/* the couple can switch single buttons off (btnOff: maps, waze, gcal, ics, dockCal, dockLoc); older cards have none off */
+const btnOn=(o,k)=>!(o&&Array.isArray(o.btnOff)&&o.btnOff.includes(k));
+const mapA=(o,e,L,cls)=>(btnOn(o,'maps')?`<a class="ibtn${cls}" href="${mapsUrl(e)}" target="_blank" rel="noopener">${ICON.pin}${L.maps}</a>`:'')+(btnOn(o,'waze')?`<a class="ibtn${cls}" href="${wazeUrl(e)}" target="_blank" rel="noopener">${ICON.pin}${L.waze}</a>`:'');
+const mapBtns=(o,e,L,cls)=>{const b=mapA(o,e,L,cls);return b?`<div class="ibtns">${b}</div>`:''};
 const moreEvents=o=>(Array.isArray(o.events)?o.events:[]).filter(e=>e&&(e.date||String(e.venue||'').trim())).slice(0,2);
 const timeRange=(a,b,lang)=>a?esc(fmtTime(a,lang))+(b?' – '+esc(fmtTime(b,lang)):''):'';
 function moreEvHTML(o,L){return moreEvents(o).map(e=>`<div class="more-ev" data-ev>
@@ -18522,9 +18537,9 @@ function moreEvHTML(o,L){return moreEvents(o).map(e=>`<div class="more-ev" data-
     ${e.start?`<div class="full"><span>${L.time}</span><b>${timeRange(e.start,e.end,o.lang)}</b></div>`:''}
     ${e.venue?`<div class="full"><span>${L.venue}</span><b>${esc(e.venue)}</b>${e.address?`<p class="small" style="margin:6px auto 0;font-size:14px">${esc(e.address)}</p>`:''}</div>`:''}
   </div>
-  ${e.venue||e.address?`<div class="ibtns"><a class="ibtn" href="${mapsUrl(e)}" target="_blank" rel="noopener">${ICON.pin}${L.maps}</a><a class="ibtn" href="${wazeUrl(e)}" target="_blank" rel="noopener">${ICON.pin}${L.waze}</a></div>`:''}
+  ${e.venue||e.address?mapBtns(o,e,L,''):''}
 </div>`).join('')}
-const locItem=(e,L,label)=>`<div class="loc-item">${label?`<p class="caps more-lb">${esc(label)}</p>`:''}<p><b style="font-weight:400;font-size:18px">${esc(e.venue)}</b><br><span class="small">${esc(e.address)}</span></p><div class="ibtns"><a class="ibtn solid" href="${mapsUrl(e)}" target="_blank" rel="noopener">${ICON.pin}${L.maps}</a><a class="ibtn solid" href="${wazeUrl(e)}" target="_blank" rel="noopener">${ICON.pin}${L.waze}</a></div></div>`;
+const locItem=(e,L,label,o)=>`<div class="loc-item">${label?`<p class="caps more-lb">${esc(label)}</p>`:''}<p><b style="font-weight:400;font-size:18px">${esc(e.venue)}</b><br><span class="small">${esc(e.address)}</span></p>${mapBtns(o,e,L,' solid')}</div>`;
 
 /* ================= cover options on any design =================
    Finds the couple's names wherever the design drew them, so no family needs its own code:
@@ -18617,6 +18632,7 @@ function renderInvite(host,o,opts={}){
   const photos=(o.photos||[]).filter(Boolean);
   const contacts=(o.contacts||[]).filter(x=>x.name||x.phone);
   const dock=[['cal',ICON.cal,L.dock[0]],['loc',ICON.pin,L.dock[1]],o.x_rsvp&&['rsvp',ICON.rsvp,L.dock[2]],(o.x_gift||o.giftSheet&&o.x_wishlist)&&['gift',ICON.gift,L.dock[3]],o.x_contacts&&contacts.length&&['contact',ICON.phone,L.dock[4]],!o.x_rsvp&&o.x_wishes&&['wishes',ICON.wish,L.wishes]].filter(Boolean);
+  const dockOff=k=>(k==='cal'&&!btnOn(o,'dockCal'))||(k==='loc'&&!btnOn(o,'dockLoc')),dockN=dock.filter(([k])=>!dockOff(k)).length;
   const maxPax=Math.max(1,Math.min(20,+o.maxPax||1));
   const uid=(renderInvite.n=(renderInvite.n||0)+1);
   const orn=th.fam==='ukiran'?'<span class="orn" style="color:var(--ink)">❦</span>':th.fam==='mihrab'?`<span class="orn" style="width:22px">${star8svg()}</span>`:'<div class="rule"><i></i></div>';
@@ -18637,7 +18653,7 @@ function renderInvite(host,o,opts={}){
         <div class="full"><span>${L.venue}</span><b>${esc(o.venue)}</b><p class="small" style="margin:6px auto 0;font-size:14px">${esc(o.address)}</p></div>
         ${o.dress?`<div class="full"><span>${L.dress}</span><b>${esc(o.dress)}</b></div>`:''}
       </div>
-      <div class="ibtns"><a class="ibtn" href="${mapsUrl(o)}" target="_blank" rel="noopener">${ICON.pin}${L.maps}</a><a class="ibtn" href="${wazeUrl(o)}" target="_blank" rel="noopener">${ICON.pin}${L.waze}</a><a class="ibtn" href="${calUrl(o)}" target="_blank" rel="noopener">${ICON.cal}${L.dock[0]}</a></div>
+      ${(()=>{const b=mapA(o,o,L,'')+(btnOn(o,'gcal')?`<a class="ibtn" href="${calUrl(o)}" target="_blank" rel="noopener">${ICON.cal}${L.dock[0]}</a>`:'');return b||btnOn(o,'ics')?`<div class="ibtns">${b}</div>`:''})()}
       ${moreEvHTML(o,L)}
     </section>
     <section class="sec" data-s="count"><h2>${L.count}</h2><div class="count" data-count>${L.units.map(u=>`<div><b>0</b><span>${u}</span></div>`).join('')}</div></section>
@@ -18652,7 +18668,7 @@ function renderInvite(host,o,opts={}){
     ${o.x_contacts&&contacts.length?`<section class="sec" data-s="contact"><h2>${L.contact}</h2>${contacts.map(x=>`<div class="contact"><div><b>${esc(x.name)}</b><span>${esc(x.role)}${x.role&&x.phone?' · ':''}${esc(x.phone)}</span></div><a class="ibtn" href="https://wa.me/${waNum(x.phone)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(x.name)}">${ICON.wa}</a></div>`).join('')}</section>`:''}
     <div class="foot">${L.made}</div>
    </div>
-   <nav class="dock" style="grid-template-columns:repeat(${dock.length},1fr)">${dock.map(([k,ic,lb])=>`<button type="button" data-dock="${k}">${ic}<span>${lb}</span></button>`).join('')}</nav>
+   <nav class="dock" style="grid-template-columns:repeat(${dockN},1fr)${dockN?'':';display:none'}">${dock.map(([k,ic,lb])=>`<button type="button" data-dock="${k}"${dockOff(k)?' class="dock-off"':''}>${ic}<span>${lb}</span></button>`).join('')}</nav>
   </div>
   ${coverHTML(o,th,L,guest,mode)}
   ${o.x_music&&(o.music||ytIdOf(o.ytMusic))?`<button type="button" class="music-btn" data-music hidden aria-label="Music">${ICON.music}</button>`:''}
@@ -18692,8 +18708,8 @@ function renderInvite(host,o,opts={}){
   $$('[data-copy]',el).forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,()=>{b.querySelector('span').textContent=L.copied;setTimeout(()=>b.querySelector('span').textContent=L.copy,1600)})));
   const sheet=(title,body)=>{const bg=document.createElement('div');bg.className='sheet-bg';bg.innerHTML=`<div class="sheet-pop" role="dialog" aria-label="${esc(title)}"><h3>${esc(title)}</h3>${body}<button type="button" class="ibtn" data-x>${o.lang==='en'?'Close':'Tutup'}</button></div>`;bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-x]'))bg.remove()});el.appendChild(bg)};
   $$('[data-dock]',el).forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.dock;
-    if(k==='cal')sheet(L.dock[0],`<p class="small">${esc(fmtDate(o.date,o.lang))} · ${esc(fmtTime(o.start,o.lang))} – ${esc(fmtTime(o.end,o.lang))}</p><a class="ibtn solid" href="${calUrl(o)}" target="_blank" rel="noopener">${ICON.cal}${L.addCal}</a>`);
-    else if(k==='loc'){const ev=moreEvents(o).filter(e=>e.venue||e.address);sheet(L.loc,locItem(o,L,ev.length?L.ev[o.eventTitle]:'')+ev.map(e=>locItem(e,L,e.label)).join(''))}
+    if(k==='cal')sheet(L.dock[0],`<p class="small">${esc(fmtDate(o.date,o.lang))} · ${esc(fmtTime(o.start,o.lang))} – ${esc(fmtTime(o.end,o.lang))}</p>${btnOn(o,'gcal')?`<a class="ibtn solid" href="${calUrl(o)}" target="_blank" rel="noopener">${ICON.cal}${L.addCal}</a>`:btnOn(o,'ics')?`<button type="button" class="ibtn solid" data-ics>${ICON.cal}${L.appleCal}</button>`:''}`);
+    else if(k==='loc'){const ev=moreEvents(o).filter(e=>e.venue||e.address);sheet(L.loc,locItem(o,L,ev.length?L.ev[o.eventTitle]:'',o)+ev.map(e=>locItem(e,L,e.label,o)).join(''))}
     else if(k==='gift'&&el.__giftOpen)el.__giftOpen();
     else{const s=$(`[data-s="${k}"]`,el);if(s)scroller.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:REDUCED?'auto':'smooth'})}}));
   // RSVP
@@ -19512,7 +19528,7 @@ function applyContent(el,o){const sec=k=>el.querySelector(`.sheet [data-s="${k}"
   const anchor=sec('rsvp')||sec('wishes')||el.querySelector('.sheet .foot');
   extra.forEach((x,i)=>{const h=`<section class="sec" data-s="custom${i}">${String(x.title||'').trim()?`<h2>${esc(String(x.title).trim())}</h2>`:''}<p>${esc(String(x.text||'').trim()).replace(/\n/g,'<br>')}</p></section>`;anchor?anchor.insertAdjacentHTML('beforebegin',h):el.querySelector('.sheet')?.insertAdjacentHTML('beforeend',h)});
   CARD_SECTIONS.forEach(([k])=>{const s=sec(k);if(!s)return;
-    if(hide.has(k)){s.remove();const d=DOCK_FOR[k]&&el.querySelector(`.dock [data-dock="${DOCK_FOR[k]}"]`);if(d){d.remove();const n=el.querySelectorAll('.dock button').length;const dk=el.querySelector('.dock');if(dk)dk.style.gridTemplateColumns=`repeat(${n},1fr)`}return}
+    if(hide.has(k)){s.remove();const d=DOCK_FOR[k]&&el.querySelector(`.dock [data-dock="${DOCK_FOR[k]}"]`);if(d){d.remove();const n=el.querySelectorAll('.dock button:not(.dock-off)').length;const dk=el.querySelector('.dock');if(dk){dk.style.gridTemplateColumns=`repeat(${n},1fr)`;if(!n)dk.style.display='none'}}return}
     const t=String(titles[k]||'').trim(),h=s.querySelector('h2');if(t&&h)h.textContent=t})}
 /* ---------- the hook renderInvite calls before the family skin ---------- */
 /* where the couple photo goes on the front page: before the element showing the names (and its kicker), or null */
@@ -19527,15 +19543,38 @@ function frontPhotoSpot(el,o){
   const prev=hit.previousElementSibling;
   return prev&&prev.matches('.kicker,p.caps,p.small')&&!prev.textContent.includes(n1)?prev:hit;
 }
+/* ---------- the couple's own colours (Diraja): headings and names, body text, buttons ----------
+   Invitation pages only, never the cover. Design audit 2026-12-10 (tools/uc-backs.mjs + uc-decide.mjs): the overrides reach
+   every heading, text line and button on all 162 gallery families; families in UC_OFF ignore them. */
+// family -> groups that stay as designed: h headings and names, t body text, b buttons. From tools/uc-decide.mjs:
+// every gallery family takes all three; the families hidden from the gallery were not measured, so they keep their own.
+const UC_OFF={"ufuk":"htb","astrolab":"htb","mozek":"htb","sayong":"htb","saji":"htb","perahu":"htb","aura":"htb","pamor":"htb","fasad":"htb","guntingan":"htb"};
+const ucOk=(fam,g)=>!!FAMILIES[fam]&&!(UC_OFF[fam]||'').includes(g);
+const hex6=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():'';
+function ucApply(el,o,th){
+  const f=th.fam,h=ucOk(f,'h')&&hex6(o.colHead),t=ucOk(f,'t')&&hex6(o.colText),b=ucOk(f,'b')&&hex6(o.colBtn),fill=ucOk(f,'b')&&(o.btnFill==='solid'||o.btnFill==='outline')?o.btnFill:'';
+  if(h){el.classList.add('uc-h');el.style.setProperty('--uH',h)}
+  if(t){el.classList.add('uc-t');el.style.setProperty('--uT',t)}
+  if(b||fill){el.classList.add('uc-b');if(fill)el.classList.add('ub-'+fill);
+    el.style.setProperty('--uB',b||'var(--accent)');el.style.setProperty('--uBT',hex6(o.colBtnText)||(b?ucInk(b):'var(--sheet)'))}
+}
+const rgbOf=c=>{const n=parseInt(String(c).slice(1),16);return[n>>16&255,n>>8&255,n&255]};
+const ucInk=hex=>lumOf(rgbOf(hex))>.36?'#1d1a17':'#ffffff';
+/* the headings, text and buttons the couple's colours reach; tools/uc-backs.mjs measures what is painted behind them */
+function ucParts(el){
+  const vis=x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'&&(x.textContent||'').trim();
+  const pick=sel=>$$(sel,el).filter(vis);
+  return{h:pick('.sheet .sec h2,.sheet .person'),t:pick('.sheet .sec p:not(.person),.sheet .sec .info span,.sheet .sec .info b,.sheet .sec li'),b:pick('.sheet .ibtn,.sheet .submit')}}
 function FEATURES(el,o,th,L,mode,opts){
   const sheet=$('.sheet',el),sec=k=>$(`[data-s="${k}"]`,el),en=o.lang==='en';
+  ucApply(el,o,th);
   // own design as the front page
   if(o.ownDesign){const pg=$('.scroller > .page',el);if(pg)pg.outerHTML=`<section class="page pg-own"><img src="${esc(o.ownDesign)}" alt="${esc(coverNames(o).join(' & '))}"></section>`}
   // Jawi initials on every design: designs that already show them are left alone; the rest get a small seal in the invitation text
   const jw=String(o.jawi||'').trim();
   if(jw&&!monoImg(o)&&!(el.textContent||'').includes(jw)){const intro=sec('intro');if(intro)intro.insertAdjacentHTML('afterbegin',`<div class="jawi-seal" aria-label="Jawi initials"><span>${esc(jw)}</span></div>`)}
   // calendar: add the .ics button next to Google
-  const ib=$('[data-s="when"] .ibtns',el);if(ib)ib.insertAdjacentHTML('beforeend',`<button type="button" class="ibtn" data-ics>${ICON.cal}${L.appleCal}</button>`);
+  const ib=$('[data-s="when"] .ibtns',el);if(ib&&btnOn(o,'ics'))ib.insertAdjacentHTML('beforeend',`<button type="button" class="ibtn" data-ics>${ICON.cal}${L.appleCal}</button>`);
   // livestream
   const live=safeUrl(o.livestream);if(live)sec('when')?.insertAdjacentHTML('beforeend',`<div class="live-box"><p class="small it">${L.liveSub}</p><a class="ibtn solid" href="${esc(live)}" target="_blank" rel="noopener">${ICON.play}${L.live}</a></div>`);
   // gallery: swipe strip with dots and a lightbox

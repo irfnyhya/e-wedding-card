@@ -8,6 +8,7 @@ import Mini from '@/components/Mini';
 import JawiField from './JawiField';
 import TranslatePanel from './TranslatePanel';
 import ShareMessageField from './ShareMessageField';
+import { CardButtons, OwnColours } from './OwnColours';
 import { ADDON_OWN, BANKS, PKG, SITE_URL, displayLink, missingField, needPkg, needsPayment, type Card, type GiftAccount, type PackageId, type WishItem } from '@/lib/card';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import { blankEvent, MAX_EXTRA_EVENTS, type EventItem } from '@/lib/events';
@@ -319,6 +320,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
               <div className="section-title" style={{ marginTop: 18 }}><h3>Colour and effect</h3></div>
               <div className="toggle-row"><Toggle label="Custom accent colour" checked={c.useAccent} onChange={(v) => set('useAccent', v)} /><div className="body"><div className="top"><b>Custom accent colour</b>{tag('Diraja')}</div><p className="muted" style={{ fontSize: 13 }}>Match the card to your wedding colours.</p>
                 <input type="color" aria-label="Accent colour" value={c.accent} onChange={(e) => set('accent', e.target.value)} style={{ width: 64, height: 36, border: '1px solid var(--line)', borderRadius: 8, background: 'none', ...dim(c.useAccent) }} /></div></div>
+              <OwnColours c={c} set={set} tag={tag('Diraja')} dim={dim} />
               <div className="toggle-row"><span className="switch-sp" /><div className="body"><div className="top"><b>Effect</b>{tag('Asas')}</div><p className="muted" style={{ fontSize: 13 }}>A light layer that drifts over the card. Kept slow and sparse so it never fights the design.</p>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{Object.entries(EFFECTS).map(([k, f]) => <button key={k} type="button" className="chip" aria-pressed={(c.effect || 'none') === k} onClick={() => set('effect', k)}>{f.label}</button>)}</div></div></div>
             </div>}
@@ -401,6 +403,7 @@ export default function Editor({ orderId, userId, initial, status, paidPkg, addo
               <div className="rows">{CARD_SECTIONS.map(([k, f]) => (
                 <label key={k} className="sec-row"><input type="checkbox" checked={!hidden.has(k)} onChange={(e) => { const h = new Set(hidden); if (e.target.checked) h.delete(k); else h.add(k); set('hideSecs', [...h]); }} />
                   <input type="text" value={c.secTitles?.[k] || ''} placeholder={plainOf(f(LC) || '')} maxLength={60} aria-label="Heading" onChange={(e) => set('secTitles', { ...(c.secTitles || {}), [k]: e.target.value })} /></label>))}</div>
+              <CardButtons c={c} set={set} />
               <div className="section-title"><h3>Your own sections</h3><button type="button" className="btn btn-ghost btn-sm" disabled={(c.customSecs || []).length >= 6} onClick={() => setCs([...(c.customSecs || []), { title: '', text: '' }])}>Add section</button></div>
               <p className="muted" style={{ fontSize: 13, margin: '-6px 0 10px' }}>E.g. parking, dress code note, our story, a thank-you. Shown before the RSVP.</p>
               <div className="rows">{(c.customSecs || []).length ? (c.customSecs || []).map((x, i) => (

@@ -1997,6 +1997,17 @@ tr:last-child td{border-bottom:0}
 .inv.opened .scroll-cue{opacity:.8;transition-delay:1.6s}
 .inv.opened .scroll-cue.gone{opacity:0;transition-delay:0s}
 @media (prefers-reduced-motion: reduce){.inv .scroll-cue i{animation:none}}
+/* buttons the couple switched off: kept in the DOM (front-page links open their sheets) but not shown */
+.inv .dock .dock-off{display:none!important}
+/* the couple's own colours (Diraja). Invitation pages only, never the cover; the classes are only set when a colour is chosen.
+   Doubled classes so they win over family rules that use !important themselves. */
+.inv.uc-h.uc-h .sheet :is(.sec h2,.sec h2 *,.person,.person *),.inv.uc-h.uc-h .sheet-pop h3{color:var(--uH)!important;-webkit-text-fill-color:var(--uH)!important}
+.inv.uc-t.uc-t .sheet .sec,.inv.uc-t.uc-t .sheet .sec :where(p,span,b,i,em,strong,small,li,dt,dd,label,time,div,a,td,th,figcaption,blockquote,q,cite,h3,h4,h5):not(:where(h2,h2 *,.person,.person *,.ibtn,.ibtn *,.submit,.submit *,input,textarea,select,option,button,button *,svg *)),.inv.uc-t.uc-t .sheet-pop :where(p,span,b,small):not(:where(.ibtn *)){color:var(--uT)!important;-webkit-text-fill-color:var(--uT)!important}
+.inv.uc-b.uc-b :is(.sheet,.sheet-pop) :is(.ibtn,.submit){color:var(--uB)!important;-webkit-text-fill-color:var(--uB)!important;border-color:var(--uB)!important}
+.inv.uc-b.uc-b :is(.sheet,.sheet-pop) :is(.ibtn.solid,.submit),.inv.uc-b.uc-b.ub-solid :is(.sheet,.sheet-pop) .ibtn{background:var(--uB)!important;color:var(--uBT)!important;-webkit-text-fill-color:var(--uBT)!important}
+.inv.uc-b.uc-b.ub-outline :is(.sheet,.sheet-pop) :is(.ibtn,.submit){background:transparent!important;color:var(--uB)!important;-webkit-text-fill-color:var(--uB)!important;border-style:solid!important;border-width:1px!important}
+.inv.uc-b.uc-b :is(.sheet,.sheet-pop) :is(.ibtn,.submit) :not(svg,svg *){color:inherit!important;-webkit-text-fill-color:inherit!important}
+.inv.uc-b.uc-b :is(.sheet,.sheet-pop) :is(.ibtn,.submit) svg{color:inherit!important}
 
 /* ===== akad: tall cotton card in a vellum jacket, gilt edge, embossed lattice, pearls on linen ===== */
 .inv .akd-cloth{position:absolute;inset:0;overflow:hidden;background:var(--ground)}

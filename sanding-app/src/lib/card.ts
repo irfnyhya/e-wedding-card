@@ -4,6 +4,8 @@ import { EFFECTS, FAMILIES, NAME_FONTS, THEMES } from '@/lib/invite/engine';
 import { sanitizeEvents, type EventItem } from '@/lib/events';
 import { templateId } from './templates';
 import { cleanShareMsg } from './shareMessage';
+import { cleanOwnStyle, gateOwnColours, hasOwnColours, type OwnStyle } from './ownStyle';
+export { BTN_KEYS, COLOUR_KEYS, hasOwnColours, type BtnKey } from './ownStyle';
 
 export type { EventItem };
 
@@ -17,7 +19,7 @@ export type TrText = {
   secTitles?: Record<string, string>; customSecs?: { title: string; text: string }[];
   events?: { label: string }[]; schedule?: { label: string }[]; contacts?: { role: string }[]; wishlist?: { name: string }[];
 };
-export type Card = {
+export type Card = OwnStyle & {
   template: string; lang: 'ms' | 'en'; jawi: string;
   /** Guests can switch the card between BM and English (the couple's own wording stays as written). */
   x_lang: boolean; bismillah: boolean; useAccent: boolean; accent: string;
@@ -80,6 +82,7 @@ export const rank = (id: string | null | undefined) => PKGS.findIndex((p) => p.i
 export function needPkg(o: Partial<Card>): { id: PackageId; why: string[] } {
   const why = { diraja: [] as string[], premium: [] as string[] };
   if (o.useAccent) why.diraja.push('custom colour');
+  if (hasOwnColours(o)) why.diraja.push('text and button colours');
   if (o.x_epass) why.diraja.push('e-pass check-in');
   ([['x_guestlinks', 'guest links'], ['x_wishes', 'ucapan'], ['x_gallery', 'gallery'], ['x_gift', 'salam kaut'], ['x_contacts', 'contacts'], ['x_wishlist', 'wishlist'], ['x_counter', 'attendance count']] as const)
     .forEach(([k, l]) => o[k] && why.premium.push(l));
@@ -90,9 +93,9 @@ export function needPkg(o: Partial<Card>): { id: PackageId; why: string[] } {
 /** Turns off the extras a paid package does not cover, so unpaid features never reach guests. */
 export function gate(c: Card, pkg: string | null, addonOwn = false): Card {
   const r = rank(pkg);
-  const out = { ...c };
+  let out = { ...c };
   if (r < 1) { out.x_wishes = false; out.x_guestlinks = false; out.x_gallery = false; out.x_gift = false; out.x_contacts = false; out.x_wishlist = false; out.x_counter = false; }
-  if (r < 2) { out.useAccent = false; out.x_epass = false; }
+  if (r < 2) { out.useAccent = false; out.x_epass = false; out = gateOwnColours(out); }
   if (!addonOwn) out.ownDesign = '';
   return out;
 }
@@ -229,6 +232,8 @@ export function sanitizeCard(input: unknown): Card {
     monoImg: mediaUrl(o.monoImg),
     // only kept when the couple wrote one, so cards without it save exactly as before
     ...(cleanShareMsg(o.shareMsg) ? { shareMsg: cleanShareMsg(o.shareMsg) } : {}),
+    // the next ones too: only kept when set, so a card that never touched them saves exactly as before
+    ...cleanOwnStyle(o),
   };
 }
 

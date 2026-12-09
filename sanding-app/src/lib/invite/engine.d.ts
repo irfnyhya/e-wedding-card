@@ -69,6 +69,8 @@ export const coverNames: (o: Partial<Card>) => [string, string];
 export const groomFirst: (o: Partial<Card>) => boolean;
 /** Whether a design (family key) takes a cover option. */
 export const coverOk: (fam: string, opt: 'font' | 'mono' | 'mid') => boolean;
+/** Whether the couple's own colours apply to this family's headings and names (h), body text (t) or buttons (b). */
+export const ucOk: (fam: string, group: 'h' | 't' | 'b') => boolean;
 /** key -> [label, css font-family, kind: 's' script | 'r' classic] */
 export const NAME_FONTS: Record<string, [string, string, 's' | 'r']>;
 export const waNum: (p: string) => string;
