@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import type { Details } from '@/lib/santa/core';
 import { fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, Star, useLang } from './bits';
@@ -69,7 +68,6 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
         </article>
 
         <SantaSignup v={v} lang={lang} preview={preview} />
-        <p className="xm-made"><Link href="/">Sanding</Link> · kadkahwin.website</p>
       </main>
     </div>
   );
