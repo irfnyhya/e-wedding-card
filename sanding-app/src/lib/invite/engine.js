@@ -164,7 +164,7 @@ const NAME_FONTS={italianno:['Italianno',"'Italianno',cursive",'s'],greatvibes:[
 // the monogram fully visible and clear of other text, centring that actually moves the wording without
 // running into anything, and the names found and still clear in another font. Families with their own
 // (custom) monogram or centring are always in.
-const COVER_OK={font:new Set('akhbar akrilik akuarel alhambra anggur angsa anyaman azulejo bahagia baroque batik bauhaus bingkai buku bulan bungaraya bungatelur catur cermin chinoiserie debos deco dongeng editorial foto garis gerbang herb hibiskus hutan inai istana iznik jam jianzhi jubin kaca kalendar kaligrafi kalkir kampung kaset kerang kering kerongsang kertas kipas kolam komik konservatori kotak kraft kubah kunci label ladang lakaran lanskap lengkung lentera liar lili lilin lukisan majalah mancis marmar mawarhitam merak mihrab monogram monoline mughal muzium neon nouveau origami pasport pawagam payung pelamin peranakan pergola permaidani peta piksel pisang popup poskad pulau qandil quilling rama renda renda2 resit retro rimba riso rococo sakura sampul santorini satin sianotip silangkata sireh skrol songket sutera taman tasik teh tekan tekat tembikar tenun tezhip tiket timbul tingkap tipografi tirai tropika tulle ukiran vinyl warkah washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan'.split(' ')),mono:new Set('anyaman bulan bungatelur catur cermin chinoiserie dongeng herb hibiskus hutan inai jianzhi jubin kaca kaligrafi kampung kastil kerang kering kerongsang kertas kipas komik konservatori kubah kunci ladang lengkung lentera lukisan marmar mawarhitam merak mihrab monoline mughal muzium neon origami orkid pawagam payung pelamin peranakan pisang renda renda2 resit retro rimba riso sakura santorini satin sianotip sireh skrol tasik teh tekan telegram tembikar timbul tingkap tipografi tirai tulle ukiran washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan'.split(' ')),mid:new Set('anggur anyaman batik bungaraya catair catur cermin debos deco dongeng gerbang herb hutan jubin kaca kaligrafi kampung kastil kerang kerongsang kertas kolam komik konservatori kubah kunci ladang lakaran lanskap lengkung lili lilin lukisan marmar merak mihrab muzium nouveau orkid pawagam payung pelamin permaidani piksel pisang popup qandil renda renda2 resit riso rococo sakura satin sianotip songket taman tasik teh tekan tekat tembikar tezhip timbul tingkap tirai ukiran vinyl wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan'.split(' '))};
+const COVER_OK={font:new Set('akhbar akrilik akuarel alhambra anggur angsa anyaman azulejo bahagia baroque batik bauhaus bingkai buku bulan bungaraya bungatelur catur cermin chinoiserie debos deco dongeng editorial foto garis gerbang herb hibiskus hutan inai istana iznik jam jianzhi jubin kaca kalendar kaligrafi kalkir kampung kaset kerang kering kerongsang kertas kipas kolam komik konservatori kotak kraft kubah kunci label ladang lakaran lanskap lengkung lentera liar lili lilin lukisan majalah mancis marmar mawarhitam merak mihrab monogram monoline mughal muzium neon nouveau origami pasport pawagam payung pelamin peranakan pergola permaidani peta piksel pisang popup poskad pulau qandil quilling rama renda renda2 resit retro rimba riso rococo sakura sampul santorini satin sianotip silangkata sireh skrol songket sutera taman tasik teh tekan tekat tembikar tenun tezhip tiket timbul tingkap tipografi tirai tropika tulle ukiran vinyl warkah washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar filem'.split(' ')),mono:new Set('anyaman bulan bungatelur catur cermin chinoiserie dongeng herb hibiskus hutan inai jianzhi jubin kaca kaligrafi kampung kastil kerang kering kerongsang kertas kipas komik konservatori kubah kunci ladang lengkung lentera lukisan marmar mawarhitam merak mihrab monoline mughal muzium neon origami orkid pawagam payung pelamin peranakan pisang renda renda2 resit retro rimba riso sakura santorini satin sianotip sireh skrol tasik teh tekan telegram tembikar timbul tingkap tipografi tirai tulle ukiran washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar'.split(' ')),mid:new Set('anggur anyaman batik bungaraya catair catur cermin debos deco dongeng gerbang herb hutan jubin kaca kaligrafi kampung kastil kerang kerongsang kertas kolam komik konservatori kubah kunci ladang lakaran lanskap lengkung lili lilin lukisan marmar merak mihrab muzium nouveau orkid pawagam payung pelamin permaidani piksel pisang popup qandil renda renda2 resit riso rococo sakura satin sianotip songket taman tasik teh tekan tekat tembikar tezhip timbul tingkap tirai ukiran vinyl wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas'.split(' '))};
 const coverOk=(fam,opt)=>!!(FAMILIES[fam]?.custom?.[opt]||COVER_OK[opt].has(fam));
 // the couple's monogram as HTML: their own initials (o.jawi, any script) or the first letters of the cover names
 // the couple's own monogram artwork (an uploaded transparent PNG). It is drawn as a mask filled with the colour
@@ -4957,6 +4957,94 @@ FAMILY({key:'fasad',name:'Fasad',meaning:'Art deco shophouse',
   ]});
 
 })()}catch(e){console.error("family fasad failed",e)}
+
+
+/* ===== family: filem ===== */
+try{(()=>{
+/* filem (2026-12-10): Filem, the couple's own photos as a roll of medium-format film.
+   Answers the trend for film-camera and scrapbook photo looks, made our own way:
+   - a strip of square 120-film frames with backing-paper numbers on its edge, grain, a flash fall-off and a warm light leak;
+   - the main frame carries the wedding date as an orange in-camera date stamp ('26 12 19);
+   - the names are written in marker on a torn strip of paper tape stuck across the strip;
+   - no photos yet? the frames show out-of-focus lights (bokeh) in the colourway's tones, never a stock face.
+   Two layouts:  gulung  the strip runs down the cover at a slight tilt, the tape across its lower frame;
+                 helai   the strip lies flat with one big frame, the tape over its corner, the wording typed below.
+   Cover: tap "Buka Filem"; the strip winds on one frame and fades. Page: the big frame, the tape, the details typed
+   as on a lab envelope, and a contact strip of the gallery photos.
+   Skin: white contact-sheet cards, each with a sprocketed film edge on top and the heading numbered as a frame. */
+needFont('Permanent+Marker');
+needFont('IBM+Plex+Mono:wght@400;500;600');
+const fC={};
+const fLay=th=>th.c.lay||'gulung';
+/* every usable photo: the couple photo first, then the gallery */
+const fPhotos=o=>{const ok=p=>typeof couplePhotoOf==='function'?couplePhotoOf({couplePhoto:p}):'';const out=[];
+  [o.couplePhoto,...(Array.isArray(o.photos)?o.photos:[])].forEach(p=>{const u=ok(p);if(u&&!out.includes(u))out.push(u)});return out};
+/* the in-camera date stamp: 'YY M D */
+const fStamp=o=>{const d=o.date?new Date(o.date+'T00:00:00'):null;if(!d||isNaN(d))return '';return `'${String(d.getFullYear()).slice(2)} ${d.getMonth()+1} ${d.getDate()}`};
+const fWhen=o=>o.date?esc(fmtDate(o.date,o.lang)):'';
+/* grain: fractal noise, as a tile */
+const fGrain=()=>fC.g||(fC.g=K.uri(`<svg ${NS} width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.4"/></filter><rect width="160" height="160" filter="url(#n)"/></svg>`));
+/* the film edge for the skin: a dark band with sprocket-like perforations */
+const fEdge=c=>{const k='e'+c.film+c.hole;return fC[k]||(fC[k]=K.uri(`<svg ${NS} width="26" height="22" viewBox="0 0 26 22"><rect width="26" height="22" fill="${c.film}"/><rect x="7" y="6" width="12" height="10" rx="2.4" fill="${c.hole}"/></svg>`))};
+const fV=c=>`--fgr:${fGrain()};--fedge:${fEdge(c)};--ffilm:${c.film};--fhole:${c.hole};--frim:${c.rim};--fb1:${c.b1};--fb2:${c.b2};--fb3:${c.b3};--fbg:${c.bk};--ftape:${c.tape};--fmark:${c.mark};--fstamp:${c.stamp};--flab:${c.lab}`;
+/* one frame: a photo, or soft out-of-focus lights placed by its index */
+const fFrame=(src,i,cls='',stamp='')=>{const p=[[22,30,70,64,80,18],[70,26,28,70,60,80],[40,72,80,34,18,40],[62,60,24,28,84,70]][i%4];
+  const inner=src?`<img src="${esc(src)}" alt="" decoding="async">`:`<i class="flm-bk" style="--a:${p[0]}% ${p[1]}%;--b:${p[2]}% ${p[3]}%;--c:${p[4]}% ${p[5]}%"></i>`;
+  return `<span class="flm-fr${cls}${src?' has':''}"><span class="flm-im">${inner}</span>${stamp?`<span class="flm-stamp" aria-hidden="true">${stamp}</span>`:''}</span>`};
+const fNo=(n,en)=>`<span class="flm-no"><b>${n}</b><i>&#9656;</i><b>${n}A</b></span>`;
+const fTape=(n1,n2,tag)=>`<${tag} class="flm-tape" style="--fl:${Math.max(6,String(n1).length+String(n2).length+3)}"><span class="flm-names"><span>${esc(n1)}</span> <i>&amp;</i> <span>${esc(n2)}</span></span></${tag}>`;
+const fStrip=(o,lay,at)=>{const ph=fPhotos(o),st=fStamp(o);
+  const frames=at==='cv'&&lay==='gulung'?[ph[1],ph[0],ph[2]]:[ph[0]];
+  const main=at==='cv'&&lay==='gulung'?1:0;
+  return `<div class="flm-strip">${frames.map((s,i)=>`${fNo(11+i)}${fFrame(s,i,i===main?' main':'',i===main?st:'')}`).join('')}${fNo(11+frames.length)}
+    <span class="flm-side">FILEM 400 &nbsp; ${o.lang==='en'?'SAFETY':'KESELAMATAN'} &nbsp; 120</span></div>`};
+const fContact=o=>{const ph=fPhotos(o).slice(1,4);while(ph.length<3)ph.push('');
+  return `<div class="flm-contact">${ph.map((s,i)=>fFrame(s,i+1)).join('')}</div>`};
+
+FAMILY({key:'filem',name:'Filem',meaning:'Roll of film',
+  blurb:'Your photos on a roll of medium-format film, with grain, a light leak and the date stamped in the corner.',
+  fonts:{d:"'IBM Plex Mono', monospace",s:"'Permanent Marker', cursive",b:"'IBM Plex Mono', monospace"},ms:1200,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=fLay(th),tm=typeof timeRange==='function'?timeRange(o.start,o.end,o.lang):'';
+    return `<section class="page pg-filem flm-${lay}" style="${fV(th.c)}"><div class="flm-fold">
+      <div class="flm-hold reveal">${fStrip(o,'helai','pg')}</div>
+      <div class="flm-tw reveal d1">${fTape(n1,n2,'h1')}</div>
+      <div class="flm-env reveal d2"><p class="flm-ev">${ev(o,L)}</p><p class="flm-dt">${fWhen(o)}</p>${o.venue?`<p class="flm-vn">${esc(o.venue)}</p>`:''}</div>
+      ${fContact(o)}</div>
+      <div class="flm-more">${o.bismillah?'<p class="flm-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}${o.hijri?`<p class="flm-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="flm-tm">${tm}</p>`:''}
+        <a class="flm-btn" data-go="when" href="#">${en?'Date & venue':'Tarikh & tempat'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=fLay(th);
+    return `<div class="cover cv-filem flm-${lay}" style="${fV(th.c)}">
+      <div class="flm-hold">${fStrip(o,lay,'cv')}</div>
+      <div class="flm-tw">${fTape(n1,n2,'p')}</div>
+      <div class="flm-cap"><p class="flm-ev">${ev(o,L)}</p><p class="flm-dt">${fWhen(o)}</p></div>
+      <div class="flm-foot">${guest?`<p class="flm-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="flm-open" ${attr}>${en?'Wind on':'Buka Filem'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+fV(th.c);const sc=$('.scroller',el),pg=$('.pg-filem',el);
+    // the couple's photo is already the big frame: no second copy
+    if(pg&&fPhotos(o).length)$$('.couple-ph.front',el).forEach(f=>f.remove());
+    const fit=()=>{if(sc&&pg&&sc.clientHeight>300)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // film/hole/rim = the film base, its perforations and the frame line; b1-b3/bk = the out-of-focus lights and their dark;
+  // tape = the paper tape, mark = the marker on it; stamp = the date stamp; lab = the typed wording on the ground
+  themes:[
+    {k:'hitam',n:'Bilik Gelap',desc:'The roll on a darkroom black',c:{show:1,lay:'gulung',ground:'#151311',sheet:'#fbfaf6',ink:'#24211d',accent:'#2b2724',gold:'#e2742a',pagefg:'#efe9df',
+      film:'#2a1f17',hole:'#151311',rim:'#0b0806',b1:'#f2a65a',b2:'#e05a4f',b3:'#f6d98c',bk:'#2b1a14',tape:'#efe4cb',mark:'#1b1a1a',stamp:'#ff8a2a',lab:'#d9d0c2'}},
+    {k:'kertas',n:'Kertas Kontak',desc:'The roll on warm contact-sheet paper',c:{show:1,lay:'helai',ground:'#f1ece2',sheet:'#fffdf8',ink:'#2a2622',accent:'#3a332c',gold:'#d06a22',pagefg:'#2a2622',
+      film:'#3a2a1c',hole:'#f1ece2',rim:'#1a120b',b1:'#f3b06a',b2:'#d9675a',b3:'#f7e2a2',bk:'#3a2a20',tape:'#f6efd9',mark:'#1d1c1c',stamp:'#ff7d1f',lab:'#4a433b'}},
+    {k:'merah',n:'Lampu Merah',desc:'The roll under a red safelight',c:{show:1,lay:'helai',ground:'#3a0c0e',sheet:'#fdf8f4',ink:'#2c1a1a',accent:'#8a1d22',gold:'#ff9a4a',pagefg:'#f6e3dc',
+      film:'#2a1410',hole:'#3a0c0e',rim:'#100404',b1:'#ff9e6a',b2:'#e8434a',b3:'#ffd2a0',bk:'#3a1210',tape:'#f2e2cf',mark:'#1c1414',stamp:'#ffa03a',lab:'#f0c9bc'}},
+    {k:'pudar',n:'Pudar',desc:'Faded peach, the roll at a tilt',c:{show:1,lay:'gulung',ground:'#f3e2d6',sheet:'#fffaf6',ink:'#3a2a26',accent:'#a5483e',gold:'#d66c2c',pagefg:'#3e2824',
+      film:'#4a3226',hole:'#f3e2d6',rim:'#22150f',b1:'#ffbf90',b2:'#f08a86',b3:'#fff0c2',bk:'#5a3a32',tape:'#fbf3e4',mark:'#2a1f1d',stamp:'#ff7a24',lab:'#5e443c'}},
+    {k:'hijau',n:'Hijau Filem',desc:'Film-green tones, the roll lying flat',c:{show:1,lay:'helai',ground:'#1f2c25',sheet:'#fbfbf6',ink:'#20291f',accent:'#2f4a3a',gold:'#e8862e',pagefg:'#e6ece2',
+      film:'#22201a',hole:'#1f2c25',rim:'#0c0e0a',b1:'#c9d97a',b2:'#e7a65a',b3:'#f4efc0',bk:'#1e2a20',tape:'#ece6cf',mark:'#1b1c1a',stamp:'#ff8f2e',lab:'#cdd6c6'}},
+    {k:'senja',n:'Biru Senja',desc:'Dusk blue, the roll at a tilt',c:{show:1,lay:'gulung',ground:'#1d2638',sheet:'#fafaf8',ink:'#1f2433',accent:'#2f3d5e',gold:'#f08a3a',pagefg:'#e8ebf2',
+      film:'#2b211b',hole:'#1d2638',rim:'#0c0a08',b1:'#f7a96a',b2:'#a98ae0',b3:'#ffd9a8',bk:'#1d2236',tape:'#efe7d4',mark:'#1a1a1e',stamp:'#ff8c33',lab:'#cdd3e2'}},
+    {k:'sepia',n:'Sepia',desc:'Sepia paper, the roll lying flat',c:{show:1,lay:'helai',ground:'#e7d8bf',sheet:'#fffaf0',ink:'#33271c',accent:'#5e4128',gold:'#c4651f',pagefg:'#33271c',
+      film:'#3b2a1b',hole:'#e7d8bf',rim:'#1b120a',b1:'#e8b77c',b2:'#c98a5a',b3:'#f5e3b6',bk:'#3e2c1e',tape:'#f8efdc',mark:'#211a14',stamp:'#f2731c',lab:'#4e3c2a'}},
+    {k:'putih',n:'Putih',desc:'Clean white, the roll at a tilt',c:{lay:'gulung',ground:'#f7f6f3',sheet:'#ffffff',ink:'#222222',accent:'#2a2a2a',gold:'#e06d22',pagefg:'#222222',
+      film:'#2a2420',hole:'#f7f6f3',rim:'#0c0a09',b1:'#f2b07a',b2:'#e8787a',b3:'#ffe6b2',bk:'#2e2826',tape:'#f3ecdc',mark:'#151515',stamp:'#ff7a1e',lab:'#444444'}},
+  ]});
+
+})()}catch(e){console.error("family filem failed",e)}
 
 
 /* ===== family: garis ===== */
@@ -9771,6 +9859,146 @@ FAMILY({key:'mawarhitam',name:'Mawar Malam',meaning:'Roses at night',
 })()}catch(e){console.error("family mawarhitam failed",e)}
 
 
+/* ===== family: mekar ===== */
+try{(()=>{
+/* mekar (2026-12-10): Sampul Mekar, Malaysian flowers bursting out of an open sampul, in bold flat gouache.
+   Answers the trend for saturated, hand-painted folk florals; the flowers, pattern and layout are our own:
+   - only local blooms: bunga raya (with its long staminal column), bunga kantan (a rosette of waxy bracts round a scaled cone),
+     orkid, bunga kertas (papery triple bracts) and melur clusters, with long leaves; every shape is a flat fill with a lighter
+     brush stroke and a darker vein, like gouache on paper;
+   - the sampul is a flat envelope with a pucuk rebung band and a running stitch; the date is written on it;
+   - the ground is a tone-on-tone repeat of bunga cengkih (the four-petal clove flower) and dots.
+   Saturated grounds (plum, midnight, cocoa, pandan, raspberry) plus pale ones (cream, peach, turmeric).
+   Cover: tap "Buka Sampul"; the flowers spread outward and fade, the sampul drops, and on the page the bouquet grows back
+   out of it stem by stem.
+   Skin: rounded paper cards with a pucuk rebung band, a small bunga raya over each heading, on the cengkih ground. */
+needFont('Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800');
+needFont('Jost:wght@400;500;600');
+const mC={};
+const mF=v=>(+v).toFixed(1);
+const mRot=(d,x,y,a)=>`<g transform="translate(${mF(x)} ${mF(y)}) rotate(${mF(a)})">${d}</g>`;
+
+/* ---- the flowers, each drawn pointing up at the origin, then placed ---- */
+const mPetal=(r,w=.62)=>`M0 0C${mF(-.35*r)} ${mF(-.25*r)} ${mF(-w*r)} ${mF(-.72*r)} ${mF(-.3*r)} ${mF(-.96*r)}Q0 ${mF(-1.1*r)} ${mF(.3*r)} ${mF(-.96*r)}C${mF(w*r)} ${mF(-.72*r)} ${mF(.35*r)} ${mF(-.25*r)} 0 0Z`;
+const mRaya=(x,y,r,a,c)=>{let p='',v='',h='';
+  for(let i=0;i<5;i++){const t=a+i*72;
+    p+=mRot(`<path d="${mPetal(r)}" fill="${c.f1}"/>`,x,y,t);
+    v+=mRot(`<path d="M0 ${mF(-.18*r)}V${mF(-.84*r)}M0 ${mF(-.3*r)}L${mF(-.24*r)} ${mF(-.78*r)}M0 ${mF(-.3*r)}L${mF(.24*r)} ${mF(-.78*r)}"/>`,x,y,t);
+    h+=mRot(`<path d="M${mF(-.16*r)} ${mF(-.4*r)}C${mF(-.3*r)} ${mF(-.6*r)} ${mF(-.26*r)} ${mF(-.8*r)} ${mF(-.08*r)} ${mF(-.92*r)}"/>`,x,y,t)}
+  const ca=(a+36)*Math.PI/180,ex=x+Math.sin(ca)*r*1.2,ey=y-Math.cos(ca)*r*1.2;
+  let tip='';for(let k=0;k<6;k++){const q=k/6*Math.PI*2;tip+=`<circle cx="${mF(ex-Math.sin(ca)*r*.18+Math.cos(q)*4.2)}" cy="${mF(ey+Math.cos(ca)*r*.18+Math.sin(q)*4.2)}" r="1.9"/>`}
+  let pis='';for(let k=0;k<5;k++){const q=k/5*Math.PI*2;pis+=`<circle cx="${mF(ex+Math.cos(q)*3)}" cy="${mF(ey+Math.sin(q)*3)}" r="1.8"/>`}
+  return `<g class="mkr-f" style="--x:${mF(x-200)}px;--y:${mF(y-260)}px">${p}<g stroke="${c.f1d}" stroke-width="1" fill="none" opacity=".55">${v}</g>
+    <g stroke="${c.hl}" stroke-width="2.4" fill="none" opacity=".42" stroke-linecap="round">${h}</g><circle cx="${x}" cy="${y}" r="${mF(r*.2)}" fill="${c.f1d}"/>
+    <path d="M${x} ${y}Q${mF(x+Math.sin(ca)*r*.6+6)} ${mF(y-Math.cos(ca)*r*.6)} ${mF(ex)} ${mF(ey)}" stroke="${c.st}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <g fill="${c.st}">${tip}</g><g fill="${c.f1d}">${pis}</g></g>`};
+const mKantan=(x,y,s,c)=>{const br=(l,w)=>`M0 0C${mF(-w*l)} ${mF(-.3*l)} ${mF(-w*.7*l)} ${mF(-.78*l)} 0 ${mF(-l)}C${mF(w*.7*l)} ${mF(-.78*l)} ${mF(w*l)} ${mF(-.3*l)} 0 0Z`;
+  let o='',hl='',inn='';
+  for(let i=0;i<11;i++){const t=-150+i*30;o+=mRot(`<path d="${br(s,.2)}" fill="${c.f2}"/>`,x,y,t);hl+=mRot(`<path d="M${mF(-.05*s)} ${mF(-.22*s)}Q${mF(-.08*s)} ${mF(-.6*s)} 0 ${mF(-.9*s)}"/>`,x,y,t)}
+  for(let i=0;i<9;i++){const t=-120+i*30;inn+=mRot(`<path d="${br(s*.62,.24)}" fill="${c.f2l}"/>`,x,y,t)}
+  let cone='';for(let row=0;row<5;row++){const ry=y-s*.06-row*s*.085,rw=s*(.3-row*.05);for(let k=-2;k<=2;k++){const cx=x+k*rw*.42+(row%2)*rw*.2;if(Math.abs(cx-x)>rw)continue;
+      cone+=`<path d="M${mF(cx-5)} ${mF(ry)}q5 -9 10 0" fill="${row%2?c.f2d:c.f2}" stroke="${c.hl}" stroke-width=".9"/>`}}
+  return `<g class="mkr-f" style="--x:${mF(x-200)}px;--y:${mF(y-260)}px">${o}<g stroke="${c.hl}" stroke-width="1.4" fill="none" opacity=".55" stroke-linecap="round">${hl}</g>${inn}
+    <ellipse cx="${x}" cy="${mF(y-s*.18)}" rx="${mF(s*.3)}" ry="${mF(s*.34)}" fill="${c.f2d}"/>${cone}</g>`};
+const mOrkid=(x,y,r,a,c)=>{const sep=l=>`M0 0C${mF(-.18*l)} ${mF(-.3*l)} ${mF(-.16*l)} ${mF(-.8*l)} 0 ${mF(-l)}C${mF(.16*l)} ${mF(-.8*l)} ${mF(.18*l)} ${mF(-.3*l)} 0 0Z`;
+  const pet=l=>`M0 0C${mF(-.5*l)} ${mF(-.15*l)} ${mF(-.55*l)} ${mF(-.85*l)} 0 ${mF(-l)}C${mF(.55*l)} ${mF(-.85*l)} ${mF(.5*l)} ${mF(-.15*l)} 0 0Z`;
+  let g=mRot(`<path d="${sep(r)}" fill="${c.f4l}"/>`,x,y,a)+mRot(`<path d="${sep(r*.9)}" fill="${c.f4l}"/>`,x,y,a+140)+mRot(`<path d="${sep(r*.9)}" fill="${c.f4l}"/>`,x,y,a-140);
+  g+=mRot(`<path d="${pet(r*.92)}" fill="${c.f4}"/><path d="M0 -6V${mF(-r*.7)}M-4 -10L${mF(-r*.2)} ${mF(-r*.6)}M4 -10L${mF(r*.2)} ${mF(-r*.6)}" stroke="${c.f4d}" stroke-width="1" opacity=".6" fill="none"/>`,x,y,a-62);
+  g+=mRot(`<path d="${pet(r*.92)}" fill="${c.f4}"/><path d="M0 -6V${mF(-r*.7)}M-4 -10L${mF(-r*.2)} ${mF(-r*.6)}M4 -10L${mF(r*.2)} ${mF(-r*.6)}" stroke="${c.f4d}" stroke-width="1" opacity=".6" fill="none"/>`,x,y,a+62);
+  g+=mRot(`<path d="M0 2C${mF(-.34*r)} ${mF(.12*r)} ${mF(-.4*r)} ${mF(.5*r)} ${mF(-.2*r)} ${mF(.62*r)}Q0 ${mF(.5*r)} ${mF(.2*r)} ${mF(.62*r)}C${mF(.4*r)} ${mF(.5*r)} ${mF(.34*r)} ${mF(.12*r)} 0 2Z" fill="${c.f4d}"/><circle cy="3" r="4" fill="${c.st}"/>`,x,y,a);
+  return `<g class="mkr-f" style="--x:${mF(x-200)}px;--y:${mF(y-260)}px">${g}</g>`};
+const mKertas=(x,y,r,a,c)=>{const b=`M0 0C${mF(-.5*r)} ${mF(-.15*r)} ${mF(-.62*r)} ${mF(-.85*r)} 0 ${mF(-r)}C${mF(.62*r)} ${mF(-.85*r)} ${mF(.5*r)} ${mF(-.15*r)} 0 0Z`;
+  let g='';for(let i=0;i<3;i++){const t=a+i*120;g+=mRot(`<path d="${b}" fill="${c.f3}"/><path d="M0 -3V${mF(-.8*r)}M0 ${mF(-.3*r)}L${mF(-.3*r)} ${mF(-.62*r)}M0 ${mF(-.3*r)}L${mF(.3*r)} ${mF(-.62*r)}" stroke="${c.f3d}" stroke-width=".9" fill="none" opacity=".6"/>`,x,y,t)}
+  return `<g class="mkr-f" style="--x:${mF(x-200)}px;--y:${mF(y-260)}px">${g}${[0,120,240].map(t=>{const q=(a+t+60)*Math.PI/180;return `<circle cx="${mF(x+Math.sin(q)*4)}" cy="${mF(y-Math.cos(q)*4)}" r="2.4" fill="${c.ml}"/>`}).join('')}</g>`};
+const mMelur=(x,y,r,c)=>{let g='';for(let i=0;i<6;i++)g+=mRot(`<ellipse cy="${mF(-r*.55)}" rx="${mF(r*.26)}" ry="${mF(r*.55)}" fill="${c.ml}"/>`,x,y,i*60+15);
+  return `<g class="mkr-f" style="--x:${mF(x-200)}px;--y:${mF(y-260)}px">${g}<circle cx="${x}" cy="${y}" r="${mF(r*.18)}" fill="${c.st}"/>
+    ${mRot(`<path d="M0 0C-4 -6 -3 -14 0 -18C3 -14 4 -6 0 0Z" fill="${c.ml}" opacity=".9"/>`,x+r*1.3,y+r*.4,40)}</g>`};
+const mLeaf=(x,y,l,a,w,col,hl)=>mRot(`<path d="M0 0C${mF(w)} ${mF(-.3*l)} ${mF(w*.8)} ${mF(-.8*l)} 0 ${mF(-l)}C${mF(-w*.8)} ${mF(-.8*l)} ${mF(-w)} ${mF(-.3*l)} 0 0Z" fill="${col}"/>
+  <path d="M0 -4Q${mF(w*.12)} ${mF(-.5*l)} 0 ${mF(-.92*l)}" stroke="${hl}" stroke-width="1.6" fill="none" opacity=".5" stroke-linecap="round"/>`,x,y,a);
+
+/* the bouquet over the open sampul; viewBox 400 x 440, the mouth at y 300 */
+const M_LEAVES=[[150,304,200,-46,28,1],[250,304,200,46,28,0],[176,304,250,-22,24,0],[224,304,250,22,24,1],[124,312,170,-78,22,0],[276,312,170,78,22,1],[200,304,240,0,22,1],[160,304,150,-62,20,1],[240,304,150,62,20,0],[110,316,130,-96,18,1],[290,316,130,96,18,0]];
+const M_STEMS=[[198,112],[100,178],[304,168],[140,86],[268,72],[52,250],[350,236],[250,214],[150,228],[210,232],[120,262],[290,262]];
+const mBouquet=(c,cls='')=>{const k='b'+cls+Object.values(c).join('');if(mC[k])return mC[k];
+  const leaves=M_LEAVES.map(([x,y,l,a,w,t])=>mLeaf(x,y,l,a,w,t?c.lf1:c.lf2,c.hl)).join('');
+  const stems=M_STEMS.map(([x,y],i)=>`<path d="M${200+(i%5-2)*7} 312Q${mF((x+200)/2+(x<200?-12:12))} ${mF((y+312)/2)} ${x} ${y}"/>`).join('');
+  const fl=mKertas(52,250,32,-20,c)+mKertas(350,236,30,25,c)+mKertas(250,214,24,10,c)+mKertas(150,228,22,-30,c)+mKertas(30,168,20,5,c)+mKertas(372,150,19,-15,c)
+    +mRaya(100,178,66,-18,c)+mRaya(304,168,60,20,{...c,f1:c.f1b||c.f1})
+    +mOrkid(140,86,40,-14,c)+mOrkid(268,72,38,14,c)+mKantan(198,114,86,c)
+    +mMelur(210,234,15,c)+mMelur(120,264,13,c)+mMelur(290,264,13,c)+mMelur(72,100,12,c)+mMelur(334,92,12,c)+mMelur(36,214,11,c)+mMelur(364,198,11,c);
+  // the sampul: the open flap behind, the front with a pucuk rebung band and a running stitch
+  let reb='';for(let i=0;i<16;i++){const x0=40+i*20;reb+=`M${x0} 316L${x0+10} 302L${x0+20} 316Z`}
+  const env=`<g class="mkr-env"><path d="M40 300H360V436H40Z" fill="${c.env}"/><path d="M40 436L200 360L360 436" fill="none" stroke="${c.envd}" stroke-width="2"/>
+    <path d="M40 300L170 372M360 300L230 372" stroke="${c.envd}" stroke-width="1.4" opacity=".6"/>
+    <path d="${reb}" fill="${c.band}"/><path d="M40 318H360" stroke="${c.band}" stroke-width="1.5"/>
+    <path d="M50 326V428H350V326" fill="none" stroke="${c.stitch}" stroke-width="1.3" stroke-dasharray="5 4"/></g>`;
+  const svg=`<svg class="mkr-bq${cls}" viewBox="0 0 400 440" aria-hidden="true"><path d="M40 300L200 224L360 300Z" fill="${c.envd}"/>
+    <g class="mkr-lv">${leaves}</g><g fill="none" stroke="${c.lf2}" stroke-width="3" stroke-linecap="round">${stems}</g>${fl}${env}</svg>`;
+  return mC[k]=svg};
+
+/* the ground: bunga cengkih and dots, tone on tone */
+const mGround=c=>{const k='g'+c.pat+c.pat2;if(mC[k])return mC[k];
+  const cl=(x,y,s)=>`<g transform="translate(${x} ${y})">${[0,90,180,270].map(t=>`<path d="M0 0C${-s*.5} ${-s*.4} ${-s*.4} ${-s} 0 ${-s*1.1}C${s*.4} ${-s} ${s*.5} ${-s*.4} 0 0Z" transform="rotate(${t+45})"/>`).join('')}<circle r="${s*.2}" fill="${c.pat2}"/></g>`;
+  const svg=`<svg ${NS} width="72" height="72" viewBox="0 0 72 72"><g fill="${c.pat}">${cl(18,18,7)}${cl(54,54,7)}</g><g fill="${c.pat2}"><circle cx="54" cy="18" r="1.8"/><circle cx="18" cy="54" r="1.8"/><circle cx="36" cy="36" r="1.3"/><circle cx="0" cy="36" r="1.3"/><circle cx="36" cy="0" r="1.3"/><circle cx="72" cy="36" r="1.3"/><circle cx="36" cy="72" r="1.3"/></g></svg>`;
+  return mC[k]=K.uri(svg)};
+const mRaya1=c=>{const k='r1'+c.f1+c.f1d+c.st;return mC[k]||(mC[k]=K.uri(`<svg ${NS} width="40" height="40" viewBox="0 0 40 40">${[0,72,144,216,288].map(t=>`<path d="${mPetal(15)}" fill="${c.f1}" transform="translate(20 21) rotate(${t})"/>`).join('')}<circle cx="20" cy="21" r="3.2" fill="${c.f1d}"/><path d="M20 21L29 6" stroke="${c.st}" stroke-width="1.6"/><circle cx="29" cy="6" r="2" fill="${c.st}"/></svg>`))};
+const mBand=c=>{const k='bd'+c.band+c.sheet;return mC[k]||(mC[k]=K.uri(`<svg ${NS} width="24" height="14" viewBox="0 0 24 14"><path d="M0 14L6 2L12 14ZM12 14L18 2L24 14Z" fill="${c.band}"/><path d="M6 8L8 12H4ZM18 8L20 12H16Z" fill="${c.sheet}" opacity=".7"/></svg>`))};
+const mV=c=>`--mgr:${mGround(c)};--mraya:${mRaya1(c)};--mband:${mBand(c)};--mnm:${c.nm};--mlab:${c.lab};--menv:${c.env};--mwr:${c.wr}`;
+const mWhen=o=>o.date?esc(fmtDate(o.date,o.lang)):'';
+const mNames=(n1,n2,tag)=>`<${tag} class="mkr-names" style="--ml:${Math.max(6,String(n1).length,String(n2).length)}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`;
+
+FAMILY({key:'mekar',name:'Sampul Mekar',meaning:'Flowers from a sampul',
+  blurb:'Bunga raya, kantan, orkid and melur burst out of an open sampul in bold painted colour.',
+  fonts:{d:"'Jost', sans-serif",s:"'Fraunces', serif",b:"'Fraunces', serif"},ms:1250,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=typeof timeRange==='function'?timeRange(o.start,o.end,o.lang):'';
+    return `<section class="page pg-mekar" style="${mV(th.c)}"><div class="mkr-fold">
+      <div class="mkr-head"><p class="mkr-ev reveal">${ev(o,L)}</p><div class="reveal d1">${mNames(n1,n2,'h1')}</div></div>
+      <div class="mkr-bqw">${mBouquet(th.c,' grow')}<div class="mkr-on"><p class="mkr-date">${mWhen(o)}</p>${o.venue?`<p class="mkr-ven">${esc(o.venue)}</p>`:''}</div></div></div>
+      <div class="mkr-more">${o.bismillah?'<p class="mkr-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}${o.hijri?`<p class="mkr-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="mkr-tm">${tm}</p>`:''}
+        <a class="mkr-btn" data-go="when" href="#">${en?'Date & venue':'Tarikh & tempat'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
+    return `<div class="cover cv-mekar" style="${mV(th.c)}">
+      <div class="mkr-head"><p class="mkr-ev">${ev(o,L)}</p>${mNames(n1,n2,'p')}</div>
+      <div class="mkr-bqw">${mBouquet(th.c)}<div class="mkr-on"><p class="mkr-date">${mWhen(o)}</p></div></div>
+      <div class="mkr-foot">${guest?`<p class="mkr-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="mkr-open" ${attr}>${en?'Open the sampul':'Buka Sampul'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+mV(th.c);const sc=$('.scroller',el),pg=$('.pg-mekar',el);
+    const fit=()=>{if(sc&&pg&&sc.clientHeight>300)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    // the couple's photo becomes a round keepsake tucked into the sampul's mouth
+    const ph=$('.couple-ph.front',el),w=pg&&$('.mkr-bqw',pg);if(ph&&w){w.append(ph);ph.classList.add('mkr-ph')}
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // f1/f1b bunga raya, f2/f2l/f2d kantan, f3 bunga kertas, f4/f4l/f4d orkid, ml melur, st stamens, hl the light brush stroke;
+  // lf1/lf2 leaves; env/envd the sampul and its inside, band the pucuk rebung band, stitch its running stitch, wr the date on it;
+  // pat/pat2 the cengkih repeat on the ground; nm names, lab the quieter words on the ground
+  themes:[
+    {k:'plum',n:'Plum',desc:'Painted flowers on deep plum',c:{show:1,ground:'#4a1538',sheet:'#fdf6ee',ink:'#3a1a2c',accent:'#8c1f4a',gold:'#e0a43a',pagefg:'#fbeede',
+      f1:'#e5322f',f1b:'#f06a2a',f1d:'#7d0c1c',f2:'#f0608a',f2l:'#ff9ab4',f2d:'#b3234e',f3:'#d4247a',f3d:'#7c0f45',f4:'#9b5fd0',f4l:'#e6d4f6',f4d:'#5a2a86',ml:'#fffaf0',st:'#ffd04a',hl:'#fff3e4',
+      lf1:'#2f8a4e',lf2:'#1d5e37',env:'#f7e6cf',envd:'#c9a57e',band:'#d7462e',stitch:'#8c1f4a',wr:'#5a1830',pat:'#541a41',pat2:'#6a2552',nm:'#fff1de',lab:'#f3c9a0'}},
+    {k:'malam',n:'Biru Malam',desc:'Painted flowers on midnight blue',c:{show:1,ground:'#141a3d',sheet:'#fbf7ef',ink:'#1f2340',accent:'#2b3a8c',gold:'#e6b347',pagefg:'#f1eee4',
+      f1:'#ef3b36',f1b:'#ff8a3d',f1d:'#7d0f1a',f2:'#ff6f91',f2l:'#ffadc0',f2d:'#c22a55',f3:'#e0338c',f3d:'#82114c',f4:'#a774e0',f4l:'#ece0fa',f4d:'#5b308f',ml:'#fffdf6',st:'#ffd659',hl:'#fff6ea',
+      lf1:'#3a9a5c',lf2:'#24683f',env:'#f4ead6',envd:'#b89d78',band:'#2b3a8c',stitch:'#d84b39',wr:'#1f2a62',pat:'#1b2350',pat2:'#283166',nm:'#fbf4e6',lab:'#f2cf8e'}},
+    {k:'krim',n:'Krim',desc:'Painted flowers on pale cream',c:{show:1,ground:'#f6eedf',sheet:'#fffcf6',ink:'#3a2a22',accent:'#b0283a',gold:'#c98a2c',pagefg:'#4a2a22',
+      f1:'#e2302d',f1b:'#ef6a2c',f1d:'#7d0c1c',f2:'#ee5b86',f2l:'#ff9bb4',f2d:'#b1234d',f3:'#cf2378',f3d:'#7a0f44',f4:'#9058c8',f4l:'#e9dcf6',f4d:'#542a80',ml:'#ffffff',st:'#f4b62c',hl:'#fff7ec',
+      lf1:'#3b8f52',lf2:'#22603a',env:'#fffaf2',envd:'#d9bf9a',band:'#e0402f',stitch:'#b0283a',wr:'#6a2030',pat:'#efe3cc',pat2:'#e6d4b6',nm:'#a8202f',lab:'#6e4a3a'}},
+    {k:'pandan',n:'Pandan',desc:'Painted flowers on deep pandan green',c:{show:1,ground:'#123d2e',sheet:'#fbf8ef',ink:'#1d2e26',accent:'#1c6a47',gold:'#e8b13e',pagefg:'#f2efdf',
+      f1:'#ec3a30',f1b:'#ff8f36',f1d:'#7a1016',f2:'#ff6a8e',f2l:'#ffadc1',f2d:'#c02955',f3:'#e3398e',f3d:'#84114d',f4:'#b07ee6',f4l:'#efe4fb',f4d:'#5f3194',ml:'#fffdf5',st:'#ffd24e',hl:'#fff6e8',
+      lf1:'#5cb36e',lf2:'#2f8048',env:'#f6ecd6',envd:'#bfa279',band:'#ec5a30',stitch:'#1c6a47',wr:'#174b35',pat:'#164634',pat2:'#1f5440',nm:'#fdf4df',lab:'#f0cd86'}},
+    {k:'kunyit',n:'Kunyit',desc:'Painted flowers on turmeric yellow',c:{show:1,ground:'#f0b73e',sheet:'#fffaf0',ink:'#3c2614',accent:'#8e2a18',gold:'#8e2a18',pagefg:'#3c1f12',
+      f1:'#d8262a',f1b:'#e4542a',f1d:'#6c0b16',f2:'#e74f7c',f2l:'#ff9bb5',f2d:'#a51c45',f3:'#c81e74',f3d:'#730d42',f4:'#7e46ba',f4l:'#efe2fb',f4d:'#4a2378',ml:'#fffef8',st:'#fff0b0',hl:'#fff8ea',
+      lf1:'#2f7d45',lf2:'#1c5631',env:'#fff6e4',envd:'#c99a5a',band:'#2a5a8a',stitch:'#8e2a18',wr:'#5a2412',pat:'#eba92f',pat2:'#e39e22',nm:'#4a1a0c',lab:'#6e3416'}},
+    {k:'delima',n:'Delima',desc:'Painted flowers on raspberry red',c:{show:1,ground:'#8c1a42',sheet:'#fff7f2',ink:'#3e1726',accent:'#a3204e',gold:'#f2b84a',pagefg:'#fff1e6',
+      f1:'#ff5b3a',f1b:'#ffa040',f1d:'#7a0f1e',f2:'#ff86a6',f2l:'#ffc2d1',f2d:'#d13a64',f3:'#f7e0ea',f3d:'#b3557d',f4:'#b58ae8',f4l:'#f1e8fc',f4d:'#62358f',ml:'#ffffff',st:'#ffd85a',hl:'#fff6ec',
+      lf1:'#4aa264',lf2:'#2a7144',env:'#fbeedd',envd:'#d4a98a',band:'#3b2a7a',stitch:'#a3204e',wr:'#6a1430',pat:'#97204a',pat2:'#a42b56',nm:'#fff4e4',lab:'#ffd2a6'}},
+    {k:'pic',n:'Pic',desc:'Painted flowers on soft peach',c:{show:1,ground:'#f8dccb',sheet:'#fffaf6',ink:'#3e2420',accent:'#c0393b',gold:'#c4842e',pagefg:'#4a221e',
+      f1:'#e0302e',f1b:'#f2783a',f1d:'#7c0d1a',f2:'#ea5383',f2l:'#ff9fb8',f2d:'#ad2049',f3:'#c92277',f3d:'#760e43',f4:'#8a52c2',f4l:'#ece0f8',f4d:'#4f277c',ml:'#ffffff',st:'#f2b02a',hl:'#fff6ee',
+      lf1:'#3e9156',lf2:'#24623b',env:'#fffaf4',envd:'#deb59c',band:'#2f6d8c',stitch:'#c0393b',wr:'#6c2a28',pat:'#f3d0bc',pat2:'#eec4ad',nm:'#a8232f',lab:'#6e3a30'}},
+    {k:'koko',n:'Koko',desc:'Painted flowers on cocoa brown',c:{ground:'#3b2219',sheet:'#fdf6ec',ink:'#38231b',accent:'#8a3a22',gold:'#e8b04a',pagefg:'#f8ecdc',
+      f1:'#ee3d2f',f1b:'#ff9038',f1d:'#7c1316',f2:'#ff7096',f2l:'#ffb2c4',f2d:'#c62d59',f3:'#e43c8f',f3d:'#85134f',f4:'#ad7ae3',f4l:'#efe4fb',f4d:'#5e3192',ml:'#fffcf4',st:'#ffd24a',hl:'#fff5e6',
+      lf1:'#58a96a',lf2:'#327b48',env:'#f5e6cf',envd:'#c19c74',band:'#e8b04a',stitch:'#8a3a22',wr:'#4a2618',pat:'#442820',pat2:'#52322a',nm:'#fff0dc',lab:'#f0c690'}},
+  ]});
+
+})()}catch(e){console.error("family mekar failed",e)}
+
+
 /* ===== family: melur ===== */
 try{(()=>{
 /* melur: rantai melur, the strands of jasmine buds that dress a pelamin. Closed buds are threaded at the calyx
@@ -11591,6 +11819,144 @@ FAMILY({key:'pelamin',name:'Pelamin',meaning:'Wedding dais',
   ]});
 
 })()}catch(e){console.error("family pelamin failed",e)}
+
+
+/* ===== family: pentas ===== */
+try{(()=>{
+/* pentas (2026-12-10): Tirai Pentas, a stage curtain that parts on a pelamin.
+   Idea from the reveal openings Malaysian e-card sellers favour (curtains and doors), drawn our own way in code:
+   - the curtain is velvet (or sheer) made of soft vertical folds, with a braided hem and a bullion fringe;
+   - a swagged pelmet runs across the top with tasselled drops between the swags;
+   - closed, a gilt cartouche hangs on two cords over the seam with the names; the guest taps the button on the stage apron;
+   - the curtain halves gather to the sides, the pelmet lifts, and the page is the stage itself: the drapes tied back
+     with rope and tassel, a spotlight, and a pelamin drawn in fine gold line (a multifoil arch on two pillars over a
+     stepped dais, with a bunga manggar spray on each side), the names lit inside the arch.
+   Two layouts:  tengah  the pelamin centred, names in the arch;
+                 sisi    a lower, wider dais, the names set large above it in the light.
+   Skin: the velvet stays behind as the ground; each section is an ivory programme card under a small swag, with a gold braid foot. */
+needFont('Pinyon+Script');
+needFont('Cinzel:wght@400;500;600');
+needFont('Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600');
+const pC={};
+const pLay=th=>th.c.lay||'tengah';
+const pF=v=>(+v).toFixed(1);
+
+/* the pelmet: n swags across the width, each with a few fold lines, a braid along its lower edge, tassel drops between them */
+const pPelmet=(c,n=4)=>{const k='v'+n+c.sat+c.hi+c.lo+c.gold+c.fd;if(pC[k])return pC[k];
+  const W=400,w=W/n,H=118;let sw='',fold='',braid='',tas='';
+  for(let i=0;i<n;i++){const x0=i*w,x1=x0+w,m=x0+w/2;
+    // a swag hangs from both top corners down to a low curve
+    sw+=`<path d="M${pF(x0-6)} 0H${pF(x1+6)}V22C${pF(x1-8)} 48 ${pF(m+w*.36)} 92 ${pF(m)} 92S${pF(x0+8)} 48 ${pF(x0-6)} 22Z" fill="url(#pv)"/>`;
+    for(let f=1;f<=4;f++){const y=18+f*15,d=f*5;fold+=`<path d="M${pF(x0+4+d*.4)} ${pF(14+f*5)}C${pF(x0+w*.22)} ${pF(y+12)} ${pF(x1-w*.22)} ${pF(y+12)} ${pF(x1-4-d*.4)} ${pF(14+f*5)}" stroke="${f%2?c.hi:c.lo}" stroke-width="${f%2?2.2:3}" fill="none" opacity="${f%2?.55:.5}"/>`}
+    braid+=`<path d="M${pF(x0-4)} 24C${pF(x1-8)} 50 ${pF(m+w*.36)} 94 ${pF(m)} 94S${pF(x0+8)} 50 ${pF(x0-4)} 24" fill="none" stroke="url(#pg)" stroke-width="3.2"/>
+      <path d="M${pF(x0-4)} 24C${pF(x1-8)} 50 ${pF(m+w*.36)} 94 ${pF(m)} 94S${pF(x0+8)} 50 ${pF(x0-4)} 24" fill="none" stroke="${c.fd}" stroke-width=".7" stroke-dasharray="1.6 2.2" opacity=".8"/>`;
+    // the bullion fringe under the swag: short hanging threads
+    let fr='';for(let t=.12;t<=.88;t+=.035){const u=1-t,x=u*u*u*(x0-4)+3*u*u*t*(x0+8)+3*u*t*t*(m-w*.36)+t*t*t*m,y=u*u*u*24+3*u*u*t*50+3*u*t*t*94+t*t*t*94;
+      if(t<=.5)fr+=`M${pF(x)} ${pF(y+1)}v${pF(7+t*6)}`}
+    for(let t=.12;t<.5;t+=.035){const s=1-t,x=s*s*s*(x1+4)+3*s*s*t*(x1-8)+3*s*t*t*(m+w*.36)+t*t*t*m,y=s*s*s*24+3*s*s*t*50+3*s*t*t*94+t*t*t*94;fr+=`M${pF(x)} ${pF(y+1)}v${pF(7+t*6)}`}
+    braid+=`<path d="${fr}" stroke="${c.fo}" stroke-width="1.1" opacity=".85"/>`;
+    // a tasselled drop between two swags
+    if(i<n-1){const tx=x1;tas+=`<g transform="translate(${pF(tx)} 22)"><path d="M0 0V26" stroke="url(#pg)" stroke-width="2"/><circle cy="28" r="4.6" fill="url(#pg)"/>
+      <path d="M-4 31C-5 40-6 50-7 58H7C6 50 5 40 4 31Z" fill="url(#pg)"/><path d="M-5.4 46H5.4M-6.6 56H6.6" stroke="${c.fd}" stroke-width=".7"/>
+      <path d="M-6 58${Array.from({length:7},(_,j)=>`M${pF(-6+j*2)} 58v${pF(9+(j%2)*2)}`).join('')}" stroke="${c.fo}" stroke-width="1"/></g>`}}
+  const svg=`<svg ${NS} viewBox="0 0 400 ${H}" preserveAspectRatio="none"><defs>
+    <linearGradient id="pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.lo}"/><stop offset=".45" stop-color="${c.sat}"/><stop offset=".8" stop-color="${c.hi}"/><stop offset="1" stop-color="${c.sat}"/></linearGradient>
+    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.fd}"/><stop offset=".3" stop-color="${c.fo}"/><stop offset=".55" stop-color="${c.gold}"/><stop offset=".8" stop-color="${c.fo}"/><stop offset="1" stop-color="${c.fd}"/></linearGradient></defs>
+    <rect width="400" height="16" fill="${c.lo}"/>${sw}<g>${fold}</g>${braid}<path d="M0 15H400" stroke="url(#pg)" stroke-width="3"/>${tas}</svg>`;
+  return pC[k]=K.uri(svg)};
+
+/* a tied-back drape for the page: from the top corner, pinched at the rope, flaring to the floor; folds as a stripe pattern */
+const pDrape=(c,side)=>{const k='d'+side+c.sat+c.hi+c.lo+c.gold;if(pC[k])return pC[k];
+  const m=side==='r'?-1:1,X=v=>side==='r'?200-v:v;
+  const out=`M${X(0)} 0H${X(150)}C${X(120)} 140 ${X(52)} 300 ${X(44)} 430C${X(70)} 520 ${X(118)} 640 ${X(132)} 800H${X(0)}Z`;
+  let folds='';for(let i=0;i<7;i++){const t=i/6,a=12+t*120,b=8+t*30,d=10+t*110;
+    folds+=`<path d="M${pF(X(a))} 0C${pF(X(a*.82))} 160 ${pF(X(b+4))} 320 ${pF(X(b+8))} 430C${pF(X(b+16))} 560 ${pF(X(d*.9))} 700 ${pF(X(d))} 800" fill="none" stroke="${i%2?c.hi:c.lo}" stroke-width="${i%2?9:13}" opacity="${i%2?.42:.5}"/>`}
+  const rope=`<path d="M${X(0)} 418C${X(30)} 412 ${X(52)} 418 ${X(62)} 432" fill="none" stroke="url(#dg)" stroke-width="6"/>
+    <path d="M${X(0)} 418C${X(30)} 412 ${X(52)} 418 ${X(62)} 432" fill="none" stroke="${c.fd}" stroke-width="1" stroke-dasharray="2 3"/>
+    <g transform="translate(${X(60)} 436)"><circle r="8" fill="url(#dg)"/><path d="M-6 6C-8 20-9 36-11 50H11C9 36 8 20 6 6Z" fill="url(#dg)"/>
+    <path d="M-8 24H8M-10 46H10" stroke="${c.fd}" stroke-width="1"/>${Array.from({length:9},(_,j)=>`<path d="M${pF(-10+j*2.5)} 50v${14+(j%3)*3}" stroke="${c.fo}" stroke-width="1.2"/>`).join('')}</g>`;
+  const svg=`<svg ${NS} viewBox="0 0 200 800" preserveAspectRatio="none"><defs>
+    <linearGradient id="dv" x1="${side==='r'?1:0}" y1="0" x2="${side==='r'?0:1}" y2="0"><stop offset="0" stop-color="${c.lo}"/><stop offset=".5" stop-color="${c.sat}"/><stop offset="1" stop-color="${c.lo}"/></linearGradient>
+    <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.fd}"/><stop offset=".35" stop-color="${c.fo}"/><stop offset=".6" stop-color="${c.gold}"/><stop offset="1" stop-color="${c.fd}"/></linearGradient>
+    <clipPath id="dc"><path d="${out}"/></clipPath><filter id="db" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <path d="${out}" fill="url(#dv)" opacity="${c.sheer?.86:1}"/><g clip-path="url(#dc)" filter="url(#db)">${folds}</g>
+    <path d="M${X(150)} 0C${X(120)} 140 ${X(52)} 300 ${X(44)} 430C${X(70)} 520 ${X(118)} 640 ${X(132)} 800" fill="none" stroke="url(#dg)" stroke-width="2.2" opacity=".9"/>${rope}</svg>`;
+  return pC[k]=K.uri(svg)};
+
+/* the pelamin in fine gold line: a multifoil arch on two pillars, a stepped dais, bunga manggar sprays at the sides */
+const pManggar=(x,y,m)=>{let d='';for(let i=0;i<9;i++){const a=(-80+i*12)*Math.PI/180,L=30+Math.sin(i/8*Math.PI)*22;
+    const ex=x+m*Math.cos(a)*L*.55,ey=y+Math.sin(a)*L;d+=`M${pF(x)} ${pF(y)}Q${pF(x+m*Math.cos(a)*L*.2)} ${pF(y+Math.sin(a)*L*.6)} ${pF(ex)} ${pF(ey)}`;
+    for(let j=1;j<4;j++){const t=j/4,px=x+(ex-x)*t,py=y+(ey-y)*t;d+=`M${pF(px)} ${pF(py)}l${pF(m*3)} -2.2M${pF(px)} ${pF(py)}l${pF(-m*2.2)} -2.8`}}
+  return `<path d="${d}"/><path d="M${pF(x-6)} ${pF(y+2)}H${pF(x+6)}L${pF(x+4)} ${pF(y+22)}H${pF(x-4)}Z"/>`};
+const pPelamin=(lay)=>{const wide=lay==='sisi';
+  const foil=(cx,top,R)=>{let d=`M${cx-R} ${top+R*1.25}`;const n=7;for(let i=0;i<n;i++){const a0=Math.PI+i/n*Math.PI,a1=Math.PI+(i+1)/n*Math.PI,am=(a0+a1)/2;
+      const x1=cx+Math.cos(a1)*R,y1=top+R+Math.sin(a1)*R,qx=cx+Math.cos(am)*R*1.12,qy=top+R+Math.sin(am)*R*1.12;d+=`${i?'':`L${pF(cx-R)} ${pF(top+R)}`}Q${pF(qx)} ${pF(qy)} ${pF(x1)} ${pF(y1)}`}
+    return d+`L${cx+R} ${top+R*1.25}`};
+  const R=wide?140:118,top=40,base=300,ext=wide?14:50;
+  const arch=foil(200,top,R),inner=foil(200,top+12,R-12);
+  return `<svg class="pts-pel" viewBox="0 0 400 ${base+70}" aria-hidden="true">
+    <g class="ln">
+      <path d="${arch}"/><path class="th" d="${inner}"/>
+      <path d="M${200-R} ${pF(top+R*1.25)}V${base}M${200+R} ${pF(top+R*1.25)}V${base}M${200-R+12} ${pF(top+R*1.25)}V${base}M${200+R-12} ${pF(top+R*1.25)}V${base}"/>
+      ${[0,1,2,3,4].map(i=>`<path class="th" d="M${200-R} ${pF(top+R*1.25+18+i*((base-top-R*1.25-18)/5))}h12M${200+R-12} ${pF(top+R*1.25+18+i*((base-top-R*1.25-18)/5))}h12"/>`).join('')}
+      <path d="M${200-R-14} ${pF(top+R*1.25)}h${R*2+28}M${200-R-8} ${pF(top+R*1.25-6)}h${R*2+16}"/>
+      <path d="M${200-R-ext*.4} ${base}h${R*2+ext*.8}v10h-${R*2+ext*.8}zM${200-R-ext*.7} ${base+10}h${R*2+ext*1.4}v12h-${R*2+ext*1.4}zM${200-R-ext} ${base+22}h${R*2+ext*2}v14h-${R*2+ext*2}z"/>
+      ${Array.from({length:9},(_,i)=>`<path class="th" d="M${pF(200-R-ext+(i+.5)*(R*2+ext*2)/9)} ${base+26}l4 3-4 3-4-3z"/>`).join('')}
+      <path d="M200 ${top-14}l6 8-6 8-6-8zM200 ${top-26}v-10"/><circle cx="200" cy="${top-40}" r="3"/>
+      ${pManggar(200-R-26,base-4,-1)}${pManggar(200+R+26,base-4,1)}
+    </g></svg>`};
+
+const pWhen=o=>o.date?esc(fmtDate(o.date,o.lang)):'';
+const pNames=(n1,n2,tag,cls='')=>`<${tag} class="pts-names${cls}" style="--pl:${Math.max(6,String(n1).length,String(n2).length)}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`;
+const pV=c=>`--pmel:${pPelmet(c)};--pdl:${pDrape(c,'l')};--pdr:${pDrape(c,'r')};--psat:${c.sat};--phi:${c.hi};--plo:${c.lo};--pfo:${c.fo};--pfd:${c.fd};--pst:${c.stage};--plite:${c.lite};--pnm:${c.nm};--plab:${c.lab};--pveil:${c.sheer?.84:1}`;
+
+FAMILY({key:'pentas',name:'Tirai Pentas',meaning:'Stage curtain reveal',
+  blurb:'Velvet stage curtains part on a pelamin drawn in gold, with the names in the light.',
+  fonts:{d:"'Cinzel', serif",s:"'Pinyon Script', cursive",b:"'Cormorant Garamond', serif"},ms:1350,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=pLay(th),tm=typeof timeRange==='function'?timeRange(o.start,o.end,o.lang):'';
+    return `<section class="page pg-pentas pts-${lay}" style="${pV(th.c)}">
+      <div class="pts-stage"><div class="pts-light"></div><div class="pts-apron"></div>
+        <div class="pts-col"><i class="pts-sp"></i>
+          <div class="pts-pelw">${pPelamin(lay)}<div class="pts-arch reveal"><span class="pts-ini">${esc(K.initials(o).join(''))}</span></div></div>
+          <div class="pts-txt"><p class="pts-ev reveal">${ev(o,L)}</p><div class="reveal d1">${pNames(n1,n2,'h1')}</div></div>
+          <div class="pts-sub"><p class="pts-date reveal d2">${pWhen(o)}</p>${o.venue?`<p class="pts-ven reveal d2">${esc(o.venue)}</p>`:''}</div></div>
+        <div class="pts-drape l"></div><div class="pts-drape r"></div><div class="pts-pelmet"></div></div>
+      <div class="pts-more">${o.bismillah?'<p class="pts-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}${o.hijri?`<p class="pts-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="pts-tm">${tm}</p>`:''}
+        <a class="pts-btn" data-go="when" href="#">${en?'Date & venue':'Tarikh & tempat'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=pLay(th);
+    return `<div class="cover cv-pentas pts-${lay}" style="${pV(th.c)}">
+      <div class="pts-half l"><i></i></div><div class="pts-half r"><i></i></div><div class="pts-pelmet"></div>
+      <div class="pts-cart"><span class="pts-cord l"></span><span class="pts-cord r"></span><div class="pts-cin">
+        <p class="pts-ev">${ev(o,L)}</p>${pNames(n1,n2,'p')}<p class="pts-date">${pWhen(o)}</p></div></div>
+      <div class="pts-foot">${guest?`<p class="pts-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="pts-open" ${attr}>${en?'Raise the curtain':'Buka Tirai'}</${tag}></div>
+      <div class="pts-floor"></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+pV(th.c);const sc=$('.scroller',el),pg=$('.pg-pentas',el);
+    // the couple's photo stands on the pelamin, inside the arch, in place of the initials
+    const ph=$('.couple-ph.front',el),arch=pg&&$('.pts-arch',pg);if(ph&&arch){arch.textContent='';arch.append(ph);arch.classList.add('has')}
+    const fit=()=>{if(sc&&pg&&sc.clientHeight>300)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // sat/hi/lo = the curtain's colour, its sheen and its fold shadow; sheer = a see-through curtain; stage = the backdrop behind it;
+  // lite = the spotlight; fo/fd = light and dark of the gold; nm = names on the stage; lab = the quieter words on the stage
+  themes:[
+    {k:'baldu',n:'Baldu Merah',desc:'Red velvet curtain on a dark stage',c:{show:1,lay:'tengah',ground:'#3b0a12',sheet:'#fbf5ec',ink:'#36191b',accent:'#7d1626',gold:'#c9a35c',pagefg:'#f7e9d8',
+      sat:'#7a1020',hi:'#b23a48',lo:'#2c040b',stage:'#1d0a0d',lite:'#f6dcb0',fo:'#f4e0ac',fd:'#80602c',nm:'#fbeedb',lab:'#e5c79c'}},
+    {k:'marun',n:'Marun Emas',desc:'Maroon velvet, wide dais, names above',c:{show:1,lay:'sisi',ground:'#330a16',sheet:'#fbf4ea',ink:'#381b20',accent:'#6a1428',gold:'#d2b06e',pagefg:'#f5e6d2',
+      sat:'#5c0f22',hi:'#94364a',lo:'#22040c',stage:'#170609',lite:'#f2d7aa',fo:'#f7e6b8',fd:'#86683a',nm:'#f9ead2',lab:'#dfc08e'}},
+    {k:'zamrud',n:'Zamrud',desc:'Emerald velvet curtain with gold',c:{show:1,lay:'tengah',ground:'#06261d',sheet:'#f8f6ee',ink:'#16261f',accent:'#0f4a37',gold:'#cfae68',pagefg:'#eef0e2',
+      sat:'#0c4a36',hi:'#2f7a5d',lo:'#021a12',stage:'#04140e',lite:'#efe3bd',fo:'#f2e2b0',fd:'#7d6533',nm:'#f6f0dc',lab:'#d8c99a'}},
+    {k:'nila',n:'Nila',desc:'Midnight blue velvet, wide dais',c:{show:1,lay:'sisi',ground:'#0d1430',sheet:'#f7f5f0',ink:'#1b1f33',accent:'#1f2d63',gold:'#c8ab72',pagefg:'#eceaf2',
+      sat:'#1b2558',hi:'#46558f',lo:'#070b22',stage:'#080b1c',lite:'#e9e2cc',fo:'#f0e2b8',fd:'#7a6438',nm:'#f3efe4',lab:'#d4c7a2'}},
+    {k:'gading',n:'Gading Nipis',desc:'Sheer ivory curtain on a cream stage',c:{show:1,lay:'tengah',ground:'#efe6d8',sheet:'#fffcf6',ink:'#3a2c22',accent:'#7a5a2e',gold:'#b8955a',pagefg:'#3f2d1d',sheer:1,
+      sat:'#efe3cf',hi:'#fffaf1',lo:'#cdb999',stage:'#f6eee2',lite:'#fffaf0',fo:'#e8d29e',fd:'#8a6a35',nm:'#5a3d1c',lab:'#7d6143'}},
+    {k:'jambu',n:'Jambu Nipis',desc:'Sheer blush curtain, wide dais',c:{show:1,lay:'sisi',ground:'#f3e2df',sheet:'#fffaf8',ink:'#3d2226',accent:'#8a3a4a',gold:'#bf9460',pagefg:'#4a2229',sheer:1,
+      sat:'#efd2cf',hi:'#fff4f2',lo:'#cfa3a2',stage:'#f9ecea',lite:'#fffaf6',fo:'#ecd3a6',fd:'#8c663a',nm:'#6e2434',lab:'#87515c'}},
+    {k:'sage',n:'Sage',desc:'Sage velvet on a soft stage',c:{show:1,lay:'tengah',ground:'#dfe3d6',sheet:'#fcfcf7',ink:'#26302a',accent:'#3f5a48',gold:'#ad8f56',pagefg:'#26332b',sheer:1,
+      sat:'#9fb29c',hi:'#d3dfcd',lo:'#5c735f',stage:'#eef1e8',lite:'#fbfbf3',fo:'#e2cd9c',fd:'#7b6232',nm:'#2f4a3a',lab:'#5d6e60'}},
+    {k:'ungu',n:'Ungu Diraja',desc:'Royal purple velvet',c:{lay:'sisi',ground:'#21102e',sheet:'#faf6f9',ink:'#2c1f33',accent:'#4d2464',gold:'#cdaa6c',pagefg:'#f0e8f2',
+      sat:'#45205c',hi:'#7a4c92',lo:'#160723',stage:'#100717',lite:'#efe0c8',fo:'#f2dfb2',fd:'#7c6236',nm:'#f6ecf3',lab:'#d6c2a0'}},
+  ]});
+
+})()}catch(e){console.error("family pentas failed",e)}
 
 
 /* ===== family: perahu ===== */
@@ -16418,7 +16784,7 @@ THEMES.forEach(t=>{THEME[t.id]=t});
 /* round-11 designs taken out of the gallery (2026-12-05), kept hidden as before */
 (()=>{const HIDE=['astrolab','pamor','saji','perahu','ufuk','guntingan','aura','fasad','sayong','mozek'];
   for(let i=THEMES.length;i--;)if(HIDE.includes(THEMES[i].fam))THEMES.splice(i,1)})();
-(()=>{const FIRST=['kenangan','kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
+(()=>{const FIRST=['kenangan','pentas','mekar','filem','kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
     'muqarnas','timbul','embun','bayang','bugenvil','cap','kerawang','manggar','kantan','tanjak','khatam','diorama','rampai','bungaemas','awan','rotan','kelip','ebru'];
   const marks=new Set(THEMES.filter(t=>t.c&&t.c.show).map(t=>t.fam));
   for(let i=THEMES.length;i--;){const t=THEMES[i];if(marks.has(t.fam)&&!(t.c&&t.c.show))THEMES.splice(i,1)}
