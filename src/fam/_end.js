@@ -12,7 +12,7 @@ THEMES.forEach(t=>{THEME[t.id]=t});
 /* round-11 designs taken out of the gallery (2026-12-05), kept hidden as before */
 (()=>{const HIDE=['astrolab','pamor','saji','perahu','ufuk','guntingan','aura','fasad','sayong','mozek'];
   for(let i=THEMES.length;i--;)if(HIDE.includes(THEMES[i].fam))THEMES.splice(i,1)})();
-(()=>{const FIRST=['kenangan','pentas','mekar','filem','potret','manik','tekat','kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
+(()=>{const FIRST=['kenangan','pentas','mekar','filem','potret','manik','tekat','conteng','sapuan','kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
     'muqarnas','timbul','embun','bayang','bugenvil','cap','kerawang','manggar','kantan','tanjak','khatam','diorama','rampai','bungaemas','awan','rotan','kelip','ebru'];
   const marks=new Set(THEMES.filter(t=>t.c&&t.c.show).map(t=>t.fam));
   for(let i=THEMES.length;i--;){const t=THEMES[i];if(marks.has(t.fam)&&!(t.c&&t.c.show))THEMES.splice(i,1)}

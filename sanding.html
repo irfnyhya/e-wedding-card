@@ -5007,6 +5007,92 @@ tr:last-child td{border-bottom:0}
 .fam-chinoiserie .info,.fam-chinoiserie .info > div{border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
 .fam-chinoiserie .foot{color:var(--pagefg)}
 @media (prefers-reduced-motion: reduce){.inv .ch-plate,.inv .cv-chinoiserie,.inv .cv-chinoiserie .ch-wall{transition:none}}
+/* ===== conteng (2026-12-10): Conteng, pen doodles on a dotted notebook page ===== */
+.inv .cv-conteng,.inv .pg-conteng,.fam-conteng .scroller{background:var(--ctdots) 0 0/18px 18px repeat,var(--ground);color:var(--pagefg)}
+.inv .pg-conteng::before,.inv .ct-sheet::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:30px;width:1.5px;background:var(--ctmar);opacity:.8;pointer-events:none}
+.inv .ct-head{position:absolute;z-index:3;left:7%;right:5%;top:5%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .ct-ev{margin:0 0 4px;font-family:"Patrick Hand",cursive;font-size:17px;letter-spacing:.06em;color:var(--ctlab);transform:rotate(-1.5deg)}
+.inv .ct-names{margin:0;font-family:"Gochi Hand",cursive;font-weight:400;line-height:1;color:var(--ctpen);display:flex;flex-direction:row;align-items:baseline;justify-content:center;column-gap:.2em;
+  --cfs:clamp(40px,12cqi,52px);font-size:min(var(--cfs),calc(84cqi/((var(--cl,7)*2 + 2)*.48)));transform:rotate(-2deg)}
+.inv .ct-names span{white-space:nowrap}
+.inv .ct-names i{font-style:normal;font-size:.7em;color:var(--ctacc)}
+.inv .ct-und{display:block;width:72%;height:14px;margin-top:2px;overflow:visible}
+.inv .ct-dw{position:absolute;z-index:2;left:6%;right:4%;top:18%}
+.inv .ct-svg{display:block;width:100%;height:auto;overflow:visible}
+.inv .ct-svg .ct-thin{stroke-width:1.5}
+.inv .ct-svg .ct-acc{stroke:var(--ctacc)}
+.inv .ct-svg .ct-fill{fill:var(--ctpen)}
+.inv .ct-tx{font-family:"Gochi Hand",cursive;font-size:17px}
+.inv .ct-tx.ct-sm{font-size:9px;letter-spacing:.04em}
+.inv .ct-date{margin:0;font-family:"Patrick Hand",cursive;font-size:clamp(19px,5.6cqi,23px);line-height:1.2;color:var(--ctpen)}
+.inv .ct-date mark{background:linear-gradient(100deg,transparent 2%,var(--cthl) 6%,var(--cthl) 94%,transparent 98%) 0 62%/100% 64% no-repeat;color:inherit;padding:0 6px}
+.inv .ct-ven{margin:2px 0 0;font-family:"Patrick Hand",cursive;font-size:16px;color:var(--ctlab)}
+/* ---- cover: the notebook page lifts over its top edge ---- */
+.inv .cv-conteng{overflow:hidden;perspective:1400px;background:var(--ground)}
+.inv .ct-sheet{position:absolute;inset:0;background:var(--ctdots) 0 0/18px 18px repeat,var(--ground);transform-origin:50% 0;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .4s .7s;backface-visibility:hidden;
+  box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.inv .ct-foot{position:absolute;z-index:4;left:8%;right:8%;bottom:4%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .ct-foot .ct-date{margin:0 0 10px}
+.inv .ct-to{margin:0 0 12px;color:var(--pagefg)}
+.inv .ct-to small{display:block;font-family:"Patrick Hand",cursive;font-size:15px;color:var(--ctlab)}
+.inv .ct-to b{display:block;font-family:"Gochi Hand",cursive;font-weight:400;font-size:24px;line-height:1.1}
+.inv .ct-open{position:relative;cursor:pointer;padding:16px 24px 14px;border:0;border-radius:2px;white-space:nowrap;display:inline-block;transform:rotate(2deg);
+  background:var(--ctnote);color:#2a2620;font-family:"Gochi Hand",cursive;font-size:21px;line-height:1;box-shadow:0 10px 14px -8px rgba(0,0,0,.35),inset 0 -10px 14px -12px rgba(0,0,0,.18)}
+.inv .ct-open::before{content:"";position:absolute;left:50%;top:-8px;width:54px;height:16px;translate:-50% 0;rotate:-3deg;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.inv .ct-open:focus-visible{outline:2px solid var(--ctpen);outline-offset:6px}
+.inv.opening .cv-conteng .ct-sheet{transform:rotateX(96deg) translateY(-2%);opacity:0}
+.inv.opening .cv-conteng{opacity:0;transition:opacity .3s 1s}
+
+/* ---- page: every doodle draws itself in ---- */
+.inv .pg-conteng{justify-content:flex-start;padding:0 0 34px;position:relative}
+.inv .ct-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:600px;overflow:hidden}
+.inv.thumb .ct-fold{height:100%;min-height:0}
+.inv .ct-on{position:absolute;z-index:3;left:8%;right:6%;bottom:5%;display:flex;flex-direction:column;align-items:center;text-align:center}
+@keyframes ct-draw{from{stroke-dashoffset:1}}
+@keyframes ct-pop{from{opacity:0}}
+.inv .ct-svg.draw .ct-ln{stroke-dasharray:1}
+.inv.opening .ct-svg.draw .ct-ln{animation:ct-draw .5s ease-out backwards;animation-delay:calc(.35s + var(--n,0) * 1ms)}
+.inv.opening .ct-svg.draw .ct-ln:nth-child(4n+1){animation-delay:.4s}.inv.opening .ct-svg.draw .ct-ln:nth-child(4n+2){animation-delay:.6s}
+.inv.opening .ct-svg.draw .ct-ln:nth-child(4n+3){animation-delay:.8s}.inv.opening .ct-svg.draw .ct-ln:nth-child(4n){animation-delay:1s}
+.inv.opening .ct-svg.draw .ct-tx{animation:ct-pop .4s ease-out 1.3s backwards}
+.inv .ct-more .ct-ph{width:60%;max-width:240px;margin:0 auto 26px;aspect-ratio:4/5;overflow:hidden;rotate:-2deg;border:8px solid #fff;
+  box-shadow:0 12px 20px -12px rgba(0,0,0,.45)}
+.inv .ct-more .ct-ph img{width:100%;height:100%;object-fit:cover}
+.inv .ct-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 10% 6px 14%;width:100%;box-sizing:border-box;position:relative;z-index:2}
+.inv .ct-bis{font-family:"Amiri",serif;font-size:20px;color:var(--pagefg);margin:0 0 12px}
+.inv .ct-hj{font-family:"Patrick Hand",cursive;font-size:18px;margin:0;color:var(--pagefg)}
+.inv .ct-tm{font-family:"Patrick Hand",cursive;font-size:18px;margin:6px 0 0;color:var(--ctlab)}
+.inv .ct-btn{margin-top:18px;font-family:"Gochi Hand",cursive;font-size:21px;color:var(--ctpen);text-decoration:underline wavy var(--ctacc) 1.5px;text-underline-offset:6px}
+.inv.fam-conteng.immersive .scroller > .page{transform:none;opacity:1}
+
+/* ---- skin: notebook cards with a dot grid, a margin line and taped corners ---- */
+.fam-conteng.cardsecs .sec{position:relative;background:var(--ctdots) 0 0/18px 18px repeat,var(--sheet);color:var(--ink);border-radius:2px;padding-top:44px;padding-bottom:38px;
+  box-shadow:0 10px 18px -12px rgba(0,0,0,.35),inset 26px 0 0 -24.5px var(--ctmar)}
+.fam-conteng.cardsecs .sec::before,.fam-conteng.cardsecs .sec::after{content:"";position:absolute;top:-8px;width:64px;height:20px;background:color-mix(in srgb,var(--ctnote) 75%,transparent);pointer-events:none}
+.fam-conteng.cardsecs .sec::before{left:-10px;rotate:-24deg}
+.fam-conteng.cardsecs .sec::after{right:-10px;rotate:22deg}
+.fam-conteng .sec h2{font-family:"Gochi Hand",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:36px;line-height:1.05;color:var(--accent);rotate:-1.5deg}
+.fam-conteng .sec > .rule{display:none}
+.fam-conteng .sec,.fam-conteng .sec p,.fam-conteng .info b{color:var(--ink)}
+.fam-conteng .info,.fam-conteng .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-conteng .info > div{border-bottom:1.5px dashed color-mix(in srgb,var(--accent) 30%,transparent)!important;padding:12px 6px!important}
+.fam-conteng .info > div:last-child{border-bottom:0!important}
+.fam-conteng .info span{color:var(--accent);font-family:"Patrick Hand",cursive;letter-spacing:.08em;text-transform:uppercase;font-size:13px!important;opacity:1!important}
+.fam-conteng .info b{font-family:"Patrick Hand",cursive;font-weight:400;font-size:1.14em}
+.fam-conteng .count b{color:var(--accent);font-family:"Gochi Hand",cursive;font-weight:400}
+.fam-conteng .count span{font-size:12px!important;opacity:1!important}
+.fam-conteng .ibtn{border-radius:3px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 55%,transparent);font-family:"Patrick Hand",cursive;font-size:15px}
+.fam-conteng .ibtn.solid{background:var(--accent);color:var(--sheet);border-color:var(--accent)}
+.fam-conteng form input,.fam-conteng form select,.fam-conteng form textarea{color:var(--ink);background:var(--sheet);border-color:color-mix(in srgb,var(--accent) 35%,transparent);border-radius:3px;font-family:"Patrick Hand",cursive;font-size:16px}
+.fam-conteng .seg button{border-radius:3px;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent);font-family:"Patrick Hand",cursive}
+.fam-conteng .seg button[aria-pressed="true"],.fam-conteng button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-conteng button.submit{border-radius:3px;font-family:"Gochi Hand",cursive;font-size:19px}
+.fam-conteng .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-conteng .foot{color:var(--pagefg)}
+
+@media (prefers-reduced-motion: reduce){.inv .ct-sheet{transition:none}.inv.opening .cv-conteng .ct-sheet{transform:none}.inv.opening .ct-svg.draw *{animation:none!important}}
+.inv .cv-conteng .ct-head .cv-mono{margin:0 0 4px}
+.inv .cv-conteng:has(.ct-head .cv-mono) .ct-dw{left:16%;right:12%;top:30%}
 /* ===== debos ===== */
 .inv .cv-debos,.inv .pg-debos,.fam-debos{--stock:var(--sheet);--stockdk:color-mix(in srgb,var(--sheet) 90%,#000);--wall:color-mix(in srgb,var(--sheet) 72%,#000);
   --hi:rgba(255,255,255,.55);--lo:rgba(0,0,0,.2);--lbink:color-mix(in srgb,var(--accent) 35%,#1c1813);--cardst:color-mix(in srgb,var(--sheet) 70%,#fff)}
@@ -15608,6 +15694,69 @@ tr:last-child td{border-bottom:0}
 .fam-santorini .submit,.fam-santorini .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
 .fam-santorini .foot{color:var(--pagefg)}
 @media (prefers-reduced-motion: reduce){.inv .st-scene,.inv .cv-santorini{transition:none}}
+/* ===== sapuan (2026-12-10): Sapuan, an impressionist painting in brush dabs, painted for each couple ===== */
+.inv .cv-sapuan,.inv .pg-sapuan,.fam-sapuan .scroller{background:var(--ground);color:var(--pagefg)}
+.inv .spn-art{position:absolute;z-index:1;left:0;right:0;top:0;aspect-ratio:480/620;overflow:hidden}
+.inv .spn-art img,.inv .spn-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.inv .spn-txt{position:absolute;z-index:3;left:7%;right:7%;top:calc(100cqi * 620/480 * .93);display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .spn-ev{margin:0 0 6px;font-family:"Figtree",sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--splab)}
+.inv .spn-names{margin:0;font-family:"Newsreader",serif;font-style:italic;font-weight:500;line-height:1;color:var(--spnm);display:flex;flex-direction:row;align-items:baseline;justify-content:center;column-gap:.22em;
+  --sfs:clamp(38px,11.5cqi,48px);font-size:min(var(--sfs),calc(86cqi/((var(--sl,7)*2 + 2)*.44)))}
+.inv .spn-names span{white-space:nowrap}
+.inv .spn-names i{font-size:.66em;color:var(--splab)}
+.inv .spn-date{margin:10px 0 0;font-family:"Figtree",sans-serif;font-weight:500;font-size:clamp(13px,3.8cqi,15px);letter-spacing:.16em;text-transform:uppercase;color:var(--pagefg)}
+.inv .spn-ven{margin:4px 0 0;font-family:"Newsreader",serif;font-style:italic;font-size:16px;color:var(--splab)}
+/* ---- cover ---- */
+.inv .cv-sapuan{overflow:hidden;transition:opacity .5s .8s}
+.inv .cv-sapuan .spn-art{transition:transform 1.2s cubic-bezier(.3,0,.2,1),opacity .7s .5s,filter 1s}
+.inv .spn-foot{position:absolute;z-index:4;left:8%;right:8%;bottom:4.5%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .4s}
+.inv .spn-to{margin:0 0 12px;color:var(--pagefg)}
+.inv .spn-to small{display:block;font-family:"Figtree",sans-serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--splab)}
+.inv .spn-to b{display:block;font-family:"Newsreader",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.2;margin-top:2px}
+.inv .spn-open,.inv .spn-btn{position:relative;cursor:pointer;padding:13px 28px;border:0;border-radius:2px;white-space:nowrap;text-decoration:none;display:inline-block;
+  background:var(--spnm);color:var(--ground);font-family:"Figtree",sans-serif;font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  box-shadow:0 12px 20px -12px rgba(0,0,0,.45)}
+.inv .spn-open::after,.inv .spn-btn::after{content:"";position:absolute;left:6px;right:6px;bottom:-7px;height:8px;background:var(--spband) 0 0/100% 100% no-repeat;opacity:.9}
+.inv .spn-open:focus-visible,.inv .spn-btn:focus-visible{outline:2px solid var(--spnm);outline-offset:6px}
+.inv.opening .cv-sapuan .spn-art{transform:scale(1.15);opacity:0;filter:blur(3px)}
+.inv.opening .cv-sapuan .spn-txt,.inv.opening .cv-sapuan .spn-foot{opacity:0;transition:opacity .4s}
+.inv.opening .cv-sapuan{opacity:0}
+/* ---- page ---- */
+.inv .pg-sapuan{justify-content:flex-start;padding:0 0 34px}
+.inv .spn-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:600px;overflow:hidden}
+.inv.thumb .spn-fold{height:100%;min-height:0}
+.inv .pg-sapuan .spn-txt{top:calc(100cqi * 620/480 * .94)}
+.inv .spn-more .spn-ph{width:62%;max-width:250px;margin:0 auto 24px;aspect-ratio:4/5;overflow:hidden;border:10px solid var(--sheet);box-shadow:0 0 0 1px color-mix(in srgb,var(--spnm) 25%,transparent),0 16px 24px -14px rgba(0,0,0,.45)}
+.inv .spn-more .spn-ph img{width:100%;height:100%;object-fit:cover}
+.inv .spn-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 12% 6px;width:100%;box-sizing:border-box}
+.inv .spn-bis{font-family:"Amiri",serif;font-size:20px;color:var(--pagefg);margin:0 0 12px}
+.inv .spn-hj{font-family:"Newsreader",serif;font-style:italic;font-size:17px;margin:0;color:var(--pagefg)}
+.inv .spn-tm{font-family:"Figtree",sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin:8px 0 0;color:var(--splab)}
+.inv .spn-btn{margin-top:22px}
+.inv.fam-sapuan.immersive .scroller > .page{transform:none;opacity:1}
+/* ---- skin: paper cards with a brushed band of the painting's colours ---- */
+.fam-sapuan.cardsecs .sec{position:relative;background:var(--sheet);color:var(--ink);border-radius:2px;padding-top:50px;padding-bottom:38px;box-shadow:0 14px 24px -18px rgba(0,0,0,.45)}
+.fam-sapuan.cardsecs .sec::before{content:"";position:absolute;left:8%;right:8%;top:16px;height:12px;background:var(--spband) 0 0/100% 100% no-repeat;pointer-events:none}
+.fam-sapuan .sec h2{font-family:"Newsreader",serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;font-size:32px;line-height:1.1;color:var(--accent)}
+.fam-sapuan .sec > .rule{display:none}
+.fam-sapuan .sec,.fam-sapuan .sec p,.fam-sapuan .info b{color:var(--ink)}
+.fam-sapuan .info,.fam-sapuan .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-sapuan .info > div{border-bottom:1px solid color-mix(in srgb,var(--accent) 18%,transparent)!important;padding:12px 6px!important}
+.fam-sapuan .info > div:last-child{border-bottom:0!important}
+.fam-sapuan .info span{color:color-mix(in srgb,var(--accent) 70%,var(--ink));font-family:"Figtree",sans-serif;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:11px!important;opacity:1!important}
+.fam-sapuan .info b{font-family:"Newsreader",serif;font-weight:500}
+.fam-sapuan .count b{color:var(--accent);font-family:"Newsreader",serif;font-style:italic;font-weight:500}
+.fam-sapuan .count span{font-size:11px!important;opacity:1!important}
+.fam-sapuan .ibtn{border-radius:2px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.fam-sapuan .ibtn.solid{background:var(--accent);color:var(--sheet);border-color:var(--accent)}
+.fam-sapuan form input,.fam-sapuan form select,.fam-sapuan form textarea{color:var(--ink);background:var(--sheet);border-color:color-mix(in srgb,var(--accent) 30%,transparent);border-radius:2px}
+.fam-sapuan .seg button{border-radius:2px;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.fam-sapuan .seg button[aria-pressed="true"],.fam-sapuan button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-sapuan button.submit{border-radius:2px;font-family:"Figtree",sans-serif;letter-spacing:.16em}
+.fam-sapuan .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-sapuan .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .cv-sapuan,.inv .cv-sapuan .spn-art{transition:none}.inv.opening .cv-sapuan .spn-art{transform:none;filter:none}}
+.inv .cv-sapuan .spn-txt .cv-mono{margin:0 0 6px}
 /* ===== satin ===== */
 .inv .sa-bed{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* the weave and one broad blurred highlight over the lit cloth */
@@ -18957,7 +19106,7 @@ const NAME_FONTS={italianno:['Italianno',"'Italianno',cursive",'s'],greatvibes:[
 // the monogram fully visible and clear of other text, centring that actually moves the wording without
 // running into anything, and the names found and still clear in another font. Families with their own
 // (custom) monogram or centring are always in.
-const COVER_OK={font:new Set('akhbar akrilik akuarel alhambra anggur angsa anyaman azulejo bahagia baroque batik bauhaus bingkai buku bulan bungaraya bungatelur catur cermin chinoiserie debos deco dongeng editorial foto garis gerbang herb hibiskus hutan inai istana iznik jam jianzhi jubin kaca kalendar kaligrafi kalkir kampung kaset kerang kering kerongsang kertas kipas kolam komik konservatori kotak kraft kubah kunci label ladang lakaran lanskap lengkung lentera liar lili lilin lukisan majalah mancis marmar mawarhitam merak mihrab monogram monoline mughal muzium neon nouveau origami pasport pawagam payung pelamin peranakan pergola permaidani peta piksel pisang popup poskad pulau qandil quilling rama renda renda2 resit retro rimba riso rococo sakura sampul santorini satin sianotip silangkata sireh skrol songket sutera taman tasik teh tekan tekat tembikar tenun tezhip tiket timbul tingkap tipografi tirai tropika tulle ukiran vinyl warkah washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar filem potret manik'.split(' ')),mono:new Set('anyaman bulan bungatelur catur cermin chinoiserie dongeng herb hibiskus hutan inai jianzhi jubin kaca kaligrafi kampung kastil kerang kering kerongsang kertas kipas komik konservatori kubah kunci ladang lengkung lentera lukisan marmar mawarhitam merak mihrab monoline mughal muzium neon origami orkid pawagam payung pelamin peranakan pisang renda renda2 resit retro rimba riso sakura santorini satin sianotip sireh skrol tasik teh tekan telegram tembikar timbul tingkap tipografi tirai tulle ukiran washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar potret'.split(' ')),mid:new Set('anggur anyaman batik bungaraya catair catur cermin debos deco dongeng gerbang herb hutan jubin kaca kaligrafi kampung kastil kerang kerongsang kertas kolam komik konservatori kubah kunci ladang lakaran lanskap lengkung lili lilin lukisan marmar merak mihrab muzium nouveau orkid pawagam payung pelamin permaidani piksel pisang popup qandil renda renda2 resit riso rococo sakura satin sianotip songket taman tasik teh tekan tekat tembikar tezhip timbul tingkap tirai ukiran vinyl wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas'.split(' '))};
+const COVER_OK={font:new Set('akhbar akrilik akuarel alhambra anggur angsa anyaman azulejo bahagia baroque batik bauhaus bingkai buku bulan bungaraya bungatelur catur cermin chinoiserie debos deco dongeng editorial foto garis gerbang herb hibiskus hutan inai istana iznik jam jianzhi jubin kaca kalendar kaligrafi kalkir kampung kaset kerang kering kerongsang kertas kipas kolam komik konservatori kotak kraft kubah kunci label ladang lakaran lanskap lengkung lentera liar lili lilin lukisan majalah mancis marmar mawarhitam merak mihrab monogram monoline mughal muzium neon nouveau origami pasport pawagam payung pelamin peranakan pergola permaidani peta piksel pisang popup poskad pulau qandil quilling rama renda renda2 resit retro rimba riso rococo sakura sampul santorini satin sianotip silangkata sireh skrol songket sutera taman tasik teh tekan tekat tembikar tenun tezhip tiket timbul tingkap tipografi tirai tropika tulle ukiran vinyl warkah washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar filem potret manik conteng sapuan'.split(' ')),mono:new Set('anyaman bulan bungatelur catur cermin chinoiserie dongeng herb hibiskus hutan inai jianzhi jubin kaca kaligrafi kampung kastil kerang kering kerongsang kertas kipas komik konservatori kubah kunci ladang lengkung lentera lukisan marmar mawarhitam merak mihrab monoline mughal muzium neon origami orkid pawagam payung pelamin peranakan pisang renda renda2 resit retro rimba riso sakura santorini satin sianotip sireh skrol tasik teh tekan telegram tembikar timbul tingkap tipografi tirai tulle ukiran washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar potret conteng'.split(' ')),mid:new Set('anggur anyaman batik bungaraya catair catur cermin debos deco dongeng gerbang herb hutan jubin kaca kaligrafi kampung kastil kerang kerongsang kertas kolam komik konservatori kubah kunci ladang lakaran lanskap lengkung lili lilin lukisan marmar merak mihrab muzium nouveau orkid pawagam payung pelamin permaidani piksel pisang popup qandil renda renda2 resit riso rococo sakura satin sianotip songket taman tasik teh tekan tekat tembikar tezhip timbul tingkap tirai ukiran vinyl wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas'.split(' '))};
 const coverOk=(fam,opt)=>!!(FAMILIES[fam]?.custom?.[opt]||COVER_OK[opt].has(fam));
 // the couple's monogram as HTML: their own initials (o.jawi, any script) or the first letters of the cover names
 // the couple's own monogram artwork (an uploaded transparent PNG). It is drawn as a mask filled with the colour
@@ -22809,6 +22958,129 @@ FAMILY({key:'chinoiserie',name:'Biru Putih',meaning:'Blue and white',
   ]});
 
 })()}catch(e){console.error("family chinoiserie failed",e)}
+
+/* ===== family: conteng ===== */
+try{(()=>{
+/* conteng (2026-12-10): Conteng, ink doodles on a page of a dotted notebook.
+   Answers the trend for hand-drawn, playful line-doodle cards; the drawings are our own, all in one wobbly pen line:
+   - the couple as stick figures (he in a tilted songkok and a little samping, she in a tudung and a baju kurung
+     drawn as a triangle), holding hands under a heart;
+   - around them: two rings, a kompang mid-beat, a bunga telur, sparkles, and a small car with tin cans
+     and "BARU KAHWIN" on the back; a doodled arrow says "kami!";
+   - every line wobbles a little, seeded from the couple's names, so two cards never wobble alike;
+   - the names are hand-lettered with a scribbled underline; the date sits under a stroke of highlighter.
+   Cover: tap the sticky note; the page flips up over the top like a notepad. On the page every doodle draws itself in.
+   Skin: notebook cards with a dot grid, a red margin line and taped corners. */
+needFont('Gochi Hand');
+needFont('Patrick Hand');
+const ctC={};
+const ctF=v=>(+v).toFixed(1);
+/* a small seeded random, so the wobble belongs to the couple */
+const ctRand=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  return ()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}};
+/* a wobbly pen line through points (Catmull-Rom), each point nudged by up to j */
+const ctLine=(R,pts,j=1.4,closed=false)=>{const p=pts.map(([x,y])=>[x+(R()-.5)*2*j,y+(R()-.5)*2*j]);if(closed)p.push(p[0],p[1],p[2]);
+  let d=`M${ctF(p[0][0])} ${ctF(p[0][1])}`;for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],e=p[Math.min(p.length-1,i+2)];
+    d+=`C${ctF(b[0]+(c[0]-a[0])/6)} ${ctF(b[1]+(c[1]-a[1])/6)} ${ctF(c[0]-(e[0]-b[0])/6)} ${ctF(c[1]-(e[1]-b[1])/6)} ${ctF(c[0])} ${ctF(c[1])}`}
+  return d};
+const ctCirc=(R,cx,cy,rx,ry=rx,n=12,j=1.2)=>{const p=[];const o=R()*6;for(let i=0;i<n;i++){const t=o+i/n*Math.PI*2;p.push([cx+Math.cos(t)*rx,cy+Math.sin(t)*ry])}return ctLine(R,p,j,true)};
+const ctP=(d,cls='',extra='')=>`<path class="ct-ln${cls?' '+cls:''}" pathLength="1" d="${d}"${extra}/>`;
+
+/* the whole doodle; viewBox 300 x 400 */
+const ctSVG=(o,c,cls='')=>{const [n1,n2]=coverNames(o),k='s'+cls+n1+n2+Object.values(c).join('');if(ctC[k])return ctC[k];
+  const R=ctRand(n1+'&'+n2),L=(pts,j)=>ctLine(R,pts,j),C=(...a)=>ctCirc(R,...a);let g='';
+  const add=(d,cls2,extra)=>g+=ctP(d,cls2,extra);
+  // the heart over them
+  add(L([[150,178],[136,164],[132,152],[140,144],[150,150],[160,144],[168,152],[164,164],[150,178]],1),'ct-acc');
+  add(L([[128,140],[122,134]],.6));add(L([[172,140],[178,134]],.6));add(L([[150,136],[150,128]],.6));
+  // him: head, tilted songkok, body, samping, arms, legs
+  add(C(116,206,15,16,12,1));
+  add(L([[100,196],[103,182],[127,178],[133,191],[100,196]],.7),'ct-fill');
+  add(L([[116,222],[117,252],[117,280]],1));
+  add(L([[104,262],[130,261],[133,288],[102,289],[104,262]],.8));
+  add(L([[106,270],[112,286]],.5),'ct-thin');add(L([[114,268],[121,287]],.5),'ct-thin');add(L([[123,267],[129,285]],.5),'ct-thin');
+  add(L([[117,236],[104,250],[95,266]],1));add(L([[117,236],[133,248],[150,256]],1));
+  add(L([[110,289],[104,320],[96,322]],1));add(L([[124,289],[130,320],[140,322]],1));
+  // her: tudung round the head, the dress as a triangle, arms, a flower
+  add(C(184,207,13,14,12,.9));
+  add(L([[164,226],[163,206],[170,190],[184,185],[198,190],[205,206],[204,226],[196,234],[172,234],[164,226]],.9));
+  add(L([[184,236],[156,318],[212,318],[184,236]],1.1));add(L([[168,286],[200,286]],.8),'ct-thin');
+  add(L([[175,250],[163,254],[150,256]],1));add(L([[194,250],[206,262],[214,270]],1));
+  add(C(220,264,5,5,8,.6),'ct-acc');add(L([[218,270],[216,290]],.6),'ct-thin');
+  add(L([[172,318],[170,326]],.6));add(L([[196,318],[198,326]],.6));
+  // two rings, one with a stone
+  add(C(52,96,17,17,12,1));add(C(74,100,17,17,12,1));add(L([[68,80],[74,72],[80,80],[74,86],[68,80]],.5),'ct-acc');
+  add(L([[64,66],[60,58]],.6),'ct-thin');add(L([[74,63],[74,55]],.6),'ct-thin');add(L([[84,66],[88,58]],.6),'ct-thin');
+  // a kompang mid-beat
+  add(C(246,96,30,11,14,1));add(L([[216,96],[220,118],[246,124],[272,118],[276,96]],1));add(C(246,96,22,7,12,.8),'ct-thin');
+  for(let i=0;i<8;i++){const t=i/8*Math.PI;add(L([[246+Math.cos(t)*36,90-Math.sin(t)*15],[246+Math.cos(t)*42,86-Math.sin(t)*19]],.5),'ct-thin')}
+  // a bunga telur in its cup
+  add(L([[34,302],[60,302],[56,318],[38,318],[34,302]],.7));add(L([[47,302],[46,250]],.8),'ct-thin');
+  add(C(46,244,7,7,8,.6),'ct-acc');add(C(40,266,4.5,6,8,.5));add(L([[46,262],[41,262]],.4),'ct-thin');add(C(53,280,4.5,6,8,.5));add(L([[46,276],[51,276]],.4),'ct-thin');
+  // sparkles
+  [[30,170],[270,180],[90,150],[226,150],[262,300]].forEach(([x,y])=>{add(L([[x-6,y],[x+6,y]],.5),'ct-thin');add(L([[x,y-6],[x,y+6]],.5),'ct-thin')});
+  // the car with tin cans, and its words
+  add(L([[150,352],[156,338],[176,334],[196,334],[212,344],[234,346],[238,362],[152,364],[150,352]],1));
+  add(L([[170,340],[178,336],[196,336],[206,345],[170,345],[170,340]],.6),'ct-thin');
+  add(C(172,366,7,7,10,.6));add(C(220,366,7,7,10,.6));
+  add(L([[150,358],[134,364],[118,360]],.7),'ct-thin');add(L([[150,356],[130,352],[110,356]],.7),'ct-thin');
+  add(L([[110,350],[104,352],[102,362],[110,362],[110,350]],.5));add(L([[118,354],[112,356],[110,366],[118,366],[118,354]],.5));
+  add(L([[96,352],[88,352]],.4),'ct-thin');add(L([[96,360],[86,362]],.4),'ct-thin');
+  // the arrow and its word
+  add(L([[262,236],[250,226],[234,222]],.8));add(L([[240,216],[233,222],[240,228]],.5));
+  const svg=`<svg class="ct-svg${cls}" viewBox="0 0 300 400" aria-hidden="true">
+    <g fill="none" stroke="${c.pen}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${g}</g>
+    <text class="ct-tx" x="268" y="250" fill="${c.pen}" transform="rotate(-8 268 250)">kami!</text>
+    <text class="ct-tx ct-sm" x="194" y="357" fill="${c.pen}" text-anchor="middle">BARU KAHWIN</text></svg>`;
+  return ctC[k]=svg};
+const ctDots=c=>{const k='d'+c.dot;return ctC[k]||(ctC[k]=K.uri(`<svg ${NS} width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="1" fill="${c.dot}"/></svg>`))};
+const ctV=c=>`--ctdots:${ctDots(c)};--ctpen:${c.pen};--ctacc:${c.acc};--cthl:${c.hl};--ctnote:${c.note};--ctlab:${c.lab};--ctmar:${c.margin}`;
+const ctWhen=o=>o.date?esc(fmtDate(o.date,o.lang)):'';
+const ctNames=(n1,n2,tag)=>`<${tag} class="ct-names" style="--cl:${Math.max(6,String(n1).length,String(n2).length)}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`;
+const ctUnder=c=>`<svg class="ct-und" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8C40 3 80 11 120 6S180 4 196 8M20 11C60 8 120 12 170 9" fill="none" stroke="${c.acc}" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+
+FAMILY({key:'conteng',name:'Conteng',meaning:'Doodles in a notebook',
+  blurb:'The two of you as stick figures, with rings, a kompang and a car with tin cans, doodled in pen on a dotted notebook page.',
+  fonts:{d:"'Patrick Hand', cursive",s:"'Gochi Hand', cursive",b:"'Patrick Hand', cursive"},ms:1100,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=typeof timeRange==='function'?timeRange(o.start,o.end,o.lang):'';
+    return `<section class="page pg-conteng" style="${ctV(th.c)}"><div class="ct-fold">
+      <div class="ct-head"><p class="ct-ev reveal">${ev(o,L)}</p><div class="reveal d1">${ctNames(n1,n2,'h1')}</div>${ctUnder(th.c)}</div>
+      <div class="ct-dw">${ctSVG(o,th.c,' draw')}</div>
+      <div class="ct-on"><p class="ct-date reveal d2"><mark>${ctWhen(o)}</mark></p>${o.venue?`<p class="ct-ven reveal d2">${esc(o.venue)}</p>`:''}</div></div>
+      <div class="ct-more">${o.bismillah?'<p class="ct-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}${o.hijri?`<p class="ct-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="ct-tm">${tm}</p>`:''}
+        <a class="ct-btn" data-go="when" href="#">${en?'Date & venue →':'Tarikh & tempat →'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
+    return `<div class="cover cv-conteng" style="${ctV(th.c)}"><div class="ct-sheet">
+      <div class="ct-head"><p class="ct-ev">${ev(o,L)}</p>${ctNames(n1,n2,'p')}${ctUnder(th.c)}</div>
+      <div class="ct-dw">${ctSVG(o,th.c)}</div>
+      <div class="ct-foot"><p class="ct-date"><mark>${ctWhen(o)}</mark></p>${guest?`<p class="ct-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}
+        <${tag} class="ct-open" ${attr}>${en?'Turn the page':'Selak halaman'}</${tag}></div></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+ctV(th.c);const sc=$('.scroller',el),pg=$('.pg-conteng',el);
+    const fit=()=>{if(sc&&pg&&sc.clientHeight>300)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    const ph=$('.couple-ph.front',el),more=pg&&$('.ct-more',pg);if(ph&&more){more.prepend(ph);ph.classList.add('ct-ph')}
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // pen the ink, acc the second pen (heart, rings' stone, underline), hl the highlighter, dot the dot grid, margin the margin line,
+  // note the sticky note, lab the quieter words
+  themes:[
+    {k:'biro',n:'Pen Biro',desc:'Blue biro on a white dotted page',c:{show:1,ground:'#fbfaf6',sheet:'#ffffff',ink:'#1e2a5a',accent:'#2343a8',gold:'#e2473b',pagefg:'#1e2a5a',
+      pen:'#2343a8',acc:'#e2473b',hl:'rgba(255,226,64,.62)',dot:'#cfd0d8',margin:'#f2a0a0',note:'#ffe97a',lab:'#5a6488'}},
+    {k:'dakwat',n:'Dakwat',desc:'Black ink on a cream page',c:{show:1,ground:'#f6f1e4',sheet:'#fffcf3',ink:'#1e1c1a',accent:'#1e1c1a',gold:'#d2463a',pagefg:'#1e1c1a',
+      pen:'#1e1c1a',acc:'#d2463a',hl:'rgba(255,180,190,.6)',dot:'#d8d0bd',margin:'#e6a08e',note:'#ffd3dc',lab:'#6a645a'}},
+    {k:'pink',n:'Merah Jambu',desc:'Purple gel pen on a pink page',c:{show:1,ground:'#fbe9ee',sheet:'#fff7f9',ink:'#4a2a6a',accent:'#6a3aa0',gold:'#e0458a',pagefg:'#4a2a6a',
+      pen:'#6a3aa0',acc:'#e0458a',hl:'rgba(160,240,220,.6)',dot:'#ecc9d4',margin:'#c9a6e6',note:'#d7f6ea',lab:'#8a6a8a'}},
+    {k:'hijau',n:'Hijau',desc:'Green ink on a mint page',c:{show:1,ground:'#ebf4ec',sheet:'#f8fcf8',ink:'#1c4a32',accent:'#1f7a4c',gold:'#e8743a',pagefg:'#1c4a32',
+      pen:'#1f7a4c',acc:'#e8743a',hl:'rgba(255,224,90,.6)',dot:'#c8dccb',margin:'#f0b08a',note:'#fff1a6',lab:'#5a7a64'}},
+    {k:'kraft',n:'Kraft',desc:'Black pen on a kraft-paper page',c:{show:1,ground:'#d9c4a2',sheet:'#efe2c9',ink:'#211a12',accent:'#211a12',gold:'#b8322a',pagefg:'#211a12',
+      pen:'#211a12',acc:'#b8322a',hl:'rgba(255,255,255,.55)',dot:'#bfa77f',margin:'#a8584a',note:'#fff6d8',lab:'#5a4a32'}},
+    {k:'kuning',n:'Kuning',desc:'Blue pen on a yellow notepad',c:{show:1,ground:'#fdf3b8',sheet:'#fffbe0',ink:'#1e2a5a',accent:'#1f4aa8',gold:'#e2473b',pagefg:'#1e2a5a',
+      pen:'#1f4aa8',acc:'#e2473b',hl:'rgba(120,230,255,.5)',dot:'#e2d488',margin:'#ef8f8f',note:'#ffffff',lab:'#6a6440'}},
+    {k:'hitam',n:'Kapur',desc:'White gel pen on a black page',c:{show:1,ground:'#1d1d21',sheet:'#fbf9f4',ink:'#26252a',accent:'#3a3a48',gold:'#ff8fb0',pagefg:'#f2efe6',
+      pen:'#f2efe6',acc:'#ff8fb0',hl:'rgba(255,214,80,.42)',dot:'#3a3a42',margin:'#7a4a5a',note:'#ffe97a',lab:'#bdb8aa'}},
+    {k:'biru',n:'Biru',desc:'Navy pen on a pale blue page',c:{ground:'#e8f0f8',sheet:'#f8fbfe',ink:'#1a2a4a',accent:'#1a3a7a',gold:'#e0563a',pagefg:'#1a2a4a',
+      pen:'#1a3a7a',acc:'#e0563a',hl:'rgba(255,220,90,.6)',dot:'#c6d4e4',margin:'#f0a898',note:'#ffe0a8',lab:'#5a6a84'}},
+  ]});
+
+})()}catch(e){console.error("family conteng failed",e)}
 
 /* ===== family: debos ===== */
 try{(()=>{
@@ -32962,6 +33234,116 @@ FAMILY({key:'santorini',name:'Santorini',meaning:'Aegean village',
 
 })()}catch(e){console.error("family santorini failed",e)}
 
+/* ===== family: sapuan ===== */
+try{(()=>{
+/* sapuan (2026-12-10): Sapuan, an impressionist painting made of thousands of brush dabs, painted for each couple.
+   Answers the ask for a painterly, "Monet" look; the scenes and the painter are our own code:
+   - three scenes from home: a teratai pond (water, floating leaves, pink and white blooms, trees on the far bank),
+     padi fields at dawn (sky, sun, blue hills, rows of padi with water between) and a kampung garden
+     (foliage, bunga raya and kertas, a sandy path);
+   - the picture is laid down as an underpainting of broad strokes, then thousands of short dabs that follow the
+     direction of the water, the sky and the leaves, then small bright touches;
+   - every dab's place, size, angle and colour comes from a random seeded by the couple's names and date, so each
+     card's painting is one of a kind;
+   - the foot of the painting is left ragged, as if the brush stopped on the paper.
+   Cover: tap "Lihat Lukisan"; the painting comes forward and fades. On the page it paints itself in, dab by dab.
+   Skin: paper cards with a brushed band of the painting's colours across the top. */
+needFont('Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600');
+needFont('Figtree:wght@400;500;600');
+const spC={};
+const spRand=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
+  return ()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}};
+const spMix=(a,b,t)=>a.map((v,i)=>{let d=b[i]-v;if(i===0){d=((d%360)+540)%360-180}return v+d*t});
+/* a scene answers, for a point (u, v) in 0..1: [h, s, l] and the stroke angle in degrees */
+const SP_SCENE={
+  teratai(p,R){const pads=[];for(let i=0;i<16;i++){const v=.3+R()*.66,sz=.04+v*.09;pads.push([R(),v,sz*1.3,sz*.42,R()<.45?(R()<.6?p.b1:p.b2):null])}
+    return (u,v)=>{if(v<.17+Math.sin(u*9)*.02){return [spMix(p.tree,p.tree2,(Math.sin(u*23)+1)/2),95]}
+      for(const [x,y,rx,ry,b] of pads){const dx=(u-x)/rx,dy=(v-y)/ry,d=dx*dx+dy*dy;if(d<1){if(b&&d<.2)return [b,R()*180];return [spMix(p.pad,p.pad2,R()),R()*40-20]}}
+      const w=spMix(p.w1,p.w2,(v-.17)/.83);if(Math.sin(v*48+Math.sin(u*7)*3+R()*2.4)>.9)return [spMix(w,p.sky,.4),0];if(R()<.12)return [spMix(w,p.sky,.2),R()*20-10];return [w,R()*16-8]}},
+  padi(p,R){const sx=.66+R()*.12,sy=.24+R()*.05;
+    return (u,v)=>{const hz=.4+Math.sin(u*5+1)*.012;
+      if(v<hz){const d=Math.hypot(u-sx,(v-sy)*1.3);if(d<.055)return [p.sun,R()*180];const g=Math.max(0,1-d*3.2);
+        if(v>hz-.075+Math.sin(u*11)*.025)return [spMix(p.hill,p.s2,(v-(hz-.075))*4),8];const t=v/hz,sk=t<.55?spMix(p.s1,p.sm,t/.55):spMix(p.sm,p.s2,(t-.55)/.45);return [spMix(sk,p.sun,g*.55),R()*20-10]}
+      const row=Math.sin((v-hz)*(70+v*30)+Math.sin(u*6)*.8);if(row>.9&&R()<.7)return [spMix(p.s2,p.sun,.3),0];
+      return [spMix(row>0?p.f1:p.f2,p.f3,(v-hz)/(1-hz)*.6),90+R()*30-15]}},
+  taman(p,R){const fl=[];for(let i=0;i<34;i++)fl.push([R(),.12+R()*.84,.025+R()*.035,[p.b1,p.b2,p.b3][i%3]]);
+    return (u,v)=>{const path=Math.abs(u-.5-(v-1)*.18)<.02+v*v*.16&&v>.5;if(path)return [spMix(p.path,p.sky,R()*.3),90];
+      if(v<.2&&Math.sin(u*13+v*20)>.55)return [p.sky,R()*180];
+      for(const [x,y,r,b] of fl){if(Math.hypot(u-x,(v-y)*.8)<r)return [b,R()*180]}
+      return [spMix(p.pad,p.pad2,(Math.sin(u*17+v*9)+1)/2*.7+R()*.3),40+R()*100]}}};
+const spPlan=(o,th,W,H)=>{const [n1,n2]=coverNames(o),c=th.c,R=spRand(n1+'|'+n2+'|'+(o.date||'')+'|'+th.k),at=SP_SCENE[c.scene](c,R),d=[];
+  const edge=u=>.85+Math.sin(u*17)*.02+Math.sin(u*41)*.012;
+  const pass=(n,l0,l1,j)=>{for(let i=0;i<n;i++){const u=R(),v=R();if(v>edge(u)+(R()-.5)*.03)continue;const [hsl,a]=at(u,v),s=1+v*.3;
+    d.push([u*W,v*H,(l0+R()*(l1-l0))*s,(a+(R()-.5)*30)*Math.PI/180,hsl[0]+(R()-.5)*j,hsl[1]+(R()-.5)*j,hsl[2]+(R()-.5)*j])}};
+  pass(520,22,34,8);pass(3000,7,13,12);pass(1300,3.5,6.5,16);return d};
+const spDab=(x,[px,py,len,a,h,s,l],k=1)=>{x.save();x.translate(px*k,py*k);x.rotate(a);x.fillStyle=`hsl(${h} ${Math.max(0,Math.min(100,s))}% ${Math.max(0,Math.min(100,l))}%)`;
+  x.beginPath();x.ellipse(0,0,len*k,len*.42*k,0,0,Math.PI*2);x.fill();x.restore()};
+const SP_W=480,SP_H=620;
+/* the finished painting as an image, painted once per couple and colourway */
+const spArt=(o,th)=>{const [n1,n2]=coverNames(o),key=th.k+'|'+n1+'|'+n2+'|'+(o.date||'');if(spC[key])return spC[key];
+  if(typeof document==='undefined')return '';
+  const cv=document.createElement('canvas');cv.width=SP_W;cv.height=SP_H;const x=cv.getContext('2d');if(!x)return '';
+  x.fillStyle=th.c.ground;x.fillRect(0,0,SP_W,SP_H);x.globalAlpha=.88;spPlan(o,th,SP_W,SP_H).forEach(d=>spDab(x,d));
+  return spC[key]=cv.toDataURL('image/jpeg',.86)};
+const spHSL=a=>`hsl(${a[0]} ${a[1]}% ${a[2]}%)`;
+const spBand=c=>{const k='b'+c.scene+JSON.stringify([c.w1||c.s1||c.sky,c.pad,c.b1,c.b2]);if(spC[k])return spC[k];const cols=[c.w1||c.s1||c.sky,c.pad,c.b1,c.pad2,c.w2||c.f1||c.b2,c.b2||c.b1];let p='';
+  for(let i=0;i<46;i++){const col=cols[i%cols.length];p+=`<ellipse cx="${(i*6.6+(i%3)*2).toFixed(1)}" cy="${(7+Math.sin(i*1.7)*2.6).toFixed(1)}" rx="5.4" ry="2.4" transform="rotate(${(i*37)%40-20} ${(i*6.6).toFixed(1)} 7)" fill="${spHSL(col)}" opacity=".9"/>`}
+  return spC[k]=K.uri(`<svg ${NS} width="300" height="14" viewBox="0 0 300 14" preserveAspectRatio="none">${p}</svg>`)};
+const spV=c=>`--spband:${spBand(c)};--spnm:${c.nm};--splab:${c.lab}`;
+const spWhen=o=>o.date?esc(fmtDate(o.date,o.lang)):'';
+const spNames=(n1,n2,tag)=>`<${tag} class="spn-names" style="--sl:${Math.max(6,String(n1).length,String(n2).length)}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`;
+const spImg=(o,th,cls='')=>{const src=spArt(o,th);return `<div class="spn-art${cls}">${src?`<img src="${src}" alt="" width="${SP_W}" height="${SP_H}">`:''}</div>`};
+
+FAMILY({key:'sapuan',name:'Sapuan',meaning:'An impressionist painting, yours alone',
+  blurb:'A teratai pond, padi at dawn or a kampung garden in thousands of brush dabs, painted for your names alone.',
+  fonts:{d:"'Figtree', sans-serif",s:"'Newsreader', serif",b:"'Newsreader', serif"},ms:1200,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',tm=typeof timeRange==='function'?timeRange(o.start,o.end,o.lang):'';
+    return `<section class="page pg-sapuan" style="${spV(th.c)}"><div class="spn-fold">${spImg(o,th,' paint')}
+      <div class="spn-txt"><p class="spn-ev reveal">${ev(o,L)}</p><div class="reveal d1">${spNames(n1,n2,'h1')}</div>
+        <p class="spn-date reveal d2">${spWhen(o)}</p>${o.venue?`<p class="spn-ven reveal d2">${esc(o.venue)}</p>`:''}</div></div>
+      <div class="spn-more">${o.bismillah?'<p class="spn-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}${o.hijri?`<p class="spn-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="spn-tm">${tm}</p>`:''}
+        <a class="spn-btn" data-go="when" href="#">${en?'Date & venue':'Tarikh & tempat'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en';
+    return `<div class="cover cv-sapuan" style="${spV(th.c)}">${spImg(o,th)}
+      <div class="spn-txt"><p class="spn-ev">${ev(o,L)}</p>${spNames(n1,n2,'p')}<p class="spn-date">${spWhen(o)}</p></div>
+      <div class="spn-foot">${guest?`<p class="spn-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="spn-open" ${attr}>${en?'See the painting':'Lihat Lukisan'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+spV(th.c);const sc=$('.scroller',el),pg=$('.pg-sapuan',el);
+    const fit=()=>{if(sc&&pg&&sc.clientHeight>300)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    const ph=$('.couple-ph.front',el),more=pg&&$('.spn-more',pg);if(ph&&more){more.prepend(ph);ph.classList.add('spn-ph')}
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}));
+    // on the page the painting paints itself in, dab by dab, then the finished image takes over
+    const art=pg&&$('.spn-art.paint',pg),img=art&&$('img',art);
+    if(!img||el.classList.contains('thumb')||(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+    const cv=document.createElement('canvas'),k=2;cv.width=SP_W*k;cv.height=SP_H*k;cv.className='spn-cv';art.append(cv);img.style.opacity=0;
+    const x=cv.getContext('2d'),plan=spPlan(o,th,SP_W,SP_H);let i=0,started=false;
+    const step=()=>{x.globalAlpha=.88;const n=Math.min(plan.length,i+150);for(;i<n;i++)spDab(x,plan[i],k);
+      if(i<plan.length)setTimeout(step,16);else{img.style.transition='opacity .6s';img.style.opacity=1;setTimeout(()=>cv.remove(),700)}};
+    const go=()=>{if(started)return;started=true;setTimeout(step,350)};
+    if(el.classList.contains('opening')||el.classList.contains('opened')||!$('.cover',el))go();
+    else{const mo=new MutationObserver(()=>{if(el.classList.contains('opening')){mo.disconnect();go()}});mo.observe(el,{attributes:true,attributeFilter:['class']})}},
+  // scene teratai | padi | taman; colours as [h, s, l]: w1/w2 water, sky, tree/tree2 the far bank, pad/pad2 leaves, b1-b3 blooms,
+  // s1/s2 sky top and horizon, sun, hill, f1-f3 the padi, path the garden path; nm the names, lab the quieter words
+  themes:[
+    {k:'teratai',n:'Teratai',desc:'A teratai pond in blue and green',c:{show:1,scene:'teratai',ground:'#f6f2ea',sheet:'#fffdf8',ink:'#26302c',accent:'#2f5e66',gold:'#b07a8a',pagefg:'#26302c',
+      w1:[200,38,52],w2:[185,40,40],sky:[200,50,84],tree:[150,30,26],tree2:[190,30,34],pad:[110,38,38],pad2:[90,42,48],b1:[340,62,80],b2:[45,30,94],nm:'#2f4e56',lab:'#7a8078'}},
+    {k:'padi',n:'Padi Pagi',desc:'Padi fields at dawn',c:{show:1,scene:'padi',ground:'#f7f1e6',sheet:'#fffcf5',ink:'#2e3026',accent:'#5a6a2a',gold:'#d09a4a',pagefg:'#2e3026',
+      s1:[215,50,74],sm:[330,40,84],s2:[30,80,84],sun:[44,95,88],hill:[250,22,62],f1:[78,52,42],f2:[64,58,54],f3:[48,62,60],pad:[78,52,42],b1:[44,95,88],pad2:[64,58,54],nm:'#4a5a24',lab:'#8a8064'}},
+    {k:'taman',n:'Taman',desc:'A kampung garden of bunga raya',c:{show:1,scene:'taman',ground:'#f5f2e8',sheet:'#fffdf7',ink:'#2a3024',accent:'#a2283a',gold:'#a2283a',pagefg:'#2a3024',
+      sky:[48,60,88],pad:[120,34,30],pad2:[88,40,46],b1:[355,78,52],b2:[325,62,72],b3:[48,40,94],path:[38,46,74],nm:'#8a2232',lab:'#7a7a62'}},
+    {k:'senja',n:'Senja',desc:'Padi fields at sunset',c:{show:1,scene:'padi',ground:'#f7ede4',sheet:'#fffaf4',ink:'#36261f',accent:'#a4482a',gold:'#d77a3a',pagefg:'#36261f',
+      s1:[255,30,52],sm:[335,45,66],s2:[22,88,70],sun:[38,100,80],hill:[290,20,40],f1:[60,40,30],f2:[40,52,44],f3:[22,60,46],pad:[60,40,30],b1:[38,100,80],pad2:[22,60,46],nm:'#8a3a22',lab:'#8a6c5c'}},
+    {k:'kabus',n:'Kabus',desc:'A misty teratai pond in lilac',c:{show:1,scene:'teratai',ground:'#f3f0f3',sheet:'#fdfcfd',ink:'#2e2a34',accent:'#6a5a8a',gold:'#c08aa0',pagefg:'#2e2a34',
+      w1:[255,22,74],w2:[220,20,62],sky:[40,40,90],tree:[180,14,52],tree2:[260,16,60],pad:[150,20,52],pad2:[110,22,62],b1:[330,52,84],b2:[50,30,95],nm:'#5a4a7a',lab:'#7e7888'}},
+    {k:'bunga',n:'Bunga Kertas',desc:'A garden of pink bunga kertas',c:{show:1,scene:'taman',ground:'#f8f1f2',sheet:'#fffafb',ink:'#36262c',accent:'#a3306a',gold:'#a3306a',pagefg:'#36262c',
+      sky:[200,50,88],pad:[140,30,34],pad2:[100,36,50],b1:[322,70,58],b2:[300,46,72],b3:[340,50,88],path:[30,30,80],nm:'#8a2a5a',lab:'#8a7078'}},
+    {k:'malam',n:'Malam',desc:'A teratai pond by moonlight',c:{show:1,scene:'teratai',ground:'#141a2a',sheet:'#fbf8f2',ink:'#22283a',accent:'#2e3e6a',gold:'#d6c08a',pagefg:'#ece6d8',
+      w1:[225,42,24],w2:[218,48,14],sky:[215,30,46],tree:[230,30,10],tree2:[210,26,18],pad:[160,24,20],pad2:[140,24,28],b1:[330,40,76],b2:[50,40,90],nm:'#f1e4c4',lab:'#b8b09a'}},
+    {k:'kunyit',n:'Kunyit',desc:'A garden of yellow allamanda',c:{scene:'taman',ground:'#f7f3e6',sheet:'#fffcf2',ink:'#2e2c1e',accent:'#8a6a12',gold:'#c08a12',pagefg:'#2e2c1e',
+      sky:[190,40,86],pad:[110,36,30],pad2:[80,40,44],b1:[48,92,58],b2:[40,90,66],b3:[0,0,98],path:[36,40,76],nm:'#6a5210',lab:'#7c7660'}},
+  ]});
+
+})()}catch(e){console.error("family sapuan failed",e)}
+
 /* ===== family: satin ===== */
 try{(()=>{
 /* satin: a heavy cotton invitation card with letterpress type and a wax seal, resting on draped silk satin.
@@ -35780,7 +36162,7 @@ THEMES.forEach(t=>{THEME[t.id]=t});
 /* round-11 designs taken out of the gallery (2026-12-05), kept hidden as before */
 (()=>{const HIDE=['astrolab','pamor','saji','perahu','ufuk','guntingan','aura','fasad','sayong','mozek'];
   for(let i=THEMES.length;i--;)if(HIDE.includes(THEMES[i].fam))THEMES.splice(i,1)})();
-(()=>{const FIRST=['kenangan','pentas','mekar','filem','potret','manik','tekat','kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
+(()=>{const FIRST=['kenangan','pentas','mekar','filem','potret','manik','tekat','conteng','sapuan','kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
     'muqarnas','timbul','embun','bayang','bugenvil','cap','kerawang','manggar','kantan','tanjak','khatam','diorama','rampai','bungaemas','awan','rotan','kelip','ebru'];
   const marks=new Set(THEMES.filter(t=>t.c&&t.c.show).map(t=>t.fam));
   for(let i=THEMES.length;i--;){const t=THEMES[i];if(marks.has(t.fam)&&!(t.c&&t.c.show))THEMES.splice(i,1)}

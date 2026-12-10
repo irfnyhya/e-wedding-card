@@ -1,0 +1,63 @@
+/* ===== sapuan (2026-12-10): Sapuan, an impressionist painting in brush dabs, painted for each couple ===== */
+.inv .cv-sapuan,.inv .pg-sapuan,.fam-sapuan .scroller{background:var(--ground);color:var(--pagefg)}
+.inv .spn-art{position:absolute;z-index:1;left:0;right:0;top:0;aspect-ratio:480/620;overflow:hidden}
+.inv .spn-art img,.inv .spn-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.inv .spn-txt{position:absolute;z-index:3;left:7%;right:7%;top:calc(100cqi * 620/480 * .93);display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .spn-ev{margin:0 0 6px;font-family:"Figtree",sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--splab)}
+.inv .spn-names{margin:0;font-family:"Newsreader",serif;font-style:italic;font-weight:500;line-height:1;color:var(--spnm);display:flex;flex-direction:row;align-items:baseline;justify-content:center;column-gap:.22em;
+  --sfs:clamp(38px,11.5cqi,48px);font-size:min(var(--sfs),calc(86cqi/((var(--sl,7)*2 + 2)*.44)))}
+.inv .spn-names span{white-space:nowrap}
+.inv .spn-names i{font-size:.66em;color:var(--splab)}
+.inv .spn-date{margin:10px 0 0;font-family:"Figtree",sans-serif;font-weight:500;font-size:clamp(13px,3.8cqi,15px);letter-spacing:.16em;text-transform:uppercase;color:var(--pagefg)}
+.inv .spn-ven{margin:4px 0 0;font-family:"Newsreader",serif;font-style:italic;font-size:16px;color:var(--splab)}
+/* ---- cover ---- */
+.inv .cv-sapuan{overflow:hidden;transition:opacity .5s .8s}
+.inv .cv-sapuan .spn-art{transition:transform 1.2s cubic-bezier(.3,0,.2,1),opacity .7s .5s,filter 1s}
+.inv .spn-foot{position:absolute;z-index:4;left:8%;right:8%;bottom:4.5%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .4s}
+.inv .spn-to{margin:0 0 12px;color:var(--pagefg)}
+.inv .spn-to small{display:block;font-family:"Figtree",sans-serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--splab)}
+.inv .spn-to b{display:block;font-family:"Newsreader",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.2;margin-top:2px}
+.inv .spn-open,.inv .spn-btn{position:relative;cursor:pointer;padding:13px 28px;border:0;border-radius:2px;white-space:nowrap;text-decoration:none;display:inline-block;
+  background:var(--spnm);color:var(--ground);font-family:"Figtree",sans-serif;font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  box-shadow:0 12px 20px -12px rgba(0,0,0,.45)}
+.inv .spn-open::after,.inv .spn-btn::after{content:"";position:absolute;left:6px;right:6px;bottom:-7px;height:8px;background:var(--spband) 0 0/100% 100% no-repeat;opacity:.9}
+.inv .spn-open:focus-visible,.inv .spn-btn:focus-visible{outline:2px solid var(--spnm);outline-offset:6px}
+.inv.opening .cv-sapuan .spn-art{transform:scale(1.15);opacity:0;filter:blur(3px)}
+.inv.opening .cv-sapuan .spn-txt,.inv.opening .cv-sapuan .spn-foot{opacity:0;transition:opacity .4s}
+.inv.opening .cv-sapuan{opacity:0}
+/* ---- page ---- */
+.inv .pg-sapuan{justify-content:flex-start;padding:0 0 34px}
+.inv .spn-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:600px;overflow:hidden}
+.inv.thumb .spn-fold{height:100%;min-height:0}
+.inv .pg-sapuan .spn-txt{top:calc(100cqi * 620/480 * .94)}
+.inv .spn-more .spn-ph{width:62%;max-width:250px;margin:0 auto 24px;aspect-ratio:4/5;overflow:hidden;border:10px solid var(--sheet);box-shadow:0 0 0 1px color-mix(in srgb,var(--spnm) 25%,transparent),0 16px 24px -14px rgba(0,0,0,.45)}
+.inv .spn-more .spn-ph img{width:100%;height:100%;object-fit:cover}
+.inv .spn-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 12% 6px;width:100%;box-sizing:border-box}
+.inv .spn-bis{font-family:"Amiri",serif;font-size:20px;color:var(--pagefg);margin:0 0 12px}
+.inv .spn-hj{font-family:"Newsreader",serif;font-style:italic;font-size:17px;margin:0;color:var(--pagefg)}
+.inv .spn-tm{font-family:"Figtree",sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin:8px 0 0;color:var(--splab)}
+.inv .spn-btn{margin-top:22px}
+.inv.fam-sapuan.immersive .scroller > .page{transform:none;opacity:1}
+/* ---- skin: paper cards with a brushed band of the painting's colours ---- */
+.fam-sapuan.cardsecs .sec{position:relative;background:var(--sheet);color:var(--ink);border-radius:2px;padding-top:50px;padding-bottom:38px;box-shadow:0 14px 24px -18px rgba(0,0,0,.45)}
+.fam-sapuan.cardsecs .sec::before{content:"";position:absolute;left:8%;right:8%;top:16px;height:12px;background:var(--spband) 0 0/100% 100% no-repeat;pointer-events:none}
+.fam-sapuan .sec h2{font-family:"Newsreader",serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;font-size:32px;line-height:1.1;color:var(--accent)}
+.fam-sapuan .sec > .rule{display:none}
+.fam-sapuan .sec,.fam-sapuan .sec p,.fam-sapuan .info b{color:var(--ink)}
+.fam-sapuan .info,.fam-sapuan .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-sapuan .info > div{border-bottom:1px solid color-mix(in srgb,var(--accent) 18%,transparent)!important;padding:12px 6px!important}
+.fam-sapuan .info > div:last-child{border-bottom:0!important}
+.fam-sapuan .info span{color:color-mix(in srgb,var(--accent) 70%,var(--ink));font-family:"Figtree",sans-serif;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:11px!important;opacity:1!important}
+.fam-sapuan .info b{font-family:"Newsreader",serif;font-weight:500}
+.fam-sapuan .count b{color:var(--accent);font-family:"Newsreader",serif;font-style:italic;font-weight:500}
+.fam-sapuan .count span{font-size:11px!important;opacity:1!important}
+.fam-sapuan .ibtn{border-radius:2px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.fam-sapuan .ibtn.solid{background:var(--accent);color:var(--sheet);border-color:var(--accent)}
+.fam-sapuan form input,.fam-sapuan form select,.fam-sapuan form textarea{color:var(--ink);background:var(--sheet);border-color:color-mix(in srgb,var(--accent) 30%,transparent);border-radius:2px}
+.fam-sapuan .seg button{border-radius:2px;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.fam-sapuan .seg button[aria-pressed="true"],.fam-sapuan button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-sapuan button.submit{border-radius:2px;font-family:"Figtree",sans-serif;letter-spacing:.16em}
+.fam-sapuan .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-sapuan .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .cv-sapuan,.inv .cv-sapuan .spn-art{transition:none}.inv.opening .cv-sapuan .spn-art{transform:none;filter:none}}
+.inv .cv-sapuan .spn-txt .cv-mono{margin:0 0 6px}
