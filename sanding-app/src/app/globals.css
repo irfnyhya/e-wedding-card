@@ -13717,6 +13717,95 @@ tr:last-child td{border-bottom:0}
 .fam-popup .foot{color:var(--pagefg)}
 @media (prefers-reduced-motion: reduce){.inv .pu-cover,.inv .pu-lay{transition:none}.inv .cv-popup{transition:opacity .3s}}
 
+/* ===== potret (2026-12-10): Potret Berdua, a faceless flat portrait of the couple under a gerbang of bunga telur ===== */
+.inv .cv-potret,.inv .pg-potret{background:radial-gradient(120% 70% at 50% 46%,color-mix(in srgb,var(--sheet) 55%,transparent),transparent 70%),var(--ground);color:var(--pagefg)}
+.inv .pot-head{position:absolute;z-index:3;left:7%;right:7%;top:5.5%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .pot-ev{margin:0 0 10px;font-family:"Outfit",sans-serif;font-weight:500;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ptlab)}
+.inv .pot-names{margin:0;font-family:"Gloock",serif;font-weight:400;line-height:1;color:var(--ptnm);display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:center;column-gap:.24em;
+  --pfs:clamp(34px,10cqi,44px);font-size:min(var(--pfs),calc(84cqi/((var(--pl,7)*2 + 2)*.5)))}
+.inv .pot-names span{white-space:nowrap}
+.inv .pot-names i{font-family:"Gloock",serif;font-style:normal;font-size:.62em;color:var(--ptline)}
+.inv .pot-pw{position:absolute;z-index:2;left:6%;right:6%;top:16.5%}
+.inv .pot-svg{display:block;width:100%;height:auto;overflow:visible}
+.inv .pot-svg .pot-fig,.inv .pot-svg .pot-spray,.inv .pot-svg .pot-pay,.inv .pot-svg .pot-fin{transform-box:fill-box;transform-origin:50% 100%}
+.inv .pot-date{margin:0;font-family:"Gloock",serif;font-size:clamp(17px,5cqi,20px);line-height:1.2;color:var(--ptnm);font-variant-numeric:lining-nums}
+.inv .pot-ven{margin:4px 0 0;font-family:"Outfit",sans-serif;font-weight:400;font-size:clamp(12.5px,3.7cqi,14px);letter-spacing:.06em;line-height:1.3;color:var(--ptlab)}
+/* ---- cover ---- */
+.inv .cv-potret{overflow:hidden;transition:opacity .5s .7s}
+.inv .cv-potret .pot-pw{transition:transform 1s cubic-bezier(.4,0,.2,1),opacity .6s .5s}
+.inv .pot-foot{position:absolute;z-index:4;left:8%;right:8%;bottom:4.5%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .4s .1s}
+.inv .pot-foot .pot-date{margin:0 0 14px}
+.inv .pot-to{margin:0 0 12px;color:var(--pagefg)}
+.inv .pot-to small{display:block;font-family:"Outfit",sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ptlab)}
+.inv .pot-to b{display:block;font-family:"Gloock",serif;font-weight:400;font-size:20px;line-height:1.25;margin-top:3px}
+.inv .pot-open,.inv .pot-btn{position:relative;cursor:pointer;padding:13px 30px;border:1.5px solid var(--ptline);border-radius:999px 999px 6px 6px;white-space:nowrap;text-decoration:none;display:inline-block;
+  background:var(--ptarch);color:var(--ptnm);font-family:"Outfit",sans-serif;font-weight:500;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;
+  box-shadow:0 0 0 4px var(--ptarch),0 0 0 5px color-mix(in srgb,var(--ptline) 55%,transparent),0 12px 20px -12px rgba(0,0,0,.4)}
+.inv .pot-open:focus-visible,.inv .pot-btn:focus-visible{outline:2px solid var(--ptnm);outline-offset:7px}
+/* the opening: the arch steps forward, the words fade, then the cover goes */
+.inv.opening .cv-potret .pot-pw{transform:scale(1.12) translateY(-2%);opacity:0}
+.inv.opening .cv-potret .pot-head,.inv.opening .cv-potret .pot-foot{opacity:0;transition:opacity .4s}
+.inv.opening .cv-potret{opacity:0}
+
+/* ---- page: the names above, the arch drawing itself, the couple rising into it ---- */
+.inv .pg-potret{justify-content:flex-start;padding:0 0 34px}
+.inv .pot-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:600px;overflow:hidden}
+.inv.thumb .pot-fold{height:100%;min-height:0}
+.inv .pg-potret .pot-pw{top:15.5%}
+.inv .pot-on{position:absolute;z-index:3;left:8%;right:8%;bottom:5%;display:flex;flex-direction:column;align-items:center;text-align:center}
+@keyframes pot-draw{from{stroke-dashoffset:1}}
+@keyframes pot-rise{from{transform:translateY(26px);opacity:0}}
+@keyframes pot-fade{from{opacity:0}}
+.inv .pot-svg.draw .pot-ln{stroke-dasharray:1}
+.inv.opening .pot-svg.draw .pot-ln{animation:pot-draw 1.5s cubic-bezier(.5,0,.3,1) .4s backwards}
+.inv.opening .pot-svg.draw .pot-afill{animation:pot-fade .9s ease-out .9s backwards}
+.inv.opening .pot-svg.draw .pot-fin{animation:pot-rise .6s ease-out 1.5s backwards}
+.inv.opening .pot-svg.draw .pot-spray{animation:pot-rise .8s cubic-bezier(.3,.1,.3,1) 1.2s backwards}
+.inv.opening .pot-svg.draw .pot-pay{animation:pot-rise .8s cubic-bezier(.3,.1,.3,1) 1.75s backwards}
+.inv.opening .pot-svg.draw .pot-g{animation:pot-rise .9s cubic-bezier(.3,.1,.3,1) 1.35s backwards}
+.inv.opening .pot-svg.draw .pot-b{animation:pot-rise .9s cubic-bezier(.3,.1,.3,1) 1.5s backwards}
+/* a real photo of the couple: below the portrait, in an arched frame */
+.inv .pot-more .pot-ph{width:62%;max-width:250px;margin:0 auto 22px;aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden;
+  box-shadow:0 0 0 4px var(--sheet),0 0 0 5.5px var(--ptline),0 16px 24px -14px rgba(0,0,0,.45)}
+.inv .pot-more .pot-ph img{width:100%;height:100%;object-fit:cover}
+.inv .pot-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 12% 6px;width:100%;box-sizing:border-box}
+.inv .pot-bis{font-family:"Amiri",serif;font-size:20px;color:var(--pagefg);margin:0 0 12px}
+.inv .pot-hj{font-family:"Gloock",serif;font-size:17px;margin:0;color:var(--pagefg)}
+.inv .pot-tm{font-family:"Outfit",sans-serif;font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:8px 0 0;color:var(--ptlab)}
+.inv .pot-btn{margin-top:22px}
+.inv.fam-potret.immersive .scroller > .page{transform:none;opacity:1}
+
+/* ---- skin: paper cards whose top edge rises into an ogee point in a gold line, a bunga telur over each heading ---- */
+.fam-potret .scroller{background:var(--ground)}
+.fam-potret.cardsecs .sec{position:relative;background:var(--sheet);color:var(--ink);border-radius:4px 4px 14px 14px;padding-top:66px;padding-bottom:36px;margin-top:42px;overflow:visible;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ptline) 70%,transparent),0 14px 24px -16px rgba(0,0,0,.4)}
+.fam-potret.cardsecs .sec::before{content:"";position:absolute;left:0;right:0;top:-30px;height:36px;background:var(--pttop) 0 0/100% 100% no-repeat;pointer-events:none}
+.fam-potret .sec h2{font-family:"Gloock",serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:30px;line-height:1.1;color:var(--accent)}
+.fam-potret .sec h2::before{content:"";display:block;width:36px;height:36px;margin:-34px auto 10px;background:var(--ptic) center/contain no-repeat}
+.fam-potret .sec > .rule{display:none}
+.fam-potret .sec,.fam-potret .sec p,.fam-potret .info b{color:var(--ink)}
+.fam-potret .info,.fam-potret .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-potret .info > div{border-bottom:1px solid color-mix(in srgb,var(--ptline) 40%,transparent)!important;padding:12px 6px!important}
+.fam-potret .info > div:last-child{border-bottom:0!important}
+.fam-potret .info span{color:color-mix(in srgb,var(--gold) 60%,var(--ink));font-family:"Outfit",sans-serif;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:11px!important;opacity:1!important}
+.fam-potret .info b{font-family:"Gloock",serif;font-weight:400}
+.fam-potret .count b{color:var(--accent);font-family:"Gloock",serif;font-weight:400}
+.fam-potret .count span{font-size:11.5px!important;opacity:1!important}
+.fam-potret .ibtn{border-radius:999px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.fam-potret .ibtn.solid{background:var(--accent);color:var(--sheet);border-color:var(--accent)}
+.fam-potret form input,.fam-potret form select,.fam-potret form textarea{color:var(--ink);background:color-mix(in srgb,var(--ptline) 5%,var(--sheet));border-color:color-mix(in srgb,var(--ptline) 45%,transparent);border-radius:8px}
+.fam-potret .seg button{border-radius:999px;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.fam-potret .seg button[aria-pressed="true"],.fam-potret button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-potret button.submit{border-radius:999px;font-family:"Outfit",sans-serif;letter-spacing:.16em}
+.fam-potret .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-potret .foot{color:var(--pagefg)}
+
+@media (prefers-reduced-motion: reduce){.inv .cv-potret,.inv .cv-potret .pot-pw{transition:none}.inv.opening .cv-potret .pot-pw{transform:none}
+  .inv.opening .pot-svg.draw *{animation:none!important}}
+/* cover option: the monogram above the names */
+.inv .cv-potret .pot-head .cv-mono{margin:0 0 8px}
+.inv .cv-potret:has(.pot-head .cv-mono) .pot-pw{left:14%;right:14%;top:25.5%}
+
 /* ===== pulau: a fine-art plate card, folded, full screen ===== */
 .inv .pul-stock{position:absolute;inset:0;background:radial-gradient(ellipse 120% 80% at 70% 20%,rgba(255,255,255,.28),transparent 60%),linear-gradient(180deg,transparent 60%,rgba(0,0,0,.05)),url(/assets/paper.jpg) 0 0/320px,var(--stock);background-blend-mode:normal,normal,multiply,normal}
 .inv .pul-dk .pul-stock,.inv .cv-pulau.pul-dk .pul-stock{background:radial-gradient(ellipse 120% 80% at 70% 20%,rgba(255,255,255,.07),transparent 60%),url(/assets/paper.jpg) 0 0/320px,var(--stock);background-blend-mode:normal,multiply,normal}
