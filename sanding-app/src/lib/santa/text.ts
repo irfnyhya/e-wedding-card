@@ -4,7 +4,7 @@ export type Lang = 'en' | 'ms';
 export const TX = {
   en: {
     invited: 'You are invited to', host: 'Hosted by', date: 'Date', time: 'Time', venue: 'Venue', dress: 'Dress code',
-    itinerary: 'The evening', song: 'Our song for the night', openMap: 'Open in Maps', rsvpBy: 'Kindly sign up by',
+    itinerary: 'Programme', song: 'Our song for the party', openMap: 'Open in Maps', rsvpBy: 'Kindly sign up by',
     addCal: 'Add to calendar',
     santaEyebrow: 'Secret Santa', santaTitle: 'Join the gift exchange',
     santaLead: 'Add your name and a little hint for your Secret Santa. After the draw, everyone gets a private link showing who they are buying for.',
@@ -31,7 +31,7 @@ export const TX = {
   },
   ms: {
     invited: 'Anda dijemput ke', host: 'Dianjurkan oleh', date: 'Tarikh', time: 'Masa', venue: 'Tempat', dress: 'Kod pakaian',
-    itinerary: 'Aturcara', song: 'Lagu malam ini', openMap: 'Buka di Maps', rsvpBy: 'Sila daftar sebelum',
+    itinerary: 'Aturcara', song: 'Lagu untuk majlis', openMap: 'Buka di Maps', rsvpBy: 'Sila daftar sebelum',
     addCal: 'Tambah ke kalendar',
     santaEyebrow: 'Secret Santa', santaTitle: 'Sertai tukar hadiah',
     santaLead: 'Tulis nama anda dan sedikit petunjuk untuk Secret Santa anda. Selepas cabutan, setiap orang dapat pautan peribadi yang menunjukkan siapa penerima hadiah mereka.',

@@ -64,7 +64,7 @@ test('shuffle keeps every item and does not touch the input', () => {
 // ---------------------------------------------------------------- event flow
 async function party(n, opts = {}) {
   const store = memoryStore();
-  const { id, key } = await createEvent(store, opts.details);
+  const { id, key } = await createEvent(store, { rsvpBy: '2026-12-16', ...opts.details });
   if (opts.headcount !== undefined) await saveDetails(store, key, { headcount: opts.headcount, autoDraw: opts.autoDraw ?? true });
   const tokens = [];
   for (let i = 0; i < n; i++) tokens.push((await signup(store, id, { name: `Person ${i}`, wish: `wish ${i}` }, day)).token);

@@ -129,16 +129,16 @@ export function songEmbed(url: string): { kind: 'spotify' | 'youtube'; src: stri
 
 /** Placeholders until the organiser fills in the real details. */
 export const DEFAULT_DETAILS: Details = {
-  title: 'Team Christmas Party', host: 'The organiser', date: '2026-12-19', start: '19:00', end: '22:30',
-  venue: 'Venue to be confirmed', address: '', mapUrl: '', dress: 'Festive smart casual: red, green or gold',
+  title: 'Team Christmas Party', host: 'The organiser', date: '2027-01-07', start: '12:00', end: '15:00',
+  venue: 'Simply Sandwiches TTDI', address: 'Taman Tun Dr Ismail, Kuala Lumpur',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Simply+Sandwiches+TTDI', dress: 'Festive smart casual: red, green or gold',
   itinerary: [
-    { time: '19:00', item: 'Arrival & welcome drinks' },
-    { time: '19:30', item: 'Dinner' },
-    { time: '20:30', item: 'Secret Santa gift exchange' },
-    { time: '21:15', item: 'Games & photos' },
-    { time: '22:30', item: 'Goodnight' },
+    { time: '12:00', item: 'Arrival & lunch' },
+    { time: '13:15', item: 'Secret Santa gift exchange' },
+    { time: '14:00', item: 'Games & photos' },
+    { time: '15:00', item: 'Goodbye' },
   ],
-  song: '', rsvpBy: '2026-12-16', budget: 'RM30–50', note: '', lang: 'en',
+  song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', lang: 'en',
 };
 
 export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Details {
