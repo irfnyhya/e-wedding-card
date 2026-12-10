@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import type { Details } from '@/lib/santa/core';
 import { fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, Star, useLang } from './bits';
+import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
 
 export type CardView = {
   id: string; details: Details; joined: number; headcount: number | null; open: boolean; closedWhy: string | null;
@@ -14,11 +15,16 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
   const L = TX[lang];
   const time = [fmtTime(d.start, lang), fmtTime(d.end, lang)].filter(Boolean).join(' – ');
   const cal = gcalUrl(d);
+  const [opened, setOpened] = useState(preview);
+  const ref = useReveal(opened);
 
   return (
-    <div className="xm xm-night">
+    <div className={'xm xm-night' + (opened ? ' is-opened' : '')} ref={ref}>
+      {!preview && <Intro title={d.title} lang={lang} onOpen={() => setOpened(true)} />}
+      <Bokeh />
       <Snow />
       <LangToggle lang={lang} set={setLang} />
+      <Baubles />
       <main className="xm-main">
         <article className="xm-card" aria-labelledby="xm-title">
           <div className="xm-arch">
@@ -30,28 +36,28 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
           </div>
 
           <dl className="xm-facts">
-            {d.date && <div><dt>{L.date}</dt><dd>{fmtDate(d.date, lang)}</dd></div>}
-            {time && <div><dt>{L.time}</dt><dd>{time}</dd></div>}
+            {d.date && <div data-rv><dt>{L.date}</dt><dd>{fmtDate(d.date, lang)}</dd></div>}
+            {time && <div data-rv><dt>{L.time}</dt><dd>{time}</dd></div>}
             {d.venue && (
-              <div><dt>{L.venue}</dt><dd>{d.venue}{d.address && <span className="xm-addr">{d.address}</span>}
+              <div data-rv><dt>{L.venue}</dt><dd>{d.venue}{d.address && <span className="xm-addr">{d.address}</span>}
                 {d.mapUrl && <a className="xm-link" href={d.mapUrl} target="_blank" rel="noopener noreferrer">{L.openMap} ↗</a>}</dd></div>
             )}
-            {d.dress && <div><dt>{L.dress}</dt><dd>{d.dress}</dd></div>}
+            {d.dress && <div data-rv><dt>{L.dress}</dt><dd>{d.dress}</dd></div>}
           </dl>
 
           {d.itinerary.length > 0 && (
-            <section className="xm-sec">
+            <section className="xm-sec" data-rv>
               <h2 className="xm-h2">{L.itinerary}</h2>
               <ol className="xm-itin">
                 {d.itinerary.map((it, i) => (
-                  <li key={i}><span className="xm-itin-t">{/^\d{2}:\d{2}$/.test(it.time) ? fmtTime(it.time, lang) : it.time}</span><span className="xm-itin-i">{it.item}</span></li>
+                  <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{/^\d{2}:\d{2}$/.test(it.time) ? fmtTime(it.time, lang) : it.time}</span><span className="xm-itin-i">{it.item}</span></li>
                 ))}
               </ol>
             </section>
           )}
 
           {embed && (
-            <section className="xm-sec">
+            <section className="xm-sec" data-rv>
               <h2 className="xm-h2">{L.song}</h2>
               <div className={'xm-player xm-player-' + embed.kind}>
                 <iframe src={embed.src} title={L.song} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />
@@ -61,7 +67,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
 
           {d.note && <p className="xm-note">{d.note}</p>}
 
-          <div className="xm-card-foot">
+          <div className="xm-card-foot" data-rv>
             {d.rsvpBy && <p className="xm-rsvp">{L.rsvpBy} <strong>{fmtDate(d.rsvpBy, lang, false)}</strong></p>}
             {cal && <a className="xm-btn xm-btn-ghost xm-btn-sm" href={cal} target="_blank" rel="noopener noreferrer">{L.addCal}</a>}
           </div>
@@ -99,15 +105,16 @@ function SantaSignup({ v, lang, preview }: { v: CardView; lang: 'en' | 'ms'; pre
 
   return (
     <section className="xm-santa" aria-labelledby="xm-santa-h">
-      <p className="xm-eyebrow xm-eyebrow-gold">{L.santaEyebrow}</p>
-      <h2 id="xm-santa-h" className="xm-santa-h">{L.santaTitle}</h2>
+      <Gifts />
+      <p className="xm-eyebrow xm-eyebrow-gold" data-rv>{L.santaEyebrow}</p>
+      <h2 data-rv id="xm-santa-h" className="xm-santa-h">{L.santaTitle}</h2>
       <p className="xm-santa-lead">{L.santaLead}</p>
       <div className="xm-chips">
         {v.details.budget && <span className="xm-chip">{L.budget}: <strong>{v.details.budget}</strong></span>}
         <span className="xm-chip">{L.joined(joined, v.headcount)}</span>
       </div>
 
-      <div className="xm-tag">
+      <div className="xm-tag" data-rv>
         <span className="xm-tag-hole" aria-hidden="true" />
         {mine ? (
           <div className="xm-done">
