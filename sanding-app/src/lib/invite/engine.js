@@ -164,7 +164,7 @@ const NAME_FONTS={italianno:['Italianno',"'Italianno',cursive",'s'],greatvibes:[
 // the monogram fully visible and clear of other text, centring that actually moves the wording without
 // running into anything, and the names found and still clear in another font. Families with their own
 // (custom) monogram or centring are always in.
-const COVER_OK={font:new Set('akhbar akrilik akuarel alhambra anggur angsa anyaman azulejo bahagia baroque batik bauhaus bingkai buku bulan bungaraya bungatelur catur cermin chinoiserie debos deco dongeng editorial foto garis gerbang herb hibiskus hutan inai istana iznik jam jianzhi jubin kaca kalendar kaligrafi kalkir kampung kaset kerang kering kerongsang kertas kipas kolam komik konservatori kotak kraft kubah kunci label ladang lakaran lanskap lengkung lentera liar lili lilin lukisan majalah mancis marmar mawarhitam merak mihrab monogram monoline mughal muzium neon nouveau origami pasport pawagam payung pelamin peranakan pergola permaidani peta piksel pisang popup poskad pulau qandil quilling rama renda renda2 resit retro rimba riso rococo sakura sampul santorini satin sianotip silangkata sireh skrol songket sutera taman tasik teh tekan tekat tembikar tenun tezhip tiket timbul tingkap tipografi tirai tropika tulle ukiran vinyl warkah washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar filem potret'.split(' ')),mono:new Set('anyaman bulan bungatelur catur cermin chinoiserie dongeng herb hibiskus hutan inai jianzhi jubin kaca kaligrafi kampung kastil kerang kering kerongsang kertas kipas komik konservatori kubah kunci ladang lengkung lentera lukisan marmar mawarhitam merak mihrab monoline mughal muzium neon origami orkid pawagam payung pelamin peranakan pisang renda renda2 resit retro rimba riso sakura santorini satin sianotip sireh skrol tasik teh tekan telegram tembikar timbul tingkap tipografi tirai tulle ukiran washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar potret'.split(' ')),mid:new Set('anggur anyaman batik bungaraya catair catur cermin debos deco dongeng gerbang herb hutan jubin kaca kaligrafi kampung kastil kerang kerongsang kertas kolam komik konservatori kubah kunci ladang lakaran lanskap lengkung lili lilin lukisan marmar merak mihrab muzium nouveau orkid pawagam payung pelamin permaidani piksel pisang popup qandil renda renda2 resit riso rococo sakura satin sianotip songket taman tasik teh tekan tekat tembikar tezhip timbul tingkap tirai ukiran vinyl wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas'.split(' '))};
+const COVER_OK={font:new Set('akhbar akrilik akuarel alhambra anggur angsa anyaman azulejo bahagia baroque batik bauhaus bingkai buku bulan bungaraya bungatelur catur cermin chinoiserie debos deco dongeng editorial foto garis gerbang herb hibiskus hutan inai istana iznik jam jianzhi jubin kaca kalendar kaligrafi kalkir kampung kaset kerang kering kerongsang kertas kipas kolam komik konservatori kotak kraft kubah kunci label ladang lakaran lanskap lengkung lentera liar lili lilin lukisan majalah mancis marmar mawarhitam merak mihrab monogram monoline mughal muzium neon nouveau origami pasport pawagam payung pelamin peranakan pergola permaidani peta piksel pisang popup poskad pulau qandil quilling rama renda renda2 resit retro rimba riso rococo sakura sampul santorini satin sianotip silangkata sireh skrol songket sutera taman tasik teh tekan tekat tembikar tenun tezhip tiket timbul tingkap tipografi tirai tropika tulle ukiran vinyl warkah washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar filem potret manik'.split(' ')),mono:new Set('anyaman bulan bungatelur catur cermin chinoiserie dongeng herb hibiskus hutan inai jianzhi jubin kaca kaligrafi kampung kastil kerang kering kerongsang kertas kipas komik konservatori kubah kunci ladang lengkung lentera lukisan marmar mawarhitam merak mihrab monoline mughal muzium neon origami orkid pawagam payung pelamin peranakan pisang renda renda2 resit retro rimba riso sakura santorini satin sianotip sireh skrol tasik teh tekan telegram tembikar timbul tingkap tipografi tirai tulle ukiran washi wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru kelip ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas mekar potret'.split(' ')),mid:new Set('anggur anyaman batik bungaraya catair catur cermin debos deco dongeng gerbang herb hutan jubin kaca kaligrafi kampung kastil kerang kerongsang kertas kolam komik konservatori kubah kunci ladang lakaran lanskap lengkung lili lilin lukisan marmar merak mihrab muzium nouveau orkid pawagam payung pelamin permaidani piksel pisang popup qandil renda renda2 resit riso rococo sakura satin sianotip songket taman tasik teh tekan tekat tembikar tezhip timbul tingkap tirai ukiran vinyl wau wayang melur kerawang limar saji rampai bungaemas manggar kompang tanjak perahu awan pamor sayong muqarnas astrolab khatam ebru ufuk fasad mozek bayang aura guntingan diorama bugenvil kantan rotan embun cap kenangan pentas'.split(' '))};
 const coverOk=(fam,opt)=>!!(FAMILIES[fam]?.custom?.[opt]||COVER_OK[opt].has(fam));
 // the couple's monogram as HTML: their own initials (o.jawi, any script) or the first letters of the cover names
 // the couple's own monogram artwork (an uploaded transparent PNG). It is drawn as a mask filled with the colour
@@ -9725,6 +9725,114 @@ FAMILY({key:'manggar',name:'Bunga Manggar',meaning:'Palm-blossom procession',
 })()}catch(e){console.error("family manggar failed",e)}
 
 
+/* ===== family: manik ===== */
+try{(()=>{
+/* manik (2026-12-10): Manik Mutiara, beaded pearl couture on organza.
+   Answers the trend for tactile luxury cards; the motifs and layout are our own:
+   - a sirih leaf (or a round locket ringed with pearl scallops) outlined in hand-sewn beads: a row of pearls, a row of gold seed beads inside it and
+     a finer row of small pearls, each bead a shaded sphere with its own highlight; a pearl drop hangs from the leaf;
+   - the ground is organza: a fine weave, a diagonal sheen and a few scattered sequins;
+   - a strand of pearls is swagged across the foot of the cover.
+   Cover: tap "Leraikan Manik"; the strand unthreads, its pearls falling one after another, and the cover fades.
+   On the page the outline sews itself in, bead by bead.
+   Skin: organza-white cards edged top and bottom with a row of pearls, script headings. */
+needFont('Corinthia:wght@400;700');
+needFont('Tenor Sans');
+const mnC={};let mnN=0;
+const mnF=v=>(+v).toFixed(1);
+const mnLay=th=>th.c.lay||'sirih';
+
+/* walk a closed polyline and put a point every `step` along it */
+const mnSample=(pts,step,closed=true)=>{const P=closed?[...pts,pts[0]]:pts,out=[];let carry=0;
+  for(let i=0;i<P.length-1;i++){const [x0,y0]=P[i],[x1,y1]=P[i+1],L=Math.hypot(x1-x0,y1-y0);let d=carry;
+    while(d<L){out.push([x0+(x1-x0)*d/L,y0+(y1-y0)*d/L]);d+=step}carry=d-L}
+  return out};
+const mnScale=(pts,s,cx,cy)=>pts.map(([x,y])=>[cx+(x-cx)*s,cy+(y-cy)*s]);
+/* cubic segments [x0,y0,c1x,c1y,c2x,c2y,x1,y1,...] to a dense polyline */
+const mnBez=d=>{const pts=[];let [x,y]=d;for(let i=2;i<d.length;i+=6){const [a,b,c,e,f,g]=d.slice(i,i+6);
+    for(let k=1;k<=40;k++){const t=k/40,u=1-t;pts.push([u*u*u*x+3*u*u*t*a+3*u*t*t*c+t*t*t*f,u*u*u*y+3*u*u*t*b+3*u*t*t*e+t*t*t*g])}x=f;y=g}
+  return pts};
+/* the sirih leaf, point up: broad convex sides, round lobes and a shallow notch at the stalk */
+const mnLeaf=()=>mnBez('150 30 166 66 262 108 264 186 266 250 218 282 180 274 166 271 155 262 150 252 145 262 134 271 120 274 82 282 34 250 36 186 38 108 134 66 150 30'.split(' ').map(Number));
+/* the locket: a round medallion */
+const mnLoket=()=>{const p=[];for(let i=0;i<200;i++){const t=i/200*Math.PI*2;p.push([150+112*Math.sin(t),168-112*Math.cos(t)])}return p};
+const MN_SHAPE={sirih:{pts:mnLeaf,cx:150,cy:176,drop:[150,252]},loket:{pts:mnLoket,cx:150,cy:168,drop:[150,280]}};
+
+/* the beaded outline; viewBox 300 x 340 */
+const mnSVG=(c,lay,ini,cls='')=>{const k='s'+lay+cls+ini+Object.values(c).join('');if(mnC[k])return mnC[k];
+  const S=MN_SHAPE[lay]||MN_SHAPE.sirih,base=S.pts(),id='mn'+(++mnN);
+  const outer=mnSample(base,10.6),seeds=mnSample(mnScale(base,.87,S.cx,S.cy),6.4),inner=mnSample(mnScale(base,.79,S.cx,S.cy),8.4);
+  let i=0;const bead=(x,y,r,g)=>`<circle class="mnk-bd" style="--i:${i++}" cx="${mnF(x)}" cy="${mnF(y)}" r="${r}" fill="url(#${id}${g})"/>`;
+  const [dx,dy]=S.drop;
+  let sc='';if(lay==='loket')for(let j=0;j<16;j++){const a0=j/16*Math.PI*2;for(let q=1;q<6;q++){const a=a0+q/6*(Math.PI*2/16),rr=124+Math.sin(q/6*Math.PI)*12;sc+=bead(150+rr*Math.sin(a),168-rr*Math.cos(a),2.3,'p')}sc+=bead(150+126*Math.sin(a0),168-126*Math.cos(a0),2.6,'g')}
+  // the drop: three seed beads and a teardrop pearl hanging from the leaf
+  const drop=`<g class="mnk-drop">${[0,1,2].map(j=>`<circle cx="${dx}" cy="${dy+7+j*6.4}" r="2.4" fill="url(#${id}g)"/>`).join('')}
+    <path d="M${dx} ${dy+24}C${dx+7} ${dy+32} ${dx+9} ${dy+40} ${dx} ${dy+46}C${dx-9} ${dy+40} ${dx-7} ${dy+32} ${dx} ${dy+24}Z" fill="url(#${id}p)"/></g>`;
+  const svg=`<svg class="mnk-svg${cls}" viewBox="0 0 300 ${lay==='loket'?330:300}" aria-hidden="true"><defs>
+    <radialGradient id="${id}p" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="${c.plh}"/><stop offset=".35" stop-color="${c.pl}"/><stop offset="1" stop-color="${c.pls}"/></radialGradient>
+    <radialGradient id="${id}g" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fff8e4"/><stop offset=".4" stop-color="${c.sd}"/><stop offset="1" stop-color="${c.sds}"/></radialGradient></defs>
+    <g class="mnk-n">${sc}</g><g class="mnk-o">${outer.map(([x,y])=>bead(x,y,4.6,'p')).join('')}</g><g class="mnk-s">${seeds.map(([x,y])=>bead(x,y,2.3,'g')).join('')}</g>
+    <g class="mnk-n">${inner.map(([x,y])=>bead(x,y,2.6,'p')).join('')}</g>${drop}
+    ${ini?`<text x="${S.cx}" y="${S.cy+20}" text-anchor="middle" class="mnk-ini" fill="${c.ini}">${esc(ini)}</text>`:''}</svg>`;
+  return mnC[k]=svg};
+
+/* the swag strand across the foot of the cover; each pearl falls on its own */
+const mnStrand=c=>{const id='mn'+(++mnN),pts=[];for(let t=0;t<=1.0001;t+=1/40){const x=-6+312*t,y=6+48*4*t*(1-t);pts.push([x,y])}
+  return `<svg class="mnk-str" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="${id}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="${c.plh}"/><stop offset=".35" stop-color="${c.pl}"/><stop offset="1" stop-color="${c.pls}"/></radialGradient></defs>
+    ${pts.map(([x,y],i)=>`<circle style="--i:${i}" cx="${mnF(x)}" cy="${mnF(y)}" r="4.4" fill="url(#${id})"/>`).join('')}</svg>`};
+
+/* the organza: a fine weave and a few sequins */
+const mnWeave=c=>{const k='w'+c.wv;return mnC[k]||(mnC[k]=K.uri(`<svg ${NS} width="4" height="4" viewBox="0 0 4 4"><path d="M0 .5H4M.5 0V4" stroke="${c.wv}" stroke-width=".6"/></svg>`))};
+const mnSeq=c=>{const k='q'+c.sq;return mnC[k]||(mnC[k]=K.uri(`<svg ${NS} width="180" height="220" viewBox="0 0 180 220"><g fill="${c.sq}"><circle cx="22" cy="30" r="2.2"/><circle cx="140" cy="18" r="1.6"/><circle cx="96" cy="88" r="2"/><circle cx="12" cy="150" r="1.5"/><circle cx="160" cy="132" r="2.3"/><circle cx="70" cy="196" r="1.7"/></g><g fill="#fff" opacity=".8"><circle cx="21.3" cy="29.2" r=".7"/><circle cx="95.4" cy="87.3" r=".6"/><circle cx="159.2" cy="131.2" r=".7"/></g></svg>`))};
+const mnV=c=>`--mnwv:${mnWeave(c)};--mnsq:${mnSeq(c)};--mnpl:${c.pl};--mnpls:${c.pls};--mnplh:${c.plh};--mnnm:${c.nm};--mnlab:${c.lab}`;
+const mnWhen=o=>o.date?esc(fmtDate(o.date,o.lang)):'';
+const mnNames=(n1,n2,tag)=>`<${tag} class="mnk-names" style="--nl:${Math.max(6,String(n1).length,String(n2).length)}"><span>${esc(n1)}</span><i>&amp;</i><span>${esc(n2)}</span></${tag}>`;
+
+FAMILY({key:'manik',name:'Manik Mutiara',meaning:'Pearls sewn on organza',
+  blurb:'A sirih leaf or a locket sewn in pearls and gold seed beads on sheer organza; a strand of pearls unthreads to open it.',
+  fonts:{d:"'Tenor Sans', sans-serif",s:"'Corinthia', cursive",b:"'Tenor Sans', sans-serif"},ms:1500,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=mnLay(th),tm=typeof timeRange==='function'?timeRange(o.start,o.end,o.lang):'';
+    return `<section class="page pg-manik mnk-${lay}" style="${mnV(th.c)}"><div class="mnk-fold">
+      <p class="mnk-ev reveal">${ev(o,L)}</p>
+      <div class="mnk-mw">${mnSVG(th.c,lay,K.initials(o).join(''),' sew')}</div>
+      <div class="mnk-txt"><div class="reveal d1">${mnNames(n1,n2,'h1')}</div><p class="mnk-date reveal d2">${mnWhen(o)}</p>${o.venue?`<p class="mnk-ven reveal d2">${esc(o.venue)}</p>`:''}</div></div>
+      <div class="mnk-more">${o.bismillah?'<p class="mnk-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}${o.hijri?`<p class="mnk-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="mnk-tm">${tm}</p>`:''}
+        <a class="mnk-btn" data-go="when" href="#">${en?'Date & venue':'Tarikh & tempat'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=mnLay(th);
+    return `<div class="cover cv-manik mnk-${lay}" style="${mnV(th.c)}">
+      <p class="mnk-ev">${ev(o,L)}</p>
+      <div class="mnk-mw">${mnSVG(th.c,lay,K.initials(o).join(''))}</div>
+      <div class="mnk-txt">${mnNames(n1,n2,'p')}<p class="mnk-date">${mnWhen(o)}</p></div>
+      <div class="mnk-foot">${guest?`<p class="mnk-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="mnk-open" ${attr}>${en?'Unthread the pearls':'Leraikan Manik'}</${tag}></div>
+      ${mnStrand(th.c)}</div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+mnV(th.c);const sc=$('.scroller',el),pg=$('.pg-manik',el);
+    const fit=()=>{if(sc&&pg&&sc.clientHeight>300)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    const ph=$('.couple-ph.front',el),more=pg&&$('.mnk-more',pg);if(ph&&more){more.prepend(ph);ph.classList.add('mnk-ph')}
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // pl/pls/plh the pearl, its shade and highlight; sd/sds the gold seed beads; wv the organza weave, sq the sequins;
+  // ini the initials inside the leaf, nm the names, lab the quieter words
+  themes:[
+    {k:'blush',n:'Blush',desc:'Ivory pearls on blush organza',c:{show:1,lay:'sirih',ground:'#f4e3df',sheet:'#fffbf9',ink:'#3e2c2c',accent:'#9a5a5e',gold:'#b8916a',pagefg:'#4a3232',
+      pl:'#f7f1ea',pls:'#c9b6ab',plh:'#ffffff',sd:'#d8b77a',sds:'#8c6a34',wv:'#ead2cc',sq:'#e9c6a6',ini:'#9a5a5e',nm:'#7c4448',lab:'#9a7a72'}},
+    {k:'gading',n:'Gading',desc:'Pearls on ivory organza',c:{show:1,lay:'loket',ground:'#f5f0e6',sheet:'#fffdf8',ink:'#33302a',accent:'#8a7448',gold:'#b8975a',pagefg:'#3a352c',
+      pl:'#fbf8f2',pls:'#cdbfa8',plh:'#ffffff',sd:'#d9b872',sds:'#876530',wv:'#ebe3d2',sq:'#e2cfa2',ini:'#8a7448',nm:'#6a5530',lab:'#8f846c'}},
+    {k:'champagne',n:'Champagne',desc:'Pearls on champagne organza',c:{show:1,lay:'sirih',ground:'#eedfc8',sheet:'#fffaf1',ink:'#3a3024',accent:'#8c6a3a',gold:'#a8823e',pagefg:'#3e3224',
+      pl:'#fbf5ea',pls:'#c7b192',plh:'#ffffff',sd:'#cfa65a',sds:'#7c5a22',wv:'#e3d1b4',sq:'#d9b97a',ini:'#8c6a3a',nm:'#6e5028',lab:'#8f7a5c'}},
+    {k:'sage',n:'Sage',desc:'Pearls on sage organza',c:{show:1,lay:'loket',ground:'#e3e8dc',sheet:'#fbfcf8',ink:'#2c342a',accent:'#5d7356',gold:'#a8925a',pagefg:'#303a2c',
+      pl:'#fbfbf6',pls:'#b9c0ad',plh:'#ffffff',sd:'#d3b674',sds:'#836530',wv:'#d6ddcc',sq:'#cfd8c2',ini:'#5d7356',nm:'#4a5e44',lab:'#7a8670'}},
+    {k:'biru',n:'Biru Debu',desc:'Pearls on dusty blue organza',c:{show:1,lay:'sirih',ground:'#dfe6ee',sheet:'#fbfcfe',ink:'#26303c',accent:'#4e6684',gold:'#a8925e',pagefg:'#2a3444',
+      pl:'#fbfbfa',pls:'#b4bfcc',plh:'#ffffff',sd:'#d6bb7e',sds:'#866832',wv:'#d2dbe6',sq:'#c8d4e2',ini:'#4e6684',nm:'#3e5470',lab:'#76849a'}},
+    {k:'lilac',n:'Lilac',desc:'Pearls on lilac organza',c:{show:1,lay:'loket',ground:'#ebe3f0',sheet:'#fdfbfe',ink:'#332a3c',accent:'#7a5e94',gold:'#ad9160',pagefg:'#382c44',
+      pl:'#fcfafb',pls:'#c4b6cc',plh:'#ffffff',sd:'#d6b97c',sds:'#866632',wv:'#e0d5e8',sq:'#dccbe6',ini:'#7a5e94',nm:'#634a7c',lab:'#8a7c96'}},
+    {k:'hitam',n:'Hitam',desc:'Pearls on black organza',c:{show:1,lay:'sirih',ground:'#17161a',sheet:'#fbf9f5',ink:'#26242a',accent:'#4a4250',gold:'#cdb07a',pagefg:'#efe9df',
+      pl:'#f6f1e8',pls:'#8e8780',plh:'#ffffff',sd:'#d9b872',sds:'#7a5a24',wv:'#222126',sq:'#5a5560',ini:'#f1e6d2',nm:'#f4ecdf',lab:'#c9b998'}},
+    {k:'moka',n:'Moka',desc:'Pearls on mocha organza',c:{lay:'loket',ground:'#4a3a32',sheet:'#fcf8f3',ink:'#33281f',accent:'#6e5444',gold:'#d6b47a',pagefg:'#f3e9dc',
+      pl:'#f8f2e8',pls:'#a8988a',plh:'#ffffff',sd:'#ddbd7a',sds:'#7d5c26',wv:'#54433a',sq:'#7a665a',ini:'#f3e6d0',nm:'#f6ecdc',lab:'#d6c09a'}},
+  ]});
+
+})()}catch(e){console.error("family manik failed",e)}
+
+
 /* ===== family: marmar ===== */
 try{(()=>{
 /* marmar: a polished marble tablet lying on linen, the names cut into it and gilded.
@@ -15297,6 +15405,110 @@ FAMILY({key:'tekan',name:'Bunga Tekan',meaning:'Pressed flowers',
 })()}catch(e){console.error("family tekan failed",e)}
 
 
+/* ===== family: tekat ===== */
+try{(()=>{
+/* tekat (2026-12-10): Tekat Silang, a cross-stitch sampler on aida cloth.
+   Answers the trend for stitched and hand-made cards; distinct from Sulaman (free embroidery in a hoop) because here
+   everything is counted work on a strict grid, generated, not drawn:
+   - the couple's names and the date are set in a stitched pixel alphabet, every lit cell one X-stitch whose top leg
+     lies over the under leg, so the thread reads as thread;
+   - bands of ketupat (woven diamonds) or bunga cengkih run across the top and the foot, inside a running border;
+   - the cloth is aida: a soft grid of woven blocks with the holes showing.
+   Cover: tap "Buka Tekat"; the stitches are unpicked from the bottom row up and the cloth fades.
+   On the page the sampler sews itself in again, row by row from the top.
+   Skin: aida cards with a dashed running-stitch edge and pixel headings. */
+needFont('Pixelify Sans:wght@400;500;600');
+needFont('Nunito:wght@400;600;700');
+const tkC={};
+/* 5 x 7 letters and figures, one string of 0/1 per row */
+const TK_G=(()=>{const g={};`A 01110 10001 10001 11111 10001 10001 10001|B 11110 10001 10001 11110 10001 10001 11110|C 01110 10001 10000 10000 10000 10001 01110|D 11100 10010 10001 10001 10001 10010 11100|E 11111 10000 10000 11110 10000 10000 11111|F 11111 10000 10000 11110 10000 10000 10000|G 01110 10001 10000 10111 10001 10001 01111|H 10001 10001 10001 11111 10001 10001 10001|I 01110 00100 00100 00100 00100 00100 01110|J 00111 00010 00010 00010 00010 10010 01100|K 10001 10010 10100 11000 10100 10010 10001|L 10000 10000 10000 10000 10000 10000 11111|M 10001 11011 10101 10101 10001 10001 10001|N 10001 10001 11001 10101 10011 10001 10001|O 01110 10001 10001 10001 10001 10001 01110|P 11110 10001 10001 11110 10000 10000 10000|Q 01110 10001 10001 10001 10101 10010 01101|R 11110 10001 10001 11110 10100 10010 10001|S 01111 10000 10000 01110 00001 00001 11110|T 11111 00100 00100 00100 00100 00100 00100|U 10001 10001 10001 10001 10001 10001 01110|V 10001 10001 10001 10001 10001 01010 00100|W 10001 10001 10001 10101 10101 10101 01010|X 10001 10001 01010 00100 01010 10001 10001|Y 10001 10001 01010 00100 00100 00100 00100|Z 11111 00001 00010 00100 01000 10000 11111|- 00000 00000 00000 11111 00000 00000 00000|' 00100 00100 01000 00000 00000 00000 00000|. 00000 00000 00000 00000 00000 01100 01100|0 01110 10001 10011 10101 11001 10001 01110|1 00100 01100 00100 00100 00100 00100 01110|2 01110 10001 00001 00010 00100 01000 11111|3 11111 00010 00100 00010 00001 10001 01110|4 00010 00110 01010 10010 11111 00010 00010|5 11111 10000 11110 00001 00001 10001 01110|6 00110 01000 10000 11110 10001 10001 01110|7 11111 00001 00010 00100 01000 01000 01000|8 01110 10001 10001 01110 10001 10001 01110|9 01110 10001 10001 01111 00001 00010 01100`
+  .split('|').forEach(s=>{const [k,...r]=s.split(' ');g[k]=r});return g})();
+/* 3 x 5 figures for the date */
+const TK_D=(()=>{const g={};'0 111 101 101 101 111|1 010 110 010 010 111|2 111 001 111 100 111|3 111 001 111 001 111|4 101 101 111 001 001|5 111 100 111 001 111|6 111 100 111 101 111|7 111 001 001 001 001|8 111 101 111 101 111|9 111 101 111 001 111|. 000 000 000 000 010'.split('|').forEach(s=>{const [k,...r]=s.split(' ');g[k]=r});return g})();
+const tkPlain=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9 '\-.]/g,'');
+
+/* lay the whole sampler out on a grid, then draw it as X-stitches, one group per row */
+const tkGrid=(o,c,lay)=>{const [n1,n2]=coverNames(o),a=tkPlain(n1),b=tkPlain(n2);
+  const tw=s=>s.length*6-1,W=Math.max(52,tw(a)+8,tw(b)+8),cells=new Map();
+  const put=(x,y,col)=>cells.set(x+','+y,col);
+  const text=(s,y,col)=>{let x=Math.floor((W-tw(s))/2);for(const ch of s){const g=TK_G[ch];if(g)g.forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='1')put(x+i,y+j,col)}));x+=6}};
+  const d=o.date?new Date(o.date+'T00:00:00'):null,ds=d&&!isNaN(d)?`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`:'';
+  const dw=[...ds].reduce((n,ch)=>n+(ch==='.'?2:4),0)-1;
+  // the running border, one cell in
+  for(let x=1;x<W-1;x++){if(x%2)put(x,1,'t2'),put(x,55,'t2')}for(let y=1;y<56;y++){if(y%2)put(1,y,'t2'),put(W-2,y,'t2')}
+  // the bands of motifs
+  const band=y0=>{const n=Math.floor((W-6)/8),x0=Math.floor((W-n*8)/2)+1;for(let m=0;m<n;m++){const ox=x0+m*8;
+    for(let j=0;j<7;j++)for(let i=0;i<7;i++){const dx=Math.abs(i-3),dy=Math.abs(j-3);
+      if(lay==='cengkih'){if((i===3&&j>0&&j<6)||(j===3&&i>0&&i<6))put(ox+i,y0+j,dx+dy===0?'t3':'t2');else if(dx===2&&dy===2)put(ox+i,y0+j,'t3')}
+      else{if(dx+dy===3)put(ox+i,y0+j,'t2');else if(dx+dy===0||(dx+dy===1&&m%2))put(ox+i,y0+j,'t3')}}
+    if(m<n-1)put(ox+7,y0+3,'t3')}};
+  band(4);band(46);
+  text(a,13,'t1');text(b,28,'t1');
+  // between the names: a small bunga cengkih with two leaves
+  [[0,0,'t3'],[0,-1,'t2'],[0,1,'t2'],[-1,0,'t2'],[1,0,'t2'],[-3,1,'lf'],[-2,0,'lf'],[3,1,'lf'],[2,0,'lf']].forEach(([i,j,col])=>put(Math.floor(W/2)+i,23+j,col));
+  let x=Math.floor((W-dw)/2);for(const ch of ds){const g=TK_D[ch];if(g)g.forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='1')put(x+i,38+j,'t2')}));x+=ch==='.'?2:4}
+  return {W,H:57,cells}};
+const tkSVG=(o,c,lay,cls='')=>{const [n1,n2]=coverNames(o),k='s'+lay+cls+n1+'|'+n2+o.date+Object.values(c).join('');if(tkC[k])return tkC[k];
+  const {W,H,cells}=tkGrid(o,c,lay),u=6,rows={};
+  cells.forEach((col,key)=>{const [x,y]=key.split(',').map(Number);(rows[y]||(rows[y]={}))[col]=((rows[y]||{})[col]||'')+`${x},`});
+  let g='';Object.keys(rows).map(Number).sort((a,b)=>a-b).forEach(y=>{let under='',over='';
+    Object.entries(rows[y]).forEach(([col,xs])=>{let du='',dov='';xs.split(',').filter(Boolean).forEach(xx=>{const x0=xx*u+1.1,x1=xx*u+u-1.1,y0=y*u+1.1,y1=y*u+u-1.1;
+        du+=`M${x0} ${y0}L${x1} ${y1}`;dov+=`M${x1} ${y0}L${x0} ${y1}`});
+      under+=`<path d="${du}" stroke="${c[col+'d']}"/>`;over+=`<path d="${dov}" stroke="${c[col]}"/>`});
+    g+=`<g class="tks-r" style="--r:${y}">${under}${over}</g>`});
+  const svg=`<svg class="tks-svg${cls}" viewBox="0 0 ${W*u} ${H*u}" role="img" aria-label="${esc(n1)} &amp; ${esc(n2)}"><g fill="none" stroke-width="2.1" stroke-linecap="round">${g}</g></svg>`;
+  return tkC[k]=svg};
+/* the aida cloth: woven blocks with the holes between them */
+const tkAida=c=>{const k='a'+c.cloth+c.hole;return tkC[k]||(tkC[k]=K.uri(`<svg ${NS} width="6" height="6" viewBox="0 0 6 6"><rect width="6" height="6" fill="${c.cloth}"/><rect x=".6" y=".6" width="4.8" height="4.8" rx="1.2" fill="${c.block}"/><circle cx="0" cy="0" r=".75" fill="${c.hole}"/><circle cx="6" cy="0" r=".75" fill="${c.hole}"/><circle cx="0" cy="6" r=".75" fill="${c.hole}"/><circle cx="6" cy="6" r=".75" fill="${c.hole}"/></svg>`))};
+const tkIcon=c=>{const k='i'+c.t2+c.t3;if(tkC[k])return tkC[k];let p='';
+  [[3,1],[3,2],[3,4],[3,5],[1,3],[2,3],[4,3],[5,3]].forEach(([i,j])=>p+=`<path d="M${i*5+1} ${j*5+1}l3 3M${i*5+4} ${j*5+1}l-3 3" stroke="${c.t2}"/>`);
+  p+=`<path d="M16 16l3 3M19 16l-3 3" stroke="${c.t3}"/>`;return tkC[k]=K.uri(`<svg ${NS} width="35" height="35" viewBox="0 0 35 35"><g stroke-width="1.6" stroke-linecap="round">${p}</g></svg>`)};
+const tkV=c=>`--tkaida:${tkAida(c)};--tkic:${tkIcon(c)};--tkt1:${c.t1};--tkt2:${c.t2};--tklab:${c.lab};--tkbt:${c.bt||c.t1}`;
+const tkWhen=o=>o.date?esc(fmtDate(o.date,o.lang)):'';
+
+FAMILY({key:'tekat',name:'Tekat Silang',meaning:'A cross-stitch sampler',
+  blurb:'Your names and date counted out in cross-stitch on aida cloth, between bands of ketupat or bunga cengkih.',
+  fonts:{d:"'Pixelify Sans', sans-serif",s:"'Pixelify Sans', sans-serif",b:"'Nunito', sans-serif"},ms:1300,
+  page(o,th,L){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=th.c.lay||'ketupat',tm=typeof timeRange==='function'?timeRange(o.start,o.end,o.lang):'';
+    return `<section class="page pg-tekat" style="${tkV(th.c)}"><div class="tks-fold">
+      <p class="tks-ev reveal">${ev(o,L)}</p>
+      <div class="tks-sw"><h1 class="tks-sr">${esc(n1)} &amp; ${esc(n2)}</h1>${tkSVG(o,th.c,lay,' sew')}</div>
+      <div class="tks-txt"><p class="tks-date reveal d2">${tkWhen(o)}</p>${o.venue?`<p class="tks-ven reveal d2">${esc(o.venue)}</p>`:''}</div></div>
+      <div class="tks-more">${o.bismillah?'<p class="tks-bis">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>':''}${o.hijri?`<p class="tks-hj">${esc(o.hijri)}</p>`:''}${tm?`<p class="tks-tm">${tm}</p>`:''}
+        <a class="tks-btn" data-go="when" href="#">${en?'Date & venue':'Tarikh & tempat'}</a></div></section>`},
+  cover(o,th,L,guest,tag,attr){const [n1,n2]=coverNames(o),en=o.lang==='en',lay=th.c.lay||'ketupat';
+    return `<div class="cover cv-tekat" style="${tkV(th.c)}">
+      <p class="tks-ev">${ev(o,L)}</p>
+      <div class="tks-sw"><p class="tks-sr">${esc(n1)} &amp; ${esc(n2)}</p>${tkSVG(o,th.c,lay)}</div>
+      <div class="tks-foot">${guest?`<p class="tks-to"><small>${L.dear}</small><b>${esc(guest)}</b></p>`:''}<${tag} class="tks-open" ${attr}>${en?'Open the sampler':'Buka Tekat'}</${tag}></div></div>`},
+  skin(el,o,th,L){K.cards(el);el.style.cssText+=';'+tkV(th.c);const sc=$('.scroller',el),pg=$('.pg-tekat',el);
+    const fit=()=>{if(sc&&pg&&sc.clientHeight>300)pg.style.setProperty('--fh',sc.clientHeight+'px')};fit();if(sc&&typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(sc);
+    const ph=$('.couple-ph.front',el),more=pg&&$('.tks-more',pg);if(ph&&more){more.prepend(ph);ph.classList.add('tks-ph')}
+    $$('[data-go]',el).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const s=$(`[data-s="${a.dataset.go}"]`,el);if(s&&sc)sc.scrollTo({top:s.offsetTop+s.offsetParent.offsetTop-10,behavior:'smooth'})}))},
+  // cloth/block/hole the aida; t1 the names thread, t2 the bands and border, t3 the accents, lf the leaves, each with a darker
+  // under-leg (…d); lab the quieter words
+  themes:[
+    {k:'merah',n:'Merah Klasik',desc:'Red thread on white aida',c:{show:1,lay:'ketupat',ground:'#f7f4ee',sheet:'#fdfbf7',ink:'#2e2624',accent:'#a3202c',gold:'#a3202c',pagefg:'#3a2a28',
+      cloth:'#ece7dc',block:'#faf7f1',hole:'#d6cfc0',t1:'#b3222e',t1d:'#7d121c',t2:'#b3222e',t2d:'#7d121c',t3:'#2f6a44',t3d:'#1c4a2e',lf:'#3d7a50',lfd:'#25543a',lab:'#7a5a52'}},
+    {k:'nila',n:'Nila',desc:'Indigo thread on natural aida',c:{show:1,lay:'cengkih',ground:'#efe9dd',sheet:'#fbf8f1',ink:'#232838',accent:'#2c3e7a',gold:'#2c3e7a',pagefg:'#262c40',
+      cloth:'#e2dacb',block:'#f3eee3',hole:'#cbbfab',t1:'#2c3e7a',t1d:'#1a2654',t2:'#4a62a8',t2d:'#2c3e7a',t3:'#c0802e',t3d:'#8a5616',lf:'#4c7a5a',lfd:'#2e5a3c',lab:'#6a6a7a'}},
+    {k:'kebun',n:'Kebun',desc:'Green and rose thread on cream aida',c:{show:1,lay:'cengkih',ground:'#f4f1e6',sheet:'#fcfbf5',ink:'#28302a',accent:'#2f6a44',gold:'#b8475a',pagefg:'#2c362e',
+      cloth:'#e8e3d3',block:'#f8f5ea',hole:'#d1c9b4',t1:'#2f6a44',t1d:'#1c4a2e',t2:'#c4566a',t2d:'#8e3446',t3:'#d9a43a',t3d:'#9c701a',lf:'#4f8a5c',lfd:'#2e6040',lab:'#6c6a58'}},
+    {k:'emas',n:'Emas',desc:'Gold and maroon thread on ivory aida',c:{show:1,lay:'ketupat',ground:'#f6f0e2',sheet:'#fdfaf2',ink:'#33281e',accent:'#7a1e2a',gold:'#b08430',pagefg:'#3a2c20',
+      cloth:'#e9dfc9',block:'#f9f3e5',hole:'#d3c5a6',t1:'#7a1e2a',t1d:'#521018',t2:'#c4952e',t2d:'#8a6414',t3:'#7a1e2a',t3d:'#521018',lf:'#5a7a44',lfd:'#3a5a2a',lab:'#7c6a4e'}},
+    {k:'jambu',n:'Jambu',desc:'Pink and teal thread on white aida',c:{show:1,lay:'cengkih',ground:'#f9f1f0',sheet:'#fffbfa',ink:'#3a2a2e',accent:'#c04a6e',gold:'#2a8080',pagefg:'#40282e',
+      cloth:'#efe3e1',block:'#fdf8f7',hole:'#dccbc8',t1:'#c04a6e',t1d:'#8c2a4a',t2:'#2a8080',t2d:'#185a5a',t3:'#e0a23a',t3d:'#a8741a',lf:'#3a8a6a',lfd:'#22604a',lab:'#8a6a70'}},
+    {k:'ungu',n:'Ungu',desc:'Plum thread on lavender aida',c:{show:1,lay:'ketupat',ground:'#f0ebf3',sheet:'#fcfafd',ink:'#2e2636',accent:'#6a3a7a',gold:'#6a3a7a',pagefg:'#33283c',
+      cloth:'#e2dae8',block:'#f6f2f8',hole:'#cdc1d6',t1:'#6a3a7a',t1d:'#46224f',t2:'#9a6aaa',t2d:'#6a3a7a',t3:'#d08a3a',t3d:'#965e1a',lf:'#5a8a62',lfd:'#386040',lab:'#7a6c84'}},
+    {k:'malam',n:'Malam',desc:'Cream and gold thread on black aida',c:{show:1,lay:'cengkih',ground:'#1c1b1e',sheet:'#fbf8f2',ink:'#26242a',accent:'#4a3e5a',gold:'#d8b062',pagefg:'#f1ebe0',
+      cloth:'#1f1e22',block:'#2a292e',hole:'#141316',bt:'#2a2630',t1:'#f3ead8',t1d:'#b8ab92',t2:'#d8b062',t2d:'#9a7a36',t3:'#d0566a',t3d:'#963446',lf:'#6aa07a',lfd:'#447a54',lab:'#c9bb9a'}},
+    {k:'koko',n:'Koko',desc:'Rust thread on oatmeal aida',c:{lay:'ketupat',ground:'#ece3d4',sheet:'#fbf7f0',ink:'#33281f',accent:'#9a4a22',gold:'#9a4a22',pagefg:'#3a2c22',
+      cloth:'#ded2bd',block:'#efe6d6',hole:'#c6b79c',t1:'#9a4a22',t1d:'#6a2e12',t2:'#5a6a3a',t2d:'#3c4a24',t3:'#c98a2e',t3d:'#8e5e16',lf:'#5a7a44',lfd:'#3a5a2a',lab:'#7a6a56'}},
+  ]});
+
+})()}catch(e){console.error("family tekat failed",e)}
+
+
 /* ===== family: telegram ===== */
 try{(()=>{
 /* telegram (batch 2 redesign): the telegram form itself is the card, filling the screen. Printed in one ink on buff paper,
@@ -16940,7 +17152,7 @@ THEMES.forEach(t=>{THEME[t.id]=t});
 /* round-11 designs taken out of the gallery (2026-12-05), kept hidden as before */
 (()=>{const HIDE=['astrolab','pamor','saji','perahu','ufuk','guntingan','aura','fasad','sayong','mozek'];
   for(let i=THEMES.length;i--;)if(HIDE.includes(THEMES[i].fam))THEMES.splice(i,1)})();
-(()=>{const FIRST=['kenangan','pentas','mekar','filem','potret','kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
+(()=>{const FIRST=['kenangan','pentas','mekar','filem','potret','manik','tekat','kompang','limar','bungatelur','kaligrafi','tipografi','debos','istana','wau','wayang','inai','payung','kalendar','telegram','tiket','herb','monoline','bauhaus',
     'muqarnas','timbul','embun','bayang','bugenvil','cap','kerawang','manggar','kantan','tanjak','khatam','diorama','rampai','bungaemas','awan','rotan','kelip','ebru'];
   const marks=new Set(THEMES.filter(t=>t.c&&t.c.show).map(t=>t.fam));
   for(let i=THEMES.length;i--;){const t=THEMES[i];if(marks.has(t.fam)&&!(t.c&&t.c.show))THEMES.splice(i,1)}

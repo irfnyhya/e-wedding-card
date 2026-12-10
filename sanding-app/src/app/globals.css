@@ -10791,6 +10791,96 @@ tr:last-child td{border-bottom:0}
 .inv.fam-manggar.immersive .mgr-fold{opacity:var(--fade,1)}
 @media (prefers-reduced-motion: reduce){.inv .cv-manggar .mgr-head{animation:none!important}.inv .cv-manggar .mgr-art{transition:none}.inv.opening .cv-manggar .mgr-art{transform:none}}
 
+/* ===== manik (2026-12-10): Manik Mutiara, a sirih leaf sewn in pearls and seed beads on organza ===== */
+.inv .cv-manik,.inv .pg-manik,.fam-manik .scroller{background:var(--mnsq) 0 0/180px 220px repeat,linear-gradient(118deg,transparent 28%,rgba(255,255,255,.28) 44%,transparent 58%),var(--mnwv) 0 0/4px 4px repeat,var(--ground);color:var(--pagefg)}
+.inv .mnk-ev{position:absolute;z-index:3;left:8%;right:8%;top:5.5%;margin:0;text-align:center;font-family:"Tenor Sans",sans-serif;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mnlab)}
+.inv .mnk-mw{position:absolute;z-index:2;left:9%;right:9%;top:10%}
+.inv .mnk-loket .mnk-mw{left:10%;right:10%;top:10%}
+.inv .mnk-svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.14))}
+.inv .mnk-ini{font-family:"Corinthia",cursive;font-weight:700;font-size:66px;letter-spacing:-.02em}
+.inv .mnk-loket .mnk-ini{font-size:72px}
+.inv .mnk-txt{position:absolute;z-index:3;left:6%;right:6%;top:57%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inv .mnk-loket .mnk-txt{top:59.5%}
+.inv .mnk-names{margin:0;font-family:"Corinthia",cursive;font-weight:700;line-height:.95;color:var(--mnnm);display:flex;flex-direction:row;align-items:baseline;justify-content:center;column-gap:.18em;
+  --nfs:clamp(48px,15cqi,62px);font-size:min(var(--nfs),calc(88cqi/((var(--nl,7)*2 + 2)*.36)))}
+.inv .mnk-names span{white-space:nowrap}
+.inv .mnk-names i{font-style:normal;font-size:.6em;color:var(--mnlab)}
+.inv .mnk-date{margin:10px 0 0;font-family:"Tenor Sans",sans-serif;font-size:clamp(13px,3.9cqi,15px);letter-spacing:.2em;text-transform:uppercase;color:var(--pagefg)}
+.inv .mnk-ven{margin:5px 0 0;font-family:"Tenor Sans",sans-serif;font-size:13px;letter-spacing:.06em;color:var(--mnlab)}
+/* ---- cover ---- */
+.inv .cv-manik{overflow:hidden;transition:opacity .6s 1.15s}
+.inv .mnk-foot{position:absolute;z-index:4;left:8%;right:8%;bottom:9.5%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .4s}
+.inv .mnk-to{margin:0 0 12px;color:var(--pagefg)}
+.inv .mnk-to small{display:block;font-family:"Tenor Sans",sans-serif;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mnlab)}
+.inv .mnk-to b{display:block;font-family:"Corinthia",cursive;font-weight:700;font-size:34px;line-height:1.05;margin-top:2px}
+.inv .mnk-open,.inv .mnk-btn{position:relative;cursor:pointer;padding:12px 28px;border:0;border-radius:999px;white-space:nowrap;text-decoration:none;display:inline-block;
+  background:var(--sheet);color:var(--accent);font-family:"Tenor Sans",sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--mnpls) 70%,transparent),0 0 0 5px color-mix(in srgb,var(--sheet) 50%,transparent),0 10px 22px -12px rgba(0,0,0,.4)}
+.inv .mnk-open:focus-visible,.inv .mnk-btn:focus-visible{outline:2px solid var(--mnnm);outline-offset:7px}
+.inv .mnk-str{position:absolute;z-index:3;left:-2%;width:104%;bottom:1.5%;height:8%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.inv .mnk-str circle{transition:transform .75s cubic-bezier(.55,0,.9,.6) calc(var(--i) * 18ms),opacity .3s calc(var(--i) * 18ms + .5s)}
+.inv .cv-manik .mnk-mw,.inv .cv-manik .mnk-txt,.inv .cv-manik .mnk-ev{transition:opacity .6s .75s,transform 1s .6s}
+.inv.opening .cv-manik .mnk-str circle{transform:translateY(260px);opacity:0}
+.inv.opening .cv-manik .mnk-foot{opacity:0}
+.inv.opening .cv-manik .mnk-mw{opacity:0;transform:scale(1.06)}
+.inv.opening .cv-manik .mnk-txt,.inv.opening .cv-manik .mnk-ev{opacity:0}
+.inv.opening .cv-manik{opacity:0}
+
+/* ---- page: the outline sews itself in bead by bead ---- */
+.inv .pg-manik{justify-content:flex-start;padding:0 0 34px}
+.inv .mnk-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:600px;overflow:hidden}
+.inv.thumb .mnk-fold{height:100%;min-height:0}
+.inv .pg-manik .mnk-txt{top:59%}
+.inv .pg-manik.mnk-loket .mnk-txt{top:61.5%}
+.inv .mnk-svg .mnk-bd,.inv .mnk-svg .mnk-drop{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes mnk-sew{from{transform:scale(0);opacity:0}}
+@keyframes mnk-fall{from{transform:translateY(-14px);opacity:0}}
+@keyframes mnk-fade{from{opacity:0}}
+.inv.opening .mnk-svg.sew .mnk-o .mnk-bd{animation:mnk-sew .35s cubic-bezier(.3,1.5,.5,1) calc(.4s + var(--i) * 14ms) backwards}
+.inv.opening .mnk-svg.sew .mnk-s .mnk-bd,.inv.opening .mnk-svg.sew .mnk-n .mnk-bd{animation:mnk-sew .3s ease-out calc(.3s + var(--i) * 4ms) backwards}
+.inv.opening .mnk-svg.sew .mnk-drop{animation:mnk-fall .7s cubic-bezier(.3,1.4,.5,1) 1.9s backwards}
+.inv.opening .mnk-svg.sew .mnk-ini{animation:mnk-fade 1s ease-out 1.7s backwards}
+.inv .mnk-more .mnk-ph{width:56%;max-width:230px;margin:0 auto 22px;aspect-ratio:4/5;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 4px var(--sheet),0 0 0 6px var(--mnpls),0 16px 24px -14px rgba(0,0,0,.45)}
+.inv .mnk-more .mnk-ph img{width:100%;height:100%;object-fit:cover}
+.inv .mnk-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 12% 6px;width:100%;box-sizing:border-box}
+.inv .mnk-bis{font-family:"Amiri",serif;font-size:20px;color:var(--pagefg);margin:0 0 12px}
+.inv .mnk-hj{font-family:"Tenor Sans",sans-serif;font-size:15px;letter-spacing:.06em;margin:0;color:var(--pagefg)}
+.inv .mnk-tm{font-family:"Tenor Sans",sans-serif;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin:8px 0 0;color:var(--mnlab)}
+.inv .mnk-btn{margin-top:22px}
+.inv.fam-manik.immersive .scroller > .page{transform:none;opacity:1}
+
+/* ---- skin: sheer white cards edged with a row of pearls, script headings ---- */
+.fam-manik.cardsecs .sec{position:relative;background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--ink);border-radius:6px;padding-top:44px;padding-bottom:40px;overflow:hidden;
+  box-shadow:0 14px 26px -18px rgba(0,0,0,.45)}
+.fam-manik.cardsecs .sec::before,.fam-manik.cardsecs .sec::after{content:"";position:absolute;left:0;right:0;height:12px;pointer-events:none;
+  background:radial-gradient(circle at 40% 36%,var(--mnplh) 0 1.2px,var(--mnpl) 2.4px,var(--mnpls) 4.8px,transparent 5.3px) 0 0/11px 12px repeat-x}
+.fam-manik.cardsecs .sec::before{top:8px}
+.fam-manik.cardsecs .sec::after{bottom:8px}
+.fam-manik .sec h2{font-family:"Corinthia",cursive;font-weight:700;text-transform:none;letter-spacing:0;font-size:50px;line-height:1;color:var(--accent)}
+.fam-manik .sec > .rule{display:none}
+.fam-manik .sec,.fam-manik .sec p,.fam-manik .info b{color:var(--ink)}
+.fam-manik .info,.fam-manik .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-manik .info > div{border-bottom:1px dotted color-mix(in srgb,var(--mnpls) 90%,transparent)!important;padding:12px 6px!important}
+.fam-manik .info > div:last-child{border-bottom:0!important}
+.fam-manik .info span{color:color-mix(in srgb,var(--gold) 60%,var(--ink));font-family:"Tenor Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:11px!important;opacity:1!important}
+.fam-manik .info b{font-family:"Tenor Sans",sans-serif;font-weight:400;letter-spacing:.02em}
+.fam-manik .count b{color:var(--accent);font-family:"Tenor Sans",sans-serif;font-weight:400}
+.fam-manik .count span{font-size:11px!important;opacity:1!important}
+.fam-manik .ibtn{border-radius:999px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.fam-manik .ibtn.solid{background:var(--accent);color:var(--sheet);border-color:var(--accent)}
+.fam-manik form input,.fam-manik form select,.fam-manik form textarea{color:var(--ink);background:var(--sheet);border-color:color-mix(in srgb,var(--mnpls) 80%,transparent);border-radius:6px}
+.fam-manik .seg button{border-radius:999px;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.fam-manik .seg button[aria-pressed="true"],.fam-manik button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-manik button.submit{border-radius:999px;font-family:"Tenor Sans",sans-serif;letter-spacing:.18em}
+.fam-manik .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-manik .foot{color:var(--pagefg)}
+
+@media (prefers-reduced-motion: reduce){.inv .cv-manik,.inv .cv-manik *{transition:none!important}.inv.opening .cv-manik .mnk-str circle{transform:none}
+  .inv.opening .mnk-svg.sew *{animation:none!important}}
+/* cover option: the monogram replaces the initials inside the leaf */
+.inv .cv-manik .mnk-txt .cv-mono{margin:0 0 6px}
+
 /* ===== marmar (round 7): a polished marble tablet on linen, gilded lettering cut into the stone ===== */
 .inv .mm-linen{position:absolute;inset:0;background:var(--ground);overflow:hidden}
 .inv .mm-linen::before{content:"";position:absolute;inset:0;background:url(/assets/linen.jpg) 0 0/240px;mix-blend-mode:multiply;opacity:.3}
@@ -16469,6 +16559,73 @@ tr:last-child td{border-bottom:0}
 @media (prefers-reduced-motion: reduce){.inv .tekan-wrap,.inv .cv-tekan{transition:none}}
 /* the second event label: a hint of the accent over the ink, since hitam and lumut have pale accents on light paper */
 .inv.fam-tekan .sec .more-lb{color:color-mix(in srgb,var(--accent) 40%,var(--ink))!important;opacity:1!important}
+
+/* ===== tekat (2026-12-10): Tekat Silang, a counted cross-stitch sampler on aida cloth ===== */
+.inv .cv-tekat,.inv .pg-tekat,.fam-tekat .scroller{background:radial-gradient(130% 80% at 50% 40%,transparent 55%,rgba(0,0,0,.08)),var(--tkaida) 0 0/6px 6px repeat,var(--ground);color:var(--pagefg)}
+.inv .tks-ev{position:absolute;z-index:3;left:8%;right:8%;top:7.5%;margin:0;text-align:center;font-family:"Pixelify Sans",sans-serif;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--tklab)}
+.inv .tks-sw{position:absolute;z-index:2;left:5%;right:5%;top:13.5%}
+.inv .cv-tekat .tks-sw{top:16%}
+.inv .tks-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 .6px .4px rgba(0,0,0,.28))}
+.inv .tks-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.inv .tks-date{margin:0;font-family:"Pixelify Sans",sans-serif;font-weight:500;font-size:clamp(16px,4.8cqi,19px);color:var(--tkt1)}
+.inv .tks-ven{margin:5px 0 0;font-family:"Nunito",sans-serif;font-weight:600;font-size:14px;color:var(--tklab)}
+/* ---- cover ---- */
+.inv .cv-tekat{overflow:hidden;transition:opacity .5s 1.05s}
+.inv .tks-foot{position:absolute;z-index:4;left:8%;right:8%;bottom:6%;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .35s}
+.inv .tks-to{margin:0 0 12px;color:var(--pagefg)}
+.inv .tks-to small{display:block;font-family:"Nunito",sans-serif;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tklab)}
+.inv .tks-to b{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:500;font-size:22px;line-height:1.2;margin-top:3px}
+.inv .tks-open,.inv .tks-btn{position:relative;cursor:pointer;padding:13px 26px;border:0;border-radius:4px;white-space:nowrap;text-decoration:none;display:inline-block;
+  background:var(--sheet);color:var(--tkbt);font-family:"Pixelify Sans",sans-serif;font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;
+  outline:2px dashed var(--tkt2);outline-offset:-6px;box-shadow:0 10px 18px -12px rgba(0,0,0,.45)}
+.inv .tks-open:focus-visible,.inv .tks-btn:focus-visible{outline:3px solid var(--tkt1);outline-offset:4px}
+/* the opening: the stitches are unpicked from the bottom row up */
+.inv .cv-tekat .tks-r{transition:opacity .18s calc((56 - var(--r)) * 14ms)}
+.inv.opening .cv-tekat .tks-r{opacity:0}
+.inv.opening .cv-tekat .tks-foot,.inv.opening .cv-tekat .tks-ev{opacity:0}
+.inv.opening .cv-tekat{opacity:0}
+
+/* ---- page: the sampler sews itself in, row by row ---- */
+.inv .pg-tekat{justify-content:flex-start;padding:0 0 34px}
+.inv .tks-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:600px;overflow:hidden}
+.inv.thumb .tks-fold{height:100%;min-height:0}
+.inv .tks-txt{position:absolute;z-index:3;left:8%;right:8%;top:calc(13.5% + 99cqi + 6px);display:flex;flex-direction:column;align-items:center;text-align:center}
+@keyframes tks-sew{from{opacity:0}}
+.inv.opening .tks-svg.sew .tks-r{animation:tks-sew .2s steps(2) calc(.35s + var(--r) * 26ms) backwards}
+.inv .tks-more .tks-ph{width:60%;max-width:240px;margin:0 auto 22px;aspect-ratio:4/5;border-radius:3px;overflow:hidden;outline:2px dashed var(--tkt2);outline-offset:6px;
+  box-shadow:0 14px 22px -14px rgba(0,0,0,.45)}
+.inv .tks-more .tks-ph img{width:100%;height:100%;object-fit:cover}
+.inv .tks-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 12% 6px;width:100%;box-sizing:border-box}
+.inv .tks-bis{font-family:"Amiri",serif;font-size:20px;color:var(--pagefg);margin:0 0 12px}
+.inv .tks-hj{font-family:"Nunito",sans-serif;font-weight:600;font-size:15px;margin:0;color:var(--pagefg)}
+.inv .tks-tm{font-family:"Pixelify Sans",sans-serif;font-size:15px;letter-spacing:.06em;margin:8px 0 0;color:var(--tklab)}
+.inv .tks-btn{margin-top:22px}
+.inv.fam-tekat.immersive .scroller > .page{transform:none;opacity:1}
+
+/* ---- skin: aida cards with a running-stitch edge, pixel headings ---- */
+.fam-tekat.cardsecs .sec{position:relative;background:color-mix(in srgb,var(--sheet) 88%,transparent);color:var(--ink);border-radius:4px;padding-top:44px;padding-bottom:40px;
+  outline:2px dashed color-mix(in srgb,var(--tkt2) 80%,transparent);outline-offset:-10px;box-shadow:0 12px 22px -16px rgba(0,0,0,.4)}
+.fam-tekat .sec h2{font-family:"Pixelify Sans",sans-serif;font-weight:600;text-transform:none;letter-spacing:.02em;font-size:30px;line-height:1.1;color:var(--accent)}
+.fam-tekat .sec h2::before{content:"";display:block;width:35px;height:35px;margin:0 auto 8px;background:var(--tkic) center/contain no-repeat}
+.fam-tekat .sec > .rule{display:none}
+.fam-tekat .sec,.fam-tekat .sec p,.fam-tekat .info b{color:var(--ink)}
+.fam-tekat .info,.fam-tekat .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-tekat .info > div{border-bottom:2px dotted color-mix(in srgb,var(--tkt2) 40%,transparent)!important;padding:12px 6px!important}
+.fam-tekat .info > div:last-child{border-bottom:0!important}
+.fam-tekat .info span{color:var(--accent);font-family:"Pixelify Sans",sans-serif;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:12px!important;opacity:1!important}
+.fam-tekat .info b{font-family:"Nunito",sans-serif;font-weight:700}
+.fam-tekat .count b{color:var(--accent);font-family:"Pixelify Sans",sans-serif;font-weight:500}
+.fam-tekat .count span{font-size:11.5px!important;opacity:1!important}
+.fam-tekat .ibtn{border-radius:4px;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.fam-tekat .ibtn.solid{background:var(--accent);color:var(--sheet);border-color:var(--accent)}
+.fam-tekat form input,.fam-tekat form select,.fam-tekat form textarea{color:var(--ink);background:var(--sheet);border-color:color-mix(in srgb,var(--tkt2) 45%,transparent);border-radius:4px}
+.fam-tekat .seg button{border-radius:4px;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.fam-tekat .seg button[aria-pressed="true"],.fam-tekat button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-tekat button.submit{border-radius:4px;font-family:"Pixelify Sans",sans-serif;letter-spacing:.1em}
+.fam-tekat .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-tekat .foot{color:var(--pagefg)}
+
+@media (prefers-reduced-motion: reduce){.inv .cv-tekat,.inv .cv-tekat .tks-r{transition:none}.inv.opening .tks-svg.sew .tks-r{animation:none}}
 
 /* ===== telegram (batch 2): the telegram form is the card. pita = typed tape strips pasted on, borang = typed onto ruled fields ===== */
 /* the older telegram's rules on .cv-telegram / .pg-telegram are reset here */
