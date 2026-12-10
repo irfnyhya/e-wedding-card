@@ -5932,6 +5932,84 @@ tr:last-child td{border-bottom:0}
 .fam-garis .foot{color:var(--pagefg)}
 @media (prefers-reduced-motion: reduce){.inv .gs-band,.inv .gs-cv{transition:none}.inv .cv-garis{transition:opacity .3s}}
 
+/* ===== gelap (2026-12-11): Gelap Lukis, an old-master still life in a gilt frame on a dark wall ===== */
+.inv .cv-gelap,.inv .pg-gelap,.fam-gelap .scroller{background:radial-gradient(90% 60% at 30% 18%,color-mix(in srgb,var(--glglow) 9%,var(--glbg)),var(--glbg) 70%,color-mix(in srgb,#000 40%,var(--glbg)));color:var(--pagefg)}
+.inv .gll-frame{position:relative;margin:0 auto;width:min(80%,330px);padding:13px;box-sizing:border-box;
+  background:linear-gradient(135deg,var(--glbrhi),var(--glbr) 30%,color-mix(in srgb,var(--glbr) 50%,#000) 55%,var(--glbr) 75%,var(--glbrhi));
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--glbr) 40%,#000),inset 0 0 0 4px var(--glbrhi),inset 0 0 0 9px color-mix(in srgb,var(--glbr) 70%,#000),0 24px 34px -14px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.5)}
+.inv .gll-can{position:relative;aspect-ratio:400/440;overflow:hidden;box-shadow:0 0 0 2px #000,inset 0 0 18px rgba(0,0,0,.8)}
+.inv .gll-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.inv .gll-plq{position:absolute;left:50%;bottom:-30px;translate:-50% 0;white-space:nowrap;padding:5px 12px 4px;font-family:"Spectral SC",serif;font-size:11.5px;letter-spacing:.14em;color:#2a1c08;
+  background:linear-gradient(180deg,var(--glbrhi),var(--glbr));box-shadow:0 0 0 1px color-mix(in srgb,var(--glbr) 50%,#000),0 4px 8px -3px rgba(0,0,0,.7)}
+.inv .gll-plq:empty{display:none}
+.inv .gll-ev{margin:0 0 8px;font-family:"Spectral SC",serif;font-size:12.5px;letter-spacing:.26em;color:var(--gllab)}
+.inv .gll-names{margin:0;font-family:"Gloock",serif;font-weight:400;line-height:1.02;color:var(--glnm);display:flex;flex-direction:column;align-items:center;
+  --tfs:clamp(34px,10.5cqi,44px);font-size:min(var(--tfs),calc(82cqi/(var(--tl,7)*.55)));text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.inv .gll-names span{white-space:nowrap}
+.inv .gll-names i{font-family:"Spectral",serif;font-style:italic;font-weight:300;font-size:.42em;line-height:1.5;color:var(--glbrhi)}
+/* ---- cover ---- */
+.inv .cv-gelap{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:54px 6% 30px;box-sizing:border-box;overflow:hidden;transition:opacity .55s .75s}
+.inv .gll-head{margin-top:34px}
+.inv .gll-foot{display:flex;flex-direction:column;align-items:center;transition:opacity .4s}
+.inv .gll-to{margin:0 0 12px}
+.inv .gll-to small{display:block;font-family:"Spectral SC",serif;font-size:11.5px;letter-spacing:.2em;color:var(--gllab)}
+.inv .gll-to b{display:block;font-family:"Spectral",serif;font-style:italic;font-weight:400;font-size:20px;line-height:1.25;margin-top:2px;color:var(--glnm)}
+.inv .gll-open,.inv .gll-btn{cursor:pointer;padding:11px 28px 10px;border:1px solid var(--glbrhi);border-radius:0;white-space:nowrap;text-decoration:none;display:inline-block;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--glbr) 30%,transparent),transparent);color:var(--glbrhi);font-family:"Spectral SC",serif;font-size:14px;letter-spacing:.2em;
+  box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px color-mix(in srgb,var(--glbrhi) 40%,transparent)}
+.inv .gll-open:focus-visible,.inv .gll-btn:focus-visible{outline:2px solid var(--glnm);outline-offset:5px}
+.inv .gll-art .gll-light{transition:opacity .9s}
+.inv .gll-art .gll-dark{opacity:0;transition:opacity 1.2s}
+.inv.opening .cv-gelap .gll-light{opacity:1.6}
+.inv.opening .cv-gelap .gll-can{filter:brightness(1.35);transition:filter .8s}
+.inv.opening .cv-gelap .gll-foot{opacity:0}
+.inv.opening .cv-gelap{opacity:0}
+/* ---- page: the light finds the objects ---- */
+.inv .pg-gelap{justify-content:flex-start;padding:0 0 34px}
+.inv .gll-fold{position:relative;width:100%;flex:none;min-height:calc(var(--fh,760px) - 58px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 6% 26px;box-sizing:border-box;gap:0}
+.inv.thumb .gll-fold{min-height:100%}
+.inv .pg-gelap .gll-frame{width:min(86%,350px);margin-bottom:52px}
+.inv .gll-ven{margin:10px 0 0;font-family:"Spectral",serif;font-style:italic;font-size:16px;color:var(--gllab)}
+@keyframes gll-dawn{from{opacity:.92}to{opacity:0}}
+@keyframes gll-swell{from{opacity:.2}60%{opacity:1.2}to{opacity:1}}
+.inv.opening .gll-art.lit .gll-dark{animation:gll-dawn 2.6s cubic-bezier(.4,0,.2,1) .3s backwards}
+.inv.opening .gll-art.lit .gll-light{animation:gll-swell 3s ease-out .3s backwards}
+.inv .gll-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 12% 6px;width:100%;box-sizing:border-box}
+.inv .gll-more .gll-ph{width:56%;max-width:230px;margin:0 auto 24px;aspect-ratio:4/5;overflow:hidden;border:10px solid var(--glbr);box-shadow:inset 0 0 0 2px var(--glbrhi),0 0 0 1px #000,0 18px 26px -14px rgba(0,0,0,.8)}
+.inv .gll-more .gll-ph img{width:100%;height:100%;object-fit:cover}
+.inv .gll-bis{font-family:"Amiri",serif;font-size:20px;color:var(--glnm);margin:0 0 12px}
+.inv .gll-hj{font-family:"Spectral",serif;font-style:italic;font-size:17px;margin:0;color:var(--glnm)}
+.inv .gll-tm{font-family:"Spectral SC",serif;font-size:13px;letter-spacing:.18em;margin:8px 0 0;color:var(--gllab)}
+.inv .gll-btn{margin-top:24px}
+.inv.fam-gelap.immersive .scroller > .page{transform:none;opacity:1}
+/* ---- skin: parchment labels under the painting ---- */
+.fam-gelap.cardsecs .sec{position:relative;background:var(--sheet);color:var(--ink);border-radius:0;padding-top:40px;padding-bottom:38px;
+  box-shadow:inset 0 0 0 6px var(--sheet),inset 0 0 0 7px var(--gold),0 18px 30px -16px rgba(0,0,0,.8)}
+.fam-gelap .sec h2{font-family:"Gloock",serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:30px;line-height:1.12;color:var(--accent)}
+.fam-gelap .sec h2::after{content:"";display:block;width:56px;height:1px;margin:12px auto 0;background:var(--gold)}
+.fam-gelap .sec > .rule{display:none}
+.fam-gelap .sec,.fam-gelap .sec p,.fam-gelap .info b{color:var(--ink)}
+.fam-gelap .info,.fam-gelap .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-gelap .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:12px 6px!important}
+.fam-gelap .info > div:last-child{border-bottom:0!important}
+.fam-gelap .info span{font-family:"Spectral SC",serif;letter-spacing:.18em;font-size:12px!important;color:color-mix(in srgb,var(--gold) 60%,var(--ink));opacity:1!important}
+.fam-gelap .info b{font-family:"Spectral",serif;font-weight:400}
+.fam-gelap .count b{color:var(--accent);font-family:"Gloock",serif;font-weight:400}
+.fam-gelap .count span{font-size:11.5px!important;opacity:1!important}
+.fam-gelap .ibtn{border-radius:0;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.fam-gelap .ibtn.solid{background:var(--accent);color:var(--sheet);border-color:var(--accent)}
+.fam-gelap form input,.fam-gelap form select,.fam-gelap form textarea{color:var(--ink);background:var(--sheet);border-color:color-mix(in srgb,var(--gold) 50%,transparent);border-radius:0}
+.fam-gelap .seg button{border-radius:0;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.fam-gelap .seg button[aria-pressed="true"],.fam-gelap button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-gelap button.submit{border-radius:0;font-family:"Spectral SC",serif;letter-spacing:.18em}
+.fam-gelap .dock{background:color-mix(in srgb,var(--sheet) 95%,transparent);border-top:1px solid color-mix(in srgb,var(--gold) 50%,transparent);box-shadow:0 -8px 20px -10px rgba(0,0,0,.6)}
+.fam-gelap .dock button{color:var(--ink)}
+.fam-gelap .dock svg{color:var(--accent)}
+.fam-gelap .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .cv-gelap,.inv .gll-art .gll-light,.inv .gll-art .gll-dark{transition:none}
+  .inv.opening .gll-art.lit .gll-dark,.inv.opening .gll-art.lit .gll-light{animation:none}}
+.inv .cv-gelap .cv-mono{margin:0 auto 8px}
+
 /* ===== gerbang (carved gateway) ===== */
 .inv .gb-ground{position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 40%,color-mix(in srgb,var(--ground) 82%,#fff 6%),var(--ground) 60%,color-mix(in srgb,var(--ground) 65%,#000))}
 .inv .gb-ground::after{content:"";position:absolute;inset:0;background:url(/assets/linen.jpg) 0 0/200px;mix-blend-mode:soft-light;opacity:.35}
@@ -17212,6 +17290,94 @@ tr:last-child td{border-bottom:0}
 .fam-tezhip .giftcard{border:0!important;outline:0!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,#b38a3e 60%,transparent)!important;border-radius:4px!important;background:rgba(255,255,255,.45)!important}
 .fam-tezhip .giftcard::before,.fam-tezhip .giftcard::after{display:none!important}
 @media (prefers-reduced-motion: reduce){.inv .tzp-board{transition:none}}
+
+/* ===== tigamajlis (2026-12-10): Tiga Majlis, one gold-line look for the tunang, nikah and sanding cards ===== */
+.inv .cv-tigamajlis,.inv .pg-tigamajlis,.fam-tigamajlis .scroller{background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--tmcard) 60%,var(--ground)),var(--ground));color:var(--pagefg)}
+.inv .tmj-card{position:absolute;inset:3.5% 5.5%;background:var(--tmcard);display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 7% 20px;box-sizing:border-box;
+  box-shadow:inset 0 0 0 7px var(--tmcard),inset 0 0 0 8.2px var(--tmline),inset 0 0 0 11px var(--tmcard),inset 0 0 0 11.8px color-mix(in srgb,var(--tmline) 70%,transparent),0 18px 34px -18px rgba(0,0,0,.6)}
+.inv .tmj-card::before,.inv .tmj-card::after{content:"";position:absolute;width:30px;height:30px;background:var(--tmcorner) center/contain no-repeat;pointer-events:none}
+.inv .tmj-card::before{left:16px;top:16px}
+.inv .tmj-card::after{right:16px;bottom:16px;rotate:180deg}
+.inv .tmj-set{display:flex;gap:16px;justify-content:center;align-items:flex-start;margin:6px 0 0}
+.inv .tmj-md{display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.5}
+.inv .tmj-md span{display:block;width:40px;height:40px;border-radius:50%;padding:7px;box-sizing:border-box;box-shadow:inset 0 0 0 1.2px var(--tmline)}
+.inv .tmj-md .tmj-art{width:100%;height:100%;display:block}
+.inv .tmj-md .tmj-art g{stroke-width:7}
+.inv .tmj-md small{font-family:"Josefin Sans",sans-serif;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tmlab)}
+.inv .tmj-md.on{opacity:1}
+.inv .tmj-md.on span{width:48px;height:48px;margin-top:-4px;background:color-mix(in srgb,var(--tmline) 14%,transparent);box-shadow:inset 0 0 0 1.6px var(--tmline),0 0 0 3px var(--tmcard),0 0 0 4px color-mix(in srgb,var(--tmline) 60%,transparent)}
+.inv .tmj-md.on small{color:var(--tmline);font-weight:600}
+.inv .tmj-no{margin:10px 0 0;font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--tmlab)}
+.inv .tmj-ev{margin:auto 0 8px;font-family:"Josefin Sans",sans-serif;font-weight:400;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--tmline)}
+.inv .tmj-names{margin:0;font-family:"Prata",serif;font-weight:400;line-height:1.05;color:var(--tmnm);display:flex;flex-direction:column;align-items:center;
+  --tfs:clamp(32px,10cqi,42px);font-size:min(var(--tfs),calc(76cqi/(var(--tl,7)*.6)))}
+.inv .tmj-names span{white-space:nowrap}
+.inv .tmj-names i{font-style:normal;font-size:.5em;line-height:1.5;color:var(--tmline)}
+.inv .tmj-big{width:min(68%,250px);aspect-ratio:1;margin:10px 0 4px}
+.inv .tmj-big .tmj-art{width:100%;height:100%;display:block}
+.inv .tmj-date{margin:0 0 auto;font-family:"Josefin Sans",sans-serif;font-weight:400;font-size:clamp(13px,3.9cqi,15px);letter-spacing:.2em;text-transform:uppercase;color:var(--pagefg)}
+.inv .tmj-ven{margin:6px 0 auto;font-family:"Prata",serif;font-size:15px;color:var(--tmlab)}
+.inv .pg-tigamajlis .tmj-date{margin-bottom:0}
+/* ---- cover ---- */
+.inv .cv-tigamajlis{overflow:hidden;perspective:900px;transition:opacity .5s .85s}
+.inv .tmj-foot{display:flex;flex-direction:column;align-items:center;margin-top:12px;transition:opacity .4s}
+.inv .tmj-to{margin:0 0 10px;color:var(--pagefg)}
+.inv .tmj-to small{display:block;font-family:"Josefin Sans",sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--tmlab)}
+.inv .tmj-to b{display:block;font-family:"Prata",serif;font-weight:400;font-size:19px;line-height:1.25;margin-top:3px}
+.inv .tmj-open,.inv .tmj-btn{position:relative;cursor:pointer;padding:12px 28px 10px;border:0;border-radius:0;white-space:nowrap;text-decoration:none;display:inline-block;
+  background:var(--tmline);color:var(--tmcard);font-family:"Josefin Sans",sans-serif;font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;
+  box-shadow:0 0 0 3px var(--tmcard),0 0 0 4px var(--tmline)}
+.inv .tmj-open:focus-visible,.inv .tmj-btn:focus-visible{outline:2px solid var(--tmnm);outline-offset:8px}
+.inv .cv-tigamajlis .tmj-big{transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.inv.opening .cv-tigamajlis .tmj-big{transform:rotateY(180deg) scale(1.1)}
+.inv.opening .cv-tigamajlis .tmj-foot{opacity:0}
+.inv.opening .cv-tigamajlis{opacity:0}
+/* ---- page: the drawing draws itself, the set lights in turn ---- */
+.inv .pg-tigamajlis{justify-content:flex-start;padding:0 0 34px}
+.inv .tmj-fold{position:relative;width:100%;flex:none;height:calc(var(--fh,760px) - 58px);min-height:600px;overflow:hidden}
+.inv.thumb .tmj-fold{height:100%;min-height:0}
+.inv .pg-tigamajlis .tmj-card{inset:3% 5.5% 2.5%;padding-bottom:28px}
+.inv .pg-tigamajlis .tmj-big{width:min(66%,250px);margin:14px 0 10px}
+@keyframes tmj-draw{from{stroke-dashoffset:1}}
+@keyframes tmj-lit{0%{opacity:.5}40%{opacity:1}100%{opacity:.5}}
+.inv .tmj-art.draw path{stroke-dasharray:1}
+.inv.opening .tmj-art.draw path{animation:tmj-draw 1.6s cubic-bezier(.5,0,.3,1) .5s backwards}
+.inv.opening .tmj-set.lit .tmj-md:not(.on){animation:tmj-lit .9s ease-in-out calc(.3s + var(--j) * .35s) backwards}
+.inv .tmj-more .tmj-ph{width:58%;max-width:240px;margin:0 auto 24px;aspect-ratio:4/5;overflow:hidden;box-shadow:0 0 0 4px var(--tmcard),0 0 0 5.5px var(--tmline),0 16px 24px -14px rgba(0,0,0,.5)}
+.inv .tmj-more .tmj-ph img{width:100%;height:100%;object-fit:cover}
+.inv .tmj-more{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 12% 6px;width:100%;box-sizing:border-box}
+.inv .tmj-bis{font-family:"Amiri",serif;font-size:20px;color:var(--pagefg);margin:0 0 12px}
+.inv .tmj-hj{font-family:"Prata",serif;font-size:16px;margin:0;color:var(--pagefg)}
+.inv .tmj-tm{font-family:"Josefin Sans",sans-serif;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;margin:8px 0 0;color:var(--tmlab)}
+.inv .tmj-btn{margin-top:24px}
+.inv.fam-tigamajlis.immersive .scroller > .page{transform:none;opacity:1}
+/* ---- skin ---- */
+.fam-tigamajlis.cardsecs .sec{position:relative;background:var(--sheet);color:var(--ink);border-radius:0;padding-top:46px;padding-bottom:40px;
+  box-shadow:inset 0 0 0 7px var(--sheet),inset 0 0 0 8.2px var(--gold),inset 0 0 0 11px var(--sheet),inset 0 0 0 11.8px color-mix(in srgb,var(--gold) 60%,transparent),0 14px 26px -18px rgba(0,0,0,.5)}
+.fam-tigamajlis .sec h2{font-family:"Prata",serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:29px;line-height:1.15;color:var(--accent)}
+.fam-tigamajlis .sec h2::before{content:"";display:block;width:40px;height:40px;margin:0 auto 10px;background:var(--accent);-webkit-mask:var(--tmic) center/contain no-repeat;mask:var(--tmic) center/contain no-repeat}
+.fam-tigamajlis .sec > .rule{display:none}
+.fam-tigamajlis .sec,.fam-tigamajlis .sec p,.fam-tigamajlis .info b{color:var(--ink)}
+.fam-tigamajlis .info,.fam-tigamajlis .info > div{border:0!important;background:none!important;box-shadow:none!important}
+.fam-tigamajlis .info > div{border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)!important;padding:12px 6px!important}
+.fam-tigamajlis .info > div:last-child{border-bottom:0!important}
+.fam-tigamajlis .info span{color:color-mix(in srgb,var(--gold) 65%,var(--ink));font-family:"Josefin Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:11px!important;opacity:1!important}
+.fam-tigamajlis .info b{font-family:"Prata",serif;font-weight:400}
+.fam-tigamajlis .count b{color:var(--accent);font-family:"Prata",serif;font-weight:400}
+.fam-tigamajlis .count span{font-size:11px!important;opacity:1!important}
+.fam-tigamajlis .ibtn{border-radius:0;color:var(--accent);background:transparent;border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.fam-tigamajlis .ibtn.solid{background:var(--accent);color:var(--sheet);border-color:var(--accent)}
+.fam-tigamajlis form input,.fam-tigamajlis form select,.fam-tigamajlis form textarea{color:var(--ink);background:var(--sheet);border-color:color-mix(in srgb,var(--gold) 50%,transparent);border-radius:0}
+.fam-tigamajlis .seg button{border-radius:0;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.fam-tigamajlis .seg button[aria-pressed="true"],.fam-tigamajlis button.submit{background:var(--accent)!important;color:var(--sheet)!important;border-color:var(--accent)!important}
+.fam-tigamajlis button.submit{border-radius:0;font-family:"Josefin Sans",sans-serif;letter-spacing:.2em}
+.fam-tigamajlis .dock{background:color-mix(in srgb,var(--sheet) 94%,transparent);color:var(--accent);backdrop-filter:blur(6px)}
+.fam-tigamajlis .foot{color:var(--pagefg)}
+@media (prefers-reduced-motion: reduce){.inv .cv-tigamajlis,.inv .cv-tigamajlis .tmj-big{transition:none}.inv.opening .cv-tigamajlis .tmj-big{transform:none}
+  .inv.opening .tmj-art.draw path,.inv.opening .tmj-set.lit .tmj-md{animation:none}}
+.inv .cv-tigamajlis .cv-mono{margin:0 0 6px}
+.inv .cv-tigamajlis:has(.cv-mono) .tmj-big{width:min(46%,180px);margin:6px 0 2px}
+.inv .cv-tigamajlis:has(.cv-mono) .tmj-ev{margin-top:14px}
 
 /* ===== tiket (batch 2): the ticket is the card; two layouts, pas (boarding pass) and kereta (railway ticket) ===== */
 .inv .cv-tiket,.inv .pg-tiket{--pbl:multiply;--lab:color-mix(in srgb,var(--tki) 62%,var(--tkp))}
