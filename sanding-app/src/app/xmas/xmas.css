@@ -1,0 +1,185 @@
+/* Christmas party card + Secret Santa. Everything is scoped under .xm so no wedding page changes.
+   Direction: a winter evening. Deep evergreen night, a cream letterpress card with an arched top and a
+   gold hairline, oxblood ink for accents, a drawn pine sprig instead of clip-art. Quiet snow. */
+.xm{
+  --n:#0f231b; --n2:#173329; --paper:#f8f2e7; --paper2:#efe5d3; --ink:#2b221d; --muted:#6f6359;
+  --wine:#7d1f2d; --wine2:#62151f; --gold:#b8965b; --gold2:#dcc28c; --line:rgba(43,34,29,.14);
+  --serif:"Cormorant Garamond", Georgia, serif; --script:"Pinyon Script", "Great Vibes", cursive; --sans:"Jost", system-ui, sans-serif;
+  position:relative; min-height:100dvh; font-family:var(--sans); color:var(--ink); overflow-x:clip;
+}
+.xm-night{background:radial-gradient(120% 70% at 50% 0%, #1f4234 0%, var(--n) 55%, #0a1913 100%) fixed; color:var(--paper)}
+.xm-paper{background:var(--paper2)}
+.xm *{box-sizing:border-box}
+.xm-snow{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:5}
+.xm-main{position:relative; z-index:1; padding:64px 14px 40px; max-width:520px; margin:0 auto}
+
+/* language switch */
+.xm-lang,.xm-seg{display:inline-flex; border:1px solid rgba(220,194,140,.5); border-radius:999px; overflow:hidden}
+.xm-lang{position:fixed; top:max(12px, env(safe-area-inset-top)); right:12px; z-index:10; background:rgba(15,35,27,.7); backdrop-filter:blur(6px)}
+.xm-lang button,.xm-seg button{border:0; background:transparent; color:var(--gold2); font:500 11px/1 var(--sans); letter-spacing:.14em; padding:9px 13px; cursor:pointer; min-height:36px}
+.xm-lang button[aria-pressed="true"]{background:var(--gold2); color:var(--n)}
+.xm-seg{border-color:var(--line)}
+.xm-seg button{color:var(--muted)}
+.xm-seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+
+/* type */
+.xm-eyebrow{font:500 10.5px/1.4 var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--wine); margin:0}
+.xm-eyebrow-gold{color:var(--gold2)}
+.xm-script{font-family:var(--script); font-size:44px; line-height:1; color:var(--gold); margin:4px 0 10px}
+.xm-title{font:400 clamp(36px, 10vw, 50px)/1.02 var(--serif); letter-spacing:-.01em; margin:10px 0 0; text-wrap:balance; color:var(--ink)}
+.xm-host{font:italic 400 18px/1.3 var(--serif); color:var(--muted); margin:10px 0 0}
+.xm-h2{font:500 12px/1 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:var(--wine); text-align:center; margin:0 0 16px}
+.xm-small{font-size:13px; line-height:1.55; color:var(--muted); margin:8px 0 0}
+.xm-light{color:rgba(248,242,231,.72)}
+.xm-link{display:inline-block; margin-top:6px; font-size:13px; color:var(--wine); text-decoration:underline; text-underline-offset:3px}
+.xm-link-light{color:var(--gold2); margin-top:26px}
+
+/* the card */
+.xm-card{position:relative; background:var(--paper); color:var(--ink); padding:0 22px 26px;
+  border-radius:220px 220px 6px 6px / 170px 170px 6px 6px;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 30px 60px rgba(0,0,0,.45), 0 4px 10px rgba(0,0,0,.25);
+  background-image:url(/assets/paper.jpg); background-size:340px; background-blend-mode:multiply; background-color:var(--paper)}
+.xm-card::before{content:""; position:absolute; inset:9px; border:1px solid var(--gold); opacity:.75; pointer-events:none;
+  border-radius:212px 212px 3px 3px / 163px 163px 3px 3px}
+.xm-card::after{content:""; position:absolute; inset:14px; border:1px solid var(--gold); opacity:.3; pointer-events:none;
+  border-radius:206px 206px 2px 2px / 158px 158px 2px 2px}
+.xm-arch{text-align:center; padding:46px 8px 6px}
+.xm-star-top{display:block; width:26px; height:26px; margin:0 auto 6px; color:var(--gold); animation:xm-twinkle 3.6s ease-in-out infinite}
+.xm-sprig{display:block; width:170px; height:30px; margin:18px auto 4px; color:var(--gold)}
+.xm-berry{fill:var(--wine)}
+
+.xm-facts{margin:18px 4px 0; padding:0}
+.xm-facts > div{display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; padding:13px 0; border-top:1px solid var(--line)}
+.xm-facts > div:last-child{border-bottom:1px solid var(--line)}
+.xm-facts dt{font:500 10.5px/1.9 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+.xm-facts dd{margin:0; font:500 19px/1.3 var(--serif); color:var(--ink)}
+.xm-addr{display:block; font:400 14px/1.45 var(--sans); color:var(--muted); margin-top:3px}
+
+.xm-sec{margin-top:30px}
+.xm-itin{list-style:none; margin:0; padding:0 4px; position:relative}
+.xm-itin::before{content:""; position:absolute; left:78px; top:8px; bottom:8px; border-left:1px dashed rgba(184,150,91,.7)}
+.xm-itin li{display:grid; grid-template-columns:70px 1fr; gap:22px; align-items:baseline; padding:7px 0; position:relative}
+.xm-itin li::before{content:""; position:absolute; left:75px; top:15px; width:7px; height:7px; border-radius:50%; background:var(--paper); border:1px solid var(--gold)}
+.xm-itin-t{font:500 12px/1.4 var(--sans); letter-spacing:.06em; color:var(--wine); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.xm-itin-i{font:400 18px/1.3 var(--serif)}
+
+.xm-player{border-radius:12px; overflow:hidden; background:#121212; box-shadow:0 0 0 1px var(--line)}
+.xm-player iframe{display:block; width:100%; border:0}
+.xm-player-spotify iframe{height:152px}
+.xm-player-youtube{aspect-ratio:16/9}
+.xm-player-youtube iframe{height:100%}
+
+.xm-note{margin:26px 6px 0; font:italic 400 17px/1.45 var(--serif); text-align:center; color:var(--muted); white-space:pre-line}
+.xm-card-foot{margin-top:26px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center}
+.xm-rsvp{font:400 15px/1.4 var(--sans); color:var(--muted); margin:0}
+.xm-rsvp strong{color:var(--wine); font-weight:500}
+
+/* buttons */
+.xm-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:12px 22px; border-radius:999px; border:1px solid transparent;
+  font:500 12px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:background .15s, color .15s, transform .1s}
+.xm-btn:active{transform:translateY(1px)}
+.xm-btn[disabled]{opacity:.45; cursor:not-allowed}
+.xm-btn-sm{min-height:38px; padding:9px 15px; font-size:10.5px}
+.xm-btn-wine{background:var(--wine); color:#fbf3e8}
+.xm-btn-wine:hover{background:var(--wine2)}
+.xm-btn-gold{background:linear-gradient(180deg, #e4cc96, #c6a462); color:var(--n)}
+.xm-btn-ghost{background:transparent; border-color:currentColor; color:var(--ink)}
+.xm-btn-quiet{background:transparent; color:var(--muted); border-color:var(--line)}
+.xm-card .xm-btn-ghost{color:var(--wine)}
+
+/* secret santa band */
+.xm-santa{margin-top:46px; text-align:center}
+.xm-santa-h{font:400 clamp(30px, 8.6vw, 40px)/1.05 var(--serif); margin:10px 0 0; color:var(--paper); text-wrap:balance}
+.xm-santa-lead{font-size:15px; line-height:1.6; color:rgba(248,242,231,.78); margin:12px auto 0; max-width:40ch}
+.xm-chips{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:18px}
+.xm-chip{font-size:13px; padding:7px 14px; border-radius:999px; border:1px solid rgba(220,194,140,.45); color:var(--gold2)}
+.xm-chip strong{font-weight:500; color:var(--paper)}
+
+/* the gift tag that holds the form */
+.xm-tag{position:relative; margin:26px auto 0; background:var(--paper); color:var(--ink); text-align:left; padding:40px 22px 24px;
+  clip-path:polygon(50% 0, 100% 34px, 100% 100%, 0 100%, 0 34px); border-radius:0 0 8px 8px;
+  background-image:url(/assets/paper.jpg); background-size:340px; background-blend-mode:multiply; box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.xm-tag-hole{position:absolute; top:16px; left:50%; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:var(--n); box-shadow:0 0 0 3px var(--gold2)}
+.xm-form{display:grid; gap:16px}
+.xm-field{display:grid; gap:6px}
+.xm-field > span{font:500 10.5px/1.3 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+.xm-field input,.xm-field textarea,.xm-field select,.xm-mywish textarea,.xm-itin-edit input{width:100%; font:400 16px/1.4 var(--sans); color:var(--ink); background:#fffdf8;
+  border:1px solid rgba(43,34,29,.22); border-radius:8px; padding:12px 13px; min-height:46px}
+.xm-field textarea,.xm-mywish textarea{resize:vertical; min-height:84px}
+.xm-field input:focus,.xm-field textarea:focus,.xm-field select:focus,.xm-mywish textarea:focus,.xm-itin-edit input:focus{outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold)}
+.xm-hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+.xm-err{color:#a3261e; font-size:14px; margin:4px 0 0}
+.xm-ok{color:#2f6b45; font-size:14px; margin:0}
+.xm-closed{font:italic 400 20px/1.4 var(--serif); text-align:center; color:var(--muted); margin:0}
+.xm-done{display:grid; grid-template-columns:minmax(0,1fr); gap:12px; text-align:center}
+.xm-done-h{font:400 28px/1.1 var(--serif); color:var(--wine); margin:0}
+.xm-linkrow{display:flex; align-items:center; gap:8px; background:#fffdf8; border:1px dashed rgba(43,34,29,.28); border-radius:8px; padding:6px 6px 6px 12px; text-align:left}
+.xm-linkrow code{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:400 13px/1.3 ui-monospace, "IBM Plex Mono", monospace; color:var(--ink)}
+.xm-made{text-align:center; margin:40px 0 0; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:rgba(248,242,231,.45)}
+.xm-made a{color:inherit}
+
+/* reveal page */
+.xm-reveal{text-align:center; padding:28px 6px 0; display:flex; flex-direction:column; align-items:center}
+.xm-hi{font:italic 400 26px/1.2 var(--serif); color:var(--paper); margin:22px 0 0}
+.xm-reveal-lead{font:400 19px/1.45 var(--serif); color:rgba(248,242,231,.86); margin:6px 0 0; max-width:30ch}
+.xm-envelope{position:relative; width:min(100%, 330px); aspect-ratio:1.45; margin:26px auto 0; border:0; cursor:pointer; border-radius:6px; overflow:hidden;
+  background:linear-gradient(160deg, #8a2533, var(--wine2)); box-shadow:0 24px 50px rgba(0,0,0,.45); color:var(--paper); padding:0}
+.xm-env-flap{position:absolute; inset:0 0 45% 0; background:linear-gradient(180deg, #9b2d3c, #7d1f2d); clip-path:polygon(0 0, 100% 0, 50% 100%); transform-origin:top; transition:transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s .2s}
+.xm-env-seal{position:absolute; left:50%; top:55%; width:52px; height:52px; margin:-26px 0 0 -26px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ecd6a2, #b38d4c 70%); box-shadow:0 3px 8px rgba(0,0,0,.35); display:grid; place-items:center; color:#7a5a25; transition:opacity .3s}
+.xm-env-seal .xm-star{width:24px; height:24px}
+.xm-env-name{position:absolute; left:0; right:0; bottom:16px; font:500 11px/1 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:var(--gold2)}
+.xm-envelope.is-open{background:var(--paper); cursor:default}
+.xm-envelope.is-open .xm-env-flap{transform:rotateX(180deg); opacity:0}
+.xm-envelope.is-open .xm-env-seal{opacity:0}
+.xm-envelope.is-open .xm-env-name{top:50%; bottom:auto; transform:translateY(-50%); font:400 clamp(40px, 13vw, 56px)/1.05 var(--script); letter-spacing:0; text-transform:none; color:var(--wine); padding:0 14px; animation:xm-rise .8s .15s both}
+.xm-wishcard{width:min(100%, 380px); margin-top:18px; background:var(--paper); color:var(--ink); border-radius:8px; padding:22px 20px; text-align:center; animation:xm-rise .7s .35s both;
+  background-image:url(/assets/paper.jpg); background-size:340px; background-blend-mode:multiply}
+.xm-wish{font:400 21px/1.4 var(--serif); margin:10px 0 0; white-space:pre-line}
+.xm-mini{margin:6px 0 0; text-align:left}
+.xm-mini > div{display:grid; grid-template-columns:88px 1fr; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:14px}
+.xm-mini dt{font:500 10px/1.8 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+.xm-mini dd{margin:0}
+.xm-secret{margin:14px 0 0; font-size:13px; color:var(--wine)}
+.xm-mywish{width:min(100%, 380px); margin-top:26px; text-align:left; color:var(--paper)}
+.xm-mywish summary{cursor:pointer; font-size:13px; color:var(--gold2); text-align:center; padding:8px}
+.xm-mywish textarea{margin:8px 0 10px}
+
+/* organiser */
+.xm-org{position:relative; z-index:1; max-width:720px; margin:0 auto; padding:30px 14px 80px; color:var(--ink)}
+.xm-org-head{text-align:center; padding:10px 0 6px}
+.xm-org-title{font:400 clamp(32px, 8vw, 44px)/1.05 var(--serif); margin:8px 0 6px}
+.xm-org-head .xm-small{max-width:52ch; margin-inline:auto}
+.xm-panel{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 16px; margin-top:16px; box-shadow:0 1px 2px rgba(43,34,29,.05)}
+.xm-panel-h{font:500 12px/1.3 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--wine); margin:0 0 12px; display:flex; justify-content:space-between; align-items:baseline}
+.xm-count{font:500 22px/1 var(--serif); letter-spacing:0; color:var(--ink)}
+.xm-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px}
+.xm-banner{position:sticky; top:8px; z-index:3; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:14px 0 0; box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.xm-people{list-style:none; margin:0; padding:0}
+.xm-people li{display:flex; justify-content:space-between; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line)}
+.xm-person{display:grid; min-width:0}
+.xm-person strong{font:500 18px/1.2 var(--serif)}
+.xm-person .xm-small{margin-top:2px; overflow-wrap:anywhere}
+.xm-person-act{display:flex; gap:6px; flex-shrink:0}
+.xm-confirm{background:#fbeeee; border:1px solid rgba(125,31,45,.25); border-radius:10px; padding:12px 14px; margin-top:10px; font-size:14px}
+.xm-confirm p{margin:0}
+.xm-grid{display:grid; gap:14px}
+.xm-two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.xm-check{display:flex; gap:10px; align-items:center; font-size:15px; min-height:40px}
+.xm-check input{width:20px; height:20px; accent-color:var(--wine)}
+.xm-sub{font:500 11px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:22px 0 10px}
+.xm-itin-edit{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px}
+.xm-itin-edit li{display:grid; grid-template-columns:92px 1fr 36px; gap:8px}
+.xm-x{border:1px solid var(--line); background:transparent; border-radius:8px; font-size:20px; color:var(--muted); cursor:pointer}
+.xm-savebar{position:sticky; bottom:0; margin:18px -16px -18px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--paper) 94%, transparent); border-top:1px solid var(--line); border-radius:0 0 12px 12px}
+.xm-savebar .xm-btn{width:100%}
+@media (max-width:480px){
+  .xm-person-act{flex-direction:column; align-items:stretch; gap:4px}
+  .xm-person-act .xm-btn{min-height:34px; padding:7px 12px}
+  .xm-person-act .xm-btn-quiet{border-color:transparent; text-decoration:underline; text-underline-offset:3px}
+}
+
+@keyframes xm-twinkle{0%,100%{opacity:.85; transform:scale(1) rotate(0)}50%{opacity:1; transform:scale(1.12) rotate(8deg)}}
+@keyframes xm-rise{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.xm-envelope.is-open .xm-env-name{animation-name:xm-rise-name}
+@keyframes xm-rise-name{from{opacity:0; transform:translateY(-30%)}to{opacity:1; transform:translateY(-50%)}}
+@media (prefers-reduced-motion: reduce){.xm *{animation:none !important; transition:none !important}}

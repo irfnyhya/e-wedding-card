@@ -1,0 +1,185 @@
+'use client';
+import { useEffect, useState } from 'react';
+import type { Details } from '@/lib/santa/core';
+import { fmtDate, fmtTime, type Lang } from '@/lib/santa/text';
+import { CopyBtn, Sprig, Star } from './bits';
+
+export type OrgView = {
+  id: string; details: Details; headcount: number | null; autoDraw: boolean; drawnAt: string | null; drawRound: number;
+  members: { id: string; name: string; wish: string; token: string; createdAt: string }[];
+};
+
+const ERR: Record<string, string> = {
+  too_few: 'You need at least 2 people to draw.', already_drawn: 'Already drawn. Use Redraw to reshuffle.',
+  drawn: 'The draw is done, so people can no longer be removed. Redraw after changes instead.',
+  rate: 'Too many actions. Wait a few minutes.', not_found: 'This organiser link is not valid.', generic: 'Something went wrong. Try again.',
+};
+
+export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKey: string }) {
+  const [v, setV] = useState(initial);
+  const [d, setD] = useState<Details>(initial.details);
+  const [headcount, setHeadcount] = useState(initial.headcount ? String(initial.headcount) : '');
+  const [autoDraw, setAutoDraw] = useState(initial.autoDraw);
+  const [busy, setBusy] = useState(''), [msg, setMsg] = useState(''), [err, setErr] = useState('');
+  const [confirmRedraw, setConfirmRedraw] = useState(false);
+  const [msgLang, setMsgLang] = useState<Lang>(initial.details.lang);
+  const [origin, setOrigin] = useState('');
+  useEffect(() => { setOrigin(location.origin); }, []); // eslint-disable-line react-hooks/set-state-in-effect
+
+  async function act(action: string, extra: Record<string, unknown> = {}) {
+    setBusy(action); setErr(''); setMsg('');
+    const r = await fetch('/api/xmas/organiser', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: orgKey, action, ...extra }) }).catch(() => null);
+    const b = await r?.json().catch(() => null);
+    setBusy('');
+    if (!r?.ok || !b?.id) { setErr(ERR[b?.error] || ERR.generic); return false; }
+    setV(b); setD(b.details); setHeadcount(b.headcount ? String(b.headcount) : ''); setAutoDraw(b.autoDraw);
+    return true;
+  }
+  const save = async () => { if (await act('save', { details: d, headcount: headcount ? Number(headcount) : null, autoDraw })) setMsg('Saved. The card shows the new details now.'); };
+  const draw = async (redo = false) => { if (await act('draw', { confirmRedraw: redo })) { setConfirmRedraw(false); setMsg(redo ? 'Redrawn. Same links, new matches.' : 'Drawn! Send everyone their own link.'); } };
+
+  const pub = `${origin}/xmas/${v.id}`;
+  const link = (t: string) => `${origin}/xmas/s/${t}`;
+  const set = <K extends keyof Details>(k: K, val: Details[K]) => setD((x) => ({ ...x, [k]: val }));
+  const n = v.members.length;
+  const when = [fmtDate(d.date, msgLang), [fmtTime(d.start, msgLang), fmtTime(d.end, msgLang)].filter(Boolean).join(' – ')].filter(Boolean).join(', ');
+
+  const invite = msgLang === 'ms'
+    ? `🎄 Jemputan: ${d.title}\n${when}${d.venue ? `\n📍 ${d.venue}` : ''}\n\nBuka kad dan sertai Secret Santa${d.rsvpBy ? ` sebelum ${fmtDate(d.rsvpBy, 'ms', false)}` : ''}:\n${pub}`
+    : `🎄 You're invited: ${d.title}\n${when}${d.venue ? `\n📍 ${d.venue}` : ''}\n\nOpen the card and join Secret Santa${d.rsvpBy ? ` by ${fmtDate(d.rsvpBy, 'en', false)}` : ''}:\n${pub}`;
+  const lines = v.members.map((m) => `${m.name}: ${link(m.token)}`).join('\n');
+  const all = msgLang === 'ms'
+    ? `🎁 Secret Santa · ${d.title}\n${v.drawnAt ? 'Cabutan sudah dibuat!' : 'Ini pautan peribadi Secret Santa masing-masing.'} Tekan pautan ANDA SAHAJA untuk tahu siapa penerima hadiah anda. Rahsiakan 🤫${d.budget ? `\nBajet: ${d.budget}` : ''}\n\n${lines}`
+    : `🎁 Secret Santa · ${d.title}\n${v.drawnAt ? 'The names are drawn!' : 'Here are everyone’s private Secret Santa links.'} Open ONLY YOUR OWN link to see who you’re buying for. Keep it secret 🤫${d.budget ? `\nBudget: ${d.budget}` : ''}\n\n${lines}`;
+
+  return (
+    <div className="xm xm-paper">
+      <main className="xm-org">
+        <header className="xm-org-head">
+          <Star className="xm-star-top" />
+          <p className="xm-eyebrow">Organiser · Penganjur</p>
+          <h1 className="xm-org-title">{v.details.title}</h1>
+          <p className="xm-small">Bookmark this page and keep it to yourself: anyone with this link can edit the party and see everyone’s private links.</p>
+          <Sprig />
+        </header>
+
+        {(msg || err) && <p className={err ? 'xm-err xm-banner' : 'xm-ok xm-banner'} role="status">{err || msg}</p>}
+
+        <section className="xm-panel">
+          <h2 className="xm-panel-h">1 · Share the card</h2>
+          <div className="xm-linkrow"><code>{pub.replace(/^https?:\/\//, '')}</code><CopyBtn text={pub} lang="en" /></div>
+          <div className="xm-row">
+            <a className="xm-btn xm-btn-ghost xm-btn-sm" href={pub} target="_blank" rel="noopener">Open card</a>
+            <CopyBtn text={invite} lang="en" label="Copy invite message" />
+            <span className="xm-seg" role="group" aria-label="Message language">
+              <button type="button" aria-pressed={msgLang === 'ms'} onClick={() => setMsgLang('ms')}>BM</button>
+              <button type="button" aria-pressed={msgLang === 'en'} onClick={() => setMsgLang('en')}>EN</button>
+            </span>
+          </div>
+        </section>
+
+        <section className="xm-panel">
+          <h2 className="xm-panel-h">2 · Who has joined <span className="xm-count">{n}{v.headcount ? ` / ${v.headcount}` : ''}</span></h2>
+          {n === 0 ? <p className="xm-small">Nobody yet. Share the card link above.</p> : (
+            <ul className="xm-people">
+              {v.members.map((m) => (
+                <li key={m.id}>
+                  <div className="xm-person">
+                    <strong>{m.name}</strong>
+                    <span className="xm-small">{m.wish || '(no hint)'}</span>
+                  </div>
+                  <div className="xm-person-act">
+                    <CopyBtn text={link(m.token)} lang="en" label="Copy link" />
+                    {!v.drawnAt && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" disabled={!!busy}
+                      onClick={() => { if (window.confirm(`Remove ${m.name}? Their link stops working.`)) act('remove', { memberId: m.id }); }}>Remove</button>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          {n > 0 && (
+            <div className="xm-row">
+              <CopyBtn text={all} lang="en" label="Copy all as message" className="xm-btn xm-btn-wine xm-btn-sm" />
+              <span className="xm-small">Each line is one person’s private link, for Teams or WhatsApp. Sending each person only their own link keeps it a real secret.</span>
+            </div>
+          )}
+        </section>
+
+        <section className="xm-panel">
+          <h2 className="xm-panel-h">3 · The draw</h2>
+          {v.drawnAt ? (
+            <>
+              <p className="xm-ok">✓ Drawn {new Date(v.drawnAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' })}{v.drawRound > 1 ? ` (draw ${v.drawRound})` : ''}. Sign-ups are closed and the matches are locked.</p>
+              <p className="xm-small">Nobody, including you, sees the full list of who drew whom. Each person sees only their own match on their link.</p>
+              {!confirmRedraw ? (
+                <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setConfirmRedraw(true)}>Redraw…</button>
+              ) : (
+                <div className="xm-confirm">
+                  <p><strong>Redraw everyone?</strong> All matches change. Anyone who already opened their link will see a new name. Links stay the same.</p>
+                  <div className="xm-row">
+                    <button type="button" className="xm-btn xm-btn-wine xm-btn-sm" disabled={!!busy} onClick={() => draw(true)}>Yes, redraw</button>
+                    <button type="button" className="xm-btn xm-btn-ghost xm-btn-sm" onClick={() => setConfirmRedraw(false)}>Cancel</button>
+                  </div>
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              <p className="xm-small">{v.headcount
+                ? (autoDraw ? `The names are drawn by themselves when ${v.headcount} people have joined. Or draw now.` : `Sign-ups close at ${v.headcount} people. Then press Draw now.`)
+                : 'Set the expected headcount below to draw by itself, or press Draw now when everyone is in.'}</p>
+              <button type="button" className="xm-btn xm-btn-wine" disabled={n < 2 || !!busy} onClick={() => draw(false)}>{busy === 'draw' ? 'Drawing…' : `Draw now (${n} people)`}</button>
+              {n < 2 && <p className="xm-small">At least 2 people are needed.</p>}
+            </>
+          )}
+        </section>
+
+        <section className="xm-panel">
+          <h2 className="xm-panel-h">4 · Party details</h2>
+          <div className="xm-grid">
+            <F label="Title"><input value={d.title} maxLength={80} onChange={(e) => set('title', e.target.value)} /></F>
+            <F label="Hosted by"><input value={d.host} maxLength={80} onChange={(e) => set('host', e.target.value)} /></F>
+            <F label="Date"><input type="date" value={d.date} onChange={(e) => set('date', e.target.value)} /></F>
+            <div className="xm-two">
+              <F label="Starts"><input type="time" value={d.start} onChange={(e) => set('start', e.target.value)} /></F>
+              <F label="Ends"><input type="time" value={d.end} onChange={(e) => set('end', e.target.value)} /></F>
+            </div>
+            <F label="Venue"><input value={d.venue} maxLength={120} onChange={(e) => set('venue', e.target.value)} /></F>
+            <F label="Address (optional)"><input value={d.address} maxLength={240} onChange={(e) => set('address', e.target.value)} /></F>
+            <F label="Google Maps / Waze link (optional)"><input type="url" value={d.mapUrl} onChange={(e) => set('mapUrl', e.target.value)} placeholder="https://maps.app.goo.gl/…" /></F>
+            <F label="Dress code"><input value={d.dress} maxLength={120} onChange={(e) => set('dress', e.target.value)} /></F>
+            <F label="Song: Spotify or YouTube link"><input type="url" value={d.song} onChange={(e) => set('song', e.target.value)} placeholder="https://open.spotify.com/track/… or https://youtu.be/…" /></F>
+            <F label="Sign up by (RSVP date)"><input type="date" value={d.rsvpBy} onChange={(e) => set('rsvpBy', e.target.value)} /></F>
+            <F label="Gift budget"><input value={d.budget} maxLength={40} onChange={(e) => set('budget', e.target.value)} placeholder="RM30–50" /></F>
+            <div className="xm-two">
+              <F label="Expected headcount"><input type="number" min={2} max={200} inputMode="numeric" value={headcount} onChange={(e) => setHeadcount(e.target.value)} placeholder="e.g. 12" /></F>
+              <F label="Card language"><select value={d.lang} onChange={(e) => set('lang', e.target.value as Lang)}><option value="en">English</option><option value="ms">Bahasa Melayu</option></select></F>
+            </div>
+            <label className="xm-check"><input type="checkbox" checked={autoDraw} onChange={(e) => setAutoDraw(e.target.checked)} /> Draw by itself when the headcount is reached</label>
+            <F label="A note for guests (optional)"><textarea rows={2} maxLength={400} value={d.note} onChange={(e) => set('note', e.target.value)} /></F>
+          </div>
+
+          <h3 className="xm-sub">Itinerary</h3>
+          <ul className="xm-itin-edit">
+            {d.itinerary.map((it, i) => (
+              <li key={i}>
+                <input aria-label="Time" className="xm-it-t" value={it.time} maxLength={20} onChange={(e) => set('itinerary', d.itinerary.map((x, j) => (j === i ? { ...x, time: e.target.value } : x)))} />
+                <input aria-label="What happens" value={it.item} maxLength={90} onChange={(e) => set('itinerary', d.itinerary.map((x, j) => (j === i ? { ...x, item: e.target.value } : x)))} />
+                <button type="button" className="xm-x" aria-label="Remove row" onClick={() => set('itinerary', d.itinerary.filter((_, j) => j !== i))}>×</button>
+              </li>
+            ))}
+          </ul>
+          {d.itinerary.length < 15 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => set('itinerary', [...d.itinerary, { time: '', item: '' }])}>+ Add a row</button>}
+
+          <div className="xm-savebar">
+            <button type="button" className="xm-btn xm-btn-wine" disabled={!!busy} onClick={save}>{busy === 'save' ? 'Saving…' : 'Save details'}</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function F({ label, children }: { label: string; children: React.ReactNode }) {
+  return <label className="xm-field"><span>{label}</span>{children}</label>;
+}

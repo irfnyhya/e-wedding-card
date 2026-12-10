@@ -1,0 +1,207 @@
+// Christmas party card + Secret Santa (2026-12-11): the draw, the lock, and who can see what.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  drawCycle, isValidDraw, cycleLength, shuffle, memoryStore, createEvent, signup, publicView, organiserView,
+  organiserDraw, saveDetails, removeMember, reveal, updateMyWish, songEmbed, cleanDetails, rsvpClosed, TOKEN_RE, hashKey,
+} from '../src/lib/santa/core.ts';
+
+const ids = (n) => Array.from({ length: n }, (_, i) => `p${i}`);
+const seeded = (seed) => { let s = seed >>> 0; return (n) => { s = (s * 1664525 + 1013904223) >>> 0; return s % n; }; };
+const day = new Date('2026-12-12T10:00:00+08:00');
+
+// ---------------------------------------------------------------- matching
+test('draw: everyone gives once, receives once, nobody draws themselves, one single cycle (n = 2..40)', () => {
+  for (let n = 2; n <= 40; n++) {
+    for (let run = 0; run < 25; run++) {
+      const list = ids(n), pairs = drawCycle(list, seeded(n * 1000 + run));
+      assert.ok(isValidDraw(list, pairs), `n=${n}`);
+      assert.ok(pairs.every((p) => p.giverId !== p.receiverId));
+      assert.deepEqual(new Set(pairs.map((p) => p.giverId)), new Set(list));
+      assert.deepEqual(new Set(pairs.map((p) => p.receiverId)), new Set(list));
+      assert.equal(cycleLength(pairs), n, 'single cycle');
+    }
+  }
+});
+
+test('draw: 2 people swap with each other', () => {
+  const pairs = drawCycle(['a', 'b']);
+  assert.deepEqual(pairs.map((p) => p.giverId + '>' + p.receiverId).sort(), ['a>b', 'b>a']);
+});
+
+test('draw: 3 people form a triangle, never a swap plus a self-match', () => {
+  for (let s = 0; s < 200; s++) {
+    const pairs = drawCycle(['a', 'b', 'c'], seeded(s));
+    assert.equal(cycleLength(pairs), 3);
+    assert.ok(isValidDraw(['a', 'b', 'c'], pairs));
+  }
+});
+
+test('draw: 3 people, both triangles turn up (the draw is not fixed)', () => {
+  const seen = new Set();
+  for (let s = 0; s < 200; s++) seen.add(drawCycle(['a', 'b', 'c']).find((p) => p.giverId === 'a').receiverId);
+  assert.deepEqual(seen, new Set(['b', 'c']));
+});
+
+test('draw: refuses fewer than 2 people and duplicate ids', () => {
+  assert.throws(() => drawCycle([]));
+  assert.throws(() => drawCycle(['solo']));
+  assert.throws(() => drawCycle(['a', 'a', 'b']));
+});
+
+test('isValidDraw catches self-matches, double receivers and missing people', () => {
+  assert.equal(isValidDraw(['a', 'b'], [{ giverId: 'a', receiverId: 'a' }, { giverId: 'b', receiverId: 'b' }]), false);
+  assert.equal(isValidDraw(['a', 'b', 'c'], [{ giverId: 'a', receiverId: 'b' }, { giverId: 'b', receiverId: 'a' }, { giverId: 'c', receiverId: 'a' }]), false);
+  assert.equal(isValidDraw(['a', 'b', 'c'], [{ giverId: 'a', receiverId: 'b' }, { giverId: 'b', receiverId: 'a' }]), false);
+});
+
+test('shuffle keeps every item and does not touch the input', () => {
+  const list = ids(10), out = shuffle(list, seeded(7));
+  assert.deepEqual([...out].sort(), [...list].sort());
+  assert.deepEqual(list, ids(10));
+});
+
+// ---------------------------------------------------------------- event flow
+async function party(n, opts = {}) {
+  const store = memoryStore();
+  const { id, key } = await createEvent(store, opts.details);
+  if (opts.headcount !== undefined) await saveDetails(store, key, { headcount: opts.headcount, autoDraw: opts.autoDraw ?? true });
+  const tokens = [];
+  for (let i = 0; i < n; i++) tokens.push((await signup(store, id, { name: `Person ${i}`, wish: `wish ${i}` }, day)).token);
+  return { store, id, key, tokens };
+}
+
+test('flow: organiser draws, each private link shows exactly one other person', async () => {
+  const { store, key, tokens } = await party(5);
+  for (const t of tokens) assert.equal((await reveal(store, t)).receiver, null, 'nothing before the draw');
+  await organiserDraw(store, key);
+  const got = [];
+  for (const t of tokens) {
+    const r = await reveal(store, t);
+    assert.ok(r.drawn && r.receiver);
+    assert.notEqual(r.receiver.name, r.me.name);
+    assert.match(r.receiver.wish, /^wish \d$/);
+    got.push(r.receiver.name);
+  }
+  assert.equal(new Set(got).size, 5, 'every person is someone\'s receiver once');
+});
+
+test('flow: the draw locks; a second draw needs the redraw confirmation', async () => {
+  const { store, key, tokens } = await party(4);
+  await organiserDraw(store, key);
+  const before = (await reveal(store, tokens[0])).receiver.name;
+  await assert.rejects(organiserDraw(store, key), { code: 'already_drawn' });
+  assert.equal((await reveal(store, tokens[0])).receiver.name, before, 'refused redraw changes nothing');
+  await organiserDraw(store, key, true);
+  const r = await reveal(store, tokens[0]);
+  assert.ok(r.redrawn && r.receiver, 'links keep working after a redraw');
+});
+
+test('flow: reaching the headcount draws by itself and closes sign-ups', async () => {
+  const { store, id, tokens } = await party(3, { headcount: 3 });
+  assert.ok((await reveal(store, tokens[2])).receiver, 'drawn on the 3rd sign-up');
+  assert.equal((await publicView(store, id, day)).open, false);
+  await assert.rejects(signup(store, id, { name: 'Late Comer' }, day), { code: 'drawn' });
+});
+
+test('flow: with auto-draw off, a full headcount closes sign-ups but waits for Draw now', async () => {
+  const { store, id, key, tokens } = await party(3, { headcount: 3, autoDraw: false });
+  assert.equal((await reveal(store, tokens[0])).receiver, null);
+  await assert.rejects(signup(store, id, { name: 'Fourth' }, day), { code: 'full' });
+  await organiserDraw(store, key);
+  assert.ok((await reveal(store, tokens[0])).receiver);
+});
+
+test('flow: draw needs at least 2 people', async () => {
+  const { store, key } = await party(1);
+  await assert.rejects(organiserDraw(store, key), { code: 'too_few' });
+});
+
+test('flow: same name twice is refused; sign-ups close after the RSVP date', async () => {
+  const { store, id } = await party(2);
+  await assert.rejects(signup(store, id, { name: '  person 0 ' }, day), { code: 'dup' });
+  await assert.rejects(signup(store, id, { name: 'X' }, day), { code: 'name' });
+  await assert.rejects(signup(store, id, { name: 'After Deadline' }, new Date('2026-12-17T00:00:01+08:00')), { code: 'deadline' });
+  assert.equal(rsvpClosed('2026-12-16', new Date('2026-12-16T23:59:00+08:00')), false);
+});
+
+test('flow: organiser can remove someone before the draw, not after', async () => {
+  const { store, key } = await party(3);
+  const v = await organiserView(store, key);
+  await removeMember(store, key, v.members[0].id);
+  assert.equal((await organiserView(store, key)).members.length, 2);
+  await organiserDraw(store, key);
+  await assert.rejects(removeMember(store, key, v.members[1].id), { code: 'drawn' });
+});
+
+test('flow: a participant can update their own wish and the giver sees it', async () => {
+  const { store, key, tokens } = await party(2);
+  await organiserDraw(store, key);
+  await updateMyWish(store, tokens[0], 'Books, please');
+  assert.equal((await reveal(store, tokens[1])).receiver.wish, 'Books, please');
+});
+
+// ---------------------------------------------------------------- privacy
+test('privacy: tokens are ~190-bit letters and digits (safe in chat apps), unique, and unrelated to names or ids', async () => {
+  const { store, tokens } = await party(30);
+  assert.equal(new Set(tokens).size, 30);
+  for (const t of tokens) { assert.match(t, TOKEN_RE); assert.doesNotMatch(t, /Person/); }
+  for (const m of store.data.members) assert.ok(!m.token.includes(m.id.slice(0, 8)));
+});
+
+test('privacy: the public view has no names, wishes, tokens or pairings', async () => {
+  const { store, id, key } = await party(4);
+  await organiserDraw(store, key);
+  const json = JSON.stringify(await publicView(store, id, day));
+  assert.doesNotMatch(json, /Person|wish \d|receiver/);
+  for (const m of store.data.members) assert.ok(!json.includes(m.token) && !json.includes(m.id));
+});
+
+test('privacy: a participant\'s page names only themself and their own receiver', async () => {
+  const { store, key, tokens } = await party(6);
+  await organiserDraw(store, key);
+  const r = await reveal(store, tokens[0]);
+  const json = JSON.stringify(r);
+  const others = store.data.members.filter((m) => m.name !== r.me.name && m.name !== r.receiver.name);
+  assert.equal(others.length, 4);
+  for (const m of others) assert.ok(!json.includes(m.name) && !json.includes(m.token), `leaks ${m.name}`);
+  for (const m of store.data.members) assert.ok(!json.includes(m.id) && !json.includes(m.token), 'no ids or tokens, not even its own');
+  assert.ok(!json.includes(key));
+});
+
+test('privacy: the organiser list shows links but never who drew whom', async () => {
+  const { store, key } = await party(5);
+  await organiserDraw(store, key);
+  const v = await organiserView(store, key);
+  assert.equal(v.members.length, 5);
+  for (const m of v.members) assert.deepEqual(Object.keys(m).sort(), ['createdAt', 'id', 'name', 'token', 'wish']);
+  assert.doesNotMatch(JSON.stringify(v), /receiver/i);
+});
+
+test('privacy: wrong, malformed or guessed keys and tokens get nothing', async () => {
+  const { store, id, key, tokens } = await party(3);
+  for (const bad of ['', 'x', key.slice(0, -1) + (key.endsWith('A') ? 'B' : 'A'), id, hashKey(key), tokens[0], null, undefined, '../' + key]) {
+    await assert.rejects(organiserView(store, bad), { code: 'not_found' });
+    await assert.rejects(organiserDraw(store, bad), { code: 'not_found' });
+  }
+  for (const bad of ['', 'abc', tokens[0].slice(0, -1) + (tokens[0].endsWith('A') ? 'B' : 'A'), key, id]) assert.equal(await reveal(store, bad), null);
+  assert.ok(!JSON.stringify(store.data.events).includes(key), 'the organiser key is stored only as a hash');
+  assert.equal(await publicView(store, 'nope'), null);
+});
+
+// ---------------------------------------------------------------- details
+test('details: song links become players only for Spotify and YouTube', () => {
+  assert.deepEqual(songEmbed('https://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8?si=x'), { kind: 'spotify', src: 'https://open.spotify.com/embed/track/4PTG3Z6ehGkBFwjybzWkR8' });
+  assert.deepEqual(songEmbed('https://open.spotify.com/intl-id/playlist/37i9dQZF1DX0Yxoavh5qJV'), { kind: 'spotify', src: 'https://open.spotify.com/embed/playlist/37i9dQZF1DX0Yxoavh5qJV' });
+  assert.equal(songEmbed('https://youtu.be/aAkMkVFwAoo').src, 'https://www.youtube-nocookie.com/embed/aAkMkVFwAoo');
+  assert.equal(songEmbed('https://www.youtube.com/watch?v=aAkMkVFwAoo&t=3').src, 'https://www.youtube-nocookie.com/embed/aAkMkVFwAoo');
+  for (const bad of ['https://evil.example/track/1', 'javascript:alert(1)', 'https://youtube.com/watch?v=<x>', 'nope']) assert.equal(songEmbed(bad), null);
+  assert.equal(cleanDetails({ song: 'https://evil.example/x.mp3' }).song, '');
+});
+
+test('details: cleaning keeps only safe, bounded values', () => {
+  const d = cleanDetails({ title: 'x'.repeat(500), date: '19/12/2026', start: '25:00', mapUrl: 'javascript:alert(1)', itinerary: Array(40).fill({ time: '7pm', item: 'Dinner' }), lang: 'xx' });
+  assert.equal(d.title.length, 80);
+  assert.equal(d.date, ''); assert.equal(d.start, ''); assert.equal(d.mapUrl, '');
+  assert.equal(d.itinerary.length, 15); assert.equal(d.lang, 'en');
+});
