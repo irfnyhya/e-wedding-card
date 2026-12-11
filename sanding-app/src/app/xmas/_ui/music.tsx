@@ -92,7 +92,7 @@ export const CAROL_FILE = '/xmas/jingle-bells.m4a';
 if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'production') (window as unknown as { __xmasRenderCarol: typeof renderCarol }).__xmasRenderCarol = renderCarol;
 
 /* ---------------- the organiser's YouTube song, played by a hidden player ---------------- */
-type YTPlayer = { playVideo(): void; pauseVideo(): void; destroy(): void };
+type YTPlayer = { playVideo(): void; pauseVideo(): void; destroy(): void; getPlayerState?(): number };
 type YTNS = { Player: new (el: HTMLElement, o: object) => YTPlayer };
 let ytApi: Promise<YTNS> | null = null;
 const loadYT = () => ytApi || (ytApi = new Promise<YTNS>((res) => {
@@ -104,6 +104,9 @@ const loadYT = () => ytApi || (ytApi = new Promise<YTNS>((res) => {
 }));
 
 const YT_GRACE_MS = 3500;
+// While YouTube says it is buffering, keep waiting (mobile data can take a while): starting the carol then would
+// cut the song off on iPhone, where only one sound plays at a time.
+const YT_BUFFER_MAX_MS = 20000;
 
 const YT_LOAD_MS = 12000;
 
@@ -123,7 +126,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
   const audio = useRef<HTMLAudioElement | null>(null);
   const ready = useRef('');                       // blob URL of the rendered carol, once done
   const mode = useRef<'yt' | 'carol'>('carol');
-  const yt = useRef<{ p: YTPlayer | null; ready: boolean; on: boolean }>({ p: null, ready: false, on: false });
+  const yt = useRef<{ p: YTPlayer | null; ready: boolean; on: boolean; state: number }>({ p: null, ready: false, on: false, state: -1 });
   const fallback = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const resumeOnShow = useRef(false);
   const ytHost = useRef<HTMLDivElement | null>(null);
@@ -181,6 +184,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
           },
           onError: giveUp, // e.g. 150/153: not embeddable, or the referrer was stripped by privacy protection
           onStateChange: (e: { data: number }) => {
+            st.state = e.data;
             if (e.data === 1) { // really playing
               st.on = true; clearTimeout(fallback.current);
               mode.current = 'yt'; audio.current?.pause(); // the song replaces the carol
@@ -220,6 +224,18 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
     void a.play().then(() => { if (mode.current === 'yt') a.pause(); a.muted = false; }).catch(() => { a.muted = false; });
   };
 
+  /** After asking YouTube to play: if it has not started (and is not buffering), the carol plays instead. */
+  const watchYt = (waited = 0) => {
+    clearTimeout(fallback.current);
+    const wait = waited ? 1000 : YT_GRACE_MS;
+    fallback.current = setTimeout(() => {
+      const st = yt.current; if (st.on) return;
+      let state = st.state; try { state = st.p?.getPlayerState?.() ?? state; } catch { /* */ }
+      if (state === 3 && waited + wait < YT_BUFFER_MAX_MS) watchYt(waited + wait); // still loading the song: wait
+      else ytRefused();
+    }, wait);
+  };
+
   /** Start music. Must be called synchronously from the guest's tap. */
   const play = () => {
     if (!enabled) return;
@@ -230,7 +246,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
       unlockCarol();
       try { yt.current.p?.playVideo(); } catch { /* not ready yet */ }
       clearTimeout(fallback.current);
-      fallback.current = setTimeout(() => { if (!yt.current.on) ytRefused(); }, YT_GRACE_MS);
+      watchYt();
     } else {
       playCarol(); // always sound, inside this tap
       if (id) setYtShown(true); // and the song is one press away in the visible player (shown once it has loaded)
@@ -253,7 +269,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
         if (mode.current === 'yt' && id) {
           try { yt.current.p?.playVideo(); } catch { /* */ }
           clearTimeout(fallback.current); // iPhone may refuse without a tap: then show the tap button over the player
-          fallback.current = setTimeout(() => { if (!yt.current.on) ytRefused(); }, YT_GRACE_MS);
+          watchYt();
         }
         else void audio.current?.play().catch(() => setPlaying(false));
       }
