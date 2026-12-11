@@ -89,6 +89,8 @@ export function renderCarol(): Promise<string> {
 /** The carol, rendered once from scheduleCarol above and shipped as a small AAC file every iPhone plays.
  *  Regenerate with scripts/render-carol.mjs. If it fails to load, the browser renders the carol itself. */
 export const CAROL_FILE = '/xmas/jingle-bells.m4a';
+/** The built-in carol is switched off: cards play only the organiser's YouTube song. */
+const CAROL_ON = false;
 if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'production') (window as unknown as { __xmasRenderCarol: typeof renderCarol }).__xmasRenderCarol = renderCarol;
 
 /* ---------------- the organiser's YouTube song, played by a hidden player ---------------- */
@@ -113,8 +115,10 @@ const YT_BUFFER_MAX_MS = 20000;
  * Music for one card: the YouTube song when one is set, otherwise the carol.
  * If the song cannot start from our page (iPhone), the carol plays and a small visible YouTube player is offered.
  */
-export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown = true) {
-  const linkId = enabled ? backgroundYtId(musicYt, song) : '';
+export function useCardMusic(on: boolean, musicYt: string, song = '', shown = true) {
+  // Only the organiser's YouTube song plays; the built-in carol is no longer used (Irfan, 2026-12-11).
+  const linkId = on ? backgroundYtId(musicYt, song) : '';
+  const enabled = !!linkId;
   const [ytFailed, setYtFailed] = useState(false); // YouTube refuses this video here (e.g. VEVO videos on phones)
   const id = ytFailed ? '' : linkId;
   const [stuck, setStuck] = useState(false);     // asked for YouTube from our page, but it did not start (iPhone)
@@ -135,7 +139,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
 
   // The <audio> element for the carol, and an early render of the carol (no tap needed to render).
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !CAROL_ON) return;
     const a = new Audio(); a.loop = true; a.preload = 'auto';
     a.setAttribute('playsinline', ''); a.setAttribute('x-webkit-airplay', 'deny');
     a.addEventListener('playing', () => { if (a.src === ready.current && !a.muted && mode.current === 'carol') setPlaying(true); });
@@ -170,7 +174,6 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
       if (gone) return;
       clearTimeout(fallback.current); st.on = false;
       mode.current = 'carol'; setYtShown(false); setStuck(false); setYtFailed(true);
-      if (wantedRef.current) carolNow.current();
     };
     loadYT().then((Y) => {
       if (gone) return;
@@ -241,8 +244,6 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
       mode.current = 'yt'; setStuck(false);
       if (yt.current.ready) { try { yt.current.p?.playVideo(); } catch { /* */ } }
       watchYt();
-    } else {
-      playCarol();
     }
   };
 
@@ -280,7 +281,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
   };
   const toggle = () => (playing || (wanted && !stuck) ? pause() : play());
   const hideYt = () => setYtShown(false);
-  return { enabled, playing, wanted: wanted && !stuck, toggle, startFromTap, ytShown: showMini, hideYt };
+  return { enabled: enabled && !ytFailed, playing, wanted: wanted && !stuck, toggle, startFromTap, ytShown: showMini, hideYt };
 }
 
 /** Round floating button. Playing: a note with moving bars. Not playing: it widens to say "Tap for music". */

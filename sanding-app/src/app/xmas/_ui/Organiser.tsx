@@ -37,8 +37,8 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
     return () => { live = false; clearTimeout(t); };
   }, [bgId]);
   const ytWarn = bgId && ytCheck.id === bgId
-    ? ytCheck.status === 'blocked' ? 'This YouTube video does not allow playing on other websites. Guests will hear Jingle Bells instead. Pick another upload of the song.'
-      : ytCheck.status === 'phone' ? 'This is a VEVO music video: YouTube blocks it on phones (iPhone and Android), so guests there will hear Jingle Bells. Pick a lyric video or another upload that is not from a VEVO channel.'
+    ? ytCheck.status === 'blocked' ? 'This YouTube video does not allow playing on other websites. Guests will hear no music. Pick another upload of the song.'
+      : ytCheck.status === 'phone' ? 'This is a VEVO music video: YouTube blocks it on phones (iPhone and Android), so guests there will hear no music. Pick a lyric video or another upload that is not from a VEVO channel.'
         : '' : '';
   useEffect(() => { setOrigin(location.origin); }, []); // eslint-disable-line react-hooks/set-state-in-effect
 
@@ -167,7 +167,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
             <F label="Song: Spotify or YouTube link"><input type="url" value={d.song} onChange={(e) => set('song', e.target.value)} placeholder="https://open.spotify.com/track/… or https://youtu.be/…" /></F>
             <label className="xm-check"><input type="checkbox" checked={d.music !== false} onChange={(e) => set('music', e.target.checked)} /> Background music when the guest opens the card</label>
             {d.music !== false && (
-              <F label="Music: YouTube link (optional, plays instead of the built-in Jingle Bells)"><input type="url" value={d.musicYt || ''} onChange={(e) => set('musicYt', e.target.value)} placeholder="https://youtu.be/…" /></F>
+              <F label="Music: YouTube link (the song guests hear when they open the card)"><input type="url" value={d.musicYt || ''} onChange={(e) => set('musicYt', e.target.value)} placeholder="https://youtu.be/…" /></F>
             )}
             {ytWarn && <p className="xm-yt-warn" role="status">{ytWarn}</p>}
             <F label="Sign up by (RSVP date)"><input type="date" value={d.rsvpBy} onChange={(e) => set('rsvpBy', e.target.value)} /></F>
