@@ -108,7 +108,6 @@ const YT_GRACE_MS = 3500;
 // cut the song off on iPhone, where only one sound plays at a time.
 const YT_BUFFER_MAX_MS = 20000;
 
-const YT_LOAD_MS = 12000;
 
 /**
  * Music for one card: the YouTube song when one is set, otherwise the carol.
@@ -116,8 +115,7 @@ const YT_LOAD_MS = 12000;
  */
 export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown = true) {
   const linkId = enabled ? backgroundYtId(musicYt, song) : '';
-  const [ytFailed, setYtFailed] = useState(false);
-  const id = ytFailed ? '' : linkId;
+  const id = linkId;
   const [stuck, setStuck] = useState(false);     // asked for YouTube from our page, but it did not start (iPhone)
   const [ytShown, setYtShown] = useState(false); // the small visible YouTube player is on screen
   const [, setYtReady] = useState(false); // the YouTube player has loaded and can take a tap
@@ -165,7 +163,6 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
     const st = yt.current; let gone = false;
     // Never switch to the carol when a song is set (like the wedding card). Only if the YouTube script itself
     // cannot load at all is the carol used; a player error just offers the visible player.
-    const dead = setTimeout(() => { if (!st.p && !gone) { mode.current = 'carol'; setYtFailed(true); } }, YT_LOAD_MS);
     const offer = () => { setStuck(true); setYtShown(true); };
     loadYT().then((Y) => {
       if (gone) return;
@@ -175,7 +172,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
         playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, loop: 1, playlist: id },
         events: {
           onReady: () => {
-            st.ready = true; clearTimeout(dead); setYtReady(true);
+            st.ready = true; setYtReady(true);
             // tapped before the player was ready (carol playing meanwhile): start the song now, as the wedding card does
             if (wantedRef.current && !st.on) { try { st.p?.playVideo(); } catch { /* */ } }
           },
@@ -191,7 +188,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
         },
       });
     });
-    return () => { gone = true; clearTimeout(dead); try { st.p?.destroy(); } catch { /* already gone */ } st.p = null; st.ready = false; setYtReady(false); host.remove(); ytHost.current = null; };
+    return () => { gone = true; try { st.p?.destroy(); } catch { /* already gone */ } st.p = null; st.ready = false; setYtReady(false); host.remove(); ytHost.current = null; };
   }, [id]);
 
   // The small visible player, bottom right above the music button, while the guest may want to press play there.
