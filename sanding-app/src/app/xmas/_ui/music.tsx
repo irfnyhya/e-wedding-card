@@ -115,7 +115,7 @@ const YT_BUFFER_MAX_MS = 20000;
  * Music for one card: the YouTube song when one is set, otherwise the carol.
  * If the song cannot start from our page (iPhone), the carol plays and a small visible YouTube player is offered.
  */
-export function useCardMusic(on: boolean, musicYt: string, song = '', shown = true) {
+export function useCardMusic(on: boolean, musicYt: string, song = '') {
   // Only the organiser's YouTube song plays; the built-in carol is no longer used (Irfan, 2026-12-11).
   const linkId = on ? backgroundYtId(musicYt, song) : '';
   const start = on ? ytStartOf(backgroundYtLink(musicYt, song)) : 0; // e.g. ?t=5 skips a 5-second intro
@@ -123,7 +123,6 @@ export function useCardMusic(on: boolean, musicYt: string, song = '', shown = tr
   const [ytFailed, setYtFailed] = useState(false); // YouTube refuses this video here (e.g. VEVO videos on phones)
   const id = ytFailed ? '' : linkId;
   const [stuck, setStuck] = useState(false);     // asked for YouTube from our page, but it did not start (iPhone)
-  const [ytShown, setYtShown] = useState(false); // the small visible YouTube player is on screen
   const [, setYtReady] = useState(false); // the YouTube player has loaded and can take a tap
   const [playing, setPlaying] = useState(false); // true only once sound has really started
   const [wanted, setWanted] = useState(false);   // the guest asked for music (tap on the seal or the button)
@@ -174,7 +173,7 @@ export function useCardMusic(on: boolean, musicYt: string, song = '', shown = tr
     const unavailable = () => {
       if (gone) return;
       clearTimeout(fallback.current); st.on = false;
-      mode.current = 'carol'; setYtShown(false); setStuck(false); setYtFailed(true);
+      mode.current = 'carol'; setStuck(false); setYtFailed(true);
     };
     loadYT().then((Y) => {
       if (gone) return;
@@ -194,7 +193,7 @@ export function useCardMusic(on: boolean, musicYt: string, song = '', shown = tr
             if (e.data === 1) { // really playing
               st.on = true; clearTimeout(fallback.current);
               mode.current = 'yt'; audio.current?.pause(); // the song replaces the carol
-              setStuck(false); setYtShown(false); setWanted(true); setPlaying(true);
+              setStuck(false); setWanted(true); setPlaying(true);
             } else if (e.data === 0 && wantedRef.current) { // ended: loop back to the start time
               try { st.p?.seekTo?.(start, true); st.p?.playVideo(); } catch { /* */ }
             } else if (e.data === 2 || e.data === 0) { st.on = false; if (mode.current === 'yt') setPlaying(false); }
@@ -204,10 +203,6 @@ export function useCardMusic(on: boolean, musicYt: string, song = '', shown = tr
     });
     return () => { gone = true; try { st.p?.destroy(); } catch { /* already gone */ } st.p = null; st.ready = false; setYtReady(false); host.remove(); ytHost.current = null; };
   }, [id, start]);
-
-  // The small visible player, bottom right above the music button, while the guest may want to press play there.
-  const showMini = !!id && shown && ytShown;
-  useEffect(() => { ytHost.current?.classList.toggle('is-shown', showMini); }, [showMini]);
 
   /** Start the carol on the <audio> element. Must run inside a tap. */
   const playCarol = () => {
@@ -224,7 +219,7 @@ export function useCardMusic(on: boolean, musicYt: string, song = '', shown = tr
   /** YouTube did not start from our page: carol now (no tap needed once unlocked), and offer the visible player. */
   // Like the wedding card: no carol while a YouTube song is set (on iPhone it would cut the song off). The button
   // says "Tap for music" again, and its tap asks YouTube to play inside the tap; the visible player is offered too.
-  const ytRefused = () => { setStuck(true); setYtShown(true); };
+  const ytRefused = () => { setStuck(true); };
 
   /** After asking YouTube to play: if it has not started (and is not buffering), the carol plays instead. */
   const watchYt = (waited = 0) => {
@@ -251,7 +246,7 @@ export function useCardMusic(on: boolean, musicYt: string, song = '', shown = tr
   };
 
   const pause = () => {
-    setWanted(false); setYtShown(false); clearTimeout(fallback.current);
+    setWanted(false); clearTimeout(fallback.current);
     try { yt.current.p?.pauseVideo(); } catch { /* not ready */ }
     audio.current?.pause();
     setPlaying(false);
@@ -276,15 +271,13 @@ export function useCardMusic(on: boolean, musicYt: string, song = '', shown = tr
   });
   useEffect(() => () => clearTimeout(fallback.current), []);
 
-  /** Called from the seal tap. Reduced-motion guests get the button instead of autoplay. */
+  /** Called from the seal tap: starts the song, like the wedding card. */
   const startFromTap = () => {
     if (!enabled) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     play();
   };
   const toggle = () => (playing || (wanted && !stuck) ? pause() : play());
-  const hideYt = () => setYtShown(false);
-  return { enabled: enabled && !ytFailed, playing, wanted: wanted && !stuck, toggle, startFromTap, ytShown: showMini, hideYt };
+  return { enabled: enabled && !ytFailed, playing, wanted: wanted && !stuck, toggle, startFromTap };
 }
 
 /** Round floating button. Playing: a note with moving bars. Not playing: it widens to say "Tap for music". */
@@ -303,12 +296,3 @@ export function MusicButton({ playing, wanted, onToggle, lang }: { playing: bool
   );
 }
 
-/** Caption and close button above the small visible YouTube player (the player itself is positioned by CSS). */
-export function YtMiniBar({ lang, onClose }: { lang: Lang; onClose: () => void }) {
-  return (
-    <div className="xm-yt-bar" role="note">
-      <span>{lang === 'ms' ? 'Mahu lagu pilihan? Tekan ▶' : 'Want the chosen song? Press ▶'}</span>
-      <button type="button" onClick={onClose} aria-label={lang === 'ms' ? 'Tutup' : 'Close'}>×</button>
-    </div>
-  );
-}

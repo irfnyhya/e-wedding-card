@@ -4,7 +4,7 @@ import type { Details } from '@/lib/santa/core';
 import { fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, Star, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
-import { MusicButton, useCardMusic, YtMiniBar } from './music';
+import { MusicButton, useCardMusic } from './music';
 import { DecorDefs, Forest, HollyG, HollyH, Ico, Snowflake, TreeRow, Wreath } from './decor';
 
 export type CardView = {
@@ -19,7 +19,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
   const cal = gcalUrl(d);
   const [opened, setOpened] = useState(preview);
   const ref = useReveal(opened);
-  const music = useCardMusic(!preview && d.music !== false, d.musicYt || '', d.song || '', opened);
+  const music = useCardMusic(!preview && d.music !== false, d.musicYt || '', d.song || '');
 
   return (
     <div className={'xm xm-night xm-cardpage' + (opened ? ' is-opened' : '')} ref={ref}>
@@ -29,7 +29,6 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
       <Snow />
       <LangToggle lang={lang} set={setLang} />
       {music.enabled && opened && <MusicButton playing={music.playing} wanted={music.wanted} onToggle={music.toggle} lang={lang} />}
-      {music.ytShown && <YtMiniBar lang={lang} onClose={music.hideYt} />}
       <Baubles ready={opened} />
       <main className="xm-main">
         <article className="xm-card" aria-labelledby="xm-title">

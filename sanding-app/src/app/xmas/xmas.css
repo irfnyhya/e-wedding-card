@@ -375,15 +375,6 @@
 /* background music button (like the wedding card's), bottom right */
 /* hidden player, kept on the page like the wedding card's (iPhone may not play an off-screen frame) */
 .xm-yt-host{position:fixed; left:0; bottom:0; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none}
-/* the organiser's YouTube song, shown small above the music button when it could not start from our page (iPhone):
-   the guest presses YouTube's own play button; the carol plays meanwhile */
-.xm-yt-host.is-shown{opacity:1; left:auto; right:16px; bottom:calc(78px + env(safe-area-inset-bottom)); width:min(240px, calc(100vw - 32px)); height:auto; aspect-ratio:16/9;
-  z-index:21; pointer-events:auto; border-radius:12px; border:1px solid rgba(220,194,140,.6); box-shadow:0 8px 22px rgba(0,0,0,.45); background:#000; animation:xm-rise .4s both}
-.xm-yt-host.is-shown iframe{display:block; width:100% !important; height:100% !important}
-.xm-yt-bar{position:fixed; right:16px; bottom:calc(78px + min(240px, calc(100vw - 32px)) * 9 / 16 + 6px + env(safe-area-inset-bottom)); z-index:21; width:min(240px, calc(100vw - 32px));
-  display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 6px 6px 12px; border-radius:10px; background:rgba(15,35,27,.9); color:var(--gold2);
-  border:1px solid rgba(220,194,140,.5); font:600 .74rem/1.2 var(--sans, system-ui); backdrop-filter:blur(6px); animation:xm-rise .4s both}
-.xm-yt-bar button{flex:none; width:26px; height:26px; border-radius:50%; border:0; background:rgba(255,255,255,.1); color:inherit; font-size:1rem; line-height:1; cursor:pointer}
 .xm-music{position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:20; width:50px; height:50px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
   border:1px solid rgba(220,194,140,.6); background:rgba(15,35,27,.82); color:var(--gold2); backdrop-filter:blur(6px); box-shadow:0 6px 18px rgba(0,0,0,.35);
   animation:xm-rise .6s 2.4s both}
