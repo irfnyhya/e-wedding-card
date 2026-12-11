@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import { fmtDate, fmtTime, TX, type Lang } from '@/lib/santa/text';
 import { LangToggle, Snow, Sprig, Star, useLang } from './bits';
-import { BowG, DecorDefs, Forest, Garland, HollyG, Ico, Snowflake } from './decor';
+import { SealedEnvelope } from './envelope';
+import { DecorDefs, Forest, Garland, HollyG, Ico, Snowflake } from './decor';
 import { Bokeh } from './motion';
 
 export type RevealView = {
@@ -39,7 +40,12 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
           {r.drawn && r.receiver ? (
             <>
               <p className="xm-reveal-lead">{L.youAre}</p>
-              <GiftBox open={open} onOpen={() => setOpen(true)} name={r.receiver.name} label={L.tapReveal} lang={lang} />
+              <SealedEnvelope className="xm-env-reveal" open={open} onOpen={() => setOpen(true)} label={open ? r.receiver.name : (lang === 'ms' ? 'Buka sampul' : 'Open the envelope')}>
+                <span className="xm-env-letter-eyebrow">Secret Santa</span>
+                <span className="xm-env-letter-name">{open ? r.receiver.name : ''}</span>
+                <Sprig />
+              </SealedEnvelope>
+              {!open && <p className="xm-intro-hint xm-reveal-hint">{lang === 'ms' ? 'Tekan cop lilin untuk buka' : 'Break the wax seal to open'}</p>}
               {open && (
                 <div className="xm-wishcard">
                   <svg className="xm-wc-holly" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.15} r={-35} /></svg>
@@ -60,7 +66,7 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
             </>
           ) : (
             <>
-              <GiftBox open={false} name="" label={lang === 'ms' ? 'Nanti dulu' : 'Not yet'} lang={lang} />
+              <SealedEnvelope className="xm-env-reveal" open={false} label={L.notYet}><span /></SealedEnvelope>
               <p className="xm-reveal-lead">{L.notYet}</p>
               <p className="xm-small xm-light">{L.notYetLead}</p>
             </>
@@ -74,39 +80,6 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
         <Forest />
       </footer>
     </div>
-  );
-}
-
-/** A wrapped present. Tap it: the bow and lid fly off, sparkles burst and a card with the name rises out. */
-function GiftBox({ open, onOpen, name, label, lang }: { open: boolean; onOpen?: () => void; name: string; label: string; lang: Lang }) {
-  const Inner = (
-    <>
-      <span className="xm-gb-rays" />
-      <span className="xm-gb-card">
-        <Star className="xm-gb-star" />
-        <span className="xm-gb-name">{open ? name : ''}</span>
-        <Sprig />
-      </span>
-      <span className="xm-gb-body"><span className="xm-gb-rib" /><span className="xm-gb-ribh" /></span>
-      <span className="xm-gb-lid">
-        <span className="xm-gb-rib" />
-        <svg className="xm-gb-bow" viewBox="-40 -24 80 60"><BowG s={1.45} fill="url(#xm-gold-bow)" /></svg>
-      </span>
-      <span className="xm-gb-tag"><span>{label}</span></span>
-      <span className="xm-gb-burst">
-        {Array.from({ length: 18 }, (_, i) => <b key={i} style={{ '--a': `${i * 20}deg`, '--d': `${90 + (i % 3) * 34}px` } as React.CSSProperties} />)}
-      </span>
-      <svg width="0" height="0" style={{ position: 'absolute' }} focusable="false">
-        <defs><linearGradient id="xm-gold-bow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f3dda4" /><stop offset=".5" stopColor="#d2ad62" /><stop offset="1" stopColor="#9a7432" /></linearGradient></defs>
-      </svg>
-    </>
-  );
-  if (!onOpen) return <div className="xm-gbox is-wait" aria-hidden="true">{Inner}</div>;
-  return (
-    <button type="button" className={'xm-gbox' + (open ? ' is-open' : '')} onClick={onOpen} disabled={open} aria-expanded={open}
-      aria-label={open ? name : (lang === 'ms' ? 'Buka hadiah' : 'Open the present')}>
-      {Inner}
-    </button>
   );
 }
 

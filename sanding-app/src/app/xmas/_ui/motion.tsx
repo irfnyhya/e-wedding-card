@@ -3,8 +3,9 @@
 // All drawn here (SVG/CSS), nothing copied. Every animation stops for prefers-reduced-motion (xmas.css).
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/santa/text';
-import { Snow, Star } from './bits';
-import { ConeG, Forest, Garland, HollyG, TreeG } from './decor';
+import { Snow } from './bits';
+import { Forest, Garland, TreeG } from './decor';
+import { SealedEnvelope } from './envelope';
 
 /** Adds .is-in to every [data-rv] inside the root when it scrolls into view (once). */
 export function useReveal(enabled: boolean) {
@@ -35,7 +36,7 @@ export function Intro({ title, lang, onOpen }: { title: string; lang: Lang; onOp
     if (stage !== 'shut') return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setStage('opening'); onOpen();
-    setTimeout(() => setStage('gone'), reduced ? 50 : 2300);
+    setTimeout(() => setStage('gone'), reduced ? 50 : 2900);
   };
   return (
     <div className={'xm-intro' + (stage === 'opening' ? ' is-opening' : '')} role="dialog" aria-label={title}>
@@ -44,26 +45,11 @@ export function Intro({ title, lang, onOpen }: { title: string; lang: Lang; onOp
       <Garland className="xm-intro-garland" />
       <div className="xm-intro-stage">
         <p className="xm-intro-kicker"><span />{lang === 'ms' ? 'Jemputan istimewa' : 'A little invitation'}<span /></p>
-        <button type="button" className="xm-env" onClick={open} aria-label={lang === 'ms' ? 'Buka jemputan' : 'Open the invitation'}>
-          <span className="xm-env-back" aria-hidden="true" />
-          <span className="xm-env-letter" aria-hidden="true">
-            <Star className="xm-env-letter-star" />
-            <span className="xm-env-letter-script">{lang === 'ms' ? 'Jemputan' : 'You’re invited'}</span>
-            <span className="xm-env-letter-title">{title}</span>
-          </span>
-          <span className="xm-env-front" aria-hidden="true"><i /></span>
-          <span className="xm-env-top" aria-hidden="true"><i /></span>
-          <svg className="xm-env-sprig" viewBox="-60 -40 120 80" aria-hidden="true">
-            <ConeG x={-18} y={10} s={1.25} r={40} />
-            <HollyG x={-30} y={-12} s={1.35} r={-25} />
-            <HollyG x={32} y={8} s={1.2} r={150} />
-          </svg>
-          <span className="xm-wax" aria-hidden="true"><Star /></span>
-          <span className="xm-env-burst" aria-hidden="true">
-            {Array.from({ length: 14 }, (_, i) => <b key={i} style={{ '--a': `${i * (360 / 14)}deg`, '--d': `${70 + (i % 3) * 28}px` } as React.CSSProperties} />)}
-          </span>
-        </button>
-        <p className="xm-intro-hint">{lang === 'ms' ? 'Tekan cop untuk buka' : 'Tap the seal to open'}</p>
+        <SealedEnvelope open={stage !== 'shut'} onOpen={open} label={lang === 'ms' ? 'Buka jemputan' : 'Open the invitation'}>
+          <span className="xm-env-letter-script">{lang === 'ms' ? 'Jemputan' : 'You’re invited'}</span>
+          <span className="xm-env-letter-title">{title}</span>
+        </SealedEnvelope>
+        <p className="xm-intro-hint">{lang === 'ms' ? 'Tekan cop lilin untuk buka' : 'Break the wax seal to open'}</p>
       </div>
       <Forest className="xm-intro-forest" />
     </div>

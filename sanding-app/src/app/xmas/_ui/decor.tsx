@@ -142,8 +142,17 @@ export function Wreath({ className = '' }: { className?: string }) {
   );
 }
 
-/** Snowy forest skyline with a little cabin, for the bottom of the pages. */
+/** Snowy forest skyline with a little cabin, for the bottom of the pages. Drawn at its own scale, never cropped at the
+ *  top: wide screens get mirrored copies either side (their edges meet the middle one exactly), without the cabin. */
 export function Forest({ className = '' }: { className?: string }) {
+  return (
+    <div className={'xm-forest ' + className} aria-hidden="true">
+      <ForestArt cabin={false} mirror /><ForestArt cabin /><ForestArt cabin={false} mirror />
+    </div>
+  );
+}
+
+function ForestArt({ cabin, mirror = false }: { cabin: boolean; mirror?: boolean }) {
   const r = rng(29);
   const tree = (x: number, base: number, h: number, fill: string, snow: boolean, key: string) => {
     const w = h * 0.55, tiers = 3, parts: React.ReactNode[] = [];
@@ -158,14 +167,14 @@ export function Forest({ className = '' }: { className?: string }) {
   const back: React.ReactNode[] = [], front: React.ReactNode[] = [];
   for (let x = 10; x < 1200; x += 30 + r() * 26) back.push(tree(x, 168, 52 + r() * 46, '#1d4737', false, 'b' + x.toFixed(0)));
   for (let x = 24; x < 1200; x += 58 + r() * 40) {
-    if (x > 545 && x < 655) continue;
+    if (cabin && x > 545 && x < 655) continue;
     front.push(tree(x, 182, 86 + r() * 70, '#0d261c', true, 'f' + x.toFixed(0)));
   }
   return (
-    <svg className={'xm-forest ' + className} viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax meet" style={mirror ? { transform: 'scaleX(-1)' } : undefined}>
       <g opacity=".75">{back}</g>
       <path d="M0 170Q150 158 300 168T600 166T900 170T1200 164V220H0Z" fill="#c9d6d0" opacity=".35" />
-      <g transform="translate(600 182)">
+      {cabin && <g transform="translate(600 182)">
         <path d="M-34-2V-36H34V-2Z" fill="#3a2a20" />
         <path d="M-44-34L0-66L44-34Z" fill="#2a1d16" />
         <path d="M-47-33L0-69L47-33L41-30L0-61L-41-30Z" fill="#f2f5f2" />
@@ -175,7 +184,7 @@ export function Forest({ className = '' }: { className?: string }) {
         <path d="M-16.5-28V-14M-24-21H-9M16.5-28V-14M9-21H24" stroke="#3a2a20" strokeWidth="1.2" />
         <rect x="-5" y="-26" width="10" height="24" fill="#5a3a26" />
         <circle cx="0" cy="-30" r="5" fill="none" stroke="#2f6d51" strokeWidth="2.4" /><circle cx="0" cy="-25.5" r="1.2" fill="#a3212f" />
-      </g>
+      </g>}
       {front}
       <path d="M0 186Q120 174 260 184T520 182Q600 176 680 182T940 184T1200 178V220H0Z" fill="#eef3ef" />
       <path d="M0 200Q200 192 420 200T820 198T1200 196V220H0Z" fill="#dfe8e3" />
