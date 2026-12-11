@@ -403,3 +403,6 @@
 @keyframes xm-music-nudge{0%,80%,100%{transform:none} 88%{transform:translateY(-3px)} 94%{transform:translateY(1px)}}
 @keyframes xm-note{0%,100%{rotate:0deg}50%{rotate:-8deg}}
 @keyframes xm-eq{from{height:2px}to{height:9px}}
+
+/* organiser: the chosen background song will not play on phones */
+.xm-yt-warn{margin:-4px 0 4px; padding:10px 12px; border-radius:10px; background:#fff4e0; border:1px solid #e6b866; color:#6b4510; font-size:.85rem; line-height:1.45}

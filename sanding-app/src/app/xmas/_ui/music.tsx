@@ -115,7 +115,8 @@ const YT_BUFFER_MAX_MS = 20000;
  */
 export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown = true) {
   const linkId = enabled ? backgroundYtId(musicYt, song) : '';
-  const id = linkId;
+  const [ytFailed, setYtFailed] = useState(false); // YouTube refuses this video here (e.g. VEVO videos on phones)
+  const id = ytFailed ? '' : linkId;
   const [stuck, setStuck] = useState(false);     // asked for YouTube from our page, but it did not start (iPhone)
   const [ytShown, setYtShown] = useState(false); // the small visible YouTube player is on screen
   const [, setYtReady] = useState(false); // the YouTube player has loaded and can take a tap
@@ -163,7 +164,14 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
     const st = yt.current; let gone = false;
     // Never switch to the carol when a song is set (like the wedding card). Only if the YouTube script itself
     // cannot load at all is the carol used; a player error just offers the visible player.
-    const offer = () => { setStuck(true); setYtShown(true); };
+    // "This video is unavailable" (100/101/150/152/153; VEVO music videos on phones): hide the dead player, play the
+    // carol (works if the browser allows it outside a tap), otherwise reset the button to "Tap for music".
+    const unavailable = () => {
+      if (gone) return;
+      clearTimeout(fallback.current); st.on = false;
+      mode.current = 'carol'; setYtShown(false); setStuck(false); setYtFailed(true);
+      if (wantedRef.current) carolNow.current();
+    };
     loadYT().then((Y) => {
       if (gone) return;
       st.p = new Y.Player(box, {
@@ -176,7 +184,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
             // tapped before the player was ready (carol playing meanwhile): start the song now, as the wedding card does
             if (wantedRef.current && !st.on) { try { st.p?.playVideo(); } catch { /* */ } }
           },
-          onError: offer, // on iPhone a refused start can arrive as an error: show the player, never the carol
+          onError: unavailable,
           onStateChange: (e: { data: number }) => {
             st.state = e.data;
             if (e.data === 1) { // really playing
@@ -202,9 +210,9 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
     try { (navigator as unknown as { audioSession?: { type: string } }).audioSession!.type = 'playback'; } catch { /* older iOS */ }
     if (ready.current) { if (a.src !== ready.current) a.src = ready.current; }
     else if (!a.src) a.src = SILENT_WAV; // unlock now; the carol swaps in when its render finishes
-    a.muted = false;
+    a.muted = false; setWanted(true);
     if (!a.paused && a.src === ready.current) setPlaying(true); // already running (muted unlock): just unmuted
-    void a.play().catch(() => setPlaying(false));
+    void a.play().catch(() => { setPlaying(false); setWanted(false); }); // refused: the button says "Tap for music"
   };
   useEffect(() => { carolNow.current = playCarol; });
   /** YouTube did not start from our page: carol now (no tap needed once unlocked), and offer the visible player. */

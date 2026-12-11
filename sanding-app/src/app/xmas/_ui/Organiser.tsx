@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import type { Details } from '@/lib/santa/core';
 import { fmtDate, fmtTime, type Lang } from '@/lib/santa/text';
 import { CopyBtn, Sprig, Star } from './bits';
+import { backgroundYtId } from '@/lib/santa/music-core';
 
 export type OrgView = {
   id: string; details: Details; headcount: number | null; autoDraw: boolean; drawnAt: string | null; drawRound: number;
@@ -24,6 +25,21 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
   const [confirmRedraw, setConfirmRedraw] = useState(false);
   const [msgLang, setMsgLang] = useState<Lang>(initial.details.lang);
   const [origin, setOrigin] = useState('');
+  // warn when the background YouTube song will not play in the card on phones
+  const bgId = d.music !== false ? backgroundYtId(d.musicYt || '', d.song || '') : '';
+  const [ytCheck, setYtCheck] = useState<{ id: string; status: string }>({ id: '', status: '' });
+  useEffect(() => {
+    if (!bgId) return;
+    let live = true;
+    const t = setTimeout(() => {
+      fetch('/api/xmas/yt-check?id=' + bgId).then((r) => r.json()).then((j: { status: string }) => { if (live) setYtCheck({ id: bgId, status: j.status }); }).catch(() => {});
+    }, 500);
+    return () => { live = false; clearTimeout(t); };
+  }, [bgId]);
+  const ytWarn = bgId && ytCheck.id === bgId
+    ? ytCheck.status === 'blocked' ? 'This YouTube video does not allow playing on other websites. Guests will hear Jingle Bells instead. Pick another upload of the song.'
+      : ytCheck.status === 'phone' ? 'This is a VEVO music video: YouTube blocks it on phones (iPhone and Android), so guests there will hear Jingle Bells. Pick a lyric video or another upload that is not from a VEVO channel.'
+        : '' : '';
   useEffect(() => { setOrigin(location.origin); }, []); // eslint-disable-line react-hooks/set-state-in-effect
 
   async function act(action: string, extra: Record<string, unknown> = {}) {
@@ -153,6 +169,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
             {d.music !== false && (
               <F label="Music: YouTube link (optional, plays instead of the built-in Jingle Bells)"><input type="url" value={d.musicYt || ''} onChange={(e) => set('musicYt', e.target.value)} placeholder="https://youtu.be/…" /></F>
             )}
+            {ytWarn && <p className="xm-yt-warn" role="status">{ytWarn}</p>}
             <F label="Sign up by (RSVP date)"><input type="date" value={d.rsvpBy} onChange={(e) => set('rsvpBy', e.target.value)} /></F>
             <F label="Gift budget"><input value={d.budget} maxLength={40} onChange={(e) => set('budget', e.target.value)} placeholder="RM30–50" /></F>
             <div className="xm-two">
