@@ -6,6 +6,7 @@ import { coverNames, fmtDate, fmtTime, greetingFor, rsvpCode, swatchBg, T, theme
 import { PKG, SITE_URL, rank, displayLink, needPkg, needsPayment, type Card, type PackageId } from '@/lib/card';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import { shareText, waShareUrl } from '@/lib/shareMessage';
+import { sideLabel, sidePax } from '@/lib/rsvpSide';
 import QrScanner, { canScan } from './QrScanner';
 
 export type DashOrder = {
@@ -122,8 +123,6 @@ export default function Dashboard({ orders: initial, initialId }: { orders: Dash
   const pax = yes.reduce((s, r) => s + (r.pax || 0), 0);
   const tot = rsvps.length || 1;
   const sides = !!o?.content.x_side || rsvps.some((r) => r.side);
-  const sidePax = (s: string) => yes.filter((r) => r.side === s).reduce((n, r) => n + (r.pax || 0), 0);
-  const sideLabel = (s?: string) => (s === 'groom' ? 'Groom’s side' : s === 'bride' ? 'Bride’s side' : '—');
   const days = o ? Math.ceil((new Date(o.content.date + 'T00:00:00+08:00').getTime() - now) / 864e5) : 0;
   const diraja = o?.package === 'diraja';
   const guestLinks = rank(o?.package) >= 1; // Permata and up
@@ -257,7 +256,7 @@ export default function Dashboard({ orders: initial, initialId }: { orders: Dash
           <div className="meter" role="img" aria-label={`${yes.length} attending, ${no.length} not attending`}>
             <i style={{ width: `${rsvps.length ? (yes.length / tot) * 100 : 0}%`, background: 'var(--ok)' }} /><i style={{ width: `${rsvps.length ? (no.length / tot) * 100 : 0}%`, background: 'var(--danger)' }} />
           </div>
-          <p className="muted" style={{ fontSize: 12, marginTop: 6 }}>{rsvps.length} replies{o.content.deadline ? ` · RSVP closes ${fmtDate(o.content.deadline, 'en', false)}` : ''}{o.content.maxPax ? ` · up to ${o.content.maxPax} pax each` : ''}{sides ? ` · groom’s side ${sidePax('groom')} pax, bride’s side ${sidePax('bride')} pax` : ''}{o.valid_until ? ` · online until ${new Date(o.valid_until).toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</p>
+          <p className="muted" style={{ fontSize: 12, marginTop: 6 }}>{rsvps.length} replies{o.content.deadline ? ` · RSVP closes ${fmtDate(o.content.deadline, 'en', false)}` : ''}{o.content.maxPax ? ` · up to ${o.content.maxPax} pax each` : ''}{sides ? ` · groom’s side ${sidePax(rsvps, 'groom')} pax, bride’s side ${sidePax(rsvps, 'bride')} pax` : ''}{o.valid_until ? ` · online until ${new Date(o.valid_until).toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</p>
         </div>
 
         <div className="tabs" role="tablist">

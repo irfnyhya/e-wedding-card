@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { fail, readableOrder } from '@/lib/api';
 import { rsvpCode } from '@/lib/invite/engine';
+import { sideCsv } from '@/lib/rsvpSide';
 
 // GET -> guest list as CSV (Diraja), with notes, e-pass codes and check-ins.
 export async function GET(_req: NextRequest, ctx: RouteContext<'/api/orders/[id]/rsvps.csv'>) {
@@ -15,7 +16,7 @@ export async function GET(_req: NextRequest, ctx: RouteContext<'/api/orders/[id]
   const arrived = new Set((ci || []).map((x) => x.rsvp_id));
   // Leading = + - @ would run as formulas in spreadsheets.
   const q = (s: unknown) => `"${String(s ?? '').replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`;
-  const rows = (data || []).map((x) => [x.name, x.phone, x.attending ? 'Attending' : 'Not attending', x.attending ? x.pax : 0, x.side === 'groom' ? 'Groom' : x.side === 'bride' ? 'Bride' : '', x.note || '',
+  const rows = (data || []).map((x) => [x.name, x.phone, x.attending ? 'Attending' : 'Not attending', x.attending ? x.pax : 0, sideCsv(x.side), x.note || '',
     rsvpCode(x.id), arrived.has(x.id) ? 'Yes' : '', (x.guests as unknown as { name: string } | null)?.name || '', x.updated_at || x.created_at].map(q).join(','));
   const csv = '﻿' + ['Name,Phone,Reply,Pax,Side,Note,Code,Checked in,Guest link,Received', ...rows].join('\r\n');
   return new Response(csv, {
