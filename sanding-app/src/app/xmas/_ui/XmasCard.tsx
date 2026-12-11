@@ -19,7 +19,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
   const cal = gcalUrl(d);
   const [opened, setOpened] = useState(preview);
   const ref = useReveal(opened);
-  const music = useCardMusic(!preview && d.music !== false, d.musicYt || '', d.song || '');
+  const music = useCardMusic(!preview && d.music !== false, d.musicYt || '', d.song || '', opened);
 
   return (
     <div className={'xm xm-night xm-cardpage' + (opened ? ' is-opened' : '')} ref={ref}>
