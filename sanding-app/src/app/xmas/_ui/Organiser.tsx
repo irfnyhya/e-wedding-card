@@ -169,6 +169,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
             {d.music !== false && (
               <F label="Music: YouTube link (the song guests hear when they open the card)"><input type="url" value={d.musicYt || ''} onChange={(e) => set('musicYt', e.target.value)} placeholder="https://youtu.be/…" /></F>
             )}
+            {d.music !== false && <p className="xm-hint">To skip an intro, add the start time to the link, e.g. <code>https://youtu.be/…?t=5</code> starts at 5 seconds.</p>}
             {ytWarn && <p className="xm-yt-warn" role="status">{ytWarn}</p>}
             <F label="Sign up by (RSVP date)"><input type="date" value={d.rsvpBy} onChange={(e) => set('rsvpBy', e.target.value)} /></F>
             <F label="Gift budget"><input value={d.budget} maxLength={40} onChange={(e) => set('budget', e.target.value)} placeholder="RM30–50" /></F>

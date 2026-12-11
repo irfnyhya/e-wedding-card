@@ -37,3 +37,12 @@ test('the silent unlock clip is a small WAV data URI', () => {
   assert.match(SILENT_WAV, /^data:audio\/wav;base64,UklGR/);
   assert.ok(SILENT_WAV.length < 2000);
 });
+
+test('ytStartOf reads the start time from a YouTube link', async () => {
+  const { ytStartOf } = await import('../src/lib/santa/music-core.ts');
+  assert.equal(ytStartOf('https://youtu.be/-se7zpa71DY?t=5'), 5);
+  assert.equal(ytStartOf('https://youtu.be/-se7zpa71DY?si=abc&t=5s'), 5);
+  assert.equal(ytStartOf('https://www.youtube.com/watch?v=-se7zpa71DY&t=1m5s'), 65);
+  assert.equal(ytStartOf('https://youtu.be/-se7zpa71DY?start=1:05'), 65);
+  assert.equal(ytStartOf('https://youtu.be/-se7zpa71DY?si=_IOjXlCCuKdHZG2n'), 0);
+});

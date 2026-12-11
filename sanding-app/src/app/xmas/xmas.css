@@ -406,3 +406,4 @@
 
 /* organiser: the chosen background song will not play on phones */
 .xm-yt-warn{margin:-4px 0 4px; padding:10px 12px; border-radius:10px; background:#fff4e0; border:1px solid #e6b866; color:#6b4510; font-size:.85rem; line-height:1.45}
+.xm-hint{margin:-6px 0 4px; font-size:.8rem; opacity:.75}

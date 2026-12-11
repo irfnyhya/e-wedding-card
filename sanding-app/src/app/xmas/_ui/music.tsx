@@ -14,7 +14,7 @@
 // - The button only shows "playing" once sound has really started; otherwise it says "Tap for music".
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/santa/text';
-import { backgroundYtId, encodeWav, normalise, SILENT_WAV } from '@/lib/santa/music-core';
+import { backgroundYtId, backgroundYtLink, encodeWav, normalise, SILENT_WAV, ytStartOf } from '@/lib/santa/music-core';
 
 /* ---------------- the carol: "Jingle Bells" (J. L. Pierpont, 1857, public domain), melody only ---------------- */
 // One step = an eighth note. [midi, length in eighths]; 16 bars, then it loops.
@@ -94,7 +94,7 @@ const CAROL_ON = false;
 if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'production') (window as unknown as { __xmasRenderCarol: typeof renderCarol }).__xmasRenderCarol = renderCarol;
 
 /* ---------------- the organiser's YouTube song, played by a hidden player ---------------- */
-type YTPlayer = { playVideo(): void; pauseVideo(): void; destroy(): void; getPlayerState?(): number };
+type YTPlayer = { playVideo(): void; pauseVideo(): void; destroy(): void; getPlayerState?(): number; seekTo?(s: number, allow: boolean): void };
 type YTNS = { Player: new (el: HTMLElement, o: object) => YTPlayer };
 let ytApi: Promise<YTNS> | null = null;
 const loadYT = () => ytApi || (ytApi = new Promise<YTNS>((res) => {
@@ -118,6 +118,7 @@ const YT_BUFFER_MAX_MS = 20000;
 export function useCardMusic(on: boolean, musicYt: string, song = '', shown = true) {
   // Only the organiser's YouTube song plays; the built-in carol is no longer used (Irfan, 2026-12-11).
   const linkId = on ? backgroundYtId(musicYt, song) : '';
+  const start = on ? ytStartOf(backgroundYtLink(musicYt, song)) : 0; // e.g. ?t=5 skips a 5-second intro
   const enabled = !!linkId;
   const [ytFailed, setYtFailed] = useState(false); // YouTube refuses this video here (e.g. VEVO videos on phones)
   const id = ytFailed ? '' : linkId;
@@ -180,7 +181,7 @@ export function useCardMusic(on: boolean, musicYt: string, song = '', shown = tr
       st.p = new Y.Player(box, {
         // the same set-up as the wedding card's hidden player, which plays on iPhone: youtube.com, 1x1, no controls
         width: 1, height: 1, videoId: id,
-        playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, loop: 1, playlist: id },
+        playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, start },
         events: {
           onReady: () => {
             st.ready = true; setYtReady(true);
@@ -194,13 +195,15 @@ export function useCardMusic(on: boolean, musicYt: string, song = '', shown = tr
               st.on = true; clearTimeout(fallback.current);
               mode.current = 'yt'; audio.current?.pause(); // the song replaces the carol
               setStuck(false); setYtShown(false); setWanted(true); setPlaying(true);
+            } else if (e.data === 0 && wantedRef.current) { // ended: loop back to the start time
+              try { st.p?.seekTo?.(start, true); st.p?.playVideo(); } catch { /* */ }
             } else if (e.data === 2 || e.data === 0) { st.on = false; if (mode.current === 'yt') setPlaying(false); }
           },
         },
       });
     });
     return () => { gone = true; try { st.p?.destroy(); } catch { /* already gone */ } st.p = null; st.ready = false; setYtReady(false); host.remove(); ytHost.current = null; };
-  }, [id]);
+  }, [id, start]);
 
   // The small visible player, bottom right above the music button, while the guest may want to press play there.
   const showMini = !!id && shown && ytShown;

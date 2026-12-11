@@ -15,6 +15,20 @@ export function backgroundYtId(musicYt: string, song: string): string {
   return ytIdOf(musicYt) || ytIdOf(song);
 }
 
+/** Start time from a YouTube link: ?t=5, &t=5s, ?t=1m5s, ?start=65, #t=1:05 → seconds (0 when none). */
+export function ytStartOf(u: string): number {
+  const m = String(u || '').match(/[?&#](?:t|start)=([0-9hms:]+)/i); if (!m) return 0;
+  const v = m[1].toLowerCase();
+  if (/^\d+$/.test(v)) return +v;
+  if (/^\d+(?::\d{1,2}){1,2}$/.test(v)) return v.split(':').reduce((a, x) => a * 60 + +x, 0);
+  const t = v.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/); return t ? (+(t[1] || 0)) * 3600 + (+(t[2] || 0)) * 60 + (+(t[3] || 0)) : 0;
+}
+
+/** The link whose video plays (music link first, else the Song link when it is YouTube). */
+export function backgroundYtLink(musicYt: string, song: string): string {
+  return ytIdOf(musicYt) ? musicYt : ytIdOf(song) ? song : '';
+}
+
 /** Mono 16-bit PCM WAV from float samples in [-1, 1]. Played through an <audio> element, which iOS does not mute
  *  with the silent switch (Web Audio it does), and which loops without gaps. */
 export function encodeWav(samples: Float32Array, sampleRate: number): ArrayBuffer {
