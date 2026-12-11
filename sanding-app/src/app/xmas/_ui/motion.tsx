@@ -90,15 +90,41 @@ function Bauble({ c1, c2, band, id }: { c1: string; c2: string; band: string; id
 }
 
 /** Baubles hanging on gold threads from the top of the page, at the dark corners beside the arch. */
-export function Baubles() {
+export function Baubles({ ready = true }: { ready?: boolean }) {
   const list = [
     { side: 'l', x: 3, len: 70, s: 46, c1: '#b23a48', c2: '#5e1220', band: '#e7cf96', d: 0 },
     { side: 'l', x: 15, len: 26, s: 30, c1: '#f2dea9', c2: '#a77f37', band: '#fff4d6', d: 1.1 },
     { side: 'r', x: 4, len: 44, s: 40, c1: '#3f7a5f', c2: '#143426', band: '#e7cf96', d: 0.6 },
     { side: 'r', x: 16, len: 96, s: 28, c1: '#f2dea9', c2: '#a77f37', band: '#7d1f2d', d: 1.6 },
   ];
+  const ref = useRef<HTMLDivElement>(null);
+  // Keep every bauble clear of text and controls at any width: measure where each one hangs (layout
+  // offsets, so the drop/sway animation does not matter) and hide the ones that would touch something.
+  useEffect(() => {
+    const box = ref.current; if (!box) return;
+    const root = box.parentElement as HTMLElement;
+    const check = () => {
+      // page coordinates as they are when scrolled to the top, where the baubles hang; fixed controls
+      // (language switch) stay put on screen, so they are compared as they sit at the top of the page
+      const rr = root.getBoundingClientRect(), sy = window.scrollY;
+      const solid = Array.from(root.querySelectorAll<HTMLElement>('.xm-main :is(h1,h2,p,dt,dd,li,a,button,label,input,textarea), .xm-lang, .xm-wreath-wrap'))
+        .map((el) => { const r = el.getBoundingClientRect(), fixed = getComputedStyle(el).position === 'fixed';
+          return { left: r.left, right: r.right, top: fixed ? r.top : r.top + sy, bottom: fixed ? r.bottom : r.bottom + sy, w: r.width }; })
+        .filter((r) => r.w && r.bottom > r.top);
+      box.querySelectorAll<HTMLElement>('.xm-bauble').forEach((b) => {
+        const x0 = rr.left + b.offsetLeft - 8, x1 = x0 + b.offsetWidth + 16, y0 = rr.top + sy + b.offsetTop, y1 = y0 + b.offsetHeight + 8;
+        const hit = solid.some((r) => r.left < x1 && r.right > x0 && r.top < y1 && r.bottom > y0);
+        b.classList.toggle('is-off', hit);
+      });
+    };
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const soon = () => { clearTimeout(t); t = setTimeout(check, 120); };
+    check(); const t2 = setTimeout(check, 3000); // again once the card has risen into place and fonts are in
+    const ro = new ResizeObserver(soon); ro.observe(root); document.fonts?.ready.then(check);
+    return () => { clearTimeout(t); clearTimeout(t2); ro.disconnect(); };
+  }, [ready]);
   return (
-    <div className="xm-baubles" aria-hidden="true">
+    <div className="xm-baubles" aria-hidden="true" ref={ref}>
       {list.map((b, i) => (
         <span key={i} className="xm-bauble" style={{ [b.side === 'l' ? 'left' : 'right']: `${b.x}%`, animationDelay: `${b.d}s, ${0.25 + i * 0.12}s` } as React.CSSProperties}>
           <span className="xm-thread" style={{ height: b.len }} />

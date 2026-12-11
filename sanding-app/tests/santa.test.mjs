@@ -205,3 +205,14 @@ test('details: cleaning keeps only safe, bounded values', () => {
   assert.equal(d.date, ''); assert.equal(d.start, ''); assert.equal(d.mapUrl, '');
   assert.equal(d.itinerary.length, 15); assert.equal(d.lang, 'en');
 });
+
+test('background music: on by default, only YouTube links kept, can be switched off', () => {
+  assert.equal(cleanDetails({}).music, true);
+  assert.equal(cleanDetails({}).musicYt, '');
+  assert.equal(cleanDetails({ music: false }).music, false);
+  assert.equal(cleanDetails({ musicYt: 'https://youtu.be/dQw4w9WgXcQ' }).musicYt, 'https://youtu.be/dQw4w9WgXcQ');
+  assert.equal(cleanDetails({ musicYt: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10' }).musicYt, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10');
+  assert.equal(cleanDetails({ musicYt: 'https://evil.example/watch?v=dQw4w9WgXcQ' }).musicYt, '');
+  assert.equal(cleanDetails({ musicYt: 'javascript:alert(1)' }).musicYt, '');
+  assert.equal(cleanDetails({ musicYt: 'https://open.spotify.com/track/abc' }).musicYt, '');
+});

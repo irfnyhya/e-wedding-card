@@ -16,6 +16,8 @@ export type Details = {
   title: string; host: string; date: string; start: string; end: string;
   venue: string; address: string; mapUrl: string; dress: string;
   itinerary: ItineraryItem[]; song: string; rsvpBy: string; budget: string; note: string;
+  /** background music: a built-in carol, or the organiser's YouTube link played by a hidden player */
+  music: boolean; musicYt: string;
   lang: 'en' | 'ms';
 };
 export type EventRow = {
@@ -138,8 +140,11 @@ export const DEFAULT_DETAILS: Details = {
     { time: '14:00', item: 'Games & photos' },
     { time: '15:00', item: 'Goodbye' },
   ],
-  song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', lang: 'en',
+  song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en',
 };
+
+/** A YouTube watch / youtu.be / shorts / embed / music.youtube.com link with an 11-character video id. */
+export const YT_MUSIC_RE = /^https:\/\/(?:www\.|m\.|music\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))[\w-]{11}/;
 
 export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Details {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
@@ -154,6 +159,8 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
     dress: pick('dress', (v) => oneLine(v, 120)), itinerary: pick('itinerary', itin),
     song: pick('song', (v) => { const u = httpUrl(v); return u && songEmbed(u) ? u : ''; }),
     rsvpBy: pick('rsvpBy', isoDate), budget: pick('budget', (v) => oneLine(v, 40)), note: pick('note', (v) => str(v, 400)),
+    music: pick('music', (v) => v !== false && v !== 'off'),
+    musicYt: pick('musicYt', (v) => { const u = httpUrl(v); return u && YT_MUSIC_RE.test(u) ? u : ''; }),
     lang: pick('lang', (v) => (v === 'ms' ? 'ms' : 'en')),
   };
 }

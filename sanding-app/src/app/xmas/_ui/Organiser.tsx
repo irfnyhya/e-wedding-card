@@ -149,6 +149,10 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
             <F label="Google Maps / Waze link (optional)"><input type="url" value={d.mapUrl} onChange={(e) => set('mapUrl', e.target.value)} placeholder="https://maps.app.goo.gl/…" /></F>
             <F label="Dress code"><input value={d.dress} maxLength={120} onChange={(e) => set('dress', e.target.value)} /></F>
             <F label="Song: Spotify or YouTube link"><input type="url" value={d.song} onChange={(e) => set('song', e.target.value)} placeholder="https://open.spotify.com/track/… or https://youtu.be/…" /></F>
+            <label className="xm-check"><input type="checkbox" checked={d.music !== false} onChange={(e) => set('music', e.target.checked)} /> Background music when the guest opens the card</label>
+            {d.music !== false && (
+              <F label="Music: YouTube link (optional, plays instead of the built-in Jingle Bells)"><input type="url" value={d.musicYt || ''} onChange={(e) => set('musicYt', e.target.value)} placeholder="https://youtu.be/…" /></F>
+            )}
             <F label="Sign up by (RSVP date)"><input type="date" value={d.rsvpBy} onChange={(e) => set('rsvpBy', e.target.value)} /></F>
             <F label="Gift budget"><input value={d.budget} maxLength={40} onChange={(e) => set('budget', e.target.value)} placeholder="RM30–50" /></F>
             <div className="xm-two">

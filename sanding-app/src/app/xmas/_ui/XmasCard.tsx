@@ -4,6 +4,7 @@ import type { Details } from '@/lib/santa/core';
 import { fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, Star, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
+import { MusicButton, useCardMusic } from './music';
 import { DecorDefs, Forest, HollyG, HollyH, Ico, Snowflake, TreeRow, Wreath } from './decor';
 
 export type CardView = {
@@ -18,15 +19,17 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
   const cal = gcalUrl(d);
   const [opened, setOpened] = useState(preview);
   const ref = useReveal(opened);
+  const music = useCardMusic(!preview && d.music !== false, d.musicYt || '');
 
   return (
     <div className={'xm xm-night xm-cardpage' + (opened ? ' is-opened' : '')} ref={ref}>
       <DecorDefs />
-      {!preview && <Intro title={d.title} lang={lang} onOpen={() => setOpened(true)} />}
+      {!preview && <Intro title={d.title} lang={lang} onOpen={() => { setOpened(true); music.startFromTap(); }} />}
       <Bokeh />
       <Snow />
       <LangToggle lang={lang} set={setLang} />
-      <Baubles />
+      {music.enabled && opened && <MusicButton playing={music.playing} onToggle={music.toggle} lang={lang} />}
+      <Baubles ready={opened} />
       <main className="xm-main">
         <article className="xm-card" aria-labelledby="xm-title">
           <div className="xm-wreath-wrap" aria-hidden="true"><Wreath /><Star className="xm-wreath-star" /></div>
