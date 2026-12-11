@@ -134,6 +134,18 @@ export default function Dashboard({ orders: initial, initialId }: { orders: Dash
   const ciList = yes.filter((r) => !q || r.name.toLowerCase().includes(q) || rsvpCode(r.id).toLowerCase().includes(q) || r.phone.includes(q));
   const wl = o ? o.content.wishlist.filter((w) => w.name) : [];
 
+  // The couple sets or clears a guest's side; saved at once, totals and the CSV follow. Owner only (checked on the server).
+  async function setSide(id: string, side: '' | 'groom' | 'bride') {
+    if (!o || ro) return;
+    const before = rsvps.find((x) => x.id === id)?.side || '';
+    setRsvps((l) => l.map((x) => (x.id === id ? { ...x, side } : x)));
+    const r = await fetch(`/api/orders/${o.id}/rsvp-side`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ rsvpId: id, side }) });
+    if (!r.ok) {
+      setRsvps((l) => l.map((x) => (x.id === id ? { ...x, side: before } : x)));
+      flash((await r.json().catch(() => ({}))).error || 'Could not save. Please try again.');
+    }
+  }
+
   async function toggleCheckin(id: string, isIn: boolean) {
     if (!o) return;
     const sb = supabaseBrowser();
@@ -276,7 +288,7 @@ export default function Dashboard({ orders: initial, initialId }: { orders: Dash
           </div>
           {rsvps.length ? <div className="tbl-wrap"><table>
             <thead><tr><th>Name</th><th>Phone</th><th>Reply</th><th style={{ textAlign: 'right' }}>Pax</th>{sides && <th>Side</th>}<th>Note</th><th>Via link</th><th>Received</th><th /></tr></thead>
-            <tbody>{rsvps.map((r) => <tr key={r.id}><td>{r.name}</td><td>{r.phone}</td><td><span className={`pill ${r.attending ? 'yes' : 'no'}`}>{r.attending ? 'Attending' : 'Can’t attend'}</span></td><td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{r.attending ? r.pax : '—'}</td>{sides && <td>{sideLabel(r.side)}</td>}<td className="wrap-cell">{r.note || '—'}</td><td>{guestName(r.guest_id)}</td><td>{when(r.updated_at || r.created_at)}</td>
+            <tbody>{rsvps.map((r) => <tr key={r.id}><td>{r.name}</td><td>{r.phone}</td><td><span className={`pill ${r.attending ? 'yes' : 'no'}`}>{r.attending ? 'Attending' : 'Can’t attend'}</span></td><td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{r.attending ? r.pax : '—'}</td>{sides && <td>{ro ? sideLabel(r.side) : <select className="side-pick" style={{ font: 'inherit', fontSize: 13, width: 'auto', minWidth: 128, padding: '4px 6px', minHeight: 32, border: '1px solid var(--line)', background: 'var(--surface)', color: 'inherit' }} aria-label={`Side for ${r.name}`} value={r.side || ''} onChange={(e) => setSide(r.id, e.target.value as '' | 'groom' | 'bride')}><option value="">—</option><option value="groom">Groom’s side</option><option value="bride">Bride’s side</option></select>}</td>}<td className="wrap-cell">{r.note || '—'}</td><td>{guestName(r.guest_id)}</td><td>{when(r.updated_at || r.created_at)}</td>
               <td>{diraja && r.attending && o.slug ? <a className="btn btn-ghost btn-sm" href={remindUrl(o, r)} target="_blank" rel="noopener">Remind</a> : null}</td></tr>)}</tbody>
           </table></div> : <div className="empty"><b>No replies yet</b><p className="muted" style={{ maxWidth: '44ch' }}>{o.status === 'live' ? 'Replies appear here as soon as guests send them from the card. Open the card and send a test reply to see it.' : 'Publish the card to start collecting replies.'}</p></div>}
         </>}

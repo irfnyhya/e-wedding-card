@@ -69,3 +69,48 @@ test('the guest form, the API route, the dashboard and the CSV all use the same 
   assert.match(mig, /add column side text/);
   assert.match(mig, /p_ip_hash text, p_side text\)/);
 });
+
+// Dashboard "set side" (2026-12-11): the couple fixes or clears a guest's side, including old replies with no side.
+import { parseSideUpdate, setRsvpSide } from '../src/lib/rsvpSide.ts';
+const RID = '0b6f6a4e-1c1e-4c55-9b9e-5d0e7a3c2f11', OID = '9a1d2c3e-4f50-4a6b-8c7d-0e1f2a3b4c5d';
+
+test('set side: only groom, bride or clear, and only a real reply id', () => {
+  assert.deepEqual(parseSideUpdate({ rsvpId: RID, side: 'groom' }), { rsvpId: RID, side: 'groom' });
+  assert.deepEqual(parseSideUpdate({ rsvpId: RID, side: '' }), { rsvpId: RID, side: '' });
+  for (const b of [{ rsvpId: RID, side: 'both' }, { rsvpId: RID }, { rsvpId: 'x', side: 'bride' }, null, 'nope']) assert.ok('error' in parseSideUpdate(b));
+});
+
+test('set side on an old reply with no side updates the list, the totals and the CSV', async () => {
+  const rows = [{ id: RID, order_id: OID, attending: true, pax: 4, side: '' }, { id: 'other', order_id: 'another-card', attending: true, pax: 9, side: '' }];
+  const update = async (orderId, rsvpId, side) => {
+    const hit = rows.filter((r) => r.order_id === orderId && r.id === rsvpId);
+    hit.forEach((r) => { r.side = side; });
+    return { data: hit.map((r) => ({ id: r.id, side: r.side })), error: null };
+  };
+  assert.deepEqual(await setRsvpSide(update, OID, RID, 'bride'), { side: 'bride' });
+  const mine = rows.filter((r) => r.order_id === OID);
+  assert.equal(sideLabel(mine[0].side), 'Bride’s side');
+  assert.equal(sidePax(mine, 'bride'), 4);
+  assert.equal(sideCsv(mine[0].side), 'Bride');
+  assert.deepEqual(await setRsvpSide(update, OID, RID, ''), { side: '' });
+  assert.equal(sidePax(mine, 'bride'), 0);
+  // another card's reply can't be reached through this card
+  assert.equal((await setRsvpSide(update, OID, 'other', 'groom')).status, 404);
+  assert.equal(rows[1].side, '');
+});
+
+test('set side before the migration: a clear 503, not a crash', async () => {
+  const res = await setRsvpSide(async () => ({ data: null, error: { code: '42703', message: 'column rsvps.side does not exist' } }), OID, RID, 'groom');
+  assert.equal(res.status, 503);
+  assert.equal(res.missingColumn, true);
+});
+
+test('the set-side route is owner only and same-origin, and family access stays read only in the dashboard', () => {
+  const route = readFileSync(new URL('../src/app/api/orders/[id]/rsvp-side/route.ts', import.meta.url), 'utf8');
+  assert.match(route, /sameOrigin\(req\)/);
+  assert.match(route, /ownOrder\(/);
+  assert.doesNotMatch(route, /readableOrder/);
+  assert.match(route, /\.eq\('order_id', orderId\)\.eq\('id', rsvpId\)/);
+  const dash = readFileSync(new URL('../src/app/dashboard/Dashboard.tsx', import.meta.url), 'utf8');
+  assert.match(dash, /\{ro \? sideLabel\(r\.side\) : <select/);
+});
