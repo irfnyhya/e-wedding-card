@@ -214,15 +214,9 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
   };
   useEffect(() => { carolNow.current = playCarol; });
   /** YouTube did not start from our page: carol now (no tap needed once unlocked), and offer the visible player. */
-  const ytRefused = () => { setStuck(true); setYtShown(true); carolNow.current(); };
-
-  /** Unlock the <audio> element inside a tap (muted, then paused), so the carol can follow later without one. */
-  const unlockCarol = () => {
-    const a = audio.current; if (!a || !a.paused) return;
-    if (ready.current && a.src !== ready.current) a.src = ready.current;
-    a.muted = true;
-    void a.play().then(() => { if (mode.current === 'yt') a.pause(); a.muted = false; }).catch(() => { a.muted = false; });
-  };
+  // Like the wedding card: no carol while a YouTube song is set (on iPhone it would cut the song off). The button
+  // says "Tap for music" again, and its tap asks YouTube to play inside the tap; the visible player is offered too.
+  const ytRefused = () => { setStuck(true); setYtShown(true); };
 
   /** After asking YouTube to play: if it has not started (and is not buffering), the carol plays instead. */
   const watchYt = (waited = 0) => {
@@ -240,16 +234,13 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
   const play = () => {
     if (!enabled) return;
     setWanted(true);
-    if (id && yt.current.ready && !stuck) {
-      // works on laptops and Android; on iPhone it may be refused, and then the next tap goes to the player itself
+    if (id) {
+      // exactly what the wedding card does: ask the player to play inside the tap (or as soon as it is ready)
       mode.current = 'yt'; setStuck(false);
-      unlockCarol();
-      try { yt.current.p?.playVideo(); } catch { /* not ready yet */ }
-      clearTimeout(fallback.current);
+      if (yt.current.ready) { try { yt.current.p?.playVideo(); } catch { /* */ } }
       watchYt();
     } else {
-      playCarol(); // always sound, inside this tap
-      if (id) setYtShown(true); // and the song is one press away in the visible player (shown once it has loaded)
+      playCarol();
     }
   };
 
