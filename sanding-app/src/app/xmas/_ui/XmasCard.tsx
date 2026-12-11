@@ -19,7 +19,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
   const ref = useReveal(opened);
 
   return (
-    <div className={'xm xm-night' + (opened ? ' is-opened' : '')} ref={ref}>
+    <div className={'xm xm-night xm-cardpage' + (opened ? ' is-opened' : '')} ref={ref}>
       {!preview && <Intro title={d.title} lang={lang} onOpen={() => setOpened(true)} />}
       <Bokeh />
       <Snow />
