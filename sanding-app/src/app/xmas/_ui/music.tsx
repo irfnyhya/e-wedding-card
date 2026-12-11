@@ -7,8 +7,10 @@
 // - iOS only lets sound start inside the tap itself. Everything is started synchronously in the tap: the
 //   <audio> element is played right there (with a tiny silent clip if the carol is still rendering, which
 //   unlocks it so the real track can follow without another tap), and the YouTube player is told to play.
-// - A YouTube iframe may still refuse to play with sound on iOS. If it has not actually started within a few
-//   seconds, the carol plays instead, so there is always music.
+// - A YouTube iframe may refuse to play from our page on iOS; then the real player is laid, invisible, over the
+//   "Tap for music" button so the guest's next tap reaches it. That overlay is only placed once the player has
+//   loaded. If YouTube is blocked (Safari's advanced privacy protection), errors, or still does not start after
+//   that tap, the carol plays: the seal tap unlocked its <audio> element, so no further tap is needed.
 // - The button only shows "playing" once sound has really started; otherwise it says "Tap for music".
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/santa/text';
@@ -117,6 +119,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
   const [ytFailed, setYtFailed] = useState(false);
   const id = ytFailed ? '' : linkId;
   const [stuck, setStuck] = useState(false);     // asked for YouTube from our page, but it did not start (iPhone)
+  const [ytReady, setYtReady] = useState(false); // the YouTube player has loaded and can take a tap
   const [playing, setPlaying] = useState(false); // true only once sound has really started
   const [wanted, setWanted] = useState(false);   // the guest asked for music (tap on the seal or the button)
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -127,6 +130,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
   const resumeOnShow = useRef(false);
   const ytHost = useRef<HTMLDivElement | null>(null);
   const wantedRef = useRef(false);
+  const carolNow = useRef(() => {}); // the carol after a failed YouTube start, outside a tap (set below)
   useEffect(() => { wantedRef.current = wanted; }, [wanted]);
 
   // The <audio> element for the carol, and an early render of the carol (no tap needed to render).
@@ -158,14 +162,21 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
     const box = document.createElement('div'); host.appendChild(box); document.body.appendChild(host);
     ytHost.current = host;
     const st = yt.current; let gone = false;
-    const dead = setTimeout(() => { if (!st.ready && !gone) { mode.current = 'carol'; setYtFailed(true); } }, YT_LOAD_MS);
+    // YouTube blocked (e.g. Safari's advanced privacy protection), slow or broken: use the carol instead.
+    const giveUp = () => {
+      if (gone) return; gone = true; clearTimeout(dead);
+      st.ready = false; setYtReady(false); mode.current = 'carol'; setYtFailed(true);
+      if (wantedRef.current && !st.on) carolNow.current();
+    };
+    const dead = setTimeout(() => { if (!st.ready) giveUp(); }, YT_LOAD_MS);
     loadYT().then((Y) => {
       if (gone) return;
       st.p = new Y.Player(box, {
         width: 200, height: 200, videoId: id, host: 'https://www.youtube-nocookie.com',
-        playerVars: { playsinline: 1, controls: 1, disablekb: 1, rel: 0, loop: 1, playlist: id },
+        playerVars: { playsinline: 1, controls: 1, disablekb: 1, rel: 0, loop: 1, playlist: id, origin: location.origin },
         events: {
-          onReady: () => { st.ready = true; clearTimeout(dead); },
+          onReady: () => { st.ready = true; clearTimeout(dead); setYtReady(true); },
+          onError: giveUp, // e.g. 150/153: not embeddable, or the referrer was stripped by privacy protection
           onStateChange: (e: { data: number }) => {
             if (e.data === 1) { // really playing
               st.on = true; clearTimeout(fallback.current);
@@ -175,11 +186,12 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
         },
       });
     });
-    return () => { gone = true; clearTimeout(dead); try { st.p?.destroy(); } catch { /* already gone */ } st.p = null; st.ready = false; host.remove(); ytHost.current = null; };
+    return () => { gone = true; clearTimeout(dead); try { st.p?.destroy(); } catch { /* already gone */ } st.p = null; st.ready = false; setYtReady(false); host.remove(); ytHost.current = null; };
   }, [id]);
 
   // While the song is not playing, lay the (invisible) player over the music button so the next tap reaches it.
-  const overYt = !!id && shown && !playing && (stuck || !wanted);
+  // Only once the player has really loaded: an overlay with no working player would swallow the tap.
+  const overYt = !!id && ytReady && shown && !playing && (stuck || !wanted);
   useEffect(() => {
     const host = ytHost.current; if (!host) return;
     const place = () => {
@@ -192,7 +204,16 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
     place();
     const t = setTimeout(place, 700); // the button widens into its pill after it appears
     window.addEventListener('resize', place);
-    return () => { clearTimeout(t); window.removeEventListener('resize', place); };
+    // A tap on the player moves focus into its frame. If the song has not started soon after, play the carol
+    // (the <audio> element was unlocked by the seal tap, so it may start without another tap).
+    let check: ReturnType<typeof setTimeout> | undefined;
+    const tapped = () => {
+      if (!overYt || !host.contains(document.activeElement)) return;
+      clearTimeout(check); setWanted(true);
+      check = setTimeout(() => { if (!yt.current.on) carolNow.current(); }, YT_GRACE_MS);
+    };
+    window.addEventListener('blur', tapped);
+    return () => { clearTimeout(t); clearTimeout(check); window.removeEventListener('resize', place); window.removeEventListener('blur', tapped); };
   }, [overYt]);
 
   /** Start the carol on the <audio> element. Must run inside a tap. */
@@ -202,16 +223,28 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
     try { (navigator as unknown as { audioSession?: { type: string } }).audioSession!.type = 'playback'; } catch { /* older iOS */ }
     if (ready.current) { if (a.src !== ready.current) a.src = ready.current; }
     else if (!a.src) a.src = SILENT_WAV; // unlock now; the carol swaps in when its render finishes
+    a.muted = false;
+    if (!a.paused && a.src === ready.current) setPlaying(true); // already running (muted unlock): just unmuted
     void a.play().catch(() => setPlaying(false));
+  };
+  useEffect(() => { carolNow.current = () => { setStuck(false); playCarol(); }; });
+
+  /** Unlock the <audio> element inside a tap (muted, then paused), so the carol can follow later without one. */
+  const unlockCarol = () => {
+    const a = audio.current; if (!a || !a.paused) return;
+    if (ready.current && a.src !== ready.current) a.src = ready.current;
+    a.muted = true;
+    void a.play().then(() => { if (mode.current === 'yt') a.pause(); a.muted = false; }).catch(() => { a.muted = false; });
   };
 
   /** Start music. Must be called synchronously from the guest's tap. */
   const play = () => {
     if (!enabled) return;
     setWanted(true);
-    if (id) {
+    if (id && yt.current.ready) {
       // works on laptops and Android; on iPhone it may be refused, and then the next tap goes to the player itself
       mode.current = 'yt'; setStuck(false);
+      unlockCarol();
       try { yt.current.p?.playVideo(); } catch { /* not ready yet */ }
       clearTimeout(fallback.current);
       fallback.current = setTimeout(() => { if (!yt.current.on) setStuck(true); }, YT_GRACE_MS);
@@ -252,7 +285,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     play();
   };
-  const toggle = () => (playing || wanted ? pause() : play());
+  const toggle = () => (playing || (wanted && !stuck) ? pause() : play());
   return { enabled, playing, wanted: wanted && !stuck, toggle, startFromTap };
 }
 
