@@ -120,7 +120,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
   const id = ytFailed ? '' : linkId;
   const [stuck, setStuck] = useState(false);     // asked for YouTube from our page, but it did not start (iPhone)
   const [ytShown, setYtShown] = useState(false); // the small visible YouTube player is on screen
-  const [ytReady, setYtReady] = useState(false); // the YouTube player has loaded and can take a tap
+  const [, setYtReady] = useState(false); // the YouTube player has loaded and can take a tap
   const [playing, setPlaying] = useState(false); // true only once sound has really started
   const [wanted, setWanted] = useState(false);   // the guest asked for music (tap on the seal or the button)
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -163,13 +163,10 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
     const box = document.createElement('div'); host.appendChild(box); document.body.appendChild(host);
     ytHost.current = host;
     const st = yt.current; let gone = false;
-    // YouTube blocked (e.g. Safari's advanced privacy protection), slow or broken: use the carol instead.
-    const giveUp = () => {
-      if (gone) return; gone = true; clearTimeout(dead);
-      st.ready = false; setYtReady(false); mode.current = 'carol'; setYtFailed(true);
-      if (wantedRef.current && !st.on) carolNow.current();
-    };
-    const dead = setTimeout(() => { if (!st.ready) giveUp(); }, YT_LOAD_MS);
+    // Never switch to the carol when a song is set (like the wedding card). Only if the YouTube script itself
+    // cannot load at all is the carol used; a player error just offers the visible player.
+    const dead = setTimeout(() => { if (!st.p && !gone) { mode.current = 'carol'; setYtFailed(true); } }, YT_LOAD_MS);
+    const offer = () => { setStuck(true); setYtShown(true); };
     loadYT().then((Y) => {
       if (gone) return;
       st.p = new Y.Player(box, {
@@ -182,7 +179,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
             // tapped before the player was ready (carol playing meanwhile): start the song now, as the wedding card does
             if (wantedRef.current && !st.on) { try { st.p?.playVideo(); } catch { /* */ } }
           },
-          onError: giveUp, // e.g. 150/153: not embeddable, or the referrer was stripped by privacy protection
+          onError: offer, // on iPhone a refused start can arrive as an error: show the player, never the carol
           onStateChange: (e: { data: number }) => {
             st.state = e.data;
             if (e.data === 1) { // really playing
@@ -198,7 +195,7 @@ export function useCardMusic(enabled: boolean, musicYt: string, song = '', shown
   }, [id]);
 
   // The small visible player, bottom right above the music button, while the guest may want to press play there.
-  const showMini = !!id && ytReady && shown && ytShown;
+  const showMini = !!id && shown && ytShown;
   useEffect(() => { ytHost.current?.classList.toggle('is-shown', showMini); }, [showMini]);
 
   /** Start the carol on the <audio> element. Must run inside a tap. */
