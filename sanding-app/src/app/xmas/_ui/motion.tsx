@@ -3,7 +3,8 @@
 // All drawn here (SVG/CSS), nothing copied. Every animation stops for prefers-reduced-motion (xmas.css).
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/santa/text';
-import { Star } from './bits';
+import { Snow, Star } from './bits';
+import { ConeG, Forest, Garland, HollyG, TreeG } from './decor';
 
 /** Adds .is-in to every [data-rv] inside the root when it scrolls into view (once). */
 export function useReveal(enabled: boolean) {
@@ -39,19 +40,32 @@ export function Intro({ title, lang, onOpen }: { title: string; lang: Lang; onOp
   return (
     <div className={'xm-intro' + (stage === 'opening' ? ' is-opening' : '')} role="dialog" aria-label={title}>
       <Bokeh />
-      <p className="xm-intro-kicker">{lang === 'ms' ? 'Jemputan istimewa' : 'A little invitation'}</p>
-      <button type="button" className="xm-env" onClick={open} aria-label={lang === 'ms' ? 'Buka jemputan' : 'Open the invitation'}>
-        <span className="xm-env-back" aria-hidden="true" />
-        <span className="xm-env-letter" aria-hidden="true">
-          <Star className="xm-env-letter-star" />
-          <span className="xm-env-letter-script">{lang === 'ms' ? 'Jemputan' : 'You’re invited'}</span>
-          <span className="xm-env-letter-title">{title}</span>
-        </span>
-        <span className="xm-env-front" aria-hidden="true" />
-        <span className="xm-env-top" aria-hidden="true" />
-        <span className="xm-wax" aria-hidden="true"><Star /></span>
-      </button>
-      <p className="xm-intro-hint">{lang === 'ms' ? 'Tekan cop untuk buka' : 'Tap the seal to open'}</p>
+      <Snow />
+      <Garland className="xm-intro-garland" />
+      <div className="xm-intro-stage">
+        <p className="xm-intro-kicker"><span />{lang === 'ms' ? 'Jemputan istimewa' : 'A little invitation'}<span /></p>
+        <button type="button" className="xm-env" onClick={open} aria-label={lang === 'ms' ? 'Buka jemputan' : 'Open the invitation'}>
+          <span className="xm-env-back" aria-hidden="true" />
+          <span className="xm-env-letter" aria-hidden="true">
+            <Star className="xm-env-letter-star" />
+            <span className="xm-env-letter-script">{lang === 'ms' ? 'Jemputan' : 'You’re invited'}</span>
+            <span className="xm-env-letter-title">{title}</span>
+          </span>
+          <span className="xm-env-front" aria-hidden="true"><i /></span>
+          <span className="xm-env-top" aria-hidden="true"><i /></span>
+          <svg className="xm-env-sprig" viewBox="-60 -40 120 80" aria-hidden="true">
+            <ConeG x={-18} y={10} s={1.25} r={40} />
+            <HollyG x={-30} y={-12} s={1.35} r={-25} />
+            <HollyG x={32} y={8} s={1.2} r={150} />
+          </svg>
+          <span className="xm-wax" aria-hidden="true"><Star /></span>
+          <span className="xm-env-burst" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, i) => <b key={i} style={{ '--a': `${i * (360 / 14)}deg`, '--d': `${70 + (i % 3) * 28}px` } as React.CSSProperties} />)}
+          </span>
+        </button>
+        <p className="xm-intro-hint">{lang === 'ms' ? 'Tekan cop untuk buka' : 'Tap the seal to open'}</p>
+      </div>
+      <Forest className="xm-intro-forest" />
     </div>
   );
 }
@@ -109,7 +123,7 @@ export function Baubles() {
   );
 }
 
-/** Three wrapped gifts with ribbons; lids hop once when they scroll in. */
+/** A decorated tree with three wrapped gifts in front; lids hop when they scroll in. */
 export function Gifts() {
   const box = (x: number, w: number, h: number, body: string, ribbon: string, lidDelay: string, k: string) => {
     const y = 96 - h;
@@ -127,8 +141,9 @@ export function Gifts() {
     );
   };
   return (
-    <svg className="xm-gifts" viewBox="0 0 220 100" aria-hidden="true" data-rv>
-      <ellipse cx="110" cy="97" rx="96" ry="3" fill="#000" opacity=".25" />
+    <svg className="xm-gifts" viewBox="0 -134 220 234" aria-hidden="true" data-rv>
+      <ellipse cx="110" cy="96" rx="104" ry="5" fill="#000" opacity=".28" />
+      <TreeG />
       {box(18, 54, 46, '#7d1f2d', '#e2c588', '0s', 'a')}
       {box(80, 64, 64, '#f3ead8', '#7d1f2d', '.15s', 'b')}
       {box(152, 50, 38, '#1f4a39', '#e2c588', '.3s', 'c')}

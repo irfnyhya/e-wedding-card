@@ -4,6 +4,7 @@ import type { Details } from '@/lib/santa/core';
 import { fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, Star, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
+import { DecorDefs, Forest, HollyG, HollyH, Ico, Snowflake, TreeRow, Wreath } from './decor';
 
 export type CardView = {
   id: string; details: Details; joined: number; headcount: number | null; open: boolean; closedWhy: string | null;
@@ -20,6 +21,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
 
   return (
     <div className={'xm xm-night xm-cardpage' + (opened ? ' is-opened' : '')} ref={ref}>
+      <DecorDefs />
       {!preview && <Intro title={d.title} lang={lang} onOpen={() => setOpened(true)} />}
       <Bokeh />
       <Snow />
@@ -27,8 +29,11 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
       <Baubles />
       <main className="xm-main">
         <article className="xm-card" aria-labelledby="xm-title">
+          <div className="xm-wreath-wrap" aria-hidden="true"><Wreath /><Star className="xm-wreath-star" /></div>
+          <Snowflake className="xm-flake-a" /><Snowflake className="xm-flake-b" /><Snowflake className="xm-flake-c" />
+          <svg className="xm-corner xm-corner-l" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={-30} /></svg>
+          <svg className="xm-corner xm-corner-r" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={210} /></svg>
           <div className="xm-arch">
-            <Star className="xm-star-top" />
             <p className="xm-script">{lang === 'ms' ? 'Jemputan' : 'You’re invited'}</p>
             <h1 id="xm-title" className="xm-title">{d.title}</h1>
             {d.host && <p className="xm-host">{L.host} {d.host}</p>}
@@ -36,18 +41,18 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
           </div>
 
           <dl className="xm-facts">
-            {d.date && <div data-rv><dt>{L.date}</dt><dd>{fmtDate(d.date, lang)}</dd></div>}
-            {time && <div data-rv><dt>{L.time}</dt><dd>{time}</dd></div>}
+            {d.date && <div data-rv><dt><Ico k="date" />{L.date}</dt><dd>{fmtDate(d.date, lang)}</dd></div>}
+            {time && <div data-rv><dt><Ico k="time" />{L.time}</dt><dd>{time}</dd></div>}
             {d.venue && (
-              <div data-rv><dt>{L.venue}</dt><dd>{d.venue}{d.address && <span className="xm-addr">{d.address}</span>}
+              <div data-rv><dt><Ico k="venue" />{L.venue}</dt><dd>{d.venue}{d.address && <span className="xm-addr">{d.address}</span>}
                 {d.mapUrl && <a className="xm-link" href={d.mapUrl} target="_blank" rel="noopener noreferrer">{L.openMap} ↗</a>}</dd></div>
             )}
-            {d.dress && <div data-rv><dt>{L.dress}</dt><dd>{d.dress}</dd></div>}
+            {d.dress && <div data-rv><dt><Ico k="dress" />{L.dress}</dt><dd>{d.dress}</dd></div>}
           </dl>
 
           {d.itinerary.length > 0 && (
             <section className="xm-sec" data-rv>
-              <h2 className="xm-h2">{L.itinerary}</h2>
+              <HollyH>{L.itinerary}</HollyH>
               <ol className="xm-itin">
                 {d.itinerary.map((it, i) => (
                   <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{/^\d{2}:\d{2}$/.test(it.time) ? fmtTime(it.time, lang) : it.time}</span><span className="xm-itin-i">{it.item}</span></li>
@@ -58,7 +63,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
 
           {embed && (
             <section className="xm-sec" data-rv>
-              <h2 className="xm-h2">{L.song}</h2>
+              <HollyH>{L.song}</HollyH>
               <div className={'xm-player xm-player-' + embed.kind}>
                 <iframe src={embed.src} title={L.song} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />
               </div>
@@ -68,6 +73,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
           {d.note && <p className="xm-note">{d.note}</p>}
 
           <div className="xm-card-foot" data-rv>
+            <TreeRow />
             {d.rsvpBy && <p className="xm-rsvp">{L.rsvpBy} <strong>{fmtDate(d.rsvpBy, lang, false)}</strong></p>}
             {cal && <a className="xm-btn xm-btn-ghost xm-btn-sm" href={cal} target="_blank" rel="noopener noreferrer">{L.addCal}</a>}
           </div>
@@ -75,6 +81,10 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
 
         <SantaSignup v={v} lang={lang} preview={preview} />
       </main>
+      <footer className="xm-end" aria-hidden="true">
+        <p className="xm-end-script">{lang === 'ms' ? 'Selamat Hari Krismas' : 'Merry Christmas'}</p>
+        <Forest />
+      </footer>
     </div>
   );
 }
@@ -114,8 +124,11 @@ function SantaSignup({ v, lang, preview }: { v: CardView; lang: 'en' | 'ms'; pre
         <span className="xm-chip">{L.joined(joined, v.headcount)}</span>
       </div>
 
-      <div className="xm-tag" data-rv>
+      <div className="xm-tagwrap" data-rv>
+      <span className="xm-twine" aria-hidden="true" />
+      <div className="xm-tag">
         <span className="xm-tag-hole" aria-hidden="true" />
+        <svg className="xm-tag-holly" viewBox="-40 -30 80 60" aria-hidden="true"><HollyG s={0.9} r={-15} /></svg>
         {mine ? (
           <div className="xm-done">
             <p className="xm-done-h">{L.youreIn(mine.name)}</p>
@@ -136,6 +149,7 @@ function SantaSignup({ v, lang, preview }: { v: CardView; lang: 'en' | 'ms'; pre
             <button className="xm-btn xm-btn-wine" disabled={busy}>{busy ? L.joining : L.join}</button>
           </form>
         )}
+      </div>
       </div>
     </section>
   );
