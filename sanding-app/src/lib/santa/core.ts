@@ -42,6 +42,8 @@ export interface SantaStore {
   memberByToken(token: string): Promise<Member | null>;
   updateWish(memberId: string, wish: string): Promise<void>;
   deleteMember(eventId: string, memberId: string): Promise<boolean>;
+  /** Removes every member and undoes the draw, so the party starts again with nobody joined. */
+  resetEvent(eventId: string): Promise<void>;
   /** Writes all receivers and the draw time in one step, only if drawn_at still equals `expect`. */
   applyDraw(eventId: string, pairs: Pair[], drawnAt: string, expect: string | null): Promise<boolean>;
   /** Rate limit: true when this hit is allowed. */
@@ -271,6 +273,12 @@ export async function removeMember(store: SantaStore, key: unknown, memberId: un
   if (!(await store.deleteMember(ev.id, String(memberId || '')))) throw new SantaError('not_found');
 }
 
+/** "Reset": everyone who joined is removed (their links stop working) and the draw is undone. Party details stay. */
+export async function resetSanta(store: SantaStore, key: unknown) {
+  const ev = await organiserEvent(store, key);
+  await store.resetEvent(ev.id);
+}
+
 /** A participant's own page: their receiver once drawn, and nothing about anyone else. */
 export async function reveal(store: SantaStore, token: unknown) {
   const t = String(token || '');
@@ -323,6 +331,11 @@ export function memoryStore(data: MemoryData = { events: [], members: [], hits: 
     async deleteMember(eventId, id) {
       const i = data.members.findIndex((x) => x.eventId === eventId && x.id === id);
       if (i < 0) return false; data.members.splice(i, 1); save(); return true;
+    },
+    async resetEvent(eventId) {
+      data.members = data.members.filter((m) => m.eventId !== eventId);
+      const e = data.events.find((x) => x.id === eventId); if (e) Object.assign(e, { drawnAt: null, drawRound: 0 });
+      save();
     },
     async applyDraw(eventId, pairs, drawnAt, expect) {
       const e = data.events.find((x) => x.id === eventId);

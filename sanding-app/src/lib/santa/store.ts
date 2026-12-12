@@ -39,6 +39,11 @@ function supabaseStore(): SantaStore {
       const d = must(await db.from('xmas_members').delete().eq('event_id', eventId).eq('id', id).select('id')) as unknown[];
       return d.length > 0;
     },
+    async resetEvent(eventId) {
+      // Members first: while drawn_at is still set nobody can join in between, so the party really ends up empty.
+      must(await db.from('xmas_members').delete().eq('event_id', eventId));
+      must(await db.from('xmas_events').update({ drawn_at: null, draw_round: 0 }).eq('id', eventId));
+    },
     async applyDraw(eventId, pairs, drawnAt, expect) {
       return !!must(await db.rpc('xmas_apply_draw', { p_event: eventId, p_pairs: pairs, p_drawn_at: drawnAt, p_expect: expect }));
     },

@@ -23,6 +23,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
   const [autoDraw, setAutoDraw] = useState(initial.autoDraw);
   const [busy, setBusy] = useState(''), [msg, setMsg] = useState(''), [err, setErr] = useState('');
   const [confirmRedraw, setConfirmRedraw] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
   const [msgLang, setMsgLang] = useState<Lang>(initial.details.lang);
   const [origin, setOrigin] = useState('');
   // warn when the background YouTube song will not play in the card on phones
@@ -52,6 +53,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
     return true;
   }
   const save = async () => { if (await act('save', { details: d, headcount: headcount ? Number(headcount) : null, autoDraw })) setMsg('Saved. The card shows the new details now.'); };
+  const reset = async () => { if (await act('reset')) { setConfirmReset(false); setConfirmRedraw(false); setMsg('Reset. Everyone was removed and the draw is undone. Share the card link to start again.'); } };
   const draw = async (redo = false) => { if (await act('draw', { confirmRedraw: redo })) { setConfirmRedraw(false); setMsg(redo ? 'Redrawn. Same links, new matches.' : 'Drawn! Send everyone their own link.'); } };
 
   const pub = `${origin}/xmas/${v.id}`;
@@ -147,6 +149,21 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
               <button type="button" className="xm-btn xm-btn-wine" disabled={n < 2 || !!busy} onClick={() => draw(false)}>{busy === 'draw' ? 'Drawing…' : `Draw now (${n} people)`}</button>
               {n < 2 && <p className="xm-small">At least 2 people are needed.</p>}
             </>
+          )}
+          {(n > 0 || v.drawnAt) && (
+            <div className="xm-reset-org">
+              {!confirmReset ? (
+                <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setConfirmReset(true)}>Reset Secret Santa…</button>
+              ) : (
+                <div className="xm-confirm">
+                  <p><strong>Clear everyone and the draw?</strong> All {n} names are removed and their private links stop working. Sign-ups open again so people can join afresh. Party details stay. This cannot be undone.</p>
+                  <div className="xm-row">
+                    <button type="button" className="xm-btn xm-btn-wine xm-btn-sm" disabled={!!busy} onClick={reset}>{busy === 'reset' ? 'Resetting…' : 'Yes, reset'}</button>
+                    <button type="button" className="xm-btn xm-btn-ghost xm-btn-sm" onClick={() => setConfirmReset(false)}>Cancel</button>
+                  </div>
+                </div>
+              )}
+            </div>
           )}
         </section>
 

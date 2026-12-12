@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   drawCycle, isValidDraw, cycleLength, shuffle, memoryStore, createEvent, signup, publicView, organiserView,
-  organiserDraw, saveDetails, removeMember, reveal, updateMyWish, songEmbed, cleanDetails, rsvpClosed, TOKEN_RE, hashKey,
+  organiserDraw, saveDetails, removeMember, resetSanta, reveal, updateMyWish, songEmbed, cleanDetails, rsvpClosed, TOKEN_RE, hashKey,
 } from '../src/lib/santa/core.ts';
 
 const ids = (n) => Array.from({ length: n }, (_, i) => `p${i}`);
@@ -95,6 +95,21 @@ test('flow: the draw locks; a second draw needs the redraw confirmation', async 
   await organiserDraw(store, key, true);
   const r = await reveal(store, tokens[0]);
   assert.ok(r.redrawn && r.receiver, 'links keep working after a redraw');
+});
+
+test('flow: reset removes everyone and undoes the draw; details stay and sign-ups reopen', async () => {
+  const { store, id, key, tokens } = await party(3);
+  await organiserDraw(store, key);
+  await assert.rejects(resetSanta(store, 'x'.repeat(32)), { code: 'not_found' });
+  await resetSanta(store, key);
+  const v = await organiserView(store, key);
+  assert.equal(v.members.length, 0);
+  assert.equal(v.drawnAt, null);
+  assert.equal(v.drawRound, 0);
+  assert.equal(v.details.title, (await organiserView(store, key)).details.title);
+  for (const t of tokens) assert.equal(await reveal(store, t), null, 'old links stop working');
+  await signup(store, id, { name: 'Person 0', wish: 'again' }, day);
+  assert.equal((await organiserView(store, key)).members.length, 1, 'the same name can join again');
 });
 
 test('flow: reaching the headcount draws by itself and closes sign-ups', async () => {
