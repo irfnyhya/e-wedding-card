@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import type { Details } from '@/lib/santa/core';
+import type { Design, Details } from '@/lib/santa/core';
 import { fmtDate, fmtTime, type Lang } from '@/lib/santa/text';
 import { CopyBtn, Sprig, Star } from './bits';
 import { backgroundYtId } from '@/lib/santa/music-core';
@@ -9,6 +9,12 @@ export type OrgView = {
   id: string; details: Details; headcount: number | null; autoDraw: boolean; drawnAt: string | null; drawRound: number;
   members: { id: string; name: string; wish: string; token: string; createdAt: string }[];
 };
+
+const DESIGN_LIST: { id: Design; name: string; note: string }[] = [
+  { id: 'xmas', name: 'Christmas Eve', note: 'Evergreen night, wreath, snow' },
+  { id: 'newyear', name: 'Midnight 2027', note: 'Navy and gold, fireworks' },
+  { id: 'festive', name: 'Season’s Greetings', note: 'Cream and red, for the office lunch' },
+];
 
 const ERR: Record<string, string> = {
   too_few: 'You need at least 2 people to draw.', already_drawn: 'Already drawn. Use Redraw to reshuffle.',
@@ -54,6 +60,17 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
   }
   const save = async () => { if (await act('save', { details: d, headcount: headcount ? Number(headcount) : null, autoDraw })) setMsg('Saved. The card shows the new details now.'); };
   const reset = async () => { if (await act('reset')) { setConfirmReset(false); setConfirmRedraw(false); setMsg('Reset. Everyone was removed and the draw is undone. Share the card link to start again.'); } };
+  // One tap changes the card's look straight away; only the design is sent, so unsaved edits below stay in the form.
+  const pickDesign = async (design: Design) => {
+    if (busy || design === (v.details.design || 'xmas')) return;
+    setBusy('design'); setErr(''); setMsg('');
+    const r = await fetch('/api/xmas/organiser', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: orgKey, action: 'save', details: { design } }) }).catch(() => null);
+    const b = await r?.json().catch(() => null);
+    setBusy('');
+    if (!r?.ok || !b?.id) { setErr(ERR[b?.error] || ERR.generic); return; }
+    setV(b); setD((x) => ({ ...x, design }));
+    setMsg(`Design changed to ${DESIGN_LIST.find((x) => x.id === design)?.name}. Same link; guests see it next time they open the card.`);
+  };
   const draw = async (redo = false) => { if (await act('draw', { confirmRedraw: redo })) { setConfirmRedraw(false); setMsg(redo ? 'Redrawn. Same links, new matches.' : 'Drawn! Send everyone their own link.'); } };
 
   const pub = `${origin}/xmas/${v.id}`;
@@ -94,6 +111,23 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
               <button type="button" aria-pressed={msgLang === 'en'} onClick={() => setMsgLang('en')}>EN</button>
             </span>
           </div>
+        </section>
+
+        <section className="xm-panel">
+          <h2 className="xm-panel-h">Card design</h2>
+          <div className="xm-designs" role="radiogroup" aria-label="Card design">
+            {DESIGN_LIST.map((o) => {
+              const on = (v.details.design || 'xmas') === o.id;
+              return (
+                <button key={o.id} type="button" role="radio" aria-checked={on} className={'xm-design' + (on ? ' is-on' : '')} disabled={busy === 'design'} onClick={() => pickDesign(o.id)}>
+                  <span className={'xm-design-sw xm-sw-' + o.id} aria-hidden="true"><i /><b /></span>
+                  <span className="xm-design-name">{o.name}</span>
+                  <span className="xm-design-note">{o.note}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="xm-small">The card link stays the same. Open the card to see it.</p>
         </section>
 
         <section className="xm-panel">

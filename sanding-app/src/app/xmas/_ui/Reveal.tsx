@@ -5,10 +5,11 @@ import { LangToggle, Snow, Sprig, Star, useLang } from './bits';
 import { SealedEnvelope } from './envelope';
 import { DecorDefs, Forest, Garland, HollyG, Ico, Snowflake } from './decor';
 import { Bokeh } from './motion';
+import { designOf, Fireworks } from './themes';
 
 export type RevealView = {
   me: { name: string; wish: string }; receiver: { name: string; wish: string } | null; drawn: boolean; redrawn: boolean;
-  event: { id: string; title: string; date: string; start: string; end: string; venue: string; budget: string; lang: Lang };
+  event: { id: string; title: string; date: string; start: string; end: string; venue: string; budget: string; lang: Lang; design?: string };
 };
 
 export default function Reveal({ r, token }: { r: RevealView | null; token: string }) {
@@ -24,12 +25,13 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
     );
   }
   const e = r.event;
+  const design = designOf(e.design);
   return (
-    <div className="xm xm-night xm-santapage">
+    <div className={'xm xm-night xm-santapage xm-t-' + design}>
       <DecorDefs />
-      <Bokeh />
-      <Snow />
-      <Garland className="xm-top-garland" />
+      {design !== 'festive' && <Bokeh />}
+      {design === 'xmas' && <><Snow /><Garland className="xm-top-garland" /></>}
+      {design === 'newyear' && <><Fireworks /><Snow gold density={0.45} /></>}
       <LangToggle lang={lang} set={setLang} />
       <main className="xm-main">
         <div className="xm-reveal">
@@ -40,7 +42,7 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
           {r.drawn && r.receiver ? (
             <>
               <p className="xm-reveal-lead">{L.youAre}</p>
-              <SealedEnvelope className="xm-env-reveal" open={open} onOpen={() => setOpen(true)} label={open ? r.receiver.name : (lang === 'ms' ? 'Buka sampul' : 'Open the envelope')}>
+              <SealedEnvelope seal={design} className={'xm-env-reveal xm-env-' + design} open={open} onOpen={() => setOpen(true)} label={open ? r.receiver.name : (lang === 'ms' ? 'Buka sampul' : 'Open the envelope')}>
                 <span className="xm-env-letter-eyebrow">Secret Santa</span>
                 <span className="xm-env-letter-name">{open ? r.receiver.name : ''}</span>
                 <Sprig />
@@ -66,7 +68,7 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
             </>
           ) : (
             <>
-              <SealedEnvelope className="xm-env-reveal" open={false} label={L.notYet}><span /></SealedEnvelope>
+              <SealedEnvelope seal={design} className={'xm-env-reveal xm-env-' + design} open={false} label={L.notYet}><span /></SealedEnvelope>
               <p className="xm-reveal-lead">{L.notYet}</p>
               <p className="xm-small xm-light">{L.notYetLead}</p>
             </>
@@ -76,8 +78,8 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
         </div>
       </main>
       <footer className="xm-end" aria-hidden="true">
-        <p className="xm-end-script">{lang === 'ms' ? 'Selamat Hari Krismas' : 'Merry Christmas'}</p>
-        <Forest />
+        <p className="xm-end-script">{design === 'newyear' ? (lang === 'ms' ? 'Selamat Tahun Baru' : 'Cheers to 2027') : design === 'festive' ? (lang === 'ms' ? 'Salam Musim Perayaan' : 'Warmest wishes') : lang === 'ms' ? 'Selamat Hari Krismas' : 'Merry Christmas'}</p>
+        {design === 'xmas' && <Forest />}
       </footer>
     </div>
   );

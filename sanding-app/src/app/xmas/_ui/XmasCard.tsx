@@ -6,6 +6,7 @@ import { CopyBtn, LangToggle, Snow, Sprig, Star, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
 import { MusicButton, useCardMusic } from './music';
 import { DecorDefs, Forest, HollyG, HollyH, Ico, Snowflake, TreeRow, Wreath } from './decor';
+import { DecoCorner, DecoFan, DecoRule, designOf, FestiveCrest, FestiveSpray, Fireworks, NewYearCrest, PineSprig, RibbonBow, type Design } from './themes';
 
 export type CardView = {
   id: string; details: Details; joined: number; headcount: number | null; open: boolean; closedWhy: string | null;
@@ -20,27 +21,40 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
   const [opened, setOpened] = useState(preview);
   const ref = useReveal(opened);
   const music = useCardMusic(!preview && d.music !== false, d.musicYt || '', d.song || '');
+  const design = designOf(d.design);
+  const xm = design === 'xmas', ny = design === 'newyear', fe = design === 'festive';
 
   return (
-    <div className={'xm xm-night xm-cardpage' + (opened ? ' is-opened' : '')} ref={ref}>
+    <div className={`xm xm-night xm-cardpage xm-t-${design}` + (opened ? ' is-opened' : '')} ref={ref}>
       <DecorDefs />
-      {!preview && <Intro title={d.title} lang={lang} onOpen={() => { setOpened(true); music.startFromTap(); }} />}
-      <Bokeh />
-      <Snow />
+      {!preview && <Intro design={design} title={d.title} lang={lang} onOpen={() => { setOpened(true); music.startFromTap(); }} />}
+      {!fe && <Bokeh />}
+      {xm && <Snow />}
+      {ny && <><Fireworks /><Snow gold density={0.45} /></>}
       <LangToggle lang={lang} set={setLang} />
       {music.enabled && opened && <MusicButton playing={music.playing} wanted={music.wanted} onToggle={music.toggle} lang={lang} />}
-      <Baubles ready={opened} />
+      {xm && <Baubles ready={opened} />}
       <main className="xm-main">
         <article className="xm-card" aria-labelledby="xm-title">
-          <div className="xm-wreath-wrap" aria-hidden="true"><Wreath /><Star className="xm-wreath-star" /></div>
-          <Snowflake className="xm-flake-a" /><Snowflake className="xm-flake-b" /><Snowflake className="xm-flake-c" />
-          <svg className="xm-corner xm-corner-l" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={-30} /></svg>
-          <svg className="xm-corner xm-corner-r" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={210} /></svg>
+          {xm && <>
+            <div className="xm-wreath-wrap" aria-hidden="true"><Wreath /><Star className="xm-wreath-star" /></div>
+            <Snowflake className="xm-flake-a" /><Snowflake className="xm-flake-b" /><Snowflake className="xm-flake-c" />
+            <svg className="xm-corner xm-corner-l" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={-30} /></svg>
+            <svg className="xm-corner xm-corner-r" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={210} /></svg>
+          </>}
+          {ny && <>
+            <DecoCorner className="xm-dc xm-dc-tl" /><DecoCorner className="xm-dc xm-dc-tr" /><DecoCorner className="xm-dc xm-dc-bl" /><DecoCorner className="xm-dc xm-dc-br" />
+            <DecoFan className="xm-ny-water" />
+          </>}
+          {fe && <>
+            <span className="xm-ribbon" aria-hidden="true" /><RibbonBow className="xm-card-bow" />
+            <FestiveSpray className="xm-fspray-bl" /><FestiveSpray className="xm-fspray-br" flip />
+          </>}
           <div className="xm-arch">
-            <p className="xm-script">{lang === 'ms' ? 'Jemputan' : 'You’re invited'}</p>
+            {ny ? <NewYearCrest lang={lang} /> : fe ? <FestiveCrest lang={lang} /> : <p className="xm-script">{lang === 'ms' ? 'Jemputan' : 'You’re invited'}</p>}
             <h1 id="xm-title" className="xm-title">{d.title}</h1>
             {d.host && <p className="xm-host">{L.host} {d.host}</p>}
-            <Sprig />
+            {ny ? <DecoRule /> : <Sprig />}
           </div>
 
           <dl className="xm-facts">
@@ -55,7 +69,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
 
           {d.itinerary.length > 0 && (
             <section className="xm-sec" data-rv>
-              <HollyH>{L.itinerary}</HollyH>
+              <HollyH design={design}>{L.itinerary}</HollyH>
               <ol className="xm-itin">
                 {d.itinerary.map((it, i) => (
                   <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{/^\d{2}:\d{2}$/.test(it.time) ? fmtTime(it.time, lang) : it.time}</span><span className="xm-itin-i">{it.item}</span></li>
@@ -66,7 +80,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
 
           {embed && (
             <section className="xm-sec" data-rv>
-              <HollyH>{L.song}</HollyH>
+              <HollyH design={design}>{L.song}</HollyH>
               <div className={'xm-player xm-player-' + embed.kind}>
                 <iframe src={embed.src} title={L.song} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />
               </div>
@@ -76,23 +90,24 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
           {d.note && <p className="xm-note">{d.note}</p>}
 
           <div className="xm-card-foot" data-rv>
-            <TreeRow />
+            {xm ? <TreeRow /> : ny ? <DecoRule /> : <Sprig />}
             {d.rsvpBy && <p className="xm-rsvp">{L.rsvpBy} <strong>{fmtDate(d.rsvpBy, lang, false)}</strong></p>}
             {cal && <a className="xm-btn xm-btn-ghost xm-btn-sm" href={cal} target="_blank" rel="noopener noreferrer">{L.addCal}</a>}
           </div>
         </article>
 
-        <SantaSignup v={v} lang={lang} preview={preview} />
+        <SantaSignup v={v} lang={lang} preview={preview} design={design} />
       </main>
       <footer className="xm-end" aria-hidden="true">
-        <p className="xm-end-script">{lang === 'ms' ? 'Selamat Hari Krismas' : 'Merry Christmas'}</p>
-        <Forest />
+        {xm && <><p className="xm-end-script">{lang === 'ms' ? 'Selamat Hari Krismas' : 'Merry Christmas'}</p><Forest /></>}
+        {ny && <><DecoFan className="xm-end-fan" /><p className="xm-end-script">{lang === 'ms' ? 'Selamat Tahun Baru' : 'Cheers to 2027'}</p><p className="xm-end-small">{lang === 'ms' ? 'Jumpa anda di sana' : 'See you there'}</p></>}
+        {fe && <><p className="xm-end-script">{lang === 'ms' ? 'Salam Musim Perayaan' : 'Warmest wishes'}</p><p className="xm-end-small">{lang === 'ms' ? 'Krismas dan Tahun Baru 2027' : 'for Christmas and the New Year'}</p><svg className="xm-end-sprigs" viewBox="0 0 240 60" aria-hidden="true"><FestivePair /></svg></>}
       </footer>
     </div>
   );
 }
 
-function SantaSignup({ v, lang, preview }: { v: CardView; lang: 'en' | 'ms'; preview: boolean }) {
+function SantaSignup({ v, lang, preview, design }: { v: CardView; lang: 'en' | 'ms'; preview: boolean; design: Design }) {
   const L = TX[lang];
   const [name, setName] = useState(''), [wish, setWish] = useState('');
   const [busy, setBusy] = useState(false), [err, setErr] = useState('');
@@ -118,8 +133,7 @@ function SantaSignup({ v, lang, preview }: { v: CardView; lang: 'en' | 'ms'; pre
 
   return (
     <section className="xm-santa" aria-labelledby="xm-santa-h">
-      <Gifts />
-      <p className="xm-eyebrow xm-eyebrow-gold" data-rv>{L.santaEyebrow}</p>
+      <Gifts design={design} />
       <h2 data-rv id="xm-santa-h" className="xm-santa-h">{L.santaTitle}</h2>
       <p className="xm-santa-lead">{L.santaLead}</p>
       <div className="xm-chips">
@@ -131,7 +145,7 @@ function SantaSignup({ v, lang, preview }: { v: CardView; lang: 'en' | 'ms'; pre
       <span className="xm-twine" aria-hidden="true" />
       <div className="xm-tag">
         <span className="xm-tag-hole" aria-hidden="true" />
-        <svg className="xm-tag-holly" viewBox="-40 -30 80 60" aria-hidden="true"><HollyG s={0.9} r={-15} /></svg>
+        {design !== 'newyear' && <svg className="xm-tag-holly" viewBox="-40 -30 80 60" aria-hidden="true"><HollyG s={0.9} r={-15} /></svg>}
         {mine ? (
           <div className="xm-done">
             <p className="xm-done-h">{L.youreIn(mine.name)}</p>
@@ -155,5 +169,16 @@ function SantaSignup({ v, lang, preview }: { v: CardView; lang: 'en' | 'ms'; pre
       </div>
       </div>
     </section>
+  );
+}
+
+/** Two pine sprigs meeting under the festive footer line, berries in the middle. */
+function FestivePair() {
+  return (
+    <g>
+      <PineSprig x={118} y={34} r={192} s={1.05} berries={false} />
+      <PineSprig x={122} y={34} r={-12} s={1.05} berries={false} />
+      {[[120, 30], [114, 35], [126, 35]].map(([bx, by], i) => <g key={i}><circle cx={bx} cy={by} r="3.6" fill="#a3212f" /><circle cx={bx - 1} cy={by - 1.2} r="1.1" fill="#fff" opacity=".55" /></g>)}
+    </g>
   );
 }

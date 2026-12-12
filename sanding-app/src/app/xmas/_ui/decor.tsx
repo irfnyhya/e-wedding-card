@@ -256,8 +256,11 @@ export function Ico({ k }: { k: 'date' | 'time' | 'venue' | 'dress' | 'budget' |
 }
 
 /** A section heading flanked by two small holly sprigs. */
-export function HollyH({ children, className = 'xm-h2', id }: { children: React.ReactNode; className?: string; id?: string }) {
-  const sprig = (flip: boolean) => (
+export function HollyH({ children, className = 'xm-h2', id, design = 'xmas' }: { children: React.ReactNode; className?: string; id?: string; design?: string }) {
+  // New Year: a small gold diamond either side instead of holly
+  const sprig = (flip: boolean) => design === 'newyear' ? (
+    <svg className="xm-hh xm-hh-deco" viewBox="0 0 30 12" aria-hidden="true" style={flip ? { transform: 'scaleX(-1)' } : undefined} fill="none" stroke="currentColor"><path d="M0 6H18" strokeWidth=".8" /><path d="M24 1L29 6L24 11L19 6Z" fill="currentColor" stroke="none" /></svg>
+  ) : (
     <svg className="xm-hh" viewBox="-22 -16 44 30" aria-hidden="true" style={flip ? { transform: 'scaleX(-1)' } : undefined}><HollyG s={0.62} r={-10} /></svg>
   );
   return <h2 className={className + ' xm-hollyh'} id={id}>{sprig(false)}<span>{children}</span>{sprig(true)}</h2>;

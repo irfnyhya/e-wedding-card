@@ -231,3 +231,18 @@ test('background music: on by default, only YouTube links kept, can be switched 
   assert.equal(cleanDetails({ musicYt: 'javascript:alert(1)' }).musicYt, '');
   assert.equal(cleanDetails({ musicYt: 'https://open.spotify.com/track/abc' }).musicYt, '');
 });
+
+test('designs: old cards stay Christmas, the organiser can switch, unknown values are ignored', async () => {
+  assert.equal(cleanDetails({}).design, 'xmas', 'new cards start as Christmas');
+  const old = { ...cleanDetails({}) }; delete old.design;
+  assert.equal(cleanDetails({ title: 'x' }, old).design, 'xmas', 'a card saved before designs existed keeps the Christmas look');
+  const ny = cleanDetails({ design: 'newyear' });
+  assert.equal(ny.design, 'newyear');
+  assert.equal(cleanDetails({ title: 'Lunch' }, ny).design, 'newyear', 'saving other details keeps the chosen design');
+  assert.equal(cleanDetails({ design: 'disco' }, ny).design, 'newyear', 'an unknown design changes nothing');
+  assert.equal(cleanDetails({ design: 'festive' }, ny).design, 'festive');
+  const { store, key, tokens } = await party(2);
+  await saveDetails(store, key, { details: { design: 'festive' } });
+  assert.equal((await organiserView(store, key)).details.design, 'festive');
+  assert.equal((await reveal(store, tokens[0])).event.design, 'festive', 'the private Secret Santa page follows the design');
+});

@@ -399,3 +399,201 @@
 .xm-yt-warn{margin:-4px 0 4px; padding:10px 12px; border-radius:10px; background:#fff4e0; border:1px solid #e6b866; color:#6b4510; font-size:.85rem; line-height:1.45}
 .xm-hint{margin:-6px 0 4px; font-size:.8rem; opacity:.75}
 .xm-reset-org{margin-top:18px; padding-top:14px; border-top:1px dashed rgba(120,60,50,.25)}
+
+/* ================================================================ designs (2026-12-13)
+   The organiser picks one of three looks; the link and everything else stay the same.
+   'xmas' is the original evergreen night. The other two only override colour, type and ornament here. */
+
+/* language switch scrolls away with the top of the page, so it never sits over the Secret Santa chips */
+.xm-cardpage .xm-lang{position:absolute}
+
+/* ---------------------------------------------------------------- Midnight 2027 (navy and gold) */
+.xm-t-newyear{
+  --n:#0b1530; --n2:#12204a; --paper:#f8f3e6; --paper2:#efe7d4; --ink:#141d36; --muted:#59607a;
+  --wine:#1c2d5c; --wine2:#132249; --gold:#b48c43; --gold2:#e6cb8e; --line:rgba(20,29,54,.14);
+  --serif:"Bodoni Moda", "Didot", Georgia, serif; --deco:"Poiret One", "Josefin Sans", sans-serif;
+}
+.xm-t-newyear ::selection{background:#e6cb8e; color:#0b1530}
+.xm-t-newyear.xm-night{background:radial-gradient(130% 60% at 50% -5%, #22356b 0%, #0f1c40 45%, #070e22 100%) fixed}
+.xm-fireworks{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; mix-blend-mode:screen}
+.xm-intro .xm-fireworks{position:absolute; z-index:1}
+.xm-t-newyear .xm-intro,.xm-intro:has(.xm-intro-fan){background:radial-gradient(120% 70% at 50% 20%, #1d2f62 0%, #0e1a3c 55%, #060c1f 100%)}
+.xm-intro-fan{width:min(62vw, 250px); color:var(--gold2, #e6cb8e); opacity:.9; margin-bottom:-14px; filter:drop-shadow(0 0 12px rgba(230,203,142,.25))}
+.xm-env-newyear .xm-env-back{background:var(--grain), repeating-linear-gradient(90deg, transparent 0 13px, rgba(230,203,142,.35) 13px 14px), linear-gradient(175deg, #1a2b58, #0d1838)}
+.xm-env-newyear .xm-env-front > i,.xm-env-newyear .xm-env-top > i{background-color:#1b2b57}
+.xm-env-newyear .xm-env-sidel{background-color:#182750 !important}
+.xm-env-newyear .xm-env-sider{background-color:#15234a !important}
+.xm-env-newyear .xm-env-bottom{background-color:#1d2d5a !important; filter:drop-shadow(0 -1px 1px rgba(0,0,0,.45))}
+.xm-env-newyear .xm-env-top > i{background:var(--grain), linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.12)), #1d2e5c}
+.xm-env-newyear .xm-env-top > i::before{background:var(--grain), repeating-linear-gradient(90deg, transparent 0 13px, rgba(230,203,142,.35) 13px 14px), linear-gradient(0deg, #1a2b58, #0d1838)}
+.xm-env-newyear::after{content:""; position:absolute; inset:5px; border:1px solid rgba(230,203,142,.45); border-radius:2px; pointer-events:none; z-index:2}
+.xm-env-newyear.is-open::after{opacity:0; transition:opacity .3s}
+.xm-env-newyear .xm-env-letter-script{font:400 13px/1.2 "Poiret One", sans-serif; letter-spacing:.32em; text-transform:uppercase; color:#8a6a2c; margin-top:4px}
+.xm-env-newyear .xm-env-letter-title{font-family:"Bodoni Moda", Georgia, serif; color:#141d36}
+.xm-intro-stage:has(.xm-intro-fan) ~ .xm-snow, .xm-intro:has(.xm-intro-fan) .xm-intro-hint{color:rgba(248,243,230,.82)}
+
+.xm-t-newyear .xm-card{border-radius:3px; margin-top:28px; padding:0 22px 30px;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 34px 70px rgba(0,0,0,.55), 0 4px 12px rgba(0,0,0,.3)}
+.xm-t-newyear .xm-card::before{border-radius:2px; inset:10px; border-color:var(--gold); opacity:.8}
+.xm-t-newyear .xm-card::after{border-radius:1px; inset:15px; opacity:.35}
+.xm-dc{position:absolute; width:54px; height:54px; color:var(--gold); pointer-events:none; z-index:1}
+.xm-dc-tl{top:20px; left:20px}
+.xm-dc-tr{top:20px; right:20px; transform:scaleX(-1)}
+.xm-dc-bl{bottom:20px; left:20px; transform:scaleY(-1)}
+.xm-dc-br{bottom:20px; right:20px; transform:scale(-1,-1)}
+.xm-ny-water{position:absolute; left:50%; bottom:22px; width:340px; translate:-50% 0; color:var(--gold); opacity:.08; pointer-events:none}
+.xm-t-newyear .xm-arch{padding-top:44px}
+.xm-nycrest{position:relative; display:grid; justify-items:center; margin:0 auto 6px}
+.xm-nycrest-fan{width:170px; color:var(--gold); opacity:.85}
+.xm-nycrest-hny{font:400 14px/1 var(--deco); letter-spacing:.42em; text-transform:uppercase; color:#6a4f1c; -webkit-text-stroke:.25px #6a4f1c; margin:14px 0 0; padding-left:.42em}
+.xm-nycrest-year{display:flex; gap:.04em; margin:6px 0 0; font:500 clamp(64px, 21vw, 92px)/.9 "Bodoni Moda", Georgia, serif; font-optical-sizing:auto; letter-spacing:-.02em;
+  color:#b8914a; background:url(/assets/foil.jpg) 0 0/180px, linear-gradient(170deg, #f3dca0 0%, #c9a052 38%, #8f6a26 62%, #e2c47e 100%);
+  background-blend-mode:multiply; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 2px 3px rgba(90,60,10,.25))}
+.xm-t-newyear .xm-title{font:400 clamp(28px, 8.4vw, 38px)/1.08 var(--serif); letter-spacing:.01em; margin-top:14px}
+.xm-t-newyear .xm-host{font-family:"Cormorant Garamond", Georgia, serif}
+.xm-decorule{display:block; width:150px; height:14px; margin:18px auto 4px; color:var(--gold)}
+.xm-t-newyear .xm-facts dd{font:400 18px/1.3 var(--serif)}
+.xm-t-newyear .xm-facts dt,.xm-t-newyear .xm-h2{color:#6d5221}
+.xm-t-newyear .xm-h2{color:var(--wine)}
+.xm-hh-deco{width:30px; height:12px; color:var(--gold)}
+.xm-t-newyear .xm-itin-i{font:400 17px/1.3 var(--serif)}
+.xm-t-newyear .xm-itin li::before,.xm-t-newyear .xm-sec.is-in .xm-itin li::before,.xm-t-newyear .xm-itin li:nth-child(even)::before,.xm-t-newyear .xm-sec.is-in .xm-itin li:nth-child(even)::before{
+  width:8px; height:8px; left:74.5px; top:13px; border-radius:1px; rotate:45deg; background:linear-gradient(135deg, #f1d79a, #a8822f)}
+.xm-t-newyear .xm-itin li::after{display:none}
+.xm-t-newyear .xm-itin::before{border-left-color:rgba(180,140,67,.6)}
+.xm-t-newyear .xm-btn-wine{background:var(--wine); color:#f3dfae}
+.xm-t-newyear .xm-btn-wine:hover{background:#0b1530}
+.xm-t-newyear .xm-card .xm-btn-ghost{color:var(--wine)}
+.xm-t-newyear .xm-rsvp strong,.xm-t-newyear .xm-itin-t,.xm-t-newyear .xm-link{color:var(--wine)}
+.xm-t-newyear .xm-ico{color:var(--gold)}
+.xm-t-newyear .xm-santa-h{font:400 clamp(28px, 8vw, 38px)/1.08 var(--serif)}
+.xm-t-newyear .xm-santa-lead{color:rgba(240,234,220,.8)}
+.xm-gifts-fan{color:#e6cb8e; opacity:.55}
+.xm-t-newyear .xm-tag-hole{background:var(--n); box-shadow:0 0 0 3px #e6cb8e}
+.xm-t-newyear .xm-twine{background:repeating-linear-gradient(180deg, #e6cb8e 0 3px, #9c7a36 3px 5px)}
+.xm-t-newyear .xm-done-h{color:var(--wine); font-family:var(--serif)}
+.xm-t-newyear .xm-field input:focus,.xm-t-newyear .xm-field textarea:focus{outline-color:var(--gold)}
+.xm-t-newyear .xm-lang{background:rgba(11,21,48,.72)}
+.xm-t-newyear .xm-lang button[aria-pressed="true"]{color:#0b1530}
+.xm-t-newyear .xm-music{background:rgba(11,21,48,.85)}
+.xm-t-newyear .xm-music.is-on,.xm-t-newyear .xm-music.is-off{background:linear-gradient(180deg, #f0d89c, #c39a4f); color:#0b1530}
+.xm-end-fan{display:block; width:min(56vw, 220px); margin:0 auto 18px; color:var(--gold2); opacity:.75}
+.xm-t-newyear .xm-end{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.xm-end-small{position:relative; z-index:1; margin:10px 0 0; font:400 12px/1 var(--deco, var(--sans)); letter-spacing:.36em; text-transform:uppercase; color:var(--gold2); padding-left:.36em}
+.xm.is-opened .xm-nycrest-year span{animation:xm-year-in 1.2s cubic-bezier(.2,.8,.2,1) both}
+.xm.is-opened .xm-nycrest-year span:nth-child(1){animation-delay:2.15s}
+.xm.is-opened .xm-nycrest-year span:nth-child(2){animation-delay:2.25s}
+.xm.is-opened .xm-nycrest-year span:nth-child(3){animation-delay:2.35s}
+.xm.is-opened .xm-nycrest-year span:nth-child(4){animation-delay:2.45s}
+.xm.is-opened .xm-nycrest-fan{animation:xm-fan-open 1.3s 1.9s cubic-bezier(.2,.8,.2,1) both; transform-origin:50% 100%}
+@keyframes xm-year-in{from{opacity:0; transform:translateY(18px); filter:blur(6px)}to{opacity:1; transform:none; filter:none}}
+@keyframes xm-fan-open{from{opacity:0; transform:scaleY(.2) scaleX(.6)}to{opacity:.85; transform:none}}
+
+/* ---------------------------------------------------------------- Season's Greetings (cream and red) */
+.xm-t-festive{
+  --n:#efe6d5; --paper:#fffdf7; --paper2:#f3ecdf; --ink:#2b201c; --muted:#6e5f55;
+  --wine:#a3212f; --wine2:#86182a; --gold:#b08d55; --gold2:#b08d55; --line:rgba(43,32,28,.13);
+  --serif:"Cormorant Garamond", Georgia, serif; --script:"Pinyon Script", cursive;
+}
+.xm-t-festive ::selection{background:#a3212f; color:#fffdf7}
+.xm-t-festive.xm-night{background:radial-gradient(120% 70% at 50% 0%, rgba(253,249,241,.9), rgba(246,238,224,.88) 60%, rgba(238,227,207,.9)), url(/assets/linen.jpg) 0 0/300px, #efe5d2; color:var(--ink)}
+.xm-intro:has(.xm-intro-bow){background:radial-gradient(110% 70% at 50% 35%, rgba(253,249,241,.9) 0%, rgba(244,235,219,.88) 65%, rgba(232,219,196,.9) 100%), url(/assets/linen.jpg) 0 0/300px, #efe5d2; color:var(--ink, #2b201c)}
+.xm-intro-bow{width:min(42vw, 170px); margin-bottom:-34px; position:relative; z-index:7; filter:drop-shadow(0 6px 6px rgba(80,20,20,.25))}
+.xm-intro-spray{position:absolute; width:min(46vw, 230px); z-index:2; opacity:.95}
+.xm-intro-spray-l{left:-18px; bottom:4vh; rotate:8deg}
+.xm-intro-spray-r{right:-18px; top:6vh; rotate:170deg}
+.xm-intro:has(.xm-intro-bow) .xm-intro-hint{color:#6e5f55}
+.xm-env-festive{filter:drop-shadow(0 1px 1px rgba(60,20,20,.3)) drop-shadow(0 16px 24px rgba(90,40,30,.28))}
+.xm-env-festive .xm-env-back{background:var(--grain), radial-gradient(circle, rgba(255,240,220,.5) 1px, transparent 1.6px) 0 0/11px 11px, linear-gradient(175deg, #8e1825, #6d111c)}
+.xm-env-festive .xm-env-front > i{background-color:#a3212f}
+.xm-env-festive .xm-env-sidel{background-color:#9c1f2c !important}
+.xm-env-festive .xm-env-sider{background-color:#931c29 !important}
+.xm-env-festive .xm-env-bottom{background-color:#a82534 !important; filter:drop-shadow(0 -1px 1px rgba(40,0,5,.35))}
+.xm-env-festive .xm-env-top > i{background:var(--grain), linear-gradient(180deg, rgba(255,255,255,.1), rgba(0,0,0,.1)), #ab2635}
+.xm-env-festive .xm-env-top > i::before{background:var(--grain), radial-gradient(circle, rgba(255,240,220,.5) 1px, transparent 1.6px) 0 0/11px 11px, linear-gradient(0deg, #8e1825, #6d111c)}
+.xm-env-festive .xm-env-letter-script{color:#a3212f}
+
+.xm-t-festive .xm-card{border-radius:2px; margin-top:34px; padding:0 22px 34px; background-color:#fffdf7;
+  box-shadow:0 1px 0 #fff inset, 0 28px 50px rgba(90,50,30,.18), 0 3px 8px rgba(90,50,30,.12)}
+.xm-t-festive .xm-card::before{border-radius:1px; inset:10px; border:1px solid var(--wine); opacity:.55}
+.xm-t-festive .xm-card::after{border-radius:0; inset:14px; border:.5px solid var(--wine); opacity:.25}
+.xm-ribbon{position:absolute; left:0; right:0; top:42px; height:22px; z-index:1; pointer-events:none;
+  background:url(/assets/silk.jpg) 0 0/120px, linear-gradient(180deg, #c13846 0%, #a3212f 30%, #8e1825 62%, #6d111c 100%); background-blend-mode:multiply;
+  box-shadow:0 2px 3px rgba(80,10,20,.25), inset 0 1px 0 rgba(255,200,205,.35)}
+.xm-ribbon::after{content:""; position:absolute; left:0; right:0; top:5px; height:1px; background:rgba(255,215,215,.3)}
+.xm-card-bow{position:absolute; left:50%; top:10px; width:124px; translate:-50% 0; z-index:2; filter:drop-shadow(0 5px 5px rgba(80,10,20,.3))}
+.xm-t-festive .xm-arch{padding-top:112px}
+.xm-fcrest{display:grid; justify-items:center}
+.xm-fcrest-sg{font:400 clamp(44px, 13vw, 56px)/1 var(--script); color:var(--wine); margin:0}
+.xm-fcrest-ny{font:500 11px/1.4 var(--sans); letter-spacing:.3em; text-transform:uppercase; color:#7a5c30; margin:12px 0 0; padding-left:.3em}
+.xm-t-festive .xm-title{font:500 clamp(30px, 8.6vw, 40px)/1.06 var(--serif); margin-top:18px}
+.xm-fspray{position:absolute; width:120px; bottom:-10px; pointer-events:none; z-index:2; filter:drop-shadow(0 3px 3px rgba(60,40,20,.18))}
+.xm-fspray-bl{left:-16px}
+.xm-fspray-br{right:-16px}
+.xm-t-festive .xm-sprig{color:#8a6b3d}
+.xm-t-festive .xm-ico{color:var(--wine)}
+.xm-t-festive .xm-facts dt{color:#7a6a5f}
+.xm-t-festive .xm-itin::before{border-left-color:rgba(163,33,47,.35)}
+.xm-t-festive .xm-itin li:nth-child(even)::before,.xm-t-festive .xm-sec.is-in .xm-itin li:nth-child(even)::before{background:radial-gradient(circle at 35% 30%, #e0606c, #a3212f 55%, #5a0f19)}
+.xm-t-festive .xm-itin li::after{background:#6b8a5f; width:5px; left:76px}
+.xm-t-festive .xm-santa-h{color:var(--ink)}
+.xm-t-festive .xm-santa-lead{color:var(--muted)}
+.xm-t-festive .xm-chip{border-color:rgba(163,33,47,.35); color:var(--wine)}
+.xm-t-festive .xm-chip strong{color:var(--ink)}
+.xm-t-festive .xm-tag{background-color:#fffdf7; box-shadow:0 22px 44px rgba(90,50,30,.2), 0 2px 6px rgba(90,50,30,.1)}
+.xm-t-festive .xm-tag-hole{background:#f3ead9; box-shadow:0 0 0 3px #a3212f}
+.xm-t-festive .xm-twine{background:repeating-linear-gradient(160deg, #a3212f 0 3px, #fff7ef 3px 6px); width:3px; margin-left:-1.5px}
+.xm-t-festive .xm-lang{background:rgba(255,253,247,.85); border-color:rgba(163,33,47,.35)}
+.xm-t-festive .xm-lang button{color:var(--wine)}
+.xm-t-festive .xm-lang button[aria-pressed="true"]{background:var(--wine); color:#fffdf7}
+.xm-t-festive .xm-music{background:rgba(255,253,247,.92); color:var(--wine); border-color:rgba(163,33,47,.4); box-shadow:0 6px 18px rgba(90,50,30,.2)}
+.xm-t-festive .xm-music.is-on,.xm-t-festive .xm-music.is-off{background:var(--wine); color:#fffdf7; border-color:transparent}
+.xm-t-festive .xm-music:focus-visible{outline-color:var(--wine)}
+.xm-t-festive .xm-end-script{color:var(--wine); text-shadow:none}
+.xm-t-festive .xm-end-small{color:#7a5c30; font-family:var(--sans); letter-spacing:.3em}
+.xm-end-sprigs{display:block; width:240px; margin:8px auto 0}
+.xm-t-festive .xm-end{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.xm-t-festive .xm-snow{display:none}
+.xm.is-opened .xm-card-bow{animation:xm-bow-in 1s 1.9s cubic-bezier(.16,1,.3,1) both}
+.xm.is-opened .xm-ribbon{animation:xm-ribbon-in 1s 1.6s cubic-bezier(.4,0,.2,1) both}
+.xm.is-opened .xm-fcrest-sg{animation:xm-wipe 1.5s 2.2s cubic-bezier(.4,0,.2,1) both}
+@keyframes xm-bow-in{from{opacity:0; transform:scale(.6) rotate(-8deg)}to{opacity:1; transform:none}}
+@keyframes xm-ribbon-in{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+
+/* ---------------------------------------------------------------- organiser: design picker */
+.xm-designs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
+.xm-design{display:grid; gap:4px; align-content:start; text-align:left; padding:8px 8px 10px; border-radius:10px; border:1px solid var(--line); background:#fffdf8; cursor:pointer; color:var(--ink); font:inherit;
+  transition:border-color .15s, box-shadow .15s, transform .1s}
+.xm-design:hover{border-color:rgba(43,34,29,.35)}
+.xm-design:active{transform:translateY(1px)}
+.xm-design:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.xm-design.is-on{border-color:var(--wine); box-shadow:0 0 0 1px var(--wine), 0 6px 16px rgba(43,34,29,.12)}
+.xm-design[disabled]{opacity:.6; cursor:progress}
+.xm-design-sw{position:relative; display:block; aspect-ratio:3/4; border-radius:6px; overflow:hidden; margin-bottom:4px}
+.xm-design-sw i{position:absolute; left:18%; right:18%; top:20%; bottom:12%; border-radius:30px 30px 2px 2px / 22px 22px 2px 2px; background:#f8f2e7; box-shadow:0 6px 12px rgba(0,0,0,.3)}
+.xm-design-sw b{position:absolute; left:50%; top:9%; width:30%; aspect-ratio:1; translate:-50% 0; border-radius:50%}
+.xm-sw-xmas{background:radial-gradient(120% 70% at 50% 0%, #1f4234, #0f231b 60%, #0a1913)}
+.xm-sw-xmas b{border:5px solid #2f6d51; box-shadow:0 0 0 1px #1f5440 inset; background:transparent}
+.xm-sw-newyear{background:radial-gradient(120% 70% at 50% 0%, #22356b, #0f1c40 55%, #070e22)}
+.xm-sw-newyear i{border-radius:2px; box-shadow:inset 0 0 0 3px #f8f3e6, inset 0 0 0 4px #b48c43, 0 6px 12px rgba(0,0,0,.4)}
+.xm-sw-newyear b{top:8%; width:44%; aspect-ratio:2/1; border-radius:60px 60px 0 0; background:repeating-conic-gradient(from 270deg at 50% 100%, #e6cb8e 0 4deg, transparent 4deg 10deg); opacity:.9}
+.xm-sw-festive{background:linear-gradient(rgba(250,244,232,.85), rgba(250,244,232,.85)), url(/assets/linen.jpg) 0 0/120px, #efe5d2}
+.xm-sw-festive i{border-radius:1px; background:#fffdf7; box-shadow:inset 0 0 0 3px #fffdf7, inset 0 0 0 4px rgba(163,33,47,.5), 0 6px 12px rgba(90,50,30,.2)}
+.xm-sw-festive b{top:26%; left:18%; right:18%; width:auto; aspect-ratio:auto; height:6%; translate:none; border-radius:0; background:#a3212f}
+.xm-design-name{font:500 15px/1.2 var(--serif)}
+.xm-design-note{font-size:11.5px; line-height:1.35; color:var(--muted)}
+@media (max-width:420px){.xm-design-note{display:none}}
+
+@media (prefers-reduced-motion: reduce){
+  .xm-fireworks{display:none}
+  .xm .xm-nycrest-year span,.xm .xm-nycrest-fan,.xm .xm-card-bow,.xm .xm-ribbon,.xm .xm-fcrest-sg{animation:none !important; opacity:1 !important}
+}
+
+.xm-t-festive .xm-intro-hint{color:var(--muted)}
+.xm-t-festive .xm-hi,.xm-t-festive .xm-reveal-lead{color:var(--ink)}
+.xm-t-festive .xm-small.xm-light{color:var(--muted)}
+.xm-t-festive .xm-mywish{color:var(--ink)}
+.xm-t-festive .xm-mywish summary,.xm-t-festive .xm-link-light{color:var(--wine)}
+.xm-t-festive .xm-wishcard{box-shadow:inset 0 0 0 9px var(--paper), inset 0 0 0 10px rgba(163,33,47,.45), 0 20px 40px rgba(90,50,30,.18)}
+.xm-t-newyear .xm-wc-holly{display:none}

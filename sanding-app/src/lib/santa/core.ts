@@ -19,7 +19,11 @@ export type Details = {
   /** background music: a built-in carol, or the organiser's YouTube link played by a hidden player */
   music: boolean; musicYt: string;
   lang: 'en' | 'ms';
+  /** the card's look, picked by the organiser; cards saved before designs existed are 'xmas' */
+  design: Design;
 };
+export const DESIGNS = ['xmas', 'newyear', 'festive'] as const;
+export type Design = (typeof DESIGNS)[number];
 export type EventRow = {
   id: string; keyHash: string; details: Details; headcount: number | null; autoDraw: boolean;
   drawnAt: string | null; drawRound: number; createdAt: string;
@@ -142,7 +146,7 @@ export const DEFAULT_DETAILS: Details = {
     { time: '14:00', item: 'Games & photos' },
     { time: '15:00', item: 'Goodbye' },
   ],
-  song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en',
+  song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en', design: 'xmas',
 };
 
 /** A YouTube watch / youtu.be / shorts / embed / music.youtube.com link with an 11-character video id. */
@@ -164,6 +168,7 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
     music: pick('music', (v) => v !== false && v !== 'off'),
     musicYt: pick('musicYt', (v) => { const u = httpUrl(v); return u && YT_MUSIC_RE.test(u) ? u : ''; }),
     lang: pick('lang', (v) => (v === 'ms' ? 'ms' : 'en')),
+    design: (DESIGNS as readonly unknown[]).includes(r.design) ? (r.design as Design) : base.design || 'xmas',
   };
 }
 const cleanHeadcount = (v: unknown) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 2 && n <= 200 ? n : null; };
@@ -293,7 +298,7 @@ export async function reveal(store: SantaStore, token: unknown) {
   const d = ev.details;
   return {
     me: { name: me.name, wish: me.wish }, receiver, drawn: !!ev.drawnAt, redrawn: ev.drawRound > 1,
-    event: { id: ev.id, title: d.title, date: d.date, start: d.start, end: d.end, venue: d.venue, budget: d.budget, lang: d.lang },
+    event: { id: ev.id, title: d.title, date: d.date, start: d.start, end: d.end, venue: d.venue, budget: d.budget, lang: d.lang, design: d.design || 'xmas' },
   };
 }
 

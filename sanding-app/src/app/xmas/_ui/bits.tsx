@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { copyText, TX, type Lang } from '@/lib/santa/text';
 
-/** Light falling snow on a canvas. Off for reduced motion; pauses when the tab is hidden. */
-export function Snow({ density = 1 }: { density?: number }) {
+/** Light falling snow on a canvas (or, with gold, fine glitter drifting down). Off for reduced motion; pauses when hidden. */
+export function Snow({ density = 1, gold = false }: { density?: number; gold?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current; if (!cv) return;
@@ -15,7 +15,7 @@ export function Snow({ density = 1 }: { density?: number }) {
     resize();
     const n = Math.round(Math.min(70, Math.max(26, (w * h) / 14000)) * density);
     const flakes = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h, r: 0.6 + Math.random() * 1.9, s: 0.18 + Math.random() * 0.5,
+      x: Math.random() * w, y: Math.random() * h, r: gold ? 0.5 + Math.random() * 1.1 : 0.6 + Math.random() * 1.9, s: 0.18 + Math.random() * 0.5,
       d: Math.random() * Math.PI * 2, a: 0.35 + Math.random() * 0.5, tw: Math.random() < 0.18,
     }));
     let t = 0;
@@ -26,7 +26,7 @@ export function Snow({ density = 1 }: { density?: number }) {
         if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
         const a = f.tw ? f.a * (0.55 + 0.45 * Math.sin(t * 4 + f.d)) : f.a;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = f.tw ? `rgba(240,214,160,${a})` : `rgba(255,255,255,${a})`; ctx.fill();
+        ctx.fillStyle = f.tw || gold ? `rgba(240,214,160,${gold ? a * 0.8 : a})` : `rgba(255,255,255,${a})`; ctx.fill();
       }
       raf = requestAnimationFrame(step);
     };
@@ -34,7 +34,7 @@ export function Snow({ density = 1 }: { density?: number }) {
     raf = requestAnimationFrame(step);
     window.addEventListener('resize', resize); document.addEventListener('visibilitychange', vis);
     return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); document.removeEventListener('visibilitychange', vis); };
-  }, [density]);
+  }, [density, gold]);
   return <canvas ref={ref} className="xm-snow" aria-hidden="true" />;
 }
 

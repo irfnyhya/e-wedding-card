@@ -6,6 +6,7 @@ import type { Lang } from '@/lib/santa/text';
 import { Snow } from './bits';
 import { Forest, Garland, TreeG } from './decor';
 import { SealedEnvelope } from './envelope';
+import { DecoFan, FestiveSpray, Fireworks, RibbonBow, type Design } from './themes';
 
 /** Adds .is-in to every [data-rv] inside the root when it scrolls into view (once). */
 export function useReveal(enabled: boolean) {
@@ -24,7 +25,7 @@ export function useReveal(enabled: boolean) {
 }
 
 /** Full-screen sealed envelope. Tap the seal: it pops, the flap opens, the card slides out, the cover lifts. */
-export function Intro({ title, lang, onOpen }: { title: string; lang: Lang; onOpen: () => void }) {
+export function Intro({ title, lang, onOpen, design = 'xmas' }: { title: string; lang: Lang; onOpen: () => void; design?: Design }) {
   const [stage, setStage] = useState<'shut' | 'opening' | 'gone'>('shut');
   useEffect(() => {
     if (stage === 'gone') { document.documentElement.style.overflow = ''; return; }
@@ -40,18 +41,20 @@ export function Intro({ title, lang, onOpen }: { title: string; lang: Lang; onOp
   };
   return (
     <div className={'xm-intro' + (stage === 'opening' ? ' is-opening' : '')} role="dialog" aria-label={title}>
-      <Bokeh />
-      <Snow />
-      <Garland className="xm-intro-garland" />
+      {design !== 'festive' && <Bokeh />}
+      {design === 'xmas' && <><Snow /><Garland className="xm-intro-garland" /></>}
+      {design === 'newyear' && <><Fireworks className="xm-intro-fw" /><Snow gold density={0.5} /></>}
+      {design === 'festive' && <><FestiveSpray className="xm-intro-spray xm-intro-spray-l" /><FestiveSpray className="xm-intro-spray xm-intro-spray-r" flip /></>}
       <div className="xm-intro-stage">
-        <p className="xm-intro-kicker"><span />{lang === 'ms' ? 'Jemputan istimewa' : 'A little invitation'}<span /></p>
-        <SealedEnvelope open={stage !== 'shut'} onOpen={open} label={lang === 'ms' ? 'Buka jemputan' : 'Open the invitation'}>
-          <span className="xm-env-letter-script">{lang === 'ms' ? 'Jemputan' : 'You’re invited'}</span>
+        {design === 'newyear' ? <DecoFan className="xm-intro-fan" /> : design === 'festive' ? <RibbonBow className="xm-intro-bow" />
+          : <p className="xm-intro-kicker"><span />{lang === 'ms' ? 'Jemputan istimewa' : 'A little invitation'}<span /></p>}
+        <SealedEnvelope seal={design} className={'xm-env-' + design} open={stage !== 'shut'} onOpen={open} label={lang === 'ms' ? 'Buka jemputan' : 'Open the invitation'}>
+          <span className="xm-env-letter-script">{design === 'newyear' ? (lang === 'ms' ? 'Tahun Baru 2027' : 'Happy New Year') : design === 'festive' ? (lang === 'ms' ? 'Salam perayaan' : 'Season’s Greetings') : lang === 'ms' ? 'Jemputan' : 'You’re invited'}</span>
           <span className="xm-env-letter-title">{title}</span>
         </SealedEnvelope>
         <p className="xm-intro-hint">{lang === 'ms' ? 'Tekan cop lilin untuk buka' : 'Break the wax seal to open'}</p>
       </div>
-      <Forest className="xm-intro-forest" />
+      {design === 'xmas' && <Forest className="xm-intro-forest" />}
     </div>
   );
 }
@@ -136,29 +139,54 @@ export function Baubles({ ready = true }: { ready?: boolean }) {
 }
 
 /** A decorated tree with three wrapped gifts in front; lids hop when they scroll in. */
-export function Gifts() {
+export function Gifts({ design = 'xmas' }: { design?: Design }) {
   const box = (x: number, w: number, h: number, body: string, ribbon: string, lidDelay: string, k: string) => {
     const y = 96 - h;
     return (
       <g key={k} className="xm-gift" style={{ animationDelay: lidDelay }}>
         <rect x={x} y={y} width={w} height={h} rx="2" fill={body} />
+        {/* wrapping paper: light from the upper left, the right side and the base in shade, a fold line */}
+        <rect x={x} y={y} width={w} height={h} rx="2" fill="url(#xm-gift-shade)" />
+        <path d={`M${x + w * 0.72} ${y + 1}V${y + h - 1}`} stroke="#000" strokeOpacity=".08" strokeWidth="1" />
         <rect x={x + w / 2 - 4} y={y} width="8" height={h} fill={ribbon} />
-        <rect x={x} y={y + h * 0.42} width={w} height="6" fill={ribbon} opacity=".55" />
+        <rect x={x + w / 2 - 4} y={y} width="8" height={h} fill="url(#xm-ribbon-sheen)" />
+        <rect x={x} y={y + 3} width={w} height="5" fill="#000" opacity=".16" />
         <g className="xm-lid" style={{ animationDelay: lidDelay }}>
           <rect x={x - 4} y={y - 11} width={w + 8} height="12" rx="2" fill={body} style={{ filter: 'brightness(1.12)' }} />
+          <rect x={x - 4} y={y - 11} width={w + 8} height="12" rx="2" fill="url(#xm-lid-shade)" />
           <rect x={x + w / 2 - 4} y={y - 11} width="8" height="12" fill={ribbon} />
           <path d={`M${x + w / 2} ${y - 11} c-10 -14 -22 -6 -12 0 z M${x + w / 2} ${y - 11} c10 -14 22 -6 12 0 z`} fill={ribbon} />
+          <path d={`M${x + w / 2} ${y - 11} c-10 -14 -22 -6 -12 0 z M${x + w / 2} ${y - 11} c10 -14 22 -6 12 0 z`} fill="url(#xm-ribbon-sheen)" />
+          <circle cx={x + w / 2} cy={y - 11} r="2.6" fill={ribbon} stroke="#000" strokeOpacity=".2" strokeWidth=".6" />
         </g>
       </g>
     );
   };
   return (
-    <svg className="xm-gifts" viewBox="0 -134 220 234" aria-hidden="true" data-rv>
-      <ellipse cx="110" cy="96" rx="104" ry="5" fill="#000" opacity=".28" />
-      <TreeG />
-      {box(18, 54, 46, '#7d1f2d', '#e2c588', '0s', 'a')}
-      {box(80, 64, 64, '#f3ead8', '#7d1f2d', '.15s', 'b')}
-      {box(152, 50, 38, '#1f4a39', '#e2c588', '.3s', 'c')}
+    <svg className={'xm-gifts xm-gifts-' + design} viewBox={design === 'xmas' ? '0 -134 220 234' : '0 -40 220 140'} aria-hidden="true" data-rv>
+      <defs>
+        <linearGradient id="xm-gift-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".16" /><stop offset=".5" stopColor="#fff" stopOpacity="0" /><stop offset=".72" stopColor="#000" stopOpacity=".04" /><stop offset="1" stopColor="#000" stopOpacity=".26" /></linearGradient>
+        <linearGradient id="xm-lid-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".28" /><stop offset=".35" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".18" /></linearGradient>
+        <linearGradient id="xm-ribbon-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity=".18" /><stop offset=".35" stopColor="#fff" stopOpacity=".35" /><stop offset=".6" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".2" /></linearGradient>
+      </defs>
+      <ellipse cx="110" cy="96" rx="104" ry="5" fill="#000" opacity={design === 'festive' ? 0.12 : 0.28} />
+      {design === 'xmas' && <TreeG />}
+      {design === 'newyear' && <DecoFan className="xm-gifts-fan" x="10" y="-38" width="200" height="104" />}
+      {design === 'xmas' && <>
+        {box(18, 54, 46, '#7d1f2d', '#e2c588', '0s', 'a')}
+        {box(80, 64, 64, '#f3ead8', '#7d1f2d', '.15s', 'b')}
+        {box(152, 50, 38, '#1f4a39', '#e2c588', '.3s', 'c')}
+      </>}
+      {design === 'newyear' && <>
+        {box(18, 54, 46, '#16264a', '#d9b66a', '0s', 'a')}
+        {box(80, 64, 64, '#f4ecda', '#b8924a', '.15s', 'b')}
+        {box(152, 50, 38, '#c9a35a', '#16264a', '.3s', 'c')}
+      </>}
+      {design === 'festive' && <>
+        {box(18, 54, 46, '#a3212f', '#f3ead8', '0s', 'a')}
+        {box(80, 64, 64, '#f6f0e4', '#a3212f', '.15s', 'b')}
+        {box(152, 50, 38, '#c9b28a', '#a3212f', '.3s', 'c')}
+      </>}
     </svg>
   );
 }
