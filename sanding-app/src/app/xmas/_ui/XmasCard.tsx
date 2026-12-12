@@ -83,6 +83,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
         </article>
 
         <SantaSignup v={v} lang={lang} preview={preview} />
+        {!preview && <p className="xm-reset"><button type="button" className="xm-btn xm-btn-ghost xm-btn-sm" onClick={() => resetCard(v.id, L.resetAsk)}>{L.reset}</button></p>}
       </main>
       <footer className="xm-end" aria-hidden="true">
         <p className="xm-end-script">{lang === 'ms' ? 'Selamat Hari Krismas' : 'Merry Christmas'}</p>
@@ -90,6 +91,15 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
       </footer>
     </div>
   );
+}
+
+// Clears what this phone remembers about the card (the saved sign-up) and starts again from the envelope.
+// The guest's Secret Santa entry on the server is not touched.
+function resetCard(id: string, ask: string) {
+  if (!confirm(ask)) return;
+  try { localStorage.removeItem('xmas:' + id); } catch { /* ignore */ }
+  window.scrollTo(0, 0);
+  location.reload();
 }
 
 function SantaSignup({ v, lang, preview }: { v: CardView; lang: 'en' | 'ms'; preview: boolean }) {

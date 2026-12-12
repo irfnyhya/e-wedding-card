@@ -340,6 +340,8 @@
 .xm-gifts:not(.is-in) .xm-tree{opacity:0; transform:translateY(12px)}
 .xm-tree{transition:opacity .8s, transform .9s cubic-bezier(.2,.8,.2,1)}
 /* closing scene */
+.xm-reset{position:relative; z-index:1; text-align:center; margin:28px 0 0}
+.xm-reset .xm-btn{color:var(--gold2); opacity:.8}
 .xm-end{position:relative; z-index:1; margin-top:40px; text-align:center; overflow:hidden}
 .xm-end-script{font:400 clamp(40px, 11vw, 60px)/1 var(--script); color:var(--gold2); margin:0 0 -6px; position:relative; z-index:1; text-shadow:0 2px 14px rgba(0,0,0,.4)}
 

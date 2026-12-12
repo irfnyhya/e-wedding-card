@@ -13,6 +13,7 @@ export const TX = {
     join: 'Join Secret Santa', joining: 'Joining…',
     youreIn: (n: string) => `You’re in, ${n}!`, keepLink: 'This is your private link. Keep it: after the draw it shows who you’re buying for. Don’t share it.',
     openMine: 'Open my Secret Santa page', copy: 'Copy', copied: 'Copied',
+    reset: 'Reset card', resetAsk: 'Clear this card on this phone and start again from the envelope? If you already joined, you stay in the Secret Santa: keep your private link.',
     closed: { drawn: 'The draw is done. Sign-ups are closed.', full: 'Everyone’s in. Sign-ups are closed.', deadline: 'Sign-ups have closed.', closed: 'Sign-ups are closed.' },
     already: 'You’ve joined on this phone.',
     err: {
@@ -40,6 +41,7 @@ export const TX = {
     join: 'Sertai Secret Santa', joining: 'Sedang hantar…',
     youreIn: (n: string) => `Anda sudah sertai, ${n}!`, keepLink: 'Ini pautan peribadi anda. Simpan baik-baik: selepas cabutan ia menunjukkan siapa penerima hadiah anda. Jangan kongsi.',
     openMine: 'Buka halaman Secret Santa saya', copy: 'Salin', copied: 'Disalin',
+    reset: 'Set semula kad', resetAsk: 'Kosongkan kad ini pada telefon ini dan mula semula dari sampul? Jika anda sudah sertai, anda kekal dalam Secret Santa: simpan pautan peribadi anda.',
     closed: { drawn: 'Cabutan sudah dibuat. Pendaftaran ditutup.', full: 'Semua sudah sertai. Pendaftaran ditutup.', deadline: 'Pendaftaran sudah ditutup.', closed: 'Pendaftaran ditutup.' },
     already: 'Anda sudah sertai dari telefon ini.',
     err: {
