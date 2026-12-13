@@ -48,7 +48,9 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
           </>}
           {fe && <>
             <span className="xm-ribbon" aria-hidden="true" /><RibbonBow className="xm-card-bow" />
-            <FestiveSpray className="xm-fspray-bl" /><FestiveSpray className="xm-fspray-br" flip />
+            <FestiveSpray className="xm-fspray-bl" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="xm-card-holly" src="/assets/xmas/pd-prang-holly.webp" alt="" aria-hidden="true" width={600} height={1021} />
           </>}
           <div className="xm-arch">
             {ny ? <NewYearCrest lang={lang} /> : fe ? <FestiveCrest lang={lang} /> : <p className="xm-script">{lang === 'ms' ? 'Jemputan' : 'You’re invited'}</p>}
@@ -56,6 +58,9 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
             {d.host && <p className="xm-host">{L.host} {d.host}</p>}
             {ny ? <DecoRule /> : <Sprig />}
           </div>
+          {/* a real print on the card, framed like a plate in a book (public domain, The Met) */}
+          {xm && <Plate src="/assets/xmas/pd-hiroshige-kiso-snow.webp" w={1200} h={854} credit="Utagawa Hiroshige, The Kiso Mountains in Snow, 1857" />}
+          {ny && <Plate src="/assets/xmas/pd-kiyochika-fireworks.webp" w={1400} h={915} credit="Kobayashi Kiyochika, Fireworks at Ikenohata, 1881" />}
 
           <dl className="xm-facts">
             {d.date && <div data-rv><dt><Ico k="date" />{L.date}</dt><dd>{fmtDate(d.date, lang)}</dd></div>}
@@ -180,5 +185,18 @@ function FestivePair() {
       <PineSprig x={122} y={34} r={-12} s={1.05} berries={false} />
       {[[120, 30], [114, 35], [126, 35]].map(([bx, by], i) => <g key={i}><circle cx={bx} cy={by} r="3.6" fill="#a3212f" /><circle cx={bx - 1} cy={by - 1.2} r="1.1" fill="#fff" opacity=".55" /></g>)}
     </g>
+  );
+}
+
+/** A public-domain print set into the card with a mount and a one-line credit. */
+function Plate({ src, w, h, credit }: { src: string; w: number; h: number; credit: string }) {
+  return (
+    <figure className="xm-plate" data-rv>
+      <span className="xm-plate-mount">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={credit} width={w} height={h} loading="lazy" decoding="async" />
+      </span>
+      <figcaption>{credit} · The Met, public domain</figcaption>
+    </figure>
   );
 }

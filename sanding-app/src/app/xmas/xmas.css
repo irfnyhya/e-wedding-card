@@ -597,3 +597,24 @@
 .xm-t-festive .xm-mywish summary,.xm-t-festive .xm-link-light{color:var(--wine)}
 .xm-t-festive .xm-wishcard{box-shadow:inset 0 0 0 9px var(--paper), inset 0 0 0 10px rgba(163,33,47,.45), 0 20px 40px rgba(90,50,30,.18)}
 .xm-t-newyear .xm-wc-holly{display:none}
+
+/* ---------------------------------------------------------------- public-domain prints (The Met Open Access, CC0) */
+.xm-plate{margin:26px 0 4px; display:grid; justify-items:center; gap:8px}
+.xm-plate-mount{display:block; width:100%; padding:7px; background:#fbf7ee; box-shadow:0 0 0 1px rgba(43,34,29,.12), 0 10px 22px rgba(43,34,29,.18), 0 2px 4px rgba(43,34,29,.12)}
+.xm-plate img{display:block; width:100%; height:auto; outline:1px solid rgba(0,0,0,.18); outline-offset:-1px}
+.xm-plate figcaption{font:italic 400 12.5px/1.35 var(--serif); color:var(--muted); text-align:center; text-wrap:balance}
+.xm-t-newyear .xm-plate-mount{background:#0e1a3c; box-shadow:0 0 0 1px var(--gold), 0 0 0 4px #f8f3e6, 0 0 0 5px rgba(180,140,67,.5), 0 14px 26px rgba(10,15,35,.3)}
+.xm-t-xmas .xm-plate-mount{box-shadow:0 0 0 1px rgba(184,150,91,.7), 0 10px 22px rgba(15,35,27,.22)}
+/* New Year opener: Kiyochika's night print fills the screen under a navy veil, the fireworks canvas plays over it */
+.xm-intro-print{position:absolute; inset:0; z-index:0; background:url(/assets/xmas/pd-kiyochika-fireworks.webp) 62% 50%/cover; opacity:.85}
+.xm-intro-print::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,14,34,.05) 0%, rgba(8,14,34,.35) 40%, rgba(8,14,34,.5) 70%, rgba(6,10,26,.85) 100%)}
+.xm-intro-newyear .xm-intro-hint{color:rgba(248,243,230,.88); text-shadow:0 1px 8px rgba(0,0,0,.6)}
+/* Season's Greetings: holly prints instead of drawn sprigs */
+.xm-intro-holly{position:absolute; z-index:2; pointer-events:none; height:auto; filter:drop-shadow(0 6px 8px rgba(60,40,20,.18))}
+.xm-intro-holly-r{width:min(52vw, 260px); right:-40px; top:-20px; rotate:-14deg}
+.xm-intro-holly-l{width:min(30vw, 150px); left:-16px; bottom:2vh; rotate:-24deg}
+.xm-card-holly{position:absolute; right:-22px; bottom:-26px; width:96px; height:auto; rotate:28deg; z-index:2; pointer-events:none; filter:drop-shadow(0 4px 5px rgba(60,30,20,.22))}
+@media (prefers-reduced-motion: no-preference){
+  .xm-intro-festive .xm-intro-holly-r{animation:xm-holly-in 1.4s .2s cubic-bezier(.16,1,.3,1) both}
+  @keyframes xm-holly-in{from{opacity:0; translate:30px -20px}to{opacity:1; translate:0 0}}
+}

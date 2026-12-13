@@ -6,7 +6,7 @@ import type { Lang } from '@/lib/santa/text';
 import { Snow } from './bits';
 import { Forest, Garland, TreeG } from './decor';
 import { SealedEnvelope } from './envelope';
-import { DecoFan, FestiveSpray, Fireworks, RibbonBow, type Design } from './themes';
+import { DecoFan, Fireworks, RibbonBow, type Design } from './themes';
 
 /** Adds .is-in to every [data-rv] inside the root when it scrolls into view (once). */
 export function useReveal(enabled: boolean) {
@@ -40,11 +40,18 @@ export function Intro({ title, lang, onOpen, design = 'xmas' }: { title: string;
     setTimeout(() => setStage('gone'), reduced ? 50 : 2900);
   };
   return (
-    <div className={'xm-intro' + (stage === 'opening' ? ' is-opening' : '')} role="dialog" aria-label={title}>
+    <div className={`xm-intro xm-intro-${design}` + (stage === 'opening' ? ' is-opening' : '')} role="dialog" aria-label={title}>
       {design !== 'festive' && <Bokeh />}
       {design === 'xmas' && <><Snow /><Garland className="xm-intro-garland" /></>}
       {design === 'newyear' && <><Fireworks className="xm-intro-fw" /><Snow gold density={0.5} /></>}
-      {design === 'festive' && <><FestiveSpray className="xm-intro-spray xm-intro-spray-l" /><FestiveSpray className="xm-intro-spray xm-intro-spray-r" flip /></>}
+      {/* public-domain prints, see public/assets/CREDITS.md */}
+      {design === 'newyear' && <span className="xm-intro-print" aria-hidden="true" />}
+      {design === 'festive' && <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="xm-intro-holly xm-intro-holly-r" src="/assets/xmas/pd-holly-leaves.webp" alt="" aria-hidden="true" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="xm-intro-holly xm-intro-holly-l" src="/assets/xmas/pd-prang-holly.webp" alt="" aria-hidden="true" />
+      </>}
       <div className="xm-intro-stage">
         {design === 'newyear' ? <DecoFan className="xm-intro-fan" /> : design === 'festive' ? <RibbonBow className="xm-intro-bow" />
           : <p className="xm-intro-kicker"><span />{lang === 'ms' ? 'Jemputan istimewa' : 'A little invitation'}<span /></p>}
