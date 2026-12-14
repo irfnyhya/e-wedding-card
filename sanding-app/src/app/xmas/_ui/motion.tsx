@@ -87,10 +87,10 @@ function Bauble({ c1, c2, band, id }: { c1: string; c2: string; band: string; id
           <stop offset="0" stopColor={c1} /><stop offset="1" stopColor={c2} />
         </radialGradient>
       </defs>
-      <path d="M30 0 V10" stroke="#d6bb82" strokeWidth="1" />
-      <circle cx="30" cy="11" r="3.2" fill="none" stroke="#d6bb82" strokeWidth="1.4" />
-      <rect x="23" y="13" width="14" height="7" rx="1.5" fill="#c9a660" />
-      <path d="M23 15.5 H37 M23 18 H37" stroke="#8c6b32" strokeWidth=".6" />
+      <path d="M30 0 V10" stroke="#edcf6b" strokeWidth="1" />
+      <circle cx="30" cy="11" r="3.2" fill="none" stroke="#edcf6b" strokeWidth="1.4" />
+      <rect x="23" y="13" width="14" height="7" rx="1.5" fill="#d7ad49" />
+      <path d="M23 15.5 H37 M23 18 H37" stroke="#957323" strokeWidth=".6" />
       <circle cx="30" cy="47" r="28" fill={`url(#bg-${id})`} />
       <path d="M3.5 44 Q30 54 56.5 44 M4.2 52 Q30 62 55.8 52" stroke={band} strokeWidth="1.1" fill="none" opacity=".9" />
       {[10, 20, 30, 40, 50].map((x) => <circle key={x} cx={x} cy={48 + (x === 30 ? 5 : x === 20 || x === 40 ? 4 : 2)} r="1.3" fill={band} />)}
@@ -102,10 +102,10 @@ function Bauble({ c1, c2, band, id }: { c1: string; c2: string; band: string; id
 /** Baubles hanging on gold threads from the top of the page, at the dark corners beside the arch. */
 export function Baubles({ ready = true }: { ready?: boolean }) {
   const list = [
-    { side: 'l', x: 3, len: 70, s: 46, c1: '#b23a48', c2: '#5e1220', band: '#e7cf96', d: 0 },
-    { side: 'l', x: 15, len: 26, s: 30, c1: '#f2dea9', c2: '#a77f37', band: '#fff4d6', d: 1.1 },
-    { side: 'r', x: 4, len: 44, s: 40, c1: '#3f7a5f', c2: '#143426', band: '#e7cf96', d: 0.6 },
-    { side: 'r', x: 16, len: 96, s: 28, c1: '#f2dea9', c2: '#a77f37', band: '#7d1f2d', d: 1.6 },
+    { side: 'l', x: 3, len: 70, s: 46, c1: '#99323a', c2: '#4b151a', band: '#fade83', d: 0 },
+    { side: 'l', x: 15, len: 26, s: 30, c1: '#ffe89c', c2: '#b28825', band: '#fff5d6', d: 1.1 },
+    { side: 'r', x: 4, len: 44, s: 40, c1: '#3f7a5f', c2: '#37141e', band: '#fade83', d: 0.6 },
+    { side: 'r', x: 16, len: 96, s: 28, c1: '#ffe89c', c2: '#b28825', band: '#752329', d: 1.6 },
   ];
   const ref = useRef<HTMLDivElement>(null);
   // Keep every bauble clear of text and controls at any width: measure where each one hangs (layout
@@ -180,19 +180,19 @@ export function Gifts({ design = 'xmas' }: { design?: Design }) {
       {design === 'xmas' && <TreeG />}
       {design === 'newyear' && <DecoFan className="xm-gifts-fan" x="10" y="-38" width="200" height="104" />}
       {design === 'xmas' && <>
-        {box(18, 54, 46, '#7d1f2d', '#e2c588', '0s', 'a')}
-        {box(80, 64, 64, '#f3ead8', '#7d1f2d', '.15s', 'b')}
-        {box(152, 50, 38, '#1f4a39', '#e2c588', '.3s', 'c')}
+        {box(18, 54, 46, '#752329', '#fade85', '0s', 'a')}
+        {box(80, 64, 64, '#fbf1d0', '#752329', '.15s', 'b')}
+        {box(152, 50, 38, '#1f4a39', '#fade85', '.3s', 'c')}
       </>}
       {design === 'newyear' && <>
-        {box(18, 54, 46, '#16264a', '#d9b66a', '0s', 'a')}
-        {box(80, 64, 64, '#f4ecda', '#b8924a', '.15s', 'b')}
-        {box(152, 50, 38, '#c9a35a', '#16264a', '.3s', 'c')}
+        {box(18, 54, 46, '#4b1d29', '#f4ce4f', '0s', 'a')}
+        {box(80, 64, 64, '#fbf2d3', '#c69a35', '.15s', 'b')}
+        {box(152, 50, 38, '#d8ab42', '#4b1d29', '.3s', 'c')}
       </>}
       {design === 'festive' && <>
-        {box(18, 54, 46, '#a3212f', '#f3ead8', '0s', 'a')}
-        {box(80, 64, 64, '#f6f0e4', '#a3212f', '.15s', 'b')}
-        {box(152, 50, 38, '#c9b28a', '#a3212f', '.3s', 'c')}
+        {box(18, 54, 46, '#752329', '#fbf1d0', '0s', 'a')}
+        {box(80, 64, 64, '#fbf5df', '#752329', '.15s', 'b')}
+        {box(152, 50, 38, '#dfc674', '#752329', '.3s', 'c')}
       </>}
     </svg>
   );

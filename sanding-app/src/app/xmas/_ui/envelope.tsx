@@ -8,9 +8,9 @@ import type { ReactNode } from 'react';
 export type SealKind = 'xmas' | 'newyear' | 'festive';
 // wax colours per design: [puddle light, mid, dark, drip, inner light, inner dark, stamp dark, stamp light, stamp face, rim light, shadow]
 const WAX: Record<SealKind, string[]> = {
-  xmas: ['#b42a35', '#8a1822', '#560a13', '#7d1520', '#8f1c27', '#6a0f19', '#3a050b', '#e07a82', '#7a1420', '#d0606a', '#2b0a0d'],
-  newyear: ['#e9cf8e', '#b98d3e', '#6f4f1a', '#a37a30', '#c9a052', '#9a7430', '#5a3f12', '#fff0c4', '#a98236', '#f3dc9c', '#1a1206'],
-  festive: ['#e9cf8e', '#b98d3e', '#6f4f1a', '#a37a30', '#c9a052', '#9a7430', '#5a3f12', '#fff0c4', '#a98236', '#f3dc9c', '#1a1206'], // gold wax on the red envelope
+  xmas: ['#952a33', '#6d1f25', '#401216', '#621c21', '#732027', '#51171c', '#2a0c0e', '#e07a83', '#5f1b21', '#d06069', '#240a0c'],
+  newyear: ['#fddf7a', '#c5972a', '#76570e', '#ae831f', '#d9a93a', '#a47d20', '#604609', '#fff1c4', '#b48924', '#ffe590', '#1c1403'],
+  festive: ['#fddf7a', '#c5972a', '#76570e', '#ae831f', '#d9a93a', '#a47d20', '#604609', '#fff1c4', '#b48924', '#ffe590', '#1c1403'], // gold wax on the red envelope
 };
 // stamp motif: fir tree (Christmas), eight-point star (New Year), pine sprig (Season's Greetings)
 const STAMP: Record<SealKind, string> = {
@@ -38,7 +38,7 @@ export function WaxSeal({ className = '', kind = 'xmas' }: { className?: string;
         </filter>
         <filter id={id + '-gloss'} x="-25%" y="-25%" width="150%" height="150%">
           <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="h" />
-          <feSpecularLighting in="h" surfaceScale="5" specularConstant=".75" specularExponent="16" lightingColor={kind === 'xmas' ? '#ffe2da' : '#fff6dc'} result="s">
+          <feSpecularLighting in="h" surfaceScale="5" specularConstant=".75" specularExponent="16" lightingColor={kind === 'xmas' ? '#f8e1e3' : '#fff7dc'} result="s">
             <feDistantLight azimuth="225" elevation="38" />
           </feSpecularLighting>
           <feComposite in="s" in2="SourceAlpha" operator="in" result="s2" />

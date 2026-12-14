@@ -183,7 +183,7 @@ function FestivePair() {
     <g>
       <PineSprig x={118} y={34} r={192} s={1.05} berries={false} />
       <PineSprig x={122} y={34} r={-12} s={1.05} berries={false} />
-      {[[120, 30], [114, 35], [126, 35]].map(([bx, by], i) => <g key={i}><circle cx={bx} cy={by} r="3.6" fill="#a3212f" /><circle cx={bx - 1} cy={by - 1.2} r="1.1" fill="#fff" opacity=".55" /></g>)}
+      {[[120, 30], [114, 35], [126, 35]].map(([bx, by], i) => <g key={i}><circle cx={bx} cy={by} r="3.6" fill="#752329" /><circle cx={bx - 1} cy={by - 1.2} r="1.1" fill="#fff" opacity=".55" /></g>)}
     </g>
   );
 }

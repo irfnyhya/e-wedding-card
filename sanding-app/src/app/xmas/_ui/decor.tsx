@@ -8,7 +8,7 @@ function rng(seed: number) {
 }
 const f1 = (n: number) => n.toFixed(1);
 
-const GREENS = ['#173d2e', '#22553f', '#2f6d51', '#3f8463'];
+const GREENS = ['#401823', '#22553f', '#2f6d51', '#3f8463'];
 
 /** Pine needle tufts around a list of points, grouped into one path per shade. */
 function needles(points: [number, number][], seed: number, per = 5, len: [number, number] = [8, 15]) {
@@ -34,7 +34,7 @@ export function HollyG({ x = 0, y = 0, s = 1, r = 0 }: { x?: number; y?: number;
       <g transform="rotate(-25)"><path d={LEAF} fill="#2a6b4d" /><path d="M2 0H29" stroke="#5aa77d" strokeWidth=".8" /></g>
       <g transform="rotate(80) scale(.8)"><path d={LEAF} fill="#24603f" /><path d="M2 0H29" stroke="#4f9a72" strokeWidth=".8" /></g>
       {[[-3, 2], [4, 3], [0, -4]].map(([bx, by], i) => (
-        <g key={i}><circle cx={bx} cy={by} r="4.4" fill="#a3212f" /><circle cx={bx} cy={by} r="4.4" fill="url(#xm-berry-shine)" /></g>
+        <g key={i}><circle cx={bx} cy={by} r="4.4" fill="#752329" /><circle cx={bx} cy={by} r="4.4" fill="url(#xm-berry-shine)" /></g>
       ))}
     </g>
   );
@@ -46,10 +46,10 @@ export function DecorDefs() {
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="xm-berry-shine" cx="35%" cy="30%" r="60%"><stop offset="0" stopColor="#fff" stopOpacity=".55" /><stop offset=".45" stopColor="#fff" stopOpacity="0" /></radialGradient>
-        <radialGradient id="xm-gold-ball" cx="35%" cy="30%" r="70%"><stop offset="0" stopColor="#fbecc2" /><stop offset=".5" stopColor="#d2ad62" /><stop offset="1" stopColor="#8f6a2c" /></radialGradient>
-        <radialGradient id="xm-red-ball" cx="35%" cy="30%" r="70%"><stop offset="0" stopColor="#e0606c" /><stop offset=".55" stopColor="#a3212f" /><stop offset="1" stopColor="#5a0f19" /></radialGradient>
-        <linearGradient id="xm-bow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b02c3c" /><stop offset="1" stopColor="#6c1522" /></linearGradient>
-        <linearGradient id="xm-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a5a34" /><stop offset="1" stopColor="#4a2e1a" /></linearGradient>
+        <radialGradient id="xm-gold-ball" cx="35%" cy="30%" r="70%"><stop offset="0" stopColor="#fff0be" /><stop offset=".5" stopColor="#e0b34a" /><stop offset="1" stopColor="#99731d" /></radialGradient>
+        <radialGradient id="xm-red-ball" cx="35%" cy="30%" r="70%"><stop offset="0" stopColor="#db656f" /><stop offset=".55" stopColor="#752329" /><stop offset="1" stopColor="#461418" /></radialGradient>
+        <linearGradient id="xm-bow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#942a32" /><stop offset="1" stopColor="#57181e" /></linearGradient>
+        <linearGradient id="xm-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#937225" /><stop offset="1" stopColor="#4f3d12" /></linearGradient>
       </defs>
     </svg>
   );
@@ -64,7 +64,7 @@ export function BowG({ x = 0, y = 0, s = 1, fill = 'url(#xm-bow)' }: { x?: numbe
       <path d="M0 0C-12-15-27-8-23 3C-19 12-7 6 0 0Z" fill={fill} />
       <path d="M0 0C12-15 27-8 23 3C19 12 7 6 0 0Z" fill={fill} />
       <path d="M-4-2C-11-9-19-7-19 0M4-2C11-9 19-7 19 0" stroke="#fff" strokeOpacity=".25" strokeWidth="1.2" fill="none" />
-      <ellipse cx="0" cy="1" rx="5" ry="4.5" fill={fill} stroke="#4f0d17" strokeWidth=".6" />
+      <ellipse cx="0" cy="1" rx="5" ry="4.5" fill={fill} stroke="#3e1115" strokeWidth=".6" />
     </g>
   );
 }
@@ -74,7 +74,7 @@ export function ConeG({ x = 0, y = 0, s = 1, r = 0 }: { x?: number; y?: number; 
   const scales = [];
   for (let row = 0; row < 6; row++) {
     const yy = 4 + row * 5, w = 9 - Math.abs(row - 2) * 1.6;
-    for (const dx of row % 2 ? [-w / 2, w / 2] : [-w * 0.75, 0, w * 0.75]) scales.push(<ellipse key={`${row}${dx}`} cx={dx} cy={yy} rx="3.2" ry="2.6" fill="url(#xm-cone)" stroke="#2e1b0f" strokeWidth=".5" />);
+    for (const dx of row % 2 ? [-w / 2, w / 2] : [-w * 0.75, 0, w * 0.75]) scales.push(<ellipse key={`${row}${dx}`} cx={dx} cy={yy} rx="3.2" ry="2.6" fill="url(#xm-cone)" stroke="#31250a" strokeWidth=".5" />);
   }
   return <g transform={`translate(${f1(x)} ${f1(y)}) rotate(${f1(r)}) scale(${s})`}>{scales}</g>;
 }
@@ -82,7 +82,7 @@ export function ConeG({ x = 0, y = 0, s = 1, r = 0 }: { x?: number; y?: number; 
 /** Pine garland in three swags with bows, baubles and a string of twinkling lights. */
 export function Garland({ className = '' }: { className?: string }) {
   const pts: [number, number][] = [], wire: string[] = [], bulbs: React.ReactNode[] = [];
-  const BULB = ['#f6d77c', '#e2574c', '#9ad6ae', '#fff1cf'];
+  const BULB = ['#ffde73', '#d75761', '#9ad6ae', '#fff4cf'];
   for (let s = 0; s < 3; s++) {
     const x0 = s * 400, x1 = x0 + 400;
     for (let i = 0; i <= 56; i++) {
@@ -97,7 +97,7 @@ export function Garland({ className = '' }: { className?: string }) {
       const n = s * 10 + i, c = BULB[n % 4];
       bulbs.push(
         <g key={n} transform={`translate(${f1(x)} ${f1(y)})`}>
-          <rect x="-2" y="-1" width="4" height="4" rx="1" fill="#3b3326" />
+          <rect x="-2" y="-1" width="4" height="4" rx="1" fill="#3d242b" />
           <ellipse className="xm-bulb" cx="0" cy="8" rx="3.6" ry="5.6" fill={c} style={{ color: c, animationDelay: `${(n * 0.37) % 2.4}s` }} />
         </g>,
       );
@@ -105,13 +105,13 @@ export function Garland({ className = '' }: { className?: string }) {
   }
   return (
     <svg className={'xm-garland ' + className} viewBox="0 0 1200 160" aria-hidden="true" preserveAspectRatio="xMidYMin meet">
-      <path d={wire.join('')} stroke="#2a2418" strokeWidth="1.2" fill="none" opacity=".8" />
+      <path d={wire.join('')} stroke="#2b171c" strokeWidth="1.2" fill="none" opacity=".8" />
       {needles(pts, 7, 6, [9, 17])}
       {[200, 600, 1000].map((x, i) => (
         <g key={x}>
-          <path d={`M${x} 60V82`} stroke="#d6bb82" strokeWidth="1" />
+          <path d={`M${x} 60V82`} stroke="#edcf6b" strokeWidth="1" />
           <circle cx={x} cy="94" r="11" fill={i === 1 ? 'url(#xm-red-ball)' : 'url(#xm-gold-ball)'} />
-          <rect x={x - 3.5} y="80" width="7" height="5" rx="1" fill="#c9a660" />
+          <rect x={x - 3.5} y="80" width="7" height="5" rx="1" fill="#d7ad49" />
           <HollyG x={x - 4} y={58} s={0.75} r={i * 40} />
           <ConeG x={x + 16} y={56} s={0.8} r={-18} />
         </g>
@@ -161,29 +161,29 @@ function ForestArt({ cabin, mirror = false }: { cabin: boolean; mirror?: boolean
       parts.push(<path key={'t' + t} d={`M${f1(x)} ${f1(top)}L${f1(x + tw / 2)} ${f1(bot)}Q${f1(x)} ${f1(bot - 4)} ${f1(x - tw / 2)} ${f1(bot)}Z`} fill={fill} />);
       if (snow) parts.push(<path key={'s' + t} d={`M${f1(x)} ${f1(top)}L${f1(x + tw * 0.2)} ${f1(top + h * 0.16)}Q${f1(x + tw * 0.06)} ${f1(top + h * 0.13)} ${f1(x)} ${f1(top + h * 0.17)}Q${f1(x - tw * 0.08)} ${f1(top + h * 0.12)} ${f1(x - tw * 0.2)} ${f1(top + h * 0.16)}Z`} fill="#eef3ef" opacity=".92" />);
     }
-    parts.push(<rect key="k" x={f1(x - 2.5)} y={f1(base - 4)} width="5" height="8" fill="#1a120c" />);
+    parts.push(<rect key="k" x={f1(x - 2.5)} y={f1(base - 4)} width="5" height="8" fill="#1c1609" />);
     return <g key={key}>{parts}</g>;
   };
   const back: React.ReactNode[] = [], front: React.ReactNode[] = [];
-  for (let x = 10; x < 1200; x += 30 + r() * 26) back.push(tree(x, 168, 52 + r() * 46, '#1d4737', false, 'b' + x.toFixed(0)));
+  for (let x = 10; x < 1200; x += 30 + r() * 26) back.push(tree(x, 168, 52 + r() * 46, '#4d1c29', false, 'b' + x.toFixed(0)));
   for (let x = 24; x < 1200; x += 58 + r() * 40) {
     if (cabin && x > 545 && x < 655) continue;
-    front.push(tree(x, 182, 86 + r() * 70, '#0d261c', true, 'f' + x.toFixed(0)));
+    front.push(tree(x, 182, 86 + r() * 70, '#270e15', true, 'f' + x.toFixed(0)));
   }
   return (
     <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax meet" style={mirror ? { transform: 'scaleX(-1)' } : undefined}>
       <g opacity=".75">{back}</g>
       <path d="M0 170Q150 158 300 168T600 166T900 170T1200 164V220H0Z" fill="#c9d6d0" opacity=".35" />
       {cabin && <g transform="translate(600 182)">
-        <path d="M-34-2V-36H34V-2Z" fill="#3a2a20" />
-        <path d="M-44-34L0-66L44-34Z" fill="#2a1d16" />
+        <path d="M-34-2V-36H34V-2Z" fill="#3a1f27" />
+        <path d="M-44-34L0-66L44-34Z" fill="#2d2511" />
         <path d="M-47-33L0-69L47-33L41-30L0-61L-41-30Z" fill="#f2f5f2" />
-        <rect x="18" y="-80" width="9" height="18" fill="#2a1d16" /><rect x="16" y="-83" width="13" height="4" rx="1" fill="#f2f5f2" />
-        <rect className="xm-window" x="-24" y="-28" width="15" height="14" rx="1.5" fill="#ffd77a" />
-        <rect className="xm-window" x="9" y="-28" width="15" height="14" rx="1.5" fill="#ffd77a" style={{ animationDelay: '1.3s' }} />
-        <path d="M-16.5-28V-14M-24-21H-9M16.5-28V-14M9-21H24" stroke="#3a2a20" strokeWidth="1.2" />
-        <rect x="-5" y="-26" width="10" height="24" fill="#5a3a26" />
-        <circle cx="0" cy="-30" r="5" fill="none" stroke="#2f6d51" strokeWidth="2.4" /><circle cx="0" cy="-25.5" r="1.2" fill="#a3212f" />
+        <rect x="18" y="-80" width="9" height="18" fill="#2d2511" /><rect x="16" y="-83" width="13" height="4" rx="1" fill="#f2f5f2" />
+        <rect className="xm-window" x="-24" y="-28" width="15" height="14" rx="1.5" fill="#ffe07a" />
+        <rect className="xm-window" x="9" y="-28" width="15" height="14" rx="1.5" fill="#ffe07a" style={{ animationDelay: '1.3s' }} />
+        <path d="M-16.5-28V-14M-24-21H-9M16.5-28V-14M9-21H24" stroke="#3a1f27" strokeWidth="1.2" />
+        <rect x="-5" y="-26" width="10" height="24" fill="#604c1c" />
+        <circle cx="0" cy="-30" r="5" fill="none" stroke="#2f6d51" strokeWidth="2.4" /><circle cx="0" cy="-25.5" r="1.2" fill="#752329" />
       </g>}
       {front}
       <path d="M0 186Q120 174 260 184T520 182Q600 176 680 182T940 184T1200 178V220H0Z" fill="#eef3ef" />
@@ -197,7 +197,7 @@ export function TreeG() {
   const r = rng(5);
   const tiers = [[-112, -40, 46], [-78, -6, 70], [-44, 30, 96], [-10, 66, 124]];
   const lights: React.ReactNode[] = [];
-  const LC = ['#f6d77c', '#e2574c', '#fff1cf', '#9ad6ae'];
+  const LC = ['#ffde73', '#d75761', '#fff4cf', '#9ad6ae'];
   tiers.forEach(([, bot, w], i) => {
     for (let k = 0; k < 6; k++) {
       const x = 110 + (k / 5 - 0.5) * w * 0.82, y = bot - 8 - Math.abs(k / 5 - 0.5) * 10 - r() * 4;
@@ -207,21 +207,21 @@ export function TreeG() {
   });
   return (
     <g className="xm-tree">
-      <rect x="102" y="62" width="16" height="22" fill="#4a2e1a" />
+      <rect x="102" y="62" width="16" height="22" fill="#4f3d12" />
       {tiers.map(([top, bot, w], i) => (
         <path key={i} d={`M110 ${top}L${110 + w / 2} ${bot}Q110 ${bot - 7} ${110 - w / 2} ${bot}Z`} fill={i % 2 ? '#1c4a37' : '#1f5440'} />
       ))}
       {tiers.map(([top, , w], i) => (
         <path key={'s' + i} d={`M110 ${top}L${110 + w * 0.16} ${top + 14}Q110 ${top + 11} ${110 - w * 0.16} ${top + 14}Z`} fill="#eef3ef" opacity=".85" />
       ))}
-      <path d="M86-52Q112-40 134-56M74-18Q110-2 148-22M62 18Q110 36 160 14M52 52Q110 72 170 50" stroke="#e2c588" strokeWidth="1.3" fill="none" strokeDasharray="1 3" strokeLinecap="round" />
+      <path d="M86-52Q112-40 134-56M74-18Q110-2 148-22M62 18Q110 36 160 14M52 52Q110 72 170 50" stroke="#fade85" strokeWidth="1.3" fill="none" strokeDasharray="1 3" strokeLinecap="round" />
       {[[96, -40, 'r'], [126, -24, 'g'], [84, 4, 'g'], [134, 12, 'r'], [100, 30, 'r'], [72, 44, 'g'], [148, 46, 'g'], [118, 52, 'r']].map(([x, y, c], i) => (
         <circle key={i} cx={x} cy={y} r="5" fill={c === 'r' ? 'url(#xm-red-ball)' : 'url(#xm-gold-ball)'} />
       ))}
       {lights}
       <g className="xm-tree-star" transform="translate(110 -118)">
-        <circle r="16" fill="#f6d77c" opacity=".25" />
-        <path d="M0-12L3.5-4L12-3.6L5.4 2L7.4 10.4L0 6L-7.4 10.4L-5.4 2L-12-3.6L-3.5-4Z" fill="#f1cf7a" stroke="#a77f37" strokeWidth=".8" />
+        <circle r="16" fill="#ffde73" opacity=".25" />
+        <path d="M0-12L3.5-4L12-3.6L5.4 2L7.4 10.4L0 6L-7.4 10.4L-5.4 2L-12-3.6L-3.5-4Z" fill="#ffdd6c" stroke="#b28825" strokeWidth=".8" />
       </g>
     </g>
   );

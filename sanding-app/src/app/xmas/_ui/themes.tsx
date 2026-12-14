@@ -144,11 +144,11 @@ const PINE = (() => {
 export function PineSprig({ x = 0, y = 0, r = 0, s = 1, berries = true }: { x?: number; y?: number; r?: number; s?: number; berries?: boolean }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-      <path d={PINE.stem} stroke="#5a4530" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+      <path d={PINE.stem} stroke="#604f26" strokeWidth="1.3" fill="none" strokeLinecap="round" />
       <path d={PINE.needles} stroke="#2f5a43" strokeWidth=".95" fill="none" strokeLinecap="round" />
       <path d={PINE.needles} stroke="#4f7d5f" strokeWidth=".5" fill="none" strokeLinecap="round" transform="translate(1.2 -.6)" opacity=".7" />
       {berries && [[18, -9], [23, -4], [15, -3]].map(([bx, by], i) => (
-        <g key={i}><circle cx={bx} cy={by} r="3.4" fill="#a3212f" /><circle cx={bx - 1} cy={by - 1.1} r="1.1" fill="#fff" opacity=".55" /></g>
+        <g key={i}><circle cx={bx} cy={by} r="3.4" fill="#752329" /><circle cx={bx - 1} cy={by - 1.1} r="1.1" fill="#fff" opacity=".55" /></g>
       ))}
     </g>
   );
@@ -170,9 +170,9 @@ export function RibbonBow({ className = '' }: { className?: string }) {
   return (
     <svg className={'xm-rbow ' + className} viewBox="-70 -40 140 96" aria-hidden="true">
       <defs>
-        <linearGradient id="xm-rb-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c23a46" /><stop offset=".5" stopColor="#9b1c2a" /><stop offset="1" stopColor="#6d111c" /></linearGradient>
-        <linearGradient id="xm-rb-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c23a46" /><stop offset=".55" stopColor="#8e1825" /><stop offset="1" stopColor="#5e0d17" /></linearGradient>
-        <linearGradient id="xm-rb-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a4202f" /><stop offset="1" stopColor="#6d111c" /></linearGradient>
+        <linearGradient id="xm-rb-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#a7323c" /><stop offset=".5" stopColor="#7b232a" /><stop offset="1" stopColor="#55181d" /></linearGradient>
+        <linearGradient id="xm-rb-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a7323c" /><stop offset=".55" stopColor="#6f1f26" /><stop offset="1" stopColor="#481419" /></linearGradient>
+        <linearGradient id="xm-rb-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#83252d" /><stop offset="1" stopColor="#55181d" /></linearGradient>
       </defs>
       {/* tails */}
       <path d="M-6 6C-14 22-24 38-34 54L-24 50L-20 60C-10 42-2 24 4 8Z" fill="url(#xm-rb-t)" />
@@ -180,13 +180,13 @@ export function RibbonBow({ className = '' }: { className?: string }) {
       {/* loops */}
       <path d="M-4 0C-20-26-58-30-60-8C-62 12-26 14-4 4Z" fill="url(#xm-rb-a)" />
       <path d="M4 0C20-26 58-30 60-8C62 12 26 14 4 4Z" fill="url(#xm-rb-b)" />
-      <path d="M-8-2C-22-18-46-20-50-8C-40-14-22-12-8 0Z" fill="#5e0d17" opacity=".35" />
-      <path d="M8-2C22-18 46-20 50-8C40-14 22-12 8 0Z" fill="#5e0d17" opacity=".35" />
-      <path d="M-14-12C-26-20-42-21-50-14" stroke="#f0a1a8" strokeWidth="1.2" fill="none" opacity=".45" strokeLinecap="round" />
-      <path d="M14-12C26-20 42-21 50-14" stroke="#f0a1a8" strokeWidth="1.2" fill="none" opacity=".35" strokeLinecap="round" />
+      <path d="M-8-2C-22-18-46-20-50-8C-40-14-22-12-8 0Z" fill="#481419" opacity=".35" />
+      <path d="M8-2C22-18 46-20 50-8C40-14 22-12 8 0Z" fill="#481419" opacity=".35" />
+      <path d="M-14-12C-26-20-42-21-50-14" stroke="#eaa7ac" strokeWidth="1.2" fill="none" opacity=".45" strokeLinecap="round" />
+      <path d="M14-12C26-20 42-21 50-14" stroke="#eaa7ac" strokeWidth="1.2" fill="none" opacity=".35" strokeLinecap="round" />
       {/* knot */}
-      <rect x="-9" y="-8" width="18" height="16" rx="5" fill="#8e1825" />
-      <path d="M-6-5C-2-7 2-7 6-5" stroke="#e0717b" strokeWidth="1" fill="none" opacity=".6" />
+      <rect x="-9" y="-8" width="18" height="16" rx="5" fill="#6f1f26" />
+      <path d="M-6-5C-2-7 2-7 6-5" stroke="#de737c" strokeWidth="1" fill="none" opacity=".6" />
     </svg>
   );
 }
