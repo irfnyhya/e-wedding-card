@@ -71,6 +71,12 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
             )}
             {d.dress && <div data-rv><dt><Ico k="dress" />{L.dress}</dt><dd>{d.dress}</dd></div>}
           </dl>
+          {d.meetUrl && /^https:\/\//.test(d.meetUrl) && (
+            <p className="xm-meet" data-rv>
+              <a className="xm-btn xm-btn-wine" href={d.meetUrl} target="_blank" rel="noopener noreferrer">{L.meet} ↗</a>
+              <span className="xm-meet-note">{L.meetNote}</span>
+            </p>
+          )}
 
           {d.itinerary.length > 0 && (
             <section className="xm-sec" data-rv>
@@ -116,7 +122,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
 
 function SantaSignup({ v, lang, preview, design }: { v: CardView; lang: 'en' | 'ms'; preview: boolean; design: Design }) {
   const L = TX[lang];
-  const [name, setName] = useState(''), [wish, setWish] = useState('');
+  const [name, setName] = useState(''), [wish, setWish] = useState(''), [wish2027, setWish2027] = useState('');
   const [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const [mine, setMine] = useState<{ token: string; name: string } | null>(null);
   const [joined, setJoined] = useState(v.joined);
@@ -130,7 +136,7 @@ function SantaSignup({ v, lang, preview, design }: { v: CardView; lang: 'en' | '
     e.preventDefault(); if (preview) return;
     setBusy(true); setErr('');
     const hp = (new FormData(e.currentTarget).get('website') as string) || '';
-    const r = await fetch('/api/xmas/join', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: v.id, name, wish, website: hp }) }).catch(() => null);
+    const r = await fetch('/api/xmas/join', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: v.id, name, wish, wish2027, website: hp }) }).catch(() => null);
     const b = await r?.json().catch(() => null);
     setBusy(false);
     if (!r?.ok || !b?.token) { setErr(L.err[b?.error] || L.err.generic); return; }
@@ -168,6 +174,9 @@ function SantaSignup({ v, lang, preview, design }: { v: CardView; lang: 'en' | '
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} required minLength={2} placeholder={L.namePh} autoComplete="name" /></label>
             <label className="xm-field"><span>{L.wish}</span>
               <textarea value={wish} onChange={(e) => setWish(e.target.value)} maxLength={300} rows={3} placeholder={L.wishPh} /></label>
+            <label className="xm-field"><span>{L.wish2027}</span>
+              <textarea value={wish2027} onChange={(e) => setWish2027(e.target.value)} maxLength={300} rows={2} required minLength={2} placeholder={L.wish2027Ph} />
+              <small className="xm-field-note">{L.wish2027Note}</small></label>
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="xm-hp" aria-hidden="true" />
             {err && <p className="xm-err" role="alert">{err}</p>}
             <button className="xm-btn xm-btn-wine" disabled={busy}>{busy ? L.joining : L.join}</button>

@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   return handle(req, async (b, ip) => {
     const store = santaStore();
     if (!(await store.rateOk('join:' + ip, 12, 600))) throw new SantaError('rate');
-    const { token } = await signup(store, String(b.id || ''), { name: b.name, wish: b.wish });
+    const { token } = await signup(store, String(b.id || ''), { name: b.name, wish: b.wish, wish2027: b.wish2027 });
     return { token };
   });
 }

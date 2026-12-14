@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   drawCycle, isValidDraw, cycleLength, shuffle, memoryStore, createEvent, signup, publicView, organiserView,
-  organiserDraw, saveDetails, removeMember, resetSanta, reveal, updateMyWish, songEmbed, cleanDetails, rsvpClosed, TOKEN_RE, hashKey,
+  organiserDraw, saveDetails, removeMember, resetSanta, reveal, updateMyWish, updateMyWish2027, songEmbed, cleanDetails, rsvpClosed, TOKEN_RE, hashKey,
 } from '../src/lib/santa/core.ts';
 
 const ids = (n) => Array.from({ length: n }, (_, i) => `p${i}`);
@@ -67,7 +67,7 @@ async function party(n, opts = {}) {
   const { id, key } = await createEvent(store, { rsvpBy: '2026-12-16', ...opts.details });
   if (opts.headcount !== undefined) await saveDetails(store, key, { headcount: opts.headcount, autoDraw: opts.autoDraw ?? true });
   const tokens = [];
-  for (let i = 0; i < n; i++) tokens.push((await signup(store, id, { name: `Person ${i}`, wish: `wish ${i}` }, day)).token);
+  for (let i = 0; i < n; i++) tokens.push((await signup(store, id, { name: `Person ${i}`, wish: `wish ${i}`, wish2027: `hope ${i}` }, day)).token);
   return { store, id, key, tokens };
 }
 
@@ -108,7 +108,7 @@ test('flow: reset removes everyone and undoes the draw; details stay and sign-up
   assert.equal(v.drawRound, 0);
   assert.equal(v.details.title, (await organiserView(store, key)).details.title);
   for (const t of tokens) assert.equal(await reveal(store, t), null, 'old links stop working');
-  await signup(store, id, { name: 'Person 0', wish: 'again' }, day);
+  await signup(store, id, { name: 'Person 0', wish: 'again', wish2027: 'again' }, day);
   assert.equal((await organiserView(store, key)).members.length, 1, 'the same name can join again');
 });
 
@@ -134,7 +134,7 @@ test('flow: draw needs at least 2 people', async () => {
 
 test('flow: same name twice is refused; sign-ups close after the RSVP date', async () => {
   const { store, id } = await party(2);
-  await assert.rejects(signup(store, id, { name: '  person 0 ' }, day), { code: 'dup' });
+  await assert.rejects(signup(store, id, { name: '  person 0 ', wish2027: 'a calm year' }, day), { code: 'dup' });
   await assert.rejects(signup(store, id, { name: 'X' }, day), { code: 'name' });
   await assert.rejects(signup(store, id, { name: 'After Deadline' }, new Date('2026-12-17T00:00:01+08:00')), { code: 'deadline' });
   assert.equal(rsvpClosed('2026-12-16', new Date('2026-12-16T23:59:00+08:00')), false);
@@ -268,4 +268,61 @@ test('game details: optional, empty on old cards, saved from the organiser page,
   assert.equal(pub.details.gameRules, 'Mark a square when…');
   await saveDetails(store, key, { details: { gameName: '', gameRules: '' } });
   assert.equal((await publicView(store, id, day)).details.gameName, '', 'clearing the game goes back to "coming soon"');
+});
+
+test('wish for 2027: required to join, seen by your Santa and yourself, never by the organiser', async () => {
+  const { store, id, key, tokens } = await party(3);
+  await assert.rejects(signup(store, id, { name: 'No Wish' }, day), { code: 'wish2027' }, 'everyone must write one');
+  await assert.rejects(signup(store, id, { name: 'Blank Wish', wish2027: '   ' }, day), { code: 'wish2027' });
+  const org = await organiserView(store, key);
+  assert.ok(org.members.every((m) => !('wish2027' in m)), 'the organiser list has no 2027 wishes');
+  assert.ok(!JSON.stringify(org).includes('hope '), 'not even inside another field');
+  assert.ok(!JSON.stringify(await publicView(store, id, day)).includes('hope '), 'the public card never has them');
+  const before = await reveal(store, tokens[0]);
+  assert.equal(before.me.wish2027, 'hope 0', 'you see your own');
+  assert.equal(before.receiver, null, 'nobody else before the draw');
+  await organiserDraw(store, key);
+  for (const t of tokens) {
+    const r = await reveal(store, t);
+    const recv = store.data.members.find((m) => m.name === r.receiver.name);
+    assert.equal(r.receiver.wish2027, recv.wish2027, 'your Santa sees exactly your wish for 2027');
+    const others = store.data.members.filter((m) => m.name !== r.me.name && m.name !== r.receiver.name);
+    for (const o of others) assert.ok(!JSON.stringify(r).includes(o.wish2027), 'nobody else’s wish leaks');
+  }
+});
+
+test('wish for 2027: members who joined before it existed can add it later from their private page', async () => {
+  const { store, key, tokens } = await party(2);
+  for (const m of store.data.members) delete m.wish2027; // joined before the field existed
+  const r0 = await reveal(store, tokens[0]);
+  assert.equal(r0.me.wish2027, '', 'missing reads as empty, not undefined');
+  await updateMyWish2027(store, tokens[1], '  Travel more\nand read  ');
+  await organiserDraw(store, key);
+  const santaOf1 = (await reveal(store, tokens[0])).receiver;
+  assert.equal(santaOf1.wish2027, 'Travel more\nand read');
+  await assert.rejects(updateMyWish2027(store, 'x'.repeat(32), 'hi'), { code: 'not_found' });
+  await updateMyWish2027(store, tokens[1], 'y'.repeat(900));
+  assert.equal(store.data.members.find((m) => m.token === tokens[1]).wish2027.length, 300, 'capped');
+});
+
+test('meeting link: https only, optional, kept when other details are saved', async () => {
+  assert.equal(cleanDetails({}).meetUrl, '');
+  assert.equal(cleanDetails({ meetUrl: 'https://meet.google.com/abc-defg-hij' }).meetUrl, 'https://meet.google.com/abc-defg-hij');
+  for (const bad of ['http://meet.google.com/abc', 'javascript:alert(1)', 'meet.google.com/abc', 'https://localhost/x', 'ftp://x.com']) {
+    assert.equal(cleanDetails({ meetUrl: bad }).meetUrl, '', `rejects ${bad}`);
+  }
+  const { store, id, key } = await party(0);
+  await saveDetails(store, key, { details: { meetUrl: 'https://teams.microsoft.com/l/meetup-join/xyz' } });
+  await saveDetails(store, key, { details: { title: 'Lunch' } });
+  assert.equal((await publicView(store, id, day)).details.meetUrl, 'https://teams.microsoft.com/l/meetup-join/xyz');
+  const old = { ...cleanDetails({}) }; delete old.meetUrl;
+  assert.equal(cleanDetails({ venue: 'x' }, old).meetUrl, '', 'old cards get an empty link');
+});
+
+test('itinerary: new cards include prize giving; saved itineraries are left as they are', async () => {
+  const items = cleanDetails({}).itinerary.map((x) => x.item);
+  assert.ok(items.includes('Prize giving'));
+  for (const want of ['Arrival', 'Lunch', 'Secret Santa gift exchange', 'Games']) assert.ok(items.includes(want), want);
+  const saved = cleanDetails({ itinerary: [{ time: '12:00', item: 'Arrival & lunch' }] });
+  assert.deepEqual(cleanDetails({ title: 'x' }, saved).itinerary, [{ time: '12:00', item: 'Arrival & lunch' }], 'an existing card keeps its own list');
 });

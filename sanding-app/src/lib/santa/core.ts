@@ -4,7 +4,8 @@
 // Who sees what:
 //  - public card  /xmas/<id>         : event details and how many have joined. No names, no pairings.
 //  - organiser    /xmas/o/<key>      : names, wishes and each person's private link. Never who drew whom.
-//  - participant  /xmas/s/<token>    : their own receiver (name + wish) once drawn. Nothing else.
+//  - participant  /xmas/s/<token>    : their own receiver (name + wish + wish for 2027) once drawn. Nothing else.
+//    The wish for 2027 is seen only by the person themselves and by their Santa; the organiser never gets it.
 // The organiser key is stored only as a hash. Tokens are 32 random letters/digits (~190 bits).
 //
 // Server only (node:crypto). No other imports, so the node tests can load it directly.
@@ -23,6 +24,8 @@ export type Details = {
   design: Design;
   /** the party game, filled in later by whoever has the organiser link; all optional, '' until then */
   gameName: string; gameTime: string; gameRules: string; gameBring: string;
+  /** optional online meeting link (Meet, Teams, Zoom…), https only, shown on the card as a button */
+  meetUrl: string;
 };
 export const DESIGNS = ['xmas', 'newyear', 'festive'] as const;
 export type Design = (typeof DESIGNS)[number];
@@ -31,7 +34,10 @@ export type EventRow = {
   drawnAt: string | null; drawRound: number; createdAt: string;
 };
 export type Member = {
-  id: string; eventId: string; name: string; wish: string; token: string;
+  id: string; eventId: string; name: string; wish: string;
+  /** what they hope for in 2027; only they and their Santa see it ('' on members who joined before it existed) */
+  wish2027: string;
+  token: string;
   receiverId: string | null; createdAt: string;
 };
 export type Pair = { giverId: string; receiverId: string };
@@ -47,6 +53,7 @@ export interface SantaStore {
   insertMember(m: Member): Promise<'ok' | 'dup' | 'drawn'>;
   memberByToken(token: string): Promise<Member | null>;
   updateWish(memberId: string, wish: string): Promise<void>;
+  updateWish2027(memberId: string, wish2027: string): Promise<void>;
   deleteMember(eventId: string, memberId: string): Promise<boolean>;
   /** Removes every member and undoes the draw, so the party starts again with nobody joined. */
   resetEvent(eventId: string): Promise<void>;
@@ -121,6 +128,8 @@ const str = (v: unknown, max: number) => String(v ?? '').replace(/[\u0000-\u0008
 const oneLine = (v: unknown, max: number) => str(v, max).replace(/\s+/g, ' ');
 const isoDate = (v: unknown) => { const s = str(v, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ''; };
 const hhmm = (v: unknown) => { const s = str(v, 5); return /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : ''; };
+/** https only: for the meeting link, a button guests tap */
+const httpsUrl = (v: unknown) => { const s = str(v, 400); try { const u = new URL(s); return u.protocol === 'https:' && u.hostname.includes('.') ? u.toString() : ''; } catch { return ''; } };
 const httpUrl = (v: unknown) => { const s = str(v, 400); try { const u = new URL(s); return u.protocol === 'https:' || u.protocol === 'http:' ? u.toString() : ''; } catch { return ''; } };
 
 /** Spotify or YouTube link → embeddable player URL, or '' for anything else. */
@@ -143,13 +152,15 @@ export const DEFAULT_DETAILS: Details = {
   venue: 'Simply Sandwiches TTDI', address: 'Taman Tun Dr Ismail, Kuala Lumpur',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Simply+Sandwiches+TTDI', dress: 'Festive smart casual: red, green or gold',
   itinerary: [
-    { time: '12:00', item: 'Arrival & lunch' },
+    { time: '12:00', item: 'Arrival' },
+    { time: '12:15', item: 'Lunch' },
     { time: '13:15', item: 'Secret Santa gift exchange' },
-    { time: '14:00', item: 'Games & photos' },
-    { time: '15:00', item: 'Goodbye' },
+    { time: '14:00', item: 'Games' },
+    { time: '14:40', item: 'Prize giving' },
+    { time: '15:00', item: 'Photos & goodbye' },
   ],
   song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en', design: 'xmas',
-  gameName: '', gameTime: '', gameRules: '', gameBring: '',
+  gameName: '', gameTime: '', gameRules: '', gameBring: '', meetUrl: '',
 };
 
 /** A YouTube watch / youtu.be / shorts / embed / music.youtube.com link with an 11-character video id. */
@@ -175,6 +186,7 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
     // cards saved before the game section existed have no game fields: they come back as ''
     gameName: pick('gameName', (v) => oneLine(v, 80)) ?? '', gameTime: pick('gameTime', (v) => oneLine(v, 40)) ?? '',
     gameRules: pick('gameRules', (v) => str(v, 800)) ?? '', gameBring: pick('gameBring', (v) => oneLine(v, 160)) ?? '',
+    meetUrl: pick('meetUrl', httpsUrl) ?? '',
   };
 }
 const cleanHeadcount = (v: unknown) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 2 && n <= 200 ? n : null; };
@@ -212,13 +224,15 @@ export async function createEvent(store: SantaStore, details?: unknown) {
 }
 
 /** Joins the exchange. Returns the person's private token; runs the draw when the headcount is reached. */
-export async function signup(store: SantaStore, id: string, input: { name?: unknown; wish?: unknown }, now = new Date()) {
+export async function signup(store: SantaStore, id: string, input: { name?: unknown; wish?: unknown; wish2027?: unknown }, now = new Date()) {
   const view = await publicView(store, id, now);
   if (!view) throw new SantaError('not_found');
   if (!view.open) throw new SantaError(view.closedWhy || 'closed');
   const name = oneLine(input.name, 40);
   if (name.length < 2) throw new SantaError('name');
-  const m: Member = { id: newId(), eventId: id, name, wish: str(input.wish, 300), token: newToken(), receiverId: null, createdAt: now.toISOString() };
+  const wish2027 = str(input.wish2027, 300);
+  if (wish2027.length < 2) throw new SantaError('wish2027'); // everyone writes one
+  const m: Member = { id: newId(), eventId: id, name, wish: str(input.wish, 300), wish2027, token: newToken(), receiverId: null, createdAt: now.toISOString() };
   const r = await store.insertMember(m);
   if (r === 'dup') throw new SantaError('dup');
   if (r === 'drawn') throw new SantaError('drawn');
@@ -249,7 +263,7 @@ async function organiserEvent(store: SantaStore, key: unknown) {
   return ev;
 }
 
-/** The organiser's list: names, wishes and private links. Deliberately no receivers. */
+/** The organiser's list: names, gift hints and private links. Deliberately no receivers and no wishes for 2027. */
 export async function organiserView(store: SantaStore, key: unknown) {
   const ev = await organiserEvent(store, key);
   const list = await store.members(ev.id);
@@ -296,14 +310,14 @@ export async function reveal(store: SantaStore, token: unknown) {
   if (!TOKEN_RE.test(t)) return null;
   const me = await store.memberByToken(t); if (!me) return null;
   const ev = await store.eventById(me.eventId); if (!ev) return null;
-  let receiver: { name: string; wish: string } | null = null;
+  let receiver: { name: string; wish: string; wish2027: string } | null = null;
   if (ev.drawnAt && me.receiverId) {
     const r = (await store.members(ev.id)).find((m) => m.id === me.receiverId);
-    if (r) receiver = { name: r.name, wish: r.wish };
+    if (r) receiver = { name: r.name, wish: r.wish, wish2027: r.wish2027 || '' };
   }
   const d = ev.details;
   return {
-    me: { name: me.name, wish: me.wish }, receiver, drawn: !!ev.drawnAt, redrawn: ev.drawRound > 1,
+    me: { name: me.name, wish: me.wish, wish2027: me.wish2027 || '' }, receiver, drawn: !!ev.drawnAt, redrawn: ev.drawRound > 1,
     event: { id: ev.id, title: d.title, date: d.date, start: d.start, end: d.end, venue: d.venue, budget: d.budget, lang: d.lang, design: d.design || 'xmas' },
   };
 }
@@ -313,6 +327,14 @@ export async function updateMyWish(store: SantaStore, token: unknown, wish: unkn
   if (!TOKEN_RE.test(t)) throw new SantaError('not_found');
   const me = await store.memberByToken(t); if (!me) throw new SantaError('not_found');
   await store.updateWish(me.id, str(wish, 300));
+}
+
+/** From their private page, before or after the draw. Clearing it is allowed; the join form is where it is required. */
+export async function updateMyWish2027(store: SantaStore, token: unknown, wish2027: unknown) {
+  const t = String(token || '');
+  if (!TOKEN_RE.test(t)) throw new SantaError('not_found');
+  const me = await store.memberByToken(t); if (!me) throw new SantaError('not_found');
+  await store.updateWish2027(me.id, str(wish2027, 300));
 }
 
 // ---------------------------------------------------------------- in-memory store (tests, local dev)
@@ -339,6 +361,7 @@ export function memoryStore(data: MemoryData = { events: [], members: [], hits: 
     },
     async memberByToken(t) { const m = data.members.find((x) => x.token === t); return m ? clone(m) : null; },
     async updateWish(id, wish) { const m = data.members.find((x) => x.id === id); if (m) m.wish = wish; save(); },
+    async updateWish2027(id, w) { const m = data.members.find((x) => x.id === id); if (m) m.wish2027 = w; save(); },
     async deleteMember(eventId, id) {
       const i = data.members.findIndex((x) => x.eventId === eventId && x.id === id);
       if (i < 0) return false; data.members.splice(i, 1); save(); return true;

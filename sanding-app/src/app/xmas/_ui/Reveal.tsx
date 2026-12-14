@@ -8,7 +8,7 @@ import { Bokeh } from './motion';
 import { designOf, Fireworks } from './themes';
 
 export type RevealView = {
-  me: { name: string; wish: string }; receiver: { name: string; wish: string } | null; drawn: boolean; redrawn: boolean;
+  me: { name: string; wish: string; wish2027?: string }; receiver: { name: string; wish: string; wish2027?: string } | null; drawn: boolean; redrawn: boolean;
   event: { id: string; title: string; date: string; start: string; end: string; venue: string; budget: string; lang: Lang; design?: string };
 };
 
@@ -55,6 +55,8 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
                   <span className="xm-wc-ico"><Ico k="gift" /></span>
                   <p className="xm-eyebrow">{L.theirWish}</p>
                   <p className="xm-wish">{r.receiver.wish || L.noWish}</p>
+                  <p className="xm-eyebrow xm-eyebrow-2027">{L.theirWish2027}</p>
+                  <p className={'xm-wish xm-wish-2027' + (r.receiver.wish2027 ? '' : ' is-empty')}>{r.receiver.wish2027 || L.noWish2027}</p>
                   <Sprig />
                   <dl className="xm-mini">
                     {e.budget && <div><dt><Ico k="budget" />{L.budget}</dt><dd>{e.budget}</dd></div>}
@@ -73,7 +75,7 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
               <p className="xm-small xm-light">{L.notYetLead}</p>
             </>
           )}
-          <MyWish token={token} initial={r.me.wish} lang={lang} />
+          <MyWish token={token} initial={r.me.wish} initial2027={r.me.wish2027 || ''} lang={lang} />
           <a className="xm-link xm-link-light" href={`/xmas/${e.id}`}>{L.seeCard} →</a>
         </div>
       </main>
@@ -85,18 +87,22 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
   );
 }
 
-function MyWish({ token, initial, lang }: { token: string; initial: string; lang: Lang }) {
+function MyWish({ token, initial, initial2027, lang }: { token: string; initial: string; initial2027: string; lang: Lang }) {
   const L = TX[lang];
-  const [wish, setWish] = useState(initial), [state, setState] = useState<'' | 'busy' | 'ok' | 'err'>('');
+  const [wish, setWish] = useState(initial), [w27, setW27] = useState(initial2027), [state, setState] = useState<'' | 'busy' | 'ok' | 'err'>('');
   async function save() {
     setState('busy');
-    const r = await fetch('/api/xmas/me', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, wish }) }).catch(() => null);
+    const r = await fetch('/api/xmas/me', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, wish, wish2027: w27 }) }).catch(() => null);
     setState(r?.ok ? 'ok' : 'err');
   }
+  // people who joined before the 2027 wish existed get the panel open with a nudge
   return (
-    <details className="xm-mywish">
+    <details className="xm-mywish" open={!initial2027}>
       <summary>{L.myWish}</summary>
-      <textarea value={wish} onChange={(e) => { setWish(e.target.value); setState(''); }} maxLength={300} rows={3} placeholder={L.wishPh} />
+      <textarea aria-label={L.myWish} value={wish} onChange={(e) => { setWish(e.target.value); setState(''); }} maxLength={300} rows={3} placeholder={L.wishPh} />
+      {!initial2027 && <p className="xm-small xm-light">{L.addWish2027}</p>}
+      <label className="xm-mywish-l" htmlFor="xm-w27">{L.myWish2027}</label>
+      <textarea id="xm-w27" value={w27} onChange={(e) => { setW27(e.target.value); setState(''); }} maxLength={300} rows={2} placeholder={L.wish2027Ph} />
       <button type="button" className="xm-btn xm-btn-gold xm-btn-sm" onClick={save} disabled={state === 'busy'}>{state === 'ok' ? L.saved : L.save}</button>
       {state === 'err' && <p className="xm-err">{L.err.generic}</p>}
     </details>
