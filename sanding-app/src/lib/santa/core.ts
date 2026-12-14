@@ -21,6 +21,8 @@ export type Details = {
   lang: 'en' | 'ms';
   /** the card's look, picked by the organiser; cards saved before designs existed are 'xmas' */
   design: Design;
+  /** the party game, filled in later by whoever has the organiser link; all optional, '' until then */
+  gameName: string; gameTime: string; gameRules: string; gameBring: string;
 };
 export const DESIGNS = ['xmas', 'newyear', 'festive'] as const;
 export type Design = (typeof DESIGNS)[number];
@@ -147,6 +149,7 @@ export const DEFAULT_DETAILS: Details = {
     { time: '15:00', item: 'Goodbye' },
   ],
   song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en', design: 'xmas',
+  gameName: '', gameTime: '', gameRules: '', gameBring: '',
 };
 
 /** A YouTube watch / youtu.be / shorts / embed / music.youtube.com link with an 11-character video id. */
@@ -169,6 +172,9 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
     musicYt: pick('musicYt', (v) => { const u = httpUrl(v); return u && YT_MUSIC_RE.test(u) ? u : ''; }),
     lang: pick('lang', (v) => (v === 'ms' ? 'ms' : 'en')),
     design: (DESIGNS as readonly unknown[]).includes(r.design) ? (r.design as Design) : base.design || 'xmas',
+    // cards saved before the game section existed have no game fields: they come back as ''
+    gameName: pick('gameName', (v) => oneLine(v, 80)) ?? '', gameTime: pick('gameTime', (v) => oneLine(v, 40)) ?? '',
+    gameRules: pick('gameRules', (v) => str(v, 800)) ?? '', gameBring: pick('gameBring', (v) => oneLine(v, 160)) ?? '',
   };
 }
 const cleanHeadcount = (v: unknown) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 2 && n <= 200 ? n : null; };

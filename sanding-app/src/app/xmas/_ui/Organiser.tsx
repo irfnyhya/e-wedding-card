@@ -11,9 +11,9 @@ export type OrgView = {
 };
 
 const DESIGN_LIST: { id: Design; name: string; note: string }[] = [
-  { id: 'xmas', name: 'Christmas Eve', note: 'Evergreen night, wreath, snow' },
-  { id: 'newyear', name: 'Midnight 2027', note: 'Navy and gold, fireworks' },
-  { id: 'festive', name: 'Season’s Greetings', note: 'Cream and red, for the office lunch' },
+  { id: 'xmas', name: 'Christmas Eve', note: 'Burgundy night, wreath, snow' },
+  { id: 'newyear', name: 'Midnight 2027', note: 'Deep burgundy and sunshine gold, fireworks' },
+  { id: 'festive', name: 'Season’s Greetings', note: 'Cream and tomato red, for the office lunch' },
 ];
 
 const ERR: Record<string, string> = {
@@ -243,6 +243,17 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
             ))}
           </ul>
           {d.itinerary.length < 15 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => set('itinerary', [...d.itinerary, { time: '', item: '' }])}>+ Add a row</button>}
+
+          <h3 className="xm-sub">Game details</h3>
+          <p className="xm-hint">Optional. Fill these in whenever the game is decided; the card shows “Details coming soon” until then. Anyone with this organiser link can edit them.</p>
+          <div className="xm-grid">
+            <div className="xm-two">
+              <F label="Game"><input value={d.gameName || ''} maxLength={80} onChange={(e) => set('gameName', e.target.value)} placeholder="e.g. Christmas Pictionary" /></F>
+              <F label="When"><input value={d.gameTime || ''} maxLength={40} onChange={(e) => set('gameTime', e.target.value)} placeholder="e.g. 2 pm, after lunch" /></F>
+            </div>
+            <F label="How to play"><textarea rows={4} maxLength={800} value={d.gameRules || ''} onChange={(e) => set('gameRules', e.target.value)} placeholder="Teams, rules, how the winner is picked…" /></F>
+            <F label="What to bring (optional)"><input value={d.gameBring || ''} maxLength={160} onChange={(e) => set('gameBring', e.target.value)} placeholder="e.g. your phone, a pen" /></F>
+          </div>
 
           <div className="xm-savebar">
             <button type="button" className="xm-btn xm-btn-wine" disabled={!!busy} onClick={save}>{busy === 'save' ? 'Saving…' : 'Save details'}</button>

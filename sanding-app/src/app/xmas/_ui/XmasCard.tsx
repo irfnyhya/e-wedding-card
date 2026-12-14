@@ -83,6 +83,8 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
             </section>
           )}
 
+          <GameDetails d={d} lang={lang} design={design} />
+
           {embed && (
             <section className="xm-sec" data-rv>
               <HollyH design={design}>{L.song}</HollyH>
@@ -198,5 +200,30 @@ function Plate({ src, w, h, credit }: { src: string; w: number; h: number; credi
       </span>
       <figcaption>{credit} · The Met, public domain</figcaption>
     </figure>
+  );
+}
+
+/**
+ * The party game. Filled in later from the organiser page; until then the section says details are coming,
+ * so guests know a game is planned and where to look.
+ */
+function GameDetails({ d, lang, design }: { d: Details; lang: 'en' | 'ms'; design: Design }) {
+  const L = TX[lang];
+  const name = d.gameName || '', when = d.gameTime || '', rules = d.gameRules || '', bring = d.gameBring || '';
+  const empty = !name && !when && !rules && !bring;
+  return (
+    <section className="xm-sec xm-game" data-rv aria-labelledby="xm-game-h">
+      <HollyH design={design}><span id="xm-game-h">{L.game}</span></HollyH>
+      {empty ? <p className="xm-game-soon">{L.gameSoon}</p> : (
+        <div className="xm-game-box">
+          {name && <p className="xm-game-name">{name}</p>}
+          <dl className="xm-game-facts">
+            {when && <div><dt>{L.gameTime}</dt><dd>{/^\d{2}:\d{2}$/.test(when) ? fmtTime(when, lang) : when}</dd></div>}
+            {rules && <div><dt>{L.gameRules}</dt><dd className="xm-game-rules">{rules}</dd></div>}
+            {bring && <div><dt>{L.gameBring}</dt><dd>{bring}</dd></div>}
+          </dl>
+        </div>
+      )}
+    </section>
   );
 }

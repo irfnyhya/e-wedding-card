@@ -246,3 +246,26 @@ test('designs: old cards stay Christmas, the organiser can switch, unknown value
   assert.equal((await organiserView(store, key)).details.design, 'festive');
   assert.equal((await reveal(store, tokens[0])).event.design, 'festive', 'the private Secret Santa page follows the design');
 });
+
+test('game details: optional, empty on old cards, saved from the organiser page, shown to guests', async () => {
+  const fresh = cleanDetails({});
+  for (const k of ['gameName', 'gameTime', 'gameRules', 'gameBring']) assert.equal(fresh[k], '', `${k} starts empty`);
+  const old = { ...cleanDetails({ title: 'Team Christmas Celebration', budget: 'RM50' }) };
+  for (const k of ['gameName', 'gameTime', 'gameRules', 'gameBring']) delete old[k];
+  const resaved = cleanDetails({ venue: 'Office' }, old);
+  assert.equal(resaved.gameName, '', 'a card saved before games existed gets empty game fields, not undefined');
+  assert.equal(resaved.title, 'Team Christmas Celebration'); assert.equal(resaved.budget, 'RM50', 'nothing else is lost');
+  const g = cleanDetails({ gameName: '  Christmas   Pictionary ', gameTime: '14:00', gameRules: 'Two teams.\nDraw, no words.\u0007', gameBring: 'Your phone' });
+  assert.equal(g.gameName, 'Christmas Pictionary');
+  assert.equal(g.gameRules, 'Two teams.\nDraw, no words.', 'rules keep their line breaks and lose control characters');
+  assert.equal(cleanDetails({ gameRules: 'x'.repeat(2000) }).gameRules.length, 800, 'rules are capped');
+  assert.equal(cleanDetails({ gameName: 'y'.repeat(200) }).gameName.length, 80);
+  const { store, key, id } = await party(2);
+  await saveDetails(store, key, { details: { gameName: 'Gift Bingo', gameRules: 'Mark a square when…' } });
+  await saveDetails(store, key, { details: { design: 'newyear' } });
+  const pub = await publicView(store, id, day);
+  assert.equal(pub.details.gameName, 'Gift Bingo', 'guests see the game; switching design keeps it');
+  assert.equal(pub.details.gameRules, 'Mark a square when…');
+  await saveDetails(store, key, { details: { gameName: '', gameRules: '' } });
+  assert.equal((await publicView(store, id, day)).details.gameName, '', 'clearing the game goes back to "coming soon"');
+});
