@@ -13,6 +13,8 @@ import { createHash, randomBytes, randomInt } from 'node:crypto';
 
 // ---------------------------------------------------------------- types
 export type ItineraryItem = { time: string; item: string };
+export type Game = { name: string; time: string; rules: string; bring: string };
+export const MAX_GAMES = 6;
 export type Details = {
   title: string; host: string; date: string; start: string; end: string;
   venue: string; address: string; mapUrl: string; dress: string;
@@ -22,8 +24,10 @@ export type Details = {
   lang: 'en' | 'ms';
   /** the card's look, picked by the organiser; cards saved before designs existed are 'xmas' */
   design: Design;
-  /** the party game, filled in later by whoever has the organiser link; all optional, '' until then */
-  gameName: string; gameTime: string; gameRules: string; gameBring: string;
+  /** the party games, in order, filled in later by whoever has the organiser link; [] until then */
+  games: Game[];
+  /** @deprecated single-game fields from before the list (commit 8b9e747); read once by gamesOf(), never written */
+  gameName?: string; gameTime?: string; gameRules?: string; gameBring?: string;
   /** optional online meeting link (Meet, Teams, Zoom…), https only, shown on the card as a button */
   meetUrl: string;
 };
@@ -160,7 +164,7 @@ export const DEFAULT_DETAILS: Details = {
     { time: '15:00', item: 'Photos & goodbye' },
   ],
   song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en', design: 'xmas',
-  gameName: '', gameTime: '', gameRules: '', gameBring: '', meetUrl: '',
+  games: [], meetUrl: '',
 };
 
 /** A YouTube watch / youtu.be / shorts / embed / music.youtube.com link with an 11-character video id. */
@@ -183,11 +187,28 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
     musicYt: pick('musicYt', (v) => { const u = httpUrl(v); return u && YT_MUSIC_RE.test(u) ? u : ''; }),
     lang: pick('lang', (v) => (v === 'ms' ? 'ms' : 'en')),
     design: (DESIGNS as readonly unknown[]).includes(r.design) ? (r.design as Design) : base.design || 'xmas',
-    // cards saved before the game section existed have no game fields: they come back as ''
-    gameName: pick('gameName', (v) => oneLine(v, 80)) ?? '', gameTime: pick('gameTime', (v) => oneLine(v, 40)) ?? '',
-    gameRules: pick('gameRules', (v) => str(v, 800)) ?? '', gameBring: pick('gameBring', (v) => oneLine(v, 160)) ?? '',
+    // a list sent from the organiser page wins; otherwise keep what was saved (an old single game becomes game 1)
+    games: 'games' in r ? cleanGames(r.games) : gamesOf(base),
     meetUrl: pick('meetUrl', httpsUrl) ?? '',
   };
+}
+const cleanGame = (x: unknown): Game => {
+  const g = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+  return { name: oneLine(g.name, 80), time: oneLine(g.time, 40), rules: str(g.rules, 800), bring: oneLine(g.bring, 160) };
+};
+const cleanGames = (v: unknown): Game[] => (Array.isArray(v) ? v : []).slice(0, MAX_GAMES).map(cleanGame)
+  .filter((g) => g.name || g.time || g.rules || g.bring);
+
+/** The games of a card: the list, or the one game a card saved before the list existed, or none. */
+export function gamesOf(d: Partial<Details>): Game[] {
+  if (Array.isArray(d.games) && d.games.length) return d.games;
+  const legacy = cleanGame({ name: d.gameName, time: d.gameTime, rules: d.gameRules, bring: d.gameBring });
+  return legacy.name || legacy.time || legacy.rules || legacy.bring ? [legacy] : [];
+}
+/** Details as the pages get them: games always as a list, the old single-game fields gone. */
+function viewDetails(d: Details): Details {
+  const { gameName: _a, gameTime: _b, gameRules: _c, gameBring: _d, ...rest } = d; // eslint-disable-line @typescript-eslint/no-unused-vars
+  return { ...rest, games: gamesOf(d) };
 }
 const cleanHeadcount = (v: unknown) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 2 && n <= 200 ? n : null; };
 
@@ -207,7 +228,7 @@ export async function publicView(store: SantaStore, id: string, now = new Date()
   const joined = (await store.members(id)).length;
   const full = ev.headcount != null && joined >= ev.headcount;
   return {
-    id: ev.id, details: ev.details, joined, headcount: ev.headcount, drawn: !!ev.drawnAt,
+    id: ev.id, details: viewDetails(ev.details), joined, headcount: ev.headcount, drawn: !!ev.drawnAt,
     open: !ev.drawnAt && !full && !rsvpClosed(ev.details.rsvpBy, now),
     closedWhy: ev.drawnAt ? 'drawn' : full ? 'full' : rsvpClosed(ev.details.rsvpBy, now) ? 'deadline' : null,
   };
@@ -268,7 +289,7 @@ export async function organiserView(store: SantaStore, key: unknown) {
   const ev = await organiserEvent(store, key);
   const list = await store.members(ev.id);
   return {
-    id: ev.id, details: ev.details, headcount: ev.headcount, autoDraw: ev.autoDraw, drawnAt: ev.drawnAt, drawRound: ev.drawRound,
+    id: ev.id, details: viewDetails(ev.details), headcount: ev.headcount, autoDraw: ev.autoDraw, drawnAt: ev.drawnAt, drawRound: ev.drawRound,
     members: list.map((m) => ({ id: m.id, name: m.name, wish: m.wish, token: m.token, createdAt: m.createdAt })),
   };
 }

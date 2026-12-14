@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import type { Design, Details } from '@/lib/santa/core';
+import type { Design, Details, Game } from '@/lib/santa/core';
 import { fmtDate, fmtTime, type Lang } from '@/lib/santa/text';
 import { CopyBtn, Sprig, Star } from './bits';
 import { backgroundYtId } from '@/lib/santa/music-core';
@@ -9,6 +9,10 @@ export type OrgView = {
   id: string; details: Details; headcount: number | null; autoDraw: boolean; drawnAt: string | null; drawRound: number;
   members: { id: string; name: string; wish: string; token: string; createdAt: string }[];
 };
+
+/** Mirrors MAX_GAMES in core (core is server-only, so the value is repeated here); the server caps it too. */
+const MAX_GAMES = 6;
+const BLANK_GAME: Game = { name: '', time: '', rules: '', bring: '' };
 
 const DESIGN_LIST: { id: Design; name: string; note: string }[] = [
   { id: 'xmas', name: 'Christmas Eve', note: 'Burgundy night, wreath, snow' },
@@ -76,6 +80,11 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
   const pub = `${origin}/xmas/${v.id}`;
   const link = (t: string) => `${origin}/xmas/s/${t}`;
   const set = <K extends keyof Details>(k: K, val: Details[K]) => setD((x) => ({ ...x, [k]: val }));
+  // games: an empty card shows one blank game to fill in; blank games are dropped when saved
+  const games: Game[] = d.games?.length ? d.games : [BLANK_GAME];
+  const setGames = (list: Game[]) => set('games', list);
+  const setGame = (i: number, patch: Partial<Game>) => setGames(games.map((g, j) => (j === i ? { ...g, ...patch } : g)));
+  const moveGame = (i: number, by: -1 | 1) => { const l = games.slice(); [l[i], l[i + by]] = [l[i + by], l[i]]; setGames(l); };
   const n = v.members.length;
   const when = [fmtDate(d.date, msgLang), [fmtTime(d.start, msgLang), fmtTime(d.end, msgLang)].filter(Boolean).join(' – ')].filter(Boolean).join(', ');
 
@@ -248,15 +257,32 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
           {d.itinerary.length < 15 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => set('itinerary', [...d.itinerary, { time: '', item: '' }])}>+ Add a row</button>}
 
           <h3 className="xm-sub">Game details</h3>
-          <p className="xm-hint">Optional. Fill these in whenever the game is decided; the card shows “Details coming soon” until then. Anyone with this organiser link can edit them.</p>
-          <div className="xm-grid">
-            <div className="xm-two">
-              <F label="Game"><input value={d.gameName || ''} maxLength={80} onChange={(e) => set('gameName', e.target.value)} placeholder="e.g. Christmas Pictionary" /></F>
-              <F label="When"><input value={d.gameTime || ''} maxLength={40} onChange={(e) => set('gameTime', e.target.value)} placeholder="e.g. 2 pm, after lunch" /></F>
-            </div>
-            <F label="How to play"><textarea rows={4} maxLength={800} value={d.gameRules || ''} onChange={(e) => set('gameRules', e.target.value)} placeholder="Teams, rules, how the winner is picked…" /></F>
-            <F label="What to bring (optional)"><input value={d.gameBring || ''} maxLength={160} onChange={(e) => set('gameBring', e.target.value)} placeholder="e.g. your phone, a pen" /></F>
-          </div>
+          <p className="xm-hint">Optional. Fill these in whenever the games are decided; the card shows them in this order, and “Details coming soon” until then. Anyone with this organiser link can edit them.</p>
+          <ol className="xm-games-edit">
+            {games.map((g, i) => (
+              <li key={i} className="xm-game-edit">
+                <div className="xm-game-edit-h">
+                  <span>Game {i + 1}</span>
+                  <span className="xm-game-edit-tools">
+                    <button type="button" className="xm-x" aria-label={`Move game ${i + 1} up`} disabled={i === 0} onClick={() => moveGame(i, -1)}>↑</button>
+                    <button type="button" className="xm-x" aria-label={`Move game ${i + 1} down`} disabled={i === games.length - 1} onClick={() => moveGame(i, 1)}>↓</button>
+                    <button type="button" className="xm-x" aria-label={`Remove game ${i + 1}`} onClick={() => setGames(games.filter((_, j) => j !== i))}>×</button>
+                  </span>
+                </div>
+                <div className="xm-grid">
+                  <div className="xm-two">
+                    <F label="Game"><input value={g.name} maxLength={80} onChange={(e) => setGame(i, { name: e.target.value })} placeholder="e.g. Christmas Pictionary" /></F>
+                    <F label="When"><input value={g.time} maxLength={40} onChange={(e) => setGame(i, { time: e.target.value })} placeholder="e.g. 2 pm, after lunch" /></F>
+                  </div>
+                  <F label="How to play"><textarea rows={4} maxLength={800} value={g.rules} onChange={(e) => setGame(i, { rules: e.target.value })} placeholder="Teams, rules, how the winner is picked…" /></F>
+                  <F label="What to bring (optional)"><input value={g.bring} maxLength={160} onChange={(e) => setGame(i, { bring: e.target.value })} placeholder="e.g. your phone, a pen" /></F>
+                </div>
+              </li>
+            ))}
+          </ol>
+          {games.length < MAX_GAMES
+            ? <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setGames([...games, BLANK_GAME])}>+ Add another game</button>
+            : <p className="xm-hint">That’s the most games a card can hold ({MAX_GAMES}).</p>}
 
           <div className="xm-savebar">
             <button type="button" className="xm-btn xm-btn-wine" disabled={!!busy} onClick={save}>{busy === 'save' ? 'Saving…' : 'Save details'}</button>

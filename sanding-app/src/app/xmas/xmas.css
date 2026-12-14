@@ -638,3 +638,14 @@
 .xm-eyebrow-2027{margin-top:18px}
 .xm-wish-2027.is-empty{font-style:italic; opacity:.75}
 .xm-mywish-l{display:block; margin:12px 0 4px; font:500 11px/1.4 var(--sans); letter-spacing:.12em; text-transform:uppercase; opacity:.85}
+
+/* ---------------------------------------------------------------- several games */
+.xm-game-list{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+.xm-game-list .xm-game-box{margin:0 2px}
+.xm-game-no{display:block; text-align:center; font:500 10.5px/1.6 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+h3.xm-game-name{font-weight:500}
+.xm-games-edit{list-style:none; margin:0 0 12px; padding:0; display:grid; gap:14px}
+.xm-game-edit{border:1px solid var(--line); border-radius:6px; padding:10px 12px 12px}
+.xm-game-edit-h{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font:500 12px/1.4 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.xm-game-edit-tools{display:flex; gap:4px}
+.xm-game-edit-tools .xm-x:disabled{opacity:.3; cursor:default}

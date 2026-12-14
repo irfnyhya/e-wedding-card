@@ -213,25 +213,29 @@ function Plate({ src, w, h, credit }: { src: string; w: number; h: number; credi
 }
 
 /**
- * The party game. Filled in later from the organiser page; until then the section says details are coming,
- * so guests know a game is planned and where to look.
+ * The party games, in the organiser's order. Filled in later from the organiser page; until then the section says
+ * details are coming, so guests know games are planned and where to look.
  */
 function GameDetails({ d, lang, design }: { d: Details; lang: 'en' | 'ms'; design: Design }) {
   const L = TX[lang];
-  const name = d.gameName || '', when = d.gameTime || '', rules = d.gameRules || '', bring = d.gameBring || '';
-  const empty = !name && !when && !rules && !bring;
+  const games = d.games || [];
   return (
     <section className="xm-sec xm-game" data-rv aria-labelledby="xm-game-h">
-      <HollyH design={design}><span id="xm-game-h">{L.game}</span></HollyH>
-      {empty ? <p className="xm-game-soon">{L.gameSoon}</p> : (
-        <div className="xm-game-box">
-          {name && <p className="xm-game-name">{name}</p>}
-          <dl className="xm-game-facts">
-            {when && <div><dt>{L.gameTime}</dt><dd>{/^\d{2}:\d{2}$/.test(when) ? fmtTime(when, lang) : when}</dd></div>}
-            {rules && <div><dt>{L.gameRules}</dt><dd className="xm-game-rules">{rules}</dd></div>}
-            {bring && <div><dt>{L.gameBring}</dt><dd>{bring}</dd></div>}
-          </dl>
-        </div>
+      <HollyH design={design}><span id="xm-game-h">{games.length > 1 ? L.games : L.game}</span></HollyH>
+      {games.length === 0 ? <p className="xm-game-soon">{L.gameSoon}</p> : (
+        <ol className="xm-game-list">
+          {games.map((g, i) => (
+            <li key={i} className="xm-game-box">
+              {games.length > 1 && <span className="xm-game-no">{L.gameNo(i + 1)}</span>}
+              <h3 className="xm-game-name">{g.name || L.gameNo(i + 1)}</h3>
+              <dl className="xm-game-facts">
+                {g.time && <div><dt>{L.gameTime}</dt><dd>{/^\d{2}:\d{2}$/.test(g.time) ? fmtTime(g.time, lang) : g.time}</dd></div>}
+                {g.rules && <div><dt>{L.gameRules}</dt><dd className="xm-game-rules">{g.rules}</dd></div>}
+                {g.bring && <div><dt>{L.gameBring}</dt><dd>{g.bring}</dd></div>}
+              </dl>
+            </li>
+          ))}
+        </ol>
       )}
     </section>
   );

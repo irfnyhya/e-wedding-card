@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   drawCycle, isValidDraw, cycleLength, shuffle, memoryStore, createEvent, signup, publicView, organiserView,
-  organiserDraw, saveDetails, removeMember, resetSanta, reveal, updateMyWish, updateMyWish2027, songEmbed, cleanDetails, rsvpClosed, TOKEN_RE, hashKey,
+  organiserDraw, saveDetails, removeMember, resetSanta, reveal, updateMyWish, updateMyWish2027, songEmbed, cleanDetails, rsvpClosed, TOKEN_RE, hashKey, gamesOf, MAX_GAMES,
 } from '../src/lib/santa/core.ts';
 
 const ids = (n) => Array.from({ length: n }, (_, i) => `p${i}`);
@@ -247,27 +247,52 @@ test('designs: old cards stay Christmas, the organiser can switch, unknown value
   assert.equal((await reveal(store, tokens[0])).event.design, 'festive', 'the private Secret Santa page follows the design');
 });
 
-test('game details: optional, empty on old cards, saved from the organiser page, shown to guests', async () => {
-  const fresh = cleanDetails({});
-  for (const k of ['gameName', 'gameTime', 'gameRules', 'gameBring']) assert.equal(fresh[k], '', `${k} starts empty`);
-  const old = { ...cleanDetails({ title: 'Team Christmas Celebration', budget: 'RM50' }) };
-  for (const k of ['gameName', 'gameTime', 'gameRules', 'gameBring']) delete old[k];
+test('games: optional list, cleaned and capped, saved from the organiser page, shown to guests in order', async () => {
+  assert.deepEqual(cleanDetails({}).games, [], 'no games until someone adds one');
+  const old = { ...cleanDetails({ title: 'Team Christmas Celebration', budget: 'RM50' }) }; delete old.games;
   const resaved = cleanDetails({ venue: 'Office' }, old);
-  assert.equal(resaved.gameName, '', 'a card saved before games existed gets empty game fields, not undefined');
+  assert.deepEqual(resaved.games, [], 'a card saved before games existed gets an empty list');
   assert.equal(resaved.title, 'Team Christmas Celebration'); assert.equal(resaved.budget, 'RM50', 'nothing else is lost');
-  const g = cleanDetails({ gameName: '  Christmas   Pictionary ', gameTime: '14:00', gameRules: 'Two teams.\nDraw, no words.\u0007', gameBring: 'Your phone' });
-  assert.equal(g.gameName, 'Christmas Pictionary');
-  assert.equal(g.gameRules, 'Two teams.\nDraw, no words.', 'rules keep their line breaks and lose control characters');
-  assert.equal(cleanDetails({ gameRules: 'x'.repeat(2000) }).gameRules.length, 800, 'rules are capped');
-  assert.equal(cleanDetails({ gameName: 'y'.repeat(200) }).gameName.length, 80);
+  const g = cleanDetails({ games: [
+    { name: '  Christmas   Pictionary ', time: '14:00', rules: 'Two teams.\nDraw, no words.\u0007', bring: 'Your phone' },
+    { name: '', time: '', rules: '', bring: '' },                        // blank rows are dropped
+    { name: 'Gift Bingo', rules: 'x'.repeat(2000), extra: 'ignored' },
+    'not a game',
+  ] }).games;
+  assert.equal(g.length, 2);
+  assert.deepEqual(g[0], { name: 'Christmas Pictionary', time: '14:00', rules: 'Two teams.\nDraw, no words.', bring: 'Your phone' });
+  assert.equal(g[1].rules.length, 800, 'rules are capped'); assert.ok(!('extra' in g[1]));
+  const many = Array.from({ length: 10 }, (_, i) => ({ name: `G${i}` }));
+  assert.equal(cleanDetails({ games: many }).games.length, MAX_GAMES, `at most ${MAX_GAMES} games`);
   const { store, key, id } = await party(2);
-  await saveDetails(store, key, { details: { gameName: 'Gift Bingo', gameRules: 'Mark a square when…' } });
+  await saveDetails(store, key, { details: { games: [{ name: 'Gift Bingo' }, { name: 'Pictionary', time: '2 pm' }] } });
   await saveDetails(store, key, { details: { design: 'newyear' } });
   const pub = await publicView(store, id, day);
-  assert.equal(pub.details.gameName, 'Gift Bingo', 'guests see the game; switching design keeps it');
-  assert.equal(pub.details.gameRules, 'Mark a square when…');
-  await saveDetails(store, key, { details: { gameName: '', gameRules: '' } });
-  assert.equal((await publicView(store, id, day)).details.gameName, '', 'clearing the game goes back to "coming soon"');
+  assert.deepEqual(pub.details.games.map((x) => x.name), ['Gift Bingo', 'Pictionary'], 'guests see every game in order; switching design keeps them');
+  await saveDetails(store, key, { details: { games: [{ name: 'Pictionary', time: '2 pm' }, { name: 'Gift Bingo' }] } });
+  assert.deepEqual((await publicView(store, id, day)).details.games.map((x) => x.name), ['Pictionary', 'Gift Bingo'], 'reordered');
+  await saveDetails(store, key, { details: { games: [] } });
+  assert.deepEqual((await publicView(store, id, day)).details.games, [], 'removing every game goes back to "coming soon"');
+});
+
+test('games: a card that saved one game before the list existed keeps it as game 1', async () => {
+  const { store, key, id } = await party(0);
+  const ev = store.data.events.find((e) => e.id === id);
+  delete ev.details.games;                                          // what the single-game version stored
+  Object.assign(ev.details, { gameName: 'Christmas Pictionary', gameTime: '14:00', gameRules: 'Two teams.\nDraw.', gameBring: 'A pen' });
+  const want = [{ name: 'Christmas Pictionary', time: '14:00', rules: 'Two teams.\nDraw.', bring: 'A pen' }];
+  assert.deepEqual((await publicView(store, id, day)).details.games, want, 'the card shows it before anyone re-saves');
+  const org = await organiserView(store, key);
+  assert.deepEqual(org.details.games, want, 'the organiser form starts with it as game 1');
+  assert.ok(!('gameName' in org.details), 'the old fields are not sent to pages');
+  await saveDetails(store, key, { details: { title: 'Lunch' } });
+  const saved = store.data.events.find((e) => e.id === id).details;
+  assert.deepEqual(saved.games, want, 'saving other details moves it into the list');
+  assert.ok(!('gameName' in saved), 'and the old single-game fields are gone from storage');
+  await saveDetails(store, key, { details: { games: [...want, { name: 'Gift Bingo' }] } });
+  assert.deepEqual((await publicView(store, id, day)).details.games.map((x) => x.name), ['Christmas Pictionary', 'Gift Bingo'], 'then a second game can be added');
+  // the Supabase store merges DEFAULT_DETAILS (games: []) over old rows; the old game must still win
+  assert.deepEqual(gamesOf({ ...cleanDetails({}), games: [], gameName: 'Old one' }).map((x) => x.name), ['Old one']);
 });
 
 test('wish for 2027: required to join, seen by your Santa and yourself, never by the organiser', async () => {
