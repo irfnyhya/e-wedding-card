@@ -191,35 +191,49 @@ function ForestArt({ cabin, mirror = false }: { cabin: boolean; mirror?: boolean
       </g>}
       {front}
       <path d="M0 186Q120 174 260 184T520 182Q600 176 680 182T940 184T1200 178V220H0Z" fill="#eef3ef" />
-      {cabin && <Gathering />}
       <path d="M0 200Q200 192 420 200T820 198T1200 196V220H0Z" fill="#dfe8e3" />
+      {cabin && <Gathering />}
     </svg>
   );
 }
 
-/** A few friends gathered outside the house in the window light: flat silhouettes, some in hijab, one child. */
+/** Friends gathered on the snow outside the house, swapping gifts in the window light:
+ *  flat silhouettes (some in hijab, one child) with sunshine-gold presents so the exchange reads at a glance. */
 function Gathering() {
   const ink = '#2a1018';
-  // base y is where the feet meet the snow; s scales the figure (1 = adult)
-  const man = (x: number, s = 1) => (
-    <g transform={`translate(${x} 189) scale(${s})`}>
-      <circle cx="0" cy="-26.5" r="3.9" fill={ink} />
-      <path d="M-5.6-20.6Q0-22.4 5.6-20.6Q7.2-11 6.2-1H1.2V-9H-1.2V-1H-6.2Q-7.2-11-5.6-20.6Z" fill={ink} />
+  const G = 206; // feet on the bright snow
+  const gift = (cx: number, cy: number, w = 9, key?: string) => (
+    <g key={key}>
+      <rect x={cx - w / 2} y={cy - w * 0.45} width={w} height={w * 0.9} rx=".8" fill="#fade85" stroke="#752329" strokeWidth=".7" />
+      <path d={`M${cx} ${cy - w * 0.45}V${cy + w * 0.45}M${cx - w / 2} ${cy}H${cx + w / 2}`} stroke="#752329" strokeWidth="1.3" />
+      <path d={`M${cx} ${cy - w * 0.45}q-3-3.4-4.4-.6q1.6 1.4 4.4.6q3-3.4 4.4-.6q-1.6 1.4-4.4.6`} fill="#752329" />
     </g>
   );
-  const hijab = (x: number, s = 1) => (
-    <g transform={`translate(${x} 189) scale(${s})`}>
-      <circle cx="0" cy="-26.2" r="4.3" fill={ink} />
-      <path d="M-4.3-25.4Q-4.6-21.4-6.4-19.6Q-8.2-10-7.8-1H7.8Q8.2-10 6.4-19.6Q4.6-21.4 4.3-25.4Z" fill={ink} />
+  // one figure; arm: -1 / 1 reaches left / right; holds: a present in that hand
+  // a thin warm rim (the house light) keeps heads readable against the dark trees
+  const person = (x: number, s: number, kind: 'man' | 'hijab', arm = 0, holds = false) => (
+    <g transform={`translate(${x} ${G}) scale(${s})`} stroke="#ffd98a" strokeOpacity=".6" strokeWidth=".75" strokeLinejoin="round">
+      {kind === 'man' ? <>
+        <circle cx="0" cy="-26.5" r="3.9" fill={ink} />
+        <path d="M-5.6-20.6Q0-22.4 5.6-20.6Q7.2-11 6.2-1H1.2V-9H-1.2V-1H-6.2Q-7.2-11-5.6-20.6Z" fill={ink} />
+      </> : <>
+        <circle cx="0" cy="-26.2" r="4.3" fill={ink} />
+        <path d="M-4.3-25.4Q-4.6-21.4-6.4-19.6Q-8.2-10-7.8-1H7.8Q8.2-10 6.4-19.6Q4.6-21.4 4.3-25.4Z" fill={ink} />
+      </>}
+      {arm !== 0 && <path d={`M${arm * 4.6}-18.4L${arm * 11.5}-13.6`} stroke={ink} strokeOpacity="1" strokeWidth="2.6" strokeLinecap="round" />}
+      {holds && gift(arm * 14.6, -13.4, 8.4)}
     </g>
   );
   return (
     <g aria-hidden="true">
       {/* warm light from the door and windows spilling on the snow */}
-      <ellipse cx="600" cy="190" rx="170" ry="10" fill="#ffd76a" opacity=".2" />
-      <ellipse cx="600" cy="188" rx="46" ry="5" fill="#ffe7a0" opacity=".35" />
-      {hijab(474, 1.45)}{man(497, 1.52)}{hijab(518, 1.38)}
-      {man(684, 1.5)}{hijab(706, 1.45)}{man(724, 0.98)}{hijab(744, 1.42)}
+      <ellipse cx="600" cy="204" rx="200" ry="11" fill="#ffd76a" opacity=".22" />
+      <ellipse cx="600" cy="196" rx="52" ry="6" fill="#ffe7a0" opacity=".35" />
+      {/* left: one hands a present over, a child brings another */}
+      {person(456, 1.95, 'hijab', 1, true)}{person(514, 1.95, 'man', -1)}{person(540, 1.3, 'man', 1, true)}
+      {/* right: another exchange, and presents waiting on the snow */}
+      {person(664, 1.95, 'man', 1, true)}{person(722, 1.9, 'hijab', -1)}{person(756, 1.95, 'hijab')}
+      {gift(784, G - 4, 10, 'g1')}{gift(795, G - 3.6, 8, 'g2')}
     </g>
   );
 }

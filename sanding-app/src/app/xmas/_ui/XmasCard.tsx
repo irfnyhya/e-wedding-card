@@ -18,8 +18,8 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
   // "Are you in Malaysia?": the answer is kept on this phone; online guests see the meeting link where the venue was
   const [where, setWhereState] = useState<'my' | 'away' | null>(null);
   const [whereRead, setWhereRead] = useState(false); // the saved answer has been looked up (avoids a flash of the question)
-  useEffect(() => { try { const w = localStorage.getItem('xm-where-' + v.id); if (w === 'my' || w === 'away') setWhereState(w); } catch {} setWhereRead(true); }, [v.id]); // eslint-disable-line react-hooks/set-state-in-effect
-  const setWhere = (w: 'my' | 'away') => { setWhereState(w); try { localStorage.setItem('xm-where-' + v.id, w); } catch {} };
+  useEffect(() => { try { const w = localStorage.getItem('xm-where2-' + v.id); if (w === 'my' || w === 'away') setWhereState(w); } catch {} setWhereRead(true); }, [v.id]); // eslint-disable-line react-hooks/set-state-in-effect
+  const setWhere = (w: 'my' | 'away') => { setWhereState(w); try { localStorage.setItem('xm-where2-' + v.id, w); } catch {} };
   const ask = !!v.details.askWhere;
   const away = ask && where === 'away';
   const meetOk = !!v.details.meetUrl && /^https:\/\//.test(v.details.meetUrl);
