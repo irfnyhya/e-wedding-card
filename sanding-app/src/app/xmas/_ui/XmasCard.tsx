@@ -13,9 +13,16 @@ export type CardView = {
 };
 
 export default function XmasCard({ v, embed, preview = false }: { v: CardView; embed: { kind: string; src: string } | null; preview?: boolean }) {
-  const d = v.details;
-  const [lang, setLang] = useLang(d.lang);
+  const [lang, setLang] = useLang(v.details.lang);
   const L = TX[lang];
+  // "Are you in Malaysia?": the answer is kept on this phone; online guests see the meeting link where the venue was
+  const [where, setWhereState] = useState<'my' | 'away' | null>(null);
+  useEffect(() => { try { const w = localStorage.getItem('xm-where-' + v.id); if (w === 'my' || w === 'away') setWhereState(w); } catch {} }, [v.id]); // eslint-disable-line react-hooks/set-state-in-effect
+  const setWhere = (w: 'my' | 'away') => { setWhereState(w); try { localStorage.setItem('xm-where-' + v.id, w); } catch {} };
+  const ask = !!v.details.askWhere;
+  const away = ask && where === 'away';
+  const meetOk = !!v.details.meetUrl && /^https:\/\//.test(v.details.meetUrl);
+  const d = away ? { ...v.details, venue: L.online, address: meetOk ? v.details.meetUrl : '', mapUrl: '' } : v.details;
   const time = [fmtTime(d.start, lang), fmtTime(d.end, lang)].filter(Boolean).join(' – ');
   const cal = gcalUrl(d);
   const [opened, setOpened] = useState(preview);
@@ -32,6 +39,18 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
       {xm && <Snow />}
       {ny && <><Fireworks /><Snow gold density={0.45} /></>}
       <LangToggle lang={lang} set={setLang} />
+      {ask && opened && !where && !preview && (
+        <div className="xm-where" role="dialog" aria-modal="true" aria-labelledby="xm-where-h">
+          <div className="xm-where-card">
+            <h2 id="xm-where-h" className="xm-where-h">{L.where}</h2>
+            <p className="xm-where-lead">{L.whereLead}</p>
+            <div className="xm-where-btns">
+              <button type="button" className="xm-btn xm-btn-wine" onClick={() => setWhere('my')} autoFocus>{L.whereYes}</button>
+              <button type="button" className="xm-btn xm-btn-quiet" onClick={() => setWhere('away')}>{L.whereNo}</button>
+            </div>
+          </div>
+        </div>
+      )}
       {music.enabled && opened && <MusicButton playing={music.playing} wanted={music.wanted} onToggle={music.toggle} lang={lang} />}
       {xm && <Baubles ready={opened} />}
       <main className="xm-main">
@@ -65,13 +84,19 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
           <dl className="xm-facts">
             {d.date && <div data-rv><dt><Ico k="date" />{L.date}</dt><dd>{fmtDate(d.date, lang)}</dd></div>}
             {time && <div data-rv><dt><Ico k="time" />{L.time}</dt><dd>{time}</dd></div>}
-            {d.venue && (
+            {away ? (
+              <div data-rv><dt><Ico k="venue" />{L.venue}</dt><dd>{L.online}
+                {!meetOk && <span className="xm-addr">{L.meetSoon}</span>}</dd></div>
+            ) : d.venue && (
               <div data-rv><dt><Ico k="venue" />{L.venue}</dt><dd>{d.venue}{d.address && <span className="xm-addr">{d.address}</span>}
                 {d.mapUrl && <a className="xm-link" href={d.mapUrl} target="_blank" rel="noopener noreferrer">{L.openMap} ↗</a>}</dd></div>
             )}
             {d.dress && <div data-rv><dt><Ico k="dress" />{L.dress}</dt><dd>{d.dress}</dd></div>}
           </dl>
-          {d.meetUrl && /^https:\/\//.test(d.meetUrl) && (
+          {ask && where && (
+            <p className="xm-where-switch" data-rv><button type="button" className="xm-linkbtn" onClick={() => setWhere(away ? 'my' : 'away')}>{away ? L.toPhysical : L.toOnline}</button></p>
+          )}
+          {(!ask || away) && meetOk && (
             <p className="xm-meet" data-rv>
               <a className="xm-btn xm-btn-wine" href={d.meetUrl} target="_blank" rel="noopener noreferrer">{L.meet} ↗</a>
               <span className="xm-meet-note">{L.meetNote}</span>

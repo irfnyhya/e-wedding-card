@@ -351,3 +351,18 @@ test('itinerary: new cards include prize giving; saved itineraries are left as t
   const saved = cleanDetails({ itinerary: [{ time: '12:00', item: 'Arrival & lunch' }] });
   assert.deepEqual(cleanDetails({ title: 'x' }, saved).itinerary, [{ time: '12:00', item: 'Arrival & lunch' }], 'an existing card keeps its own list');
 });
+
+test('askWhere: off by default and on old cards, only true turns it on, kept across other saves', async () => {
+  assert.equal(cleanDetails({}).askWhere, false);
+  const old = cleanDetails({ title: 'Lunch' }); delete old.askWhere;
+  assert.equal(cleanDetails({ venue: 'TBC' }, old).askWhere, false, 'a card saved before the question existed does not ask');
+  assert.equal(cleanDetails({ askWhere: 'yes' }).askWhere, false, 'only a real true switches it on');
+  const { store, key, id } = await party(0);
+  await saveDetails(store, key, { details: { askWhere: true, meetUrl: 'https://meet.google.com/abc-defg-hij' } });
+  await saveDetails(store, key, { details: { venue: 'TBC' } });
+  const pub = await publicView(store, id, day);
+  assert.equal(pub.details.askWhere, true, 'kept when other details are saved');
+  assert.equal(pub.details.meetUrl, 'https://meet.google.com/abc-defg-hij');
+  await saveDetails(store, key, { details: { askWhere: false } });
+  assert.equal((await publicView(store, id, day)).details.askWhere, false, 'can be switched off');
+});

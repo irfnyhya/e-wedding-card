@@ -225,6 +225,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
             <F label="Google Maps / Waze link (optional)"><input type="url" value={d.mapUrl} onChange={(e) => set('mapUrl', e.target.value)} placeholder="https://maps.app.goo.gl/…" /></F>
             <F label="Meeting link (optional, https only)"><input type="url" value={d.meetUrl || ''} onChange={(e) => set('meetUrl', e.target.value)} placeholder="https://meet.google.com/… or Teams / Zoom link" /></F>
             {d.meetUrl && !/^https:\/\/[^\s/]+\.[^\s]+/.test(d.meetUrl) && <p className="xm-yt-warn" role="status">Only https:// links work here; this one won’t show on the card.</p>}
+            <label className="xm-check"><input type="checkbox" checked={!!d.askWhere} onChange={(e) => set('askWhere', e.target.checked)} /> Ask guests “Are you in Malaysia?” when they open the card. Yes shows the venue; no shows the online invitation with the meeting link instead.</label>
             <F label="Dress code"><input value={d.dress} maxLength={120} onChange={(e) => set('dress', e.target.value)} /></F>
             <F label="Song: Spotify or YouTube link"><input type="url" value={d.song} onChange={(e) => set('song', e.target.value)} placeholder="https://open.spotify.com/track/… or https://youtu.be/…" /></F>
             <label className="xm-check"><input type="checkbox" checked={d.music !== false} onChange={(e) => set('music', e.target.checked)} /> Background music when the guest opens the card</label>

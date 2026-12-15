@@ -26,6 +26,8 @@ export type Details = {
   design: Design;
   /** the party games, in order, filled in later by whoever has the organiser link; [] until then */
   games: Game[];
+  /** ask guests "Are you in Malaysia?": yes shows the venue, no shows the online invitation (meeting link). Off on older cards. */
+  askWhere: boolean;
   /** @deprecated single-game fields from before the list (commit 8b9e747); read once by gamesOf(), never written */
   gameName?: string; gameTime?: string; gameRules?: string; gameBring?: string;
   /** optional online meeting link (Meet, Teams, Zoom…), https only, shown on the card as a button */
@@ -164,7 +166,7 @@ export const DEFAULT_DETAILS: Details = {
     { time: '15:00', item: 'Photos & goodbye' },
   ],
   song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en', design: 'xmas',
-  games: [], meetUrl: '',
+  games: [], meetUrl: '', askWhere: false,
 };
 
 /** A YouTube watch / youtu.be / shorts / embed / music.youtube.com link with an 11-character video id. */
@@ -189,6 +191,7 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
     design: (DESIGNS as readonly unknown[]).includes(r.design) ? (r.design as Design) : base.design || 'xmas',
     // a list sent from the organiser page wins; otherwise keep what was saved (an old single game becomes game 1)
     games: 'games' in r ? cleanGames(r.games) : gamesOf(base),
+    askWhere: pick('askWhere', (v) => v === true) ?? false,
     meetUrl: pick('meetUrl', httpsUrl) ?? '',
   };
 }
