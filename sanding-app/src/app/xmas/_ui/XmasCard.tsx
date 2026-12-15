@@ -147,6 +147,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
 
 function SantaSignup({ v, lang, preview, design }: { v: CardView; lang: 'en' | 'ms'; preview: boolean; design: Design }) {
   const L = TX[lang];
+  const theme = v.details.hintMode === 'theme';
   const [name, setName] = useState(''), [wish, setWish] = useState(''), [wish2027, setWish2027] = useState('');
   const [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const [mine, setMine] = useState<{ token: string; name: string } | null>(null);
@@ -197,8 +198,9 @@ function SantaSignup({ v, lang, preview, design }: { v: CardView; lang: 'en' | '
           <form onSubmit={submit} className="xm-form">
             <label className="xm-field"><span>{L.name}</span>
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} required minLength={2} placeholder={L.namePh} autoComplete="name" /></label>
-            <label className="xm-field"><span>{L.wish}</span>
-              <textarea value={wish} onChange={(e) => setWish(e.target.value)} maxLength={300} rows={3} placeholder={L.wishPh} /></label>
+            <label className="xm-field"><span>{theme ? L.theme.wish : L.wish}</span>
+              <textarea value={wish} onChange={(e) => setWish(e.target.value)} maxLength={300} rows={theme ? 2 : 3} placeholder={theme ? L.theme.wishPh : L.wishPh} />
+              {theme && <small className="xm-field-note">{L.theme.wishNote}</small>}</label>
             <label className="xm-field"><span>{L.wish2027}</span>
               <textarea value={wish2027} onChange={(e) => setWish2027(e.target.value)} maxLength={300} rows={2} required minLength={2} placeholder={L.wish2027Ph} />
               <small className="xm-field-note">{L.wish2027Note}</small></label>

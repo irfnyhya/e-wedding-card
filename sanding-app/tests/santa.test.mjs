@@ -366,3 +366,16 @@ test('askWhere: off by default and on old cards, only true turns it on, kept acr
   await saveDetails(store, key, { details: { askWhere: false } });
   assert.equal((await publicView(store, id, day)).details.askWhere, false, 'can be switched off');
 });
+
+test('hintMode: wishlist by default and on old cards; theme only when set, and the Santa page knows it', async () => {
+  assert.equal(cleanDetails({}).hintMode, 'wish');
+  const old = cleanDetails({ title: 'Lunch' }); delete old.hintMode;
+  assert.equal(cleanDetails({ venue: 'TBC' }, old).hintMode, 'wish', 'cards saved before this keep the wishlist wording');
+  assert.equal(cleanDetails({ hintMode: 'anything' }).hintMode, 'wish');
+  const { store, key, id } = await party(2);
+  await saveDetails(store, key, { details: { hintMode: 'theme' } });
+  await saveDetails(store, key, { details: { venue: 'TBC' } });
+  assert.equal((await publicView(store, id, day)).details.hintMode, 'theme', 'kept across other saves');
+  const tok = store.data.members.find((m) => m.eventId === id).token;
+  assert.equal((await reveal(store, tok)).event.hintMode, 'theme', 'the Secret Santa page gets it too');
+});

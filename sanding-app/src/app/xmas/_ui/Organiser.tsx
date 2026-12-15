@@ -241,6 +241,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
               <F label="Card language"><select value={d.lang} onChange={(e) => set('lang', e.target.value as Lang)}><option value="en">English</option><option value="ms">Bahasa Melayu</option></select></F>
             </div>
             <label className="xm-check"><input type="checkbox" checked={autoDraw} onChange={(e) => setAutoDraw(e.target.checked)} /> Draw by itself when the headcount is reached</label>
+            <label className="xm-check"><input type="checkbox" checked={d.hintMode === 'theme'} onChange={(e) => set('hintMode', e.target.checked ? 'theme' : 'wish')} /> Ask for an interest or theme instead of a wishlist (e.g. travel, coffee). The Secret Santa picks a related gift.</label>
             <F label="A note for guests (optional)"><textarea rows={2} maxLength={400} value={d.note} onChange={(e) => set('note', e.target.value)} /></F>
           </div>
 

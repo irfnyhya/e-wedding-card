@@ -53,13 +53,12 @@ export function Intro({ title, lang, onOpen, design = 'xmas' }: { title: string;
         <img className="xm-intro-holly xm-intro-holly-l" src="/assets/xmas/pd-prang-holly.webp" alt="" aria-hidden="true" />
       </>}
       <div className="xm-intro-stage">
-        {design === 'newyear' ? <DecoFan className="xm-intro-fan" /> : design === 'festive' ? <RibbonBow className="xm-intro-bow" />
-          : <p className="xm-intro-kicker"><span />{lang === 'ms' ? 'Jemputan istimewa' : 'A little invitation'}<span /></p>}
+        {design === 'newyear' ? <DecoFan className="xm-intro-fan" /> : design === 'festive' ? <RibbonBow className="xm-intro-bow" /> : null}
         <SealedEnvelope seal={design} className={'xm-env-' + design} open={stage !== 'shut'} onOpen={open} label={lang === 'ms' ? 'Buka jemputan' : 'Open the invitation'}>
           <span className="xm-env-letter-script">{design === 'newyear' ? (lang === 'ms' ? 'Tahun Baru 2027' : 'Happy New Year') : design === 'festive' ? (lang === 'ms' ? 'Salam perayaan' : 'Season’s Greetings') : lang === 'ms' ? 'Jemputan' : 'You’re invited'}</span>
           <span className="xm-env-letter-title">{title}</span>
         </SealedEnvelope>
-        <p className="xm-intro-hint">{lang === 'ms' ? 'Tekan cop lilin untuk buka' : 'Break the wax seal to open'}</p>
+        <p className="xm-intro-hint">{lang === 'ms' ? 'Tekan cop untuk buka' : 'Tap the seal to open'}</p>
       </div>
       {design === 'xmas' && <Forest className="xm-intro-forest" />}
     </div>

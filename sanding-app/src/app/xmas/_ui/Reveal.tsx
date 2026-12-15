@@ -9,12 +9,13 @@ import { designOf, Fireworks } from './themes';
 
 export type RevealView = {
   me: { name: string; wish: string; wish2027?: string }; receiver: { name: string; wish: string; wish2027?: string } | null; drawn: boolean; redrawn: boolean;
-  event: { id: string; title: string; date: string; start: string; end: string; venue: string; budget: string; lang: Lang; design?: string };
+  event: { id: string; title: string; date: string; start: string; end: string; venue: string; budget: string; lang: Lang; design?: string; hintMode?: 'wish' | 'theme' };
 };
 
 export default function Reveal({ r, token }: { r: RevealView | null; token: string }) {
   const [lang, setLang] = useLang(r?.event.lang || 'en');
-  const L = TX[lang];
+  const L0 = TX[lang];
+  const L = r?.event.hintMode === 'theme' ? { ...L0, ...L0.theme } : L0;
   const [open, setOpen] = useState(false);
 
   if (!r) {
@@ -47,7 +48,7 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
                 <span className="xm-env-letter-name">{open ? r.receiver.name : ''}</span>
                 <Sprig />
               </SealedEnvelope>
-              {!open && <p className="xm-intro-hint xm-reveal-hint">{lang === 'ms' ? 'Tekan cop lilin untuk buka' : 'Break the wax seal to open'}</p>}
+              {!open && <p className="xm-intro-hint xm-reveal-hint">{lang === 'ms' ? 'Tekan cop untuk buka' : 'Tap the seal to open'}</p>}
               {open && (
                 <div className="xm-wishcard">
                   <svg className="xm-wc-holly" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.15} r={-35} /></svg>
@@ -75,7 +76,7 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
               <p className="xm-small xm-light">{L.notYetLead}</p>
             </>
           )}
-          <MyWish token={token} initial={r.me.wish} initial2027={r.me.wish2027 || ''} lang={lang} />
+          <MyWish token={token} initial={r.me.wish} initial2027={r.me.wish2027 || ''} lang={lang} theme={r.event.hintMode === 'theme'} />
           <a className="xm-link xm-link-light" href={`/xmas/${e.id}`}>{L.seeCard} →</a>
         </div>
       </main>
@@ -87,8 +88,8 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
   );
 }
 
-function MyWish({ token, initial, initial2027, lang }: { token: string; initial: string; initial2027: string; lang: Lang }) {
-  const L = TX[lang];
+function MyWish({ token, initial, initial2027, lang, theme }: { token: string; initial: string; initial2027: string; lang: Lang; theme: boolean }) {
+  const L = theme ? { ...TX[lang], ...TX[lang].theme } : TX[lang];
   const [wish, setWish] = useState(initial), [w27, setW27] = useState(initial2027), [state, setState] = useState<'' | 'busy' | 'ok' | 'err'>('');
   async function save() {
     setState('busy');

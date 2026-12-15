@@ -7,6 +7,9 @@ export const TX = {
     itinerary: 'Itinerary', song: 'Our song for the party', openMap: 'Open in Maps', rsvpBy: 'Kindly sign up by',
     addCal: 'Add to calendar',
     meet: 'Join the online meeting', meetNote: 'For anyone joining from afar',
+    // cards set to ask for an interest or theme instead of a wishlist
+    theme: { wish: 'Gift hint (your interest or theme)', wishPh: 'e.g. travel, coffee, gaming, plants', wishNote: 'Your Secret Santa picks a gift around this.',
+      theirWish: 'Their interest or theme', noWish: 'No theme given. Something thoughtful within budget will do!', myWish: 'Your interest or theme (what your Secret Santa sees)' },
     where: 'Are you in Malaysia?', whereLead: 'So we can show you the right invitation.', whereYes: 'Yes, I’m in Malaysia', whereNo: 'No, I’ll join online',
     online: 'Online', meetSoon: 'The meeting link will be shared here soon.',
     toOnline: 'Not in Malaysia? See the online invitation', toPhysical: 'In Malaysia? See the invitation with the venue',
@@ -41,6 +44,8 @@ export const TX = {
     itinerary: 'Aturcara', song: 'Lagu untuk majlis', openMap: 'Buka di Maps', rsvpBy: 'Sila daftar sebelum',
     addCal: 'Tambah ke kalendar',
     meet: 'Sertai mesyuarat dalam talian', meetNote: 'Untuk yang sertai dari jauh',
+    theme: { wish: 'Petunjuk hadiah (minat atau tema anda)', wishPh: 'cth. melancong, kopi, permainan video, pokok', wishNote: 'Secret Santa anda pilih hadiah berkaitan.',
+      theirWish: 'Minat atau tema mereka', noWish: 'Tiada tema diberi. Hadiah yang bermakna dalam bajet pun sudah cukup!', myWish: 'Minat atau tema anda (yang Secret Santa anda nampak)' },
     where: 'Anda berada di Malaysia?', whereLead: 'Supaya kami tunjukkan jemputan yang betul.', whereYes: 'Ya, saya di Malaysia', whereNo: 'Tidak, saya sertai dalam talian',
     online: 'Dalam talian', meetSoon: 'Pautan mesyuarat akan dikongsi di sini tidak lama lagi.',
     toOnline: 'Bukan di Malaysia? Lihat jemputan dalam talian', toPhysical: 'Di Malaysia? Lihat jemputan dengan tempat',
