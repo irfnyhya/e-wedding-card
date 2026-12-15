@@ -165,9 +165,13 @@ function ForestArt({ cabin, mirror = false }: { cabin: boolean; mirror?: boolean
     return <g key={key}>{parts}</g>;
   };
   const back: React.ReactNode[] = [], front: React.ReactNode[] = [];
-  for (let x = 10; x < 1200; x += 30 + r() * 26) back.push(tree(x, 168, 52 + r() * 46, '#4d1c29', false, 'b' + x.toFixed(0)));
-  for (let x = 24; x < 1200; x += 58 + r() * 40) {
-    if (cabin && x > 545 && x < 655) continue;
+  // about half as many trees as before, with open ground around the house
+  for (let x = 10; x < 1200; x += 60 + r() * 52) {
+    if (cabin && x > 470 && x < 730) continue;
+    back.push(tree(x, 168, 52 + r() * 46, '#4d1c29', false, 'b' + x.toFixed(0)));
+  }
+  for (let x = 24; x < 1200; x += 116 + r() * 80) {
+    if (cabin && x > 400 && x < 800) continue;
     front.push(tree(x, 182, 86 + r() * 70, '#270e15', true, 'f' + x.toFixed(0)));
   }
   return (
@@ -187,8 +191,36 @@ function ForestArt({ cabin, mirror = false }: { cabin: boolean; mirror?: boolean
       </g>}
       {front}
       <path d="M0 186Q120 174 260 184T520 182Q600 176 680 182T940 184T1200 178V220H0Z" fill="#eef3ef" />
+      {cabin && <Gathering />}
       <path d="M0 200Q200 192 420 200T820 198T1200 196V220H0Z" fill="#dfe8e3" />
     </svg>
+  );
+}
+
+/** A few friends gathered outside the house in the window light: flat silhouettes, some in hijab, one child. */
+function Gathering() {
+  const ink = '#2a1018';
+  // base y is where the feet meet the snow; s scales the figure (1 = adult)
+  const man = (x: number, s = 1) => (
+    <g transform={`translate(${x} 189) scale(${s})`}>
+      <circle cx="0" cy="-26.5" r="3.9" fill={ink} />
+      <path d="M-5.6-20.6Q0-22.4 5.6-20.6Q7.2-11 6.2-1H1.2V-9H-1.2V-1H-6.2Q-7.2-11-5.6-20.6Z" fill={ink} />
+    </g>
+  );
+  const hijab = (x: number, s = 1) => (
+    <g transform={`translate(${x} 189) scale(${s})`}>
+      <circle cx="0" cy="-26.2" r="4.3" fill={ink} />
+      <path d="M-4.3-25.4Q-4.6-21.4-6.4-19.6Q-8.2-10-7.8-1H7.8Q8.2-10 6.4-19.6Q4.6-21.4 4.3-25.4Z" fill={ink} />
+    </g>
+  );
+  return (
+    <g aria-hidden="true">
+      {/* warm light from the door and windows spilling on the snow */}
+      <ellipse cx="600" cy="190" rx="170" ry="10" fill="#ffd76a" opacity=".2" />
+      <ellipse cx="600" cy="188" rx="46" ry="5" fill="#ffe7a0" opacity=".35" />
+      {hijab(474, 1.45)}{man(497, 1.52)}{hijab(518, 1.38)}
+      {man(684, 1.5)}{hijab(706, 1.45)}{man(724, 0.98)}{hijab(744, 1.42)}
+    </g>
   );
 }
 

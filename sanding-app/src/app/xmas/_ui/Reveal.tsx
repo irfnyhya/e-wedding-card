@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { fmtDate, fmtTime, TX, type Lang } from '@/lib/santa/text';
+import { endTitleOf, fmtDate, fmtTime, TX, type Lang } from '@/lib/santa/text';
 import { LangToggle, Snow, Sprig, Star, useLang } from './bits';
 import { SealedEnvelope } from './envelope';
 import { DecorDefs, Forest, Garland, HollyG, Ico, Snowflake } from './decor';
@@ -9,7 +9,7 @@ import { designOf, Fireworks } from './themes';
 
 export type RevealView = {
   me: { name: string; wish: string; wish2027?: string }; receiver: { name: string; wish: string; wish2027?: string } | null; drawn: boolean; redrawn: boolean;
-  event: { id: string; title: string; date: string; start: string; end: string; venue: string; budget: string; lang: Lang; design?: string; hintMode?: 'wish' | 'theme' };
+  event: { id: string; title: string; date: string; start: string; end: string; venue: string; budget: string; lang: Lang; design?: string; hintMode?: 'wish' | 'theme'; endTitle?: string };
 };
 
 export default function Reveal({ r, token }: { r: RevealView | null; token: string }) {
@@ -81,7 +81,7 @@ export default function Reveal({ r, token }: { r: RevealView | null; token: stri
         </div>
       </main>
       <footer className="xm-end" aria-hidden="true">
-        <p className="xm-end-script">{design === 'newyear' ? (lang === 'ms' ? 'Selamat Tahun Baru' : 'Cheers to 2027') : design === 'festive' ? (lang === 'ms' ? 'Salam Musim Perayaan' : 'Warmest wishes') : lang === 'ms' ? 'Selamat Hari Krismas' : 'Merry Christmas'}</p>
+        <p className="xm-end-script">{design === 'newyear' ? (lang === 'ms' ? 'Selamat Tahun Baru' : 'Cheers to 2027') : design === 'festive' ? (lang === 'ms' ? 'Salam Musim Perayaan' : 'Warmest wishes') : endTitleOf(r.event, lang)}</p>
         {design === 'xmas' && <Forest />}
       </footer>
     </div>

@@ -105,3 +105,12 @@ export function copyText(text: string) {
     document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch { /* ignore */ } ta.remove(); return true;
   }
 }
+
+/** The closing script line of the Christmas Eve design: the organiser's own words, or by default
+ *  "Happy New Year <year>" for a party in January and "Merry Christmas" otherwise. */
+export function endTitleOf(d: { endTitle?: string; date: string }, lang: Lang) {
+  if (d.endTitle) return d.endTitle;
+  const m = /^(\d{4})-01-/.exec(d.date || '');
+  if (m) return lang === 'ms' ? `Selamat Tahun Baru ${m[1]}` : `Happy New Year ${m[1]}`;
+  return lang === 'ms' ? 'Selamat Hari Krismas' : 'Merry Christmas';
+}

@@ -30,6 +30,8 @@ export type Details = {
   askWhere: boolean;
   /** what the gift hint asks for: 'wish' = hint or wishlist (default), 'theme' = an interest or theme the Santa shops around */
   hintMode: 'wish' | 'theme';
+  /** the gold script line above the forest (Christmas Eve design); '' = the default from the date (see endTitleOf) */
+  endTitle: string;
   /** @deprecated single-game fields from before the list (commit 8b9e747); read once by gamesOf(), never written */
   gameName?: string; gameTime?: string; gameRules?: string; gameBring?: string;
   /** optional online meeting link (Meet, Teams, Zoom…), https only, shown on the card as a button */
@@ -168,7 +170,7 @@ export const DEFAULT_DETAILS: Details = {
     { time: '15:00', item: 'Photos & goodbye' },
   ],
   song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en', design: 'xmas',
-  games: [], meetUrl: '', askWhere: false, hintMode: 'wish',
+  games: [], meetUrl: '', askWhere: false, hintMode: 'wish', endTitle: '',
 };
 
 /** A YouTube watch / youtu.be / shorts / embed / music.youtube.com link with an 11-character video id. */
@@ -195,6 +197,7 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
     games: 'games' in r ? cleanGames(r.games) : gamesOf(base),
     askWhere: pick('askWhere', (v) => v === true) ?? false,
     hintMode: pick('hintMode', (v) => (v === 'theme' ? 'theme' : 'wish')) ?? 'wish',
+    endTitle: pick('endTitle', (v) => oneLine(v, 40)) ?? '',
     meetUrl: pick('meetUrl', httpsUrl) ?? '',
   };
 }
@@ -345,7 +348,7 @@ export async function reveal(store: SantaStore, token: unknown) {
   const d = ev.details;
   return {
     me: { name: me.name, wish: me.wish, wish2027: me.wish2027 || '' }, receiver, drawn: !!ev.drawnAt, redrawn: ev.drawRound > 1,
-    event: { id: ev.id, title: d.title, date: d.date, start: d.start, end: d.end, venue: d.venue, budget: d.budget, lang: d.lang, design: d.design || 'xmas', hintMode: (d.hintMode === 'theme' ? 'theme' : 'wish') as 'wish' | 'theme' },
+    event: { id: ev.id, title: d.title, date: d.date, start: d.start, end: d.end, venue: d.venue, budget: d.budget, lang: d.lang, design: d.design || 'xmas', hintMode: (d.hintMode === 'theme' ? 'theme' : 'wish') as 'wish' | 'theme', endTitle: d.endTitle || '' },
   };
 }
 

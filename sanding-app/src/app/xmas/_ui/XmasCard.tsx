@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Details } from '@/lib/santa/core';
-import { fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
+import { endTitleOf, fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, Star, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
 import { MusicButton, useCardMusic } from './music';
@@ -137,7 +137,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
         <SantaSignup v={v} lang={lang} preview={preview} design={design} />
       </main>
       <footer className="xm-end" aria-hidden="true">
-        {xm && <><p className="xm-end-script">{lang === 'ms' ? 'Selamat Hari Krismas' : 'Merry Christmas'}</p><Forest /></>}
+        {xm && <><p className="xm-end-script">{endTitleOf(d, lang)}</p><Forest /></>}
         {ny && <><DecoFan className="xm-end-fan" /><p className="xm-end-script">{lang === 'ms' ? 'Selamat Tahun Baru' : 'Cheers to 2027'}</p><p className="xm-end-small">{lang === 'ms' ? 'Jumpa anda di sana' : 'See you there'}</p></>}
         {fe && <><p className="xm-end-script">{lang === 'ms' ? 'Salam Musim Perayaan' : 'Warmest wishes'}</p><p className="xm-end-small">{lang === 'ms' ? 'Krismas dan Tahun Baru 2027' : 'for Christmas and the New Year'}</p><svg className="xm-end-sprigs" viewBox="0 0 240 60" aria-hidden="true"><FestivePair /></svg></>}
       </footer>

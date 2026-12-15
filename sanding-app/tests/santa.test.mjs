@@ -379,3 +379,17 @@ test('hintMode: wishlist by default and on old cards; theme only when set, and t
   const tok = store.data.members.find((m) => m.eventId === id).token;
   assert.equal((await reveal(store, tok)).event.hintMode, 'theme', 'the Secret Santa page gets it too');
 });
+
+test('closing title: per-card text, else New Year for a January party, else Merry Christmas', async () => {
+  const { endTitleOf } = await import('../src/lib/santa/text.ts');
+  assert.equal(endTitleOf({ date: '2027-01-07' }, 'en'), 'Happy New Year 2027');
+  assert.equal(endTitleOf({ date: '2027-01-07' }, 'ms'), 'Selamat Tahun Baru 2027');
+  assert.equal(endTitleOf({ date: '2026-12-19' }, 'en'), 'Merry Christmas', 'December parties keep Merry Christmas');
+  assert.equal(endTitleOf({ date: '' }, 'en'), 'Merry Christmas');
+  assert.equal(endTitleOf({ date: '2027-01-07', endTitle: 'Selamat Bercuti' }, 'en'), 'Selamat Bercuti');
+  assert.equal(cleanDetails({}).endTitle, '');
+  const capped = cleanDetails({ endTitle: '  Happy   2027 ' + 'x'.repeat(60) }).endTitle;
+  assert.ok(capped.startsWith('Happy 2027 x') && capped.length <= 40, 'one line, capped');
+  const old = cleanDetails({}); delete old.endTitle;
+  assert.equal(cleanDetails({ venue: 'TBC' }, old).endTitle, '', 'older cards get the default');
+});

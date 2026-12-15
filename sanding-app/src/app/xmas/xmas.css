@@ -307,6 +307,7 @@
 .xm-window{animation:xm-window 4s ease-in-out infinite; filter:drop-shadow(0 0 6px #ffdc6a)}
 .xm-forest{display:flex; justify-content:center; overflow:hidden; width:100%; height:clamp(110px, min(13vw, 22vh), 230px)}
 .xm-forest > svg{flex:none; display:block; height:100%; width:auto; aspect-ratio:1200/220}
+.xm-forest > svg + svg{margin-left:-1px} /* no hairline seam between the panels */
 
 /* card: wreath on the arch, holly corners, snowflake watermarks */
 .xm-card{margin-top:58px}
@@ -550,6 +551,7 @@
 .xm-t-festive .xm-music{background:rgba(255,253,247,.92); color:var(--wine); border-color:rgba(131,37,45,.4); box-shadow:0 6px 18px rgba(96,73,20,.2)}
 .xm-t-festive .xm-music.is-on,.xm-t-festive .xm-music.is-off{background:var(--wine); color:#fffdf7; border-color:transparent}
 .xm-t-festive .xm-music:focus-visible{outline-color:var(--wine)}
+.xm-t-xmas .xm-end-script{font-size:clamp(30px, 8.6vw, 60px); padding:0 14px} /* fits 'Happy New Year 2027' on a phone */
 .xm-t-festive .xm-end-script{color:var(--wine); text-shadow:none}
 .xm-t-festive .xm-end-small{color:#826623; font-family:var(--sans); letter-spacing:.3em}
 .xm-end-sprigs{display:block; width:240px; margin:8px auto 0}

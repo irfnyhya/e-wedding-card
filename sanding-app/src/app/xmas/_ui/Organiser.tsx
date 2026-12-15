@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Design, Details, Game } from '@/lib/santa/core';
-import { fmtDate, fmtTime, type Lang } from '@/lib/santa/text';
+import { fmtDate, fmtTime, type Lang, endTitleOf } from '@/lib/santa/text';
 import { CopyBtn, Sprig, Star } from './bits';
 import { backgroundYtId } from '@/lib/santa/music-core';
 
@@ -223,6 +223,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
             <F label="Venue"><input value={d.venue} maxLength={120} onChange={(e) => set('venue', e.target.value)} /></F>
             <F label="Address (optional)"><input value={d.address} maxLength={240} onChange={(e) => set('address', e.target.value)} /></F>
             <F label="Google Maps / Waze link (optional)"><input type="url" value={d.mapUrl} onChange={(e) => set('mapUrl', e.target.value)} placeholder="https://maps.app.goo.gl/…" /></F>
+            {(d.design || 'xmas') === 'xmas' && <F label="Closing title over the forest (optional)"><input value={d.endTitle || ''} maxLength={40} onChange={(e) => set('endTitle', e.target.value)} placeholder={endTitleOf({ date: d.date }, d.lang)} /></F>}
             <F label="Meeting link (optional, https only)"><input type="url" value={d.meetUrl || ''} onChange={(e) => set('meetUrl', e.target.value)} placeholder="https://meet.google.com/… or Teams / Zoom link" /></F>
             {d.meetUrl && !/^https:\/\/[^\s/]+\.[^\s]+/.test(d.meetUrl) && <p className="xm-yt-warn" role="status">Only https:// links work here; this one won’t show on the card.</p>}
             <label className="xm-check"><input type="checkbox" checked={!!d.askWhere} onChange={(e) => set('askWhere', e.target.checked)} /> Ask guests “Are you in Malaysia?” when they open the card. Yes shows the venue; no shows the online invitation with the meeting link instead.</label>
