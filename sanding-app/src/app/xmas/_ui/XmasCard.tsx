@@ -80,7 +80,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
             {ny ? <DecoRule /> : <Sprig />}
           </div>
           {/* a real print on the card, framed like a plate in a book (public domain, The Met) */}
-          {xm && <Plate src="/assets/xmas/pd-hiroshige-kiso-snow.webp" w={1200} h={854} credit="Utagawa Hiroshige, The Kiso Mountains in Snow, 1857" />}
+          {xm && <Plate src="/assets/xmas/gifts-2027.svg" w={1200} h={854} credit="Wrapped gifts under gold New Year fireworks, 2027" source="" />}
           {ny && <Plate src="/assets/xmas/pd-kiyochika-fireworks.webp" w={1400} h={915} credit="Kobayashi Kiyochika, Fireworks at Ikenohata, 1881" />}
 
           <dl className="xm-facts">
@@ -229,14 +229,15 @@ function FestivePair() {
 }
 
 /** A public-domain print set into the card with a mount and a one-line credit. */
-function Plate({ src, w, h, credit }: { src: string; w: number; h: number; credit: string }) {
+/** source: who made the picture, shown under it; '' for the card's own illustrations (no caption) */
+function Plate({ src, w, h, credit, source = 'The Met, public domain' }: { src: string; w: number; h: number; credit: string; source?: string }) {
   return (
     <figure className="xm-plate" data-rv>
       <span className="xm-plate-mount">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={credit} width={w} height={h} loading="lazy" decoding="async" />
       </span>
-      <figcaption>{credit} · The Met, public domain</figcaption>
+      {source && <figcaption>{credit} · {source}</figcaption>}
     </figure>
   );
 }
