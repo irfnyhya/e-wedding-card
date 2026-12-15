@@ -198,7 +198,7 @@ function ForestArt({ cabin, mirror = false }: { cabin: boolean; mirror?: boolean
 }
 
 /** Friends gathered on the snow outside the house, swapping gifts in the window light:
- *  flat silhouettes (some in hijab, one child) with sunshine-gold presents so the exchange reads at a glance. */
+ *  flat stick-style silhouettes (men, women, one child) with sunshine-gold presents so the exchange reads at a glance. */
 function Gathering() {
   const ink = '#2a1018';
   const G = 206; // feet on the bright snow
@@ -210,18 +210,21 @@ function Gathering() {
     </g>
   );
   // one figure; arm: -1 / 1 reaches left / right; holds: a present in that hand
-  // a thin warm rim (the house light) keeps heads readable against the dark trees
-  const person = (x: number, s: number, kind: 'man' | 'hijab', arm = 0, holds = false) => (
+  // a thin warm rim (the house light) keeps heads readable against the dark trees.
+  // Plain stick-style people: a round head with a clear neck gap, shoulders, two legs; women wear a dress and a ponytail.
+  const person = (x: number, s: number, kind: 'man' | 'woman', arm = 0, holds = false) => (
     <g transform={`translate(${x} ${G}) scale(${s})`} stroke="#ffd98a" strokeOpacity=".6" strokeWidth=".75" strokeLinejoin="round">
       {kind === 'man' ? <>
-        <circle cx="0" cy="-26.5" r="3.9" fill={ink} />
-        <path d="M-5.6-20.6Q0-22.4 5.6-20.6Q7.2-11 6.2-1H1.2V-9H-1.2V-1H-6.2Q-7.2-11-5.6-20.6Z" fill={ink} />
+        <circle cx="0" cy="-27.4" r="3.6" fill={ink} />
+        <path d="M-4.8-21.6Q0-23 4.8-21.6L5.4-10.4H2V-.6H.4V-10H-.4V-.6H-2V-10.4H-5.4Z" fill={ink} />
       </> : <>
-        <circle cx="0" cy="-26.2" r="4.3" fill={ink} />
-        <path d="M-4.3-25.4Q-4.6-21.4-6.4-19.6Q-8.2-10-7.8-1H7.8Q8.2-10 6.4-19.6Q4.6-21.4 4.3-25.4Z" fill={ink} />
+        <circle cx="0" cy="-27.2" r="3.4" fill={ink} />
+        <path d="M2.4-29.6Q6.6-29.4 5.6-23.4Q4.6-25.6 2.8-26.4Z" fill={ink} />
+        <path d="M-3.6-21.6Q0-22.8 3.6-21.6L4.4-13.4L7-5.4H-7L-4.4-13.4Z" fill={ink} />
+        <path d="M-2.2-5.6V-.6H-.8V-5.6M.8-5.6V-.6H2.2V-5.6" fill={ink} />
       </>}
-      {arm !== 0 && <path d={`M${arm * 4.6}-18.4L${arm * 11.5}-13.6`} stroke={ink} strokeOpacity="1" strokeWidth="2.6" strokeLinecap="round" />}
-      {holds && gift(arm * 14.6, -13.4, 8.4)}
+      {arm !== 0 && <path d={`M${arm * 4.4}-19.6L${arm * 11.5}-14.2`} stroke={ink} strokeOpacity="1" strokeWidth="2.4" strokeLinecap="round" />}
+      {holds && gift(arm * 14.6, -14, 8.4)}
     </g>
   );
   return (
@@ -230,9 +233,9 @@ function Gathering() {
       <ellipse cx="600" cy="204" rx="200" ry="11" fill="#ffd76a" opacity=".22" />
       <ellipse cx="600" cy="196" rx="52" ry="6" fill="#ffe7a0" opacity=".35" />
       {/* left: one hands a present over, a child brings another */}
-      {person(456, 1.95, 'hijab', 1, true)}{person(514, 1.95, 'man', -1)}{person(540, 1.3, 'man', 1, true)}
+      {person(456, 1.95, 'woman', 1, true)}{person(514, 1.95, 'man', -1)}{person(540, 1.3, 'man', 1, true)}
       {/* right: another exchange, and presents waiting on the snow */}
-      {person(664, 1.95, 'man', 1, true)}{person(722, 1.9, 'hijab', -1)}{person(756, 1.95, 'hijab')}
+      {person(664, 1.95, 'man', 1, true)}{person(722, 1.9, 'woman', -1)}{person(756, 1.95, 'man')}
       {gift(784, G - 4, 10, 'g1')}{gift(795, G - 3.6, 8, 'g2')}
     </g>
   );

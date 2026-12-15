@@ -15,11 +15,10 @@ export type CardView = {
 export default function XmasCard({ v, embed, preview = false }: { v: CardView; embed: { kind: string; src: string } | null; preview?: boolean }) {
   const [lang, setLang] = useLang(v.details.lang);
   const L = TX[lang];
-  // "Are you in Malaysia?": the answer is kept on this phone; online guests see the meeting link where the venue was
+  // "Are you in Malaysia?": online guests see the meeting link where the venue was
   const [where, setWhereState] = useState<'my' | 'away' | null>(null);
-  const [whereRead, setWhereRead] = useState(false); // the saved answer has been looked up (avoids a flash of the question)
-  useEffect(() => { try { const w = localStorage.getItem('xm-where2-' + v.id); if (w === 'my' || w === 'away') setWhereState(w); } catch {} setWhereRead(true); }, [v.id]); // eslint-disable-line react-hooks/set-state-in-effect
-  const setWhere = (w: 'my' | 'away') => { setWhereState(w); try { localStorage.setItem('xm-where2-' + v.id, w); } catch {} };
+  // asked every time the link is opened, so the answer is not saved
+  const setWhere = (w: 'my' | 'away') => setWhereState(w);
   const ask = !!v.details.askWhere;
   const away = ask && where === 'away';
   const meetOk = !!v.details.meetUrl && /^https:\/\//.test(v.details.meetUrl);
@@ -41,7 +40,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
       {ny && <><Fireworks /><Snow gold density={0.45} /></>}
       <LangToggle lang={lang} set={setLang} />
       {/* asked first, as soon as the link opens, before the envelope */}
-      {ask && whereRead && !where && !preview && (
+      {ask && !where && !preview && (
         <div className="xm-where" role="dialog" aria-modal="true" aria-labelledby="xm-where-h">
           <div className="xm-where-card">
             <h2 id="xm-where-h" className="xm-where-h">{L.where}</h2>
