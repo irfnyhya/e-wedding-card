@@ -135,7 +135,8 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
           </div>
         </article>
 
-        <SantaSignup v={v} lang={lang} preview={preview} design={design} />
+        {/* online guests are not in the gift exchange, so they get no Secret Santa */}
+        {!away && <SantaSignup v={v} lang={lang} preview={preview} design={design} />}
       </main>
       <footer className="xm-end" aria-hidden="true">
         {xm && <><p className="xm-end-script">{endTitleOf(d, lang)}</p><Forest /></>}
