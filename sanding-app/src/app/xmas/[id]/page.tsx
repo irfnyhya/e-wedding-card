@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { publicView, songEmbed } from '@/lib/santa/core';
+import { publicView } from '@/lib/santa/core';
 import { santaStore } from '@/lib/santa/store';
 import { fmtDate } from '@/lib/santa/text';
 import XmasCard from '../_ui/XmasCard';
@@ -19,5 +19,5 @@ export async function generateMetadata({ params }: PageProps<'/xmas/[id]'>): Pro
 export default async function XmasCardPage({ params }: PageProps<'/xmas/[id]'>) {
   const v = await publicView(santaStore(), (await params).id);
   if (!v) notFound();
-  return <XmasCard v={v} embed={v.details.song ? songEmbed(v.details.song) : null} />;
+  return <XmasCard v={v} />;
 }

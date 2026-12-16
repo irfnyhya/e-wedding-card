@@ -122,6 +122,35 @@ export function Garland({ className = '' }: { className?: string }) {
   );
 }
 
+/** A wrapped present for the top of the card arch (replaces the Christmas wreath): gold box, burgundy ribbon and bow,
+ *  a few sparkles. Same 120 x 130 frame as the wreath it replaced. */
+export function GiftOrnament({ className = '' }: { className?: string }) {
+  const spark = (x: number, y: number, s: number) => (
+    <path d={`M${x} ${y - s}Q${x + s * 0.18} ${y - s * 0.18} ${x + s} ${y}Q${x + s * 0.18} ${y + s * 0.18} ${x} ${y + s}Q${x - s * 0.18} ${y + s * 0.18} ${x - s} ${y}Q${x - s * 0.18} ${y - s * 0.18} ${x} ${y - s}Z`} fill="#fff3c4" />
+  );
+  return (
+    <svg className={'xm-wreath ' + className} viewBox="0 0 120 130" aria-hidden="true">
+      <defs>
+        <linearGradient id="xm-gift-box" x1="0" x2="1"><stop offset="0" stopColor="#fbe79b" /><stop offset=".6" stopColor="#f0cf6c" /><stop offset="1" stopColor="#c9a245" /></linearGradient>
+        <linearGradient id="xm-gift-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff1b8" /><stop offset="1" stopColor="#e9c15a" /></linearGradient>
+        <linearGradient id="xm-gift-satin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#a13a4b" /><stop offset=".5" stopColor="#7a1f35" /><stop offset="1" stopColor="#4e1620" /></linearGradient>
+      </defs>
+      <rect x="24" y="62" width="72" height="60" rx="4" fill="url(#xm-gift-box)" />
+      <rect x="78" y="62" width="18" height="60" rx="2" fill="#000" opacity=".1" />
+      <rect x="19" y="48" width="82" height="17" rx="4" fill="url(#xm-gift-lid)" />
+      <path d="M19 65H101" stroke="#000" strokeOpacity=".16" strokeWidth="2" />
+      <rect x="53" y="48" width="14" height="74" fill="url(#xm-gift-satin)" />
+      <path d="M60 46C48 26 26 24 27 38C28 48 46 50 60 46Z" fill="url(#xm-gift-satin)" />
+      <path d="M60 46C72 26 94 24 93 38C92 48 74 50 60 46Z" fill="url(#xm-gift-satin)" />
+      <path d="M56 40C47 32 36 30 33 36" fill="none" stroke="#fff" strokeOpacity=".25" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M64 40C73 32 84 30 87 36" fill="none" stroke="#fff" strokeOpacity=".2" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M58 48C54 56 50 62 45 66L50 68L52 74C56 66 58 58 60 50ZM62 48C66 56 70 62 75 66L70 68L68 74C64 66 62 58 60 50Z" fill="#5a1a24" />
+      <ellipse cx="60" cy="45" rx="7.5" ry="6" fill="#5a1a24" /><ellipse cx="58" cy="43" rx="3" ry="2" fill="#fff" opacity=".25" />
+      {spark(14, 30, 6)}{spark(106, 22, 7)}{spark(104, 96, 4.5)}{spark(12, 92, 4)}
+    </svg>
+  );
+}
+
 /** A round pine wreath with berries, gold baubles and a bow at the bottom. */
 export function Wreath({ className = '' }: { className?: string }) {
   const pts: [number, number][] = [];

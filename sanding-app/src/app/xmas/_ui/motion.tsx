@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/santa/text';
 import { Snow } from './bits';
-import { Forest, Garland, TreeG } from './decor';
+import { Forest, Garland } from './decor';
 import { SealedEnvelope } from './envelope';
 import { DecoFan, Fireworks, RibbonBow, type Design } from './themes';
 
@@ -169,19 +169,19 @@ export function Gifts({ design = 'xmas' }: { design?: Design }) {
     );
   };
   return (
-    <svg className={'xm-gifts xm-gifts-' + design} viewBox={design === 'xmas' ? '0 -134 220 234' : '0 -40 220 140'} aria-hidden="true" data-rv>
+    <svg className={'xm-gifts xm-gifts-' + design} viewBox="0 -40 220 140" aria-hidden="true" data-rv>
       <defs>
         <linearGradient id="xm-gift-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".16" /><stop offset=".5" stopColor="#fff" stopOpacity="0" /><stop offset=".72" stopColor="#000" stopOpacity=".04" /><stop offset="1" stopColor="#000" stopOpacity=".26" /></linearGradient>
         <linearGradient id="xm-lid-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".28" /><stop offset=".35" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".18" /></linearGradient>
         <linearGradient id="xm-ribbon-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity=".18" /><stop offset=".35" stopColor="#fff" stopOpacity=".35" /><stop offset=".6" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".2" /></linearGradient>
       </defs>
       <ellipse cx="110" cy="96" rx="104" ry="5" fill="#000" opacity={design === 'festive' ? 0.12 : 0.28} />
-      {design === 'xmas' && <TreeG />}
+      {/* presents only (the Christmas tree that stood behind them was removed) */}
       {design === 'newyear' && <DecoFan className="xm-gifts-fan" x="10" y="-38" width="200" height="104" />}
       {design === 'xmas' && <>
         {box(18, 54, 46, '#752329', '#fade85', '0s', 'a')}
         {box(80, 64, 64, '#fbf1d0', '#752329', '.15s', 'b')}
-        {box(152, 50, 38, '#1f4a39', '#fade85', '.3s', 'c')}
+        {box(152, 50, 38, '#e3b94e', '#752329', '.3s', 'c')}
       </>}
       {design === 'newyear' && <>
         {box(18, 54, 46, '#4b1d29', '#f4ce4f', '0s', 'a')}

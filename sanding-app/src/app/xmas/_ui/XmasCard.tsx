@@ -2,17 +2,18 @@
 import { useEffect, useState } from 'react';
 import type { Details } from '@/lib/santa/core';
 import { endTitleOf, fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
-import { CopyBtn, LangToggle, Snow, Sprig, Star, useLang } from './bits';
+import { CopyBtn, LangToggle, Snow, Sprig, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
 import { MusicButton, useCardMusic } from './music';
-import { DecorDefs, Forest, HollyG, HollyH, Ico, Snowflake, TreeRow, Wreath } from './decor';
+import { DecorDefs, Forest, GiftOrnament, HollyG, HollyH, Ico, Snowflake, TreeRow } from './decor';
 import { DecoCorner, DecoFan, DecoRule, designOf, FestiveCrest, FestiveSpray, Fireworks, NewYearCrest, PineSprig, RibbonBow, type Design } from './themes';
 
 export type CardView = {
   id: string; details: Details; joined: number; headcount: number | null; open: boolean; closedWhy: string | null;
 };
 
-export default function XmasCard({ v, embed, preview = false }: { v: CardView; embed: { kind: string; src: string } | null; preview?: boolean }) {
+// the song plays from the music button; there is no visible player any more
+export default function XmasCard({ v, preview = false }: { v: CardView; preview?: boolean }) {
   const [lang, setLang] = useLang(v.details.lang);
   const L = TX[lang];
   // "Are you in Malaysia?": online guests see the meeting link where the venue was
@@ -57,7 +58,7 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
       <main className="xm-main">
         <article className="xm-card" aria-labelledby="xm-title">
           {xm && <>
-            <div className="xm-wreath-wrap" aria-hidden="true"><Wreath /><Star className="xm-wreath-star" /></div>
+            <div className="xm-wreath-wrap" aria-hidden="true"><GiftOrnament /></div>
             <Snowflake className="xm-flake-a" /><Snowflake className="xm-flake-b" /><Snowflake className="xm-flake-c" />
             <svg className="xm-corner xm-corner-l" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={-30} /></svg>
             <svg className="xm-corner xm-corner-r" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={210} /></svg>
@@ -117,16 +118,6 @@ export default function XmasCard({ v, embed, preview = false }: { v: CardView; e
 
           <GameDetails d={d} lang={lang} design={design} />
 
-          {embed && (
-            <section className="xm-sec" data-rv>
-              <HollyH design={design}>{L.song}</HollyH>
-              <div className={'xm-player xm-player-' + embed.kind}>
-                <iframe src={embed.src} title={L.song} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />
-              </div>
-            </section>
-          )}
-
-          {d.note && <p className="xm-note">{d.note}</p>}
 
           <div className="xm-card-foot" data-rv>
             {xm ? <TreeRow /> : ny ? <DecoRule /> : <Sprig />}
@@ -177,6 +168,7 @@ function SantaSignup({ v, lang, preview, design }: { v: CardView; lang: 'en' | '
       <Gifts design={design} />
       <h2 data-rv id="xm-santa-h" className="xm-santa-h">{L.santaTitle}</h2>
       <p className="xm-santa-lead">{L.santaLead}</p>
+      {v.details.note && <p className="xm-santa-note" data-rv>{v.details.note}</p>}
       <div className="xm-chips">
         {v.details.budget && <span className="xm-chip">{L.budget}: <strong>{v.details.budget}</strong></span>}
         <span className="xm-chip">{L.joined(joined, v.headcount)}</span>

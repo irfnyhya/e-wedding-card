@@ -89,6 +89,8 @@
 
 /* secret santa band */
 .xm-santa{margin-top:46px; text-align:center}
+/* the organiser's note (the gift theme): a bright callout so guests read it before signing up */
+.xm-santa-note{margin:20px auto 4px; width:calc(100% - 32px); max-width:34em; box-sizing:border-box; padding:18px 20px; border-radius:14px; background:#fdf7e2; color:#3a1420; border:2px solid var(--gold, #e9c15a); box-shadow:0 10px 24px rgba(0,0,0,.25); font:600 16.5px/1.6 var(--sans, system-ui); text-align:left; white-space:pre-line}
 .xm-santa-h{font:400 clamp(30px, 8.6vw, 40px)/1.05 var(--serif); margin:10px 0 0; color:var(--paper); text-wrap:balance}
 .xm-santa-lead{font-size:15px; line-height:1.6; color:rgba(253,247,226,.78); margin:12px auto 0; max-width:40ch}
 .xm-chips{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:18px}
