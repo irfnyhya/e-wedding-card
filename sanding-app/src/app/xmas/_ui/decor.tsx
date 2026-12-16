@@ -122,31 +122,28 @@ export function Garland({ className = '' }: { className?: string }) {
   );
 }
 
-/** A wrapped present for the top of the card arch (replaces the Christmas wreath): gold box, burgundy ribbon and bow,
- *  a few sparkles. Same 120 x 130 frame as the wreath it replaced. */
-export function GiftOrnament({ className = '' }: { className?: string }) {
-  const spark = (x: number, y: number, s: number) => (
-    <path d={`M${x} ${y - s}Q${x + s * 0.18} ${y - s * 0.18} ${x + s} ${y}Q${x + s * 0.18} ${y + s * 0.18} ${x} ${y + s}Q${x - s * 0.18} ${y + s * 0.18} ${x - s} ${y}Q${x - s * 0.18} ${y - s * 0.18} ${x} ${y - s}Z`} fill="#fff3c4" />
-  );
+/** A maroon wax seal with the TNEX logo pressed in gold, for the top of the card arch: wavy wax edge, a thin gold ring,
+ *  a raised centre. The logo is the company's own (public/assets/xmas/tnex-logo-gold.png, recoloured from the original).
+ *  Same 120 x 130 frame as the wreath it replaced. */
+export function TnexSeal({ className = '' }: { className?: string }) {
+  const cx = 60, cy = 64, n = 9;
+  let edge = '';
+  for (let i = 0; i <= n * 4; i++) {
+    const a = (i / (n * 4)) * Math.PI * 2, r = 51 + Math.sin(a * n) * 1.9 + Math.sin(a * 4 + 1) * 1.3 + Math.sin(a * 13 + 2) * .5; // soft, uneven wax
+    edge += (i ? 'L' : 'M') + f1(cx + Math.cos(a) * r) + ' ' + f1(cy + Math.sin(a) * r);
+  }
   return (
-    <svg className={'xm-wreath ' + className} viewBox="0 0 120 130" aria-hidden="true">
+    <svg className={'xm-wreath xm-seal-top ' + className} viewBox="0 0 120 130" aria-hidden="true">
       <defs>
-        <linearGradient id="xm-gift-box" x1="0" x2="1"><stop offset="0" stopColor="#fbe79b" /><stop offset=".6" stopColor="#f0cf6c" /><stop offset="1" stopColor="#c9a245" /></linearGradient>
-        <linearGradient id="xm-gift-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff1b8" /><stop offset="1" stopColor="#e9c15a" /></linearGradient>
-        <linearGradient id="xm-gift-satin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#a13a4b" /><stop offset=".5" stopColor="#7a1f35" /><stop offset="1" stopColor="#4e1620" /></linearGradient>
+        <radialGradient id="xm-seal-wax" cx="38%" cy="32%" r="75%"><stop offset="0" stopColor="#a8384b" /><stop offset=".55" stopColor="#7a1f35" /><stop offset="1" stopColor="#4a1220" /></radialGradient>
+        <radialGradient id="xm-seal-core" cx="50%" cy="40%" r="65%"><stop offset="0" stopColor="#8c2a3e" /><stop offset="1" stopColor="#5e1828" /></radialGradient>
+        <filter id="xm-seal-press" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.2" stdDeviation=".6" floodColor="#2a0810" floodOpacity=".7" /></filter>
       </defs>
-      <rect x="24" y="62" width="72" height="60" rx="4" fill="url(#xm-gift-box)" />
-      <rect x="78" y="62" width="18" height="60" rx="2" fill="#000" opacity=".1" />
-      <rect x="19" y="48" width="82" height="17" rx="4" fill="url(#xm-gift-lid)" />
-      <path d="M19 65H101" stroke="#000" strokeOpacity=".16" strokeWidth="2" />
-      <rect x="53" y="48" width="14" height="74" fill="url(#xm-gift-satin)" />
-      <path d="M60 46C48 26 26 24 27 38C28 48 46 50 60 46Z" fill="url(#xm-gift-satin)" />
-      <path d="M60 46C72 26 94 24 93 38C92 48 74 50 60 46Z" fill="url(#xm-gift-satin)" />
-      <path d="M56 40C47 32 36 30 33 36" fill="none" stroke="#fff" strokeOpacity=".25" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M64 40C73 32 84 30 87 36" fill="none" stroke="#fff" strokeOpacity=".2" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M58 48C54 56 50 62 45 66L50 68L52 74C56 66 58 58 60 50ZM62 48C66 56 70 62 75 66L70 68L68 74C64 66 62 58 60 50Z" fill="#5a1a24" />
-      <ellipse cx="60" cy="45" rx="7.5" ry="6" fill="#5a1a24" /><ellipse cx="58" cy="43" rx="3" ry="2" fill="#fff" opacity=".25" />
-      {spark(14, 30, 6)}{spark(106, 22, 7)}{spark(104, 96, 4.5)}{spark(12, 92, 4)}
+      <path d={edge + 'Z'} fill="url(#xm-seal-wax)" />
+      <circle cx={cx} cy={cy} r="42" fill="none" stroke="#e9c15a" strokeWidth="1.6" opacity=".95" />
+      <circle cx={cx} cy={cy} r="39.5" fill="url(#xm-seal-core)" />
+      <path d={`M${cx - 30} ${cy - 22}Q${cx} ${cy - 38} ${cx + 30} ${cy - 22}`} fill="none" stroke="#fff" strokeOpacity=".14" strokeWidth="3" strokeLinecap="round" />
+      <image href="/assets/xmas/tnex-logo-gold.png" x={cx - 33} y={cy - 7.5} width="66" height="15.05" filter="url(#xm-seal-press)" />
     </svg>
   );
 }

@@ -5,7 +5,7 @@ import { endTitleOf, fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
 import { MusicButton, useCardMusic } from './music';
-import { DecorDefs, Forest, GiftOrnament, HollyG, HollyH, Ico, Snowflake, TreeRow } from './decor';
+import { DecorDefs, Forest, HollyG, HollyH, Ico, Snowflake, TnexSeal, TreeRow } from './decor';
 import { DecoCorner, DecoFan, DecoRule, designOf, FestiveCrest, FestiveSpray, Fireworks, NewYearCrest, PineSprig, RibbonBow, type Design } from './themes';
 
 export type CardView = {
@@ -58,7 +58,7 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
       <main className="xm-main">
         <article className="xm-card" aria-labelledby="xm-title">
           {xm && <>
-            <div className="xm-wreath-wrap" aria-hidden="true"><GiftOrnament /></div>
+            <div className="xm-wreath-wrap" aria-hidden="true"><TnexSeal /></div>
             <Snowflake className="xm-flake-a" /><Snowflake className="xm-flake-b" /><Snowflake className="xm-flake-c" />
             <svg className="xm-corner xm-corner-l" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={-30} /></svg>
             <svg className="xm-corner xm-corner-r" viewBox="-40 -40 80 80" aria-hidden="true"><HollyG s={1.1} r={210} /></svg>
