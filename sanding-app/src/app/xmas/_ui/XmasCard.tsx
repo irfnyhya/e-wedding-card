@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Details } from '@/lib/santa/core';
-import { asHHMM, endTitleOf, fmtDate, fmtTime, forGuest, gcalUrl, germanText, germanTime, TX } from '@/lib/santa/text';
+import { asHHMM, endTitleOf, fmtDate, fmtTime, forGuest, germanText, germanTime, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
 import { MusicButton, useCardMusic } from './music';
@@ -33,7 +33,6 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
   const de = away && !!v.details.deTime;
   const clock = (t: string) => fmtTime(asHHMM(t) || t, lang);
   const timeDe = de ? [d.start, d.end].map((t) => fmtTime(germanTime(t, d.date), lang)).filter(Boolean).join(' – ') : '';
-  const cal = gcalUrl(d);
   const [opened, setOpened] = useState(preview);
   const ref = useReveal(opened);
   const music = useCardMusic(!preview && d.music !== false, d.musicYt || '', d.song || '');
@@ -115,7 +114,7 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
               <HollyH design={design}>{L.itinerary}</HollyH>
               <ol className="xm-itin">
                 {d.itinerary.map((it, i) => (
-                  <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{clock(it.time)}{de && germanTime(it.time, d.date) && <span className="xm-itin-de">{fmtTime(germanTime(it.time, d.date), lang)} DE</span>}</span><span className="xm-itin-i">{it.item}{it.sub && it.sub.length > 0 && <ol className="xm-itin-sub">{it.sub.map((x, k) => <li key={k}>{x}</li>)}</ol>}</span></li>
+                  <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{clock(it.time)}{de && germanTime(it.time, d.date) && <span className="xm-itin-de">{fmtTime(germanTime(it.time, d.date), lang)} DE</span>}</span><span className="xm-itin-i">{it.item}{it.sub && it.sub.length > 0 && <span className="xm-itin-sub" role="list">{it.sub.map((x, k) => <span key={k} role="listitem"><span className="xm-itin-n">{k + 1}.</span><span>{x}</span></span>)}</span>}</span></li>
                 ))}
               </ol>
             </section>
@@ -128,7 +127,6 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
             {xm ? <TreeRow /> : ny ? <DecoRule /> : <Sprig />}
             {/* the sign-up date is for the Secret Santa, which online guests are not in */}
             {d.rsvpBy && !away && <p className="xm-rsvp">{L.rsvpBy} <strong>{fmtDate(d.rsvpBy, lang, false)}</strong></p>}
-            {cal && <a className="xm-btn xm-btn-ghost xm-btn-sm" href={cal} target="_blank" rel="noopener noreferrer">{L.addCal}</a>}
           </div>
         </article>
 

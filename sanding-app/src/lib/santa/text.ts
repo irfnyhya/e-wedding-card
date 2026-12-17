@@ -16,7 +16,6 @@ export const TX = {
   en: {
     invited: 'You are invited to', host: 'Hosted by', date: 'Date', time: 'Time', venue: 'Venue', dress: 'Dress code',
     itinerary: 'Itinerary', song: 'Our song for the party', openMap: 'Open in Maps', rsvpBy: 'Kindly sign up by',
-    addCal: 'Add to calendar',
     meet: 'Join the online meeting', meetNote: 'For anyone joining from afar',
     // cards set to ask for an interest or theme instead of a wishlist
     theme: { wish: 'Gift hint (your interest or theme)', wishPh: 'e.g. travel, coffee, gaming, plants', wishNote: 'Your Secret Santa picks a gift around this.',
@@ -52,7 +51,6 @@ export const TX = {
   ms: {
     invited: 'Anda dijemput ke', host: 'Dianjurkan oleh', date: 'Tarikh', time: 'Masa', venue: 'Tempat', dress: 'Kod pakaian',
     itinerary: 'Aturcara', song: 'Lagu untuk majlis', openMap: 'Buka di Maps', rsvpBy: 'Sila daftar sebelum',
-    addCal: 'Tambah ke kalendar',
     meet: 'Sertai mesyuarat dalam talian', meetNote: 'Untuk yang sertai dari jauh',
     theme: { wish: 'Petunjuk hadiah (minat atau tema anda)', wishPh: 'cth. melancong, kopi, permainan video, pokok', wishNote: 'Secret Santa anda pilih hadiah berkaitan.',
       theirWish: 'Minat atau tema mereka', noWish: 'Tiada tema diberi. Hadiah yang bermakna dalam bajet pun sudah cukup!', myWish: 'Minat atau tema anda (yang Secret Santa anda nampak)' },
@@ -115,14 +113,6 @@ export function fmtTime(hhmm: string, lang: Lang) {
   const h12 = ((h + 11) % 12) + 1, mm = m ? `:${String(m).padStart(2, '0')}` : '';
   if (lang === 'ms') return `${h12}${mm} ${h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam'}`;
   return `${h12}${mm} ${h < 12 ? 'am' : 'pm'}`;
-}
-
-/** Google Calendar link for the party (no account data, just the event). */
-export function gcalUrl(d: { title: string; date: string; start: string; end: string; venue: string; address: string }) {
-  if (!d.date) return '';
-  const stamp = (t: string) => d.date.replace(/-/g, '') + 'T' + (t || '19:00').replace(':', '') + '00';
-  const q = new URLSearchParams({ action: 'TEMPLATE', text: d.title, dates: `${stamp(d.start)}/${stamp(d.end || d.start)}`, ctz: 'Asia/Kuala_Lumpur', location: [d.venue, d.address].filter(Boolean).join(', ') });
-  return `https://calendar.google.com/calendar/render?${q}`;
 }
 
 export function copyText(text: string) {
