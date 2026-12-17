@@ -3,9 +3,10 @@ import type { Details, Game, ItineraryItem } from './core';
 export type Lang = 'en' | 'ms';
 
 /** What one kind of guest sees on an askWhere card: their itinerary and only the games meant for them. */
-export function forGuest(d: Pick<Details, 'itinerary' | 'itineraryOnline' | 'games'>, online: boolean): { itinerary: ItineraryItem[]; games: Game[] } {
+export function forGuest(d: Pick<Details, 'itinerary' | 'itineraryOnline' | 'games' | 'start' | 'end'> & Partial<Pick<Details, 'startOnline' | 'endOnline'>>, online: boolean): { itinerary: ItineraryItem[]; games: Game[]; start: string; end: string } {
   const own = d.itineraryOnline ?? [];
   return {
+    start: (online && d.startOnline) || d.start, end: (online && d.endOnline) || d.end,
     itinerary: online && own.length ? own : d.itinerary,
     games: (d.games ?? []).filter((g) => !g.who || g.who === 'all' || g.who === (online ? 'online' : 'my')),
   };
@@ -21,8 +22,7 @@ export const TX = {
     theme: { wish: 'Gift hint (your interest or theme)', wishPh: 'e.g. travel, coffee, gaming, plants', wishNote: 'Your Secret Santa picks a gift around this.',
       theirWish: 'Their interest or theme', noWish: 'No theme given. Something thoughtful within budget will do!', myWish: 'Your interest or theme (what your Secret Santa sees)' },
     where: 'Are you in Malaysia?', whereLead: 'So we can show you the right invitation.', whereYes: 'Yes, I’m in Malaysia', whereNo: 'No, I’ll join online',
-    online: 'Online', meetSoon: 'The meeting link will be shared here soon.',
-    toOnline: 'Not in Malaysia? See the online invitation', toPhysical: 'In Malaysia? See the invitation with the venue',
+    online: 'Online', meetSoon: 'The meeting link will be shared here soon.', myTime: 'Malaysia time', deTime: 'German time',
     games: 'Games', gameNo: (n: number) => `Game ${n}`,
     game: 'Game details', gameSoon: 'Details coming soon. Check back here closer to the day.', gameTime: 'When', gameRules: 'How to play', gameBring: 'What to bring',
     santaEyebrow: 'Secret Santa', santaTitle: 'Join the gift exchange',
@@ -57,8 +57,7 @@ export const TX = {
     theme: { wish: 'Petunjuk hadiah (minat atau tema anda)', wishPh: 'cth. melancong, kopi, permainan video, pokok', wishNote: 'Secret Santa anda pilih hadiah berkaitan.',
       theirWish: 'Minat atau tema mereka', noWish: 'Tiada tema diberi. Hadiah yang bermakna dalam bajet pun sudah cukup!', myWish: 'Minat atau tema anda (yang Secret Santa anda nampak)' },
     where: 'Anda berada di Malaysia?', whereLead: 'Supaya kami tunjukkan jemputan yang betul.', whereYes: 'Ya, saya di Malaysia', whereNo: 'Tidak, saya sertai dalam talian',
-    online: 'Dalam talian', meetSoon: 'Pautan mesyuarat akan dikongsi di sini tidak lama lagi.',
-    toOnline: 'Bukan di Malaysia? Lihat jemputan dalam talian', toPhysical: 'Di Malaysia? Lihat jemputan dengan tempat',
+    online: 'Dalam talian', meetSoon: 'Pautan mesyuarat akan dikongsi di sini tidak lama lagi.', myTime: 'waktu Malaysia', deTime: 'waktu Jerman',
     games: 'Permainan', gameNo: (n: number) => `Permainan ${n}`,
     game: 'Butiran permainan', gameSoon: 'Butiran akan dikongsi. Semak semula di sini menjelang hari majlis.', gameTime: 'Masa', gameRules: 'Cara bermain', gameBring: 'Apa perlu dibawa',
     santaEyebrow: 'Secret Santa', santaTitle: 'Sertai tukar hadiah',
@@ -91,6 +90,24 @@ export function fmtDate(iso: string, lang: Lang, withDay = true) {
   const d = new Date(iso + 'T12:00:00+08:00');
   if (isNaN(d.getTime())) return iso;
   return d.toLocaleDateString(lang === 'ms' ? 'ms-MY' : 'en-GB', { ...(withDay ? { weekday: 'long' } : {}), day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' });
+}
+/** A clock time as typed by an organiser ("14:30", "14.30", "9:05") as HH:MM, or '' when it is not one. */
+export function asHHMM(t: string) {
+  const m = /^\s*(\d{1,2})[:.](\d{2})\s*$/.exec(t || '');
+  return m && +m[1] < 24 && +m[2] < 60 ? `${m[1].padStart(2, '0')}:${m[2]}` : '';
+}
+/** A Malaysia clock time on the party day as the clock time in Germany (HH:MM). The date decides winter or summer time. */
+export function germanTime(hhmm: string, date: string) {
+  const t = asHHMM(hhmm); if (!t) return '';
+  const at = new Date(`${/^\d{4}-\d{2}-\d{2}$/.test(date) ? date : new Date().toISOString().slice(0, 10)}T${t}:00+08:00`);
+  if (isNaN(at.getTime())) return '';
+  return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(at);
+}
+/** Free text with clock times in it ("13:45 - 14:00") with each one turned into German time; '' when it holds none. */
+export function germanText(text: string, date: string, lang: Lang) {
+  let hit = false;
+  const out = (text || '').replace(/\b\d{1,2}[:.]\d{2}\b/g, (m) => { const g = germanTime(m, date); if (!g) return m; hit = true; return fmtTime(g, lang); });
+  return hit ? out : '';
 }
 export function fmtTime(hhmm: string, lang: Lang) {
   if (!/^\d{2}:\d{2}$/.test(hhmm)) return hhmm;

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Details } from '@/lib/santa/core';
-import { endTitleOf, fmtDate, fmtTime, forGuest, gcalUrl, TX } from '@/lib/santa/text';
+import { asHHMM, endTitleOf, fmtDate, fmtTime, forGuest, gcalUrl, germanText, germanTime, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
 import { MusicButton, useCardMusic } from './music';
@@ -24,11 +24,15 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
   const away = ask && where === 'away';
   const meetOk = !!v.details.meetUrl && /^https:\/\//.test(v.details.meetUrl);
   // an askWhere card has two versions: each guest gets their own itinerary and only the games meant for them
-  const mine = ask ? forGuest(v.details, away) : { itinerary: v.details.itinerary, games: v.details.games || [] };
+  const mine = ask ? forGuest(v.details, away) : { itinerary: v.details.itinerary, games: v.details.games || [], start: v.details.start, end: v.details.end };
   const d = { ...(away ? { ...v.details, venue: L.online, address: meetOk ? v.details.meetUrl : '', mapUrl: '' } : v.details), ...mine };
   // games exist, but none for this guest: leave the section out instead of saying "coming soon"
   const noGamesForMe = mine.games.length === 0 && (v.details.games || []).length > 0;
   const time = [fmtTime(d.start, lang), fmtTime(d.end, lang)].filter(Boolean).join(' – ');
+  // online guests can get every time in German time as well
+  const de = away && !!v.details.deTime;
+  const clock = (t: string) => fmtTime(asHHMM(t) || t, lang);
+  const timeDe = de ? [d.start, d.end].map((t) => fmtTime(germanTime(t, d.date), lang)).filter(Boolean).join(' – ') : '';
   const cal = gcalUrl(d);
   const [opened, setOpened] = useState(preview);
   const ref = useReveal(opened);
@@ -89,7 +93,7 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
 
           <dl className="xm-facts">
             {d.date && <div data-rv><dt><Ico k="date" />{L.date}</dt><dd>{fmtDate(d.date, lang)}</dd></div>}
-            {time && <div data-rv><dt><Ico k="time" />{L.time}</dt><dd>{time}</dd></div>}
+            {time && <div data-rv><dt><Ico k="time" />{L.time}</dt><dd>{time}{timeDe && <> <span className="xm-tz">{L.myTime}</span><span className="xm-addr">{timeDe} {L.deTime}</span></>}</dd></div>}
             {away ? (
               <div data-rv><dt><Ico k="venue" />{L.venue}</dt><dd>{L.online}
                 {!meetOk && <span className="xm-addr">{L.meetSoon}</span>}</dd></div>
@@ -99,9 +103,6 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
             )}
             {d.dress && <div data-rv><dt><Ico k="dress" />{L.dress}</dt><dd>{d.dress}</dd></div>}
           </dl>
-          {ask && where && (
-            <p className="xm-where-switch" data-rv><button type="button" className="xm-linkbtn" onClick={() => setWhere(away ? 'my' : 'away')}>{away ? L.toPhysical : L.toOnline}</button></p>
-          )}
           {(!ask || away) && meetOk && (
             <p className="xm-meet" data-rv>
               <a className="xm-btn xm-btn-wine" href={d.meetUrl} target="_blank" rel="noopener noreferrer">{L.meet} ↗</a>
@@ -114,18 +115,19 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
               <HollyH design={design}>{L.itinerary}</HollyH>
               <ol className="xm-itin">
                 {d.itinerary.map((it, i) => (
-                  <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{/^\d{2}:\d{2}$/.test(it.time) ? fmtTime(it.time, lang) : it.time}</span><span className="xm-itin-i">{it.item}</span></li>
+                  <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{clock(it.time)}{de && germanTime(it.time, d.date) && <span className="xm-itin-de">{fmtTime(germanTime(it.time, d.date), lang)} DE</span>}</span><span className="xm-itin-i">{it.item}</span></li>
                 ))}
               </ol>
             </section>
           )}
 
-          {!noGamesForMe && <GameDetails d={d} lang={lang} design={design} />}
+          {!noGamesForMe && <GameDetails d={d} lang={lang} design={design} de={de} />}
 
 
           <div className="xm-card-foot" data-rv>
             {xm ? <TreeRow /> : ny ? <DecoRule /> : <Sprig />}
-            {d.rsvpBy && <p className="xm-rsvp">{L.rsvpBy} <strong>{fmtDate(d.rsvpBy, lang, false)}</strong></p>}
+            {/* the sign-up date is for the Secret Santa, which online guests are not in */}
+            {d.rsvpBy && !away && <p className="xm-rsvp">{L.rsvpBy} <strong>{fmtDate(d.rsvpBy, lang, false)}</strong></p>}
             {cal && <a className="xm-btn xm-btn-ghost xm-btn-sm" href={cal} target="_blank" rel="noopener noreferrer">{L.addCal}</a>}
           </div>
         </article>
@@ -242,7 +244,7 @@ function Plate({ src, w, h, credit, source = 'The Met, public domain' }: { src: 
  * The party games, in the organiser's order. Filled in later from the organiser page; until then the section says
  * details are coming, so guests know games are planned and where to look.
  */
-function GameDetails({ d, lang, design }: { d: Details; lang: 'en' | 'ms'; design: Design }) {
+function GameDetails({ d, lang, design, de = false }: { d: Details; lang: 'en' | 'ms'; design: Design; de?: boolean }) {
   const L = TX[lang];
   const games = d.games || [];
   return (
@@ -255,7 +257,7 @@ function GameDetails({ d, lang, design }: { d: Details; lang: 'en' | 'ms'; desig
               {games.length > 1 && <span className="xm-game-no">{L.gameNo(i + 1)}</span>}
               <h3 className="xm-game-name">{g.name || L.gameNo(i + 1)}</h3>
               <dl className="xm-game-facts">
-                {g.time && <div><dt>{L.gameTime}</dt><dd>{/^\d{2}:\d{2}$/.test(g.time) ? fmtTime(g.time, lang) : g.time}</dd></div>}
+                {g.time && <div><dt>{L.gameTime}</dt><dd>{/^\d{2}:\d{2}$/.test(g.time) ? fmtTime(g.time, lang) : g.time}{de && germanText(g.time, d.date, lang) && <span className="xm-addr">{germanText(g.time, d.date, lang)} {L.deTime}</span>}</dd></div>}
                 {g.rules && <div><dt>{L.gameRules}</dt><dd className="xm-game-rules">{g.rules}</dd></div>}
                 {g.bring && <div><dt>{L.gameBring}</dt><dd>{g.bring}</dd></div>}
               </dl>

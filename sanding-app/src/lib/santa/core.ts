@@ -20,6 +20,10 @@ export type Game = { name: string; time: string; rules: string; bring: string; w
 export const MAX_GAMES = 6;
 export type Details = {
   title: string; host: string; date: string; start: string; end: string;
+  /** the party's times for online guests (askWhere cards), Malaysia time like start/end; '' = the same as start/end */
+  startOnline: string; endOnline: string;
+  /** show online guests every time in German time too (Europe/Berlin, summer time handled by the date) */
+  deTime: boolean;
   venue: string; address: string; mapUrl: string; dress: string;
   itinerary: ItineraryItem[];
   /** the itinerary online guests see instead (askWhere cards); [] = the same one as everybody */
@@ -176,7 +180,7 @@ export const DEFAULT_DETAILS: Details = {
     { time: '15:00', item: 'Photos & goodbye' },
   ],
   song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en', design: 'xmas',
-  games: [], itineraryOnline: [], meetUrl: '', askWhere: false, hintMode: 'wish', endTitle: '',
+  games: [], itineraryOnline: [], startOnline: '', endOnline: '', deTime: false, meetUrl: '', askWhere: false, hintMode: 'wish', endTitle: '',
 };
 
 /** A YouTube watch / youtu.be / shorts / embed / music.youtube.com link with an 11-character video id. */
@@ -194,6 +198,7 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
     venue: pick('venue', (v) => oneLine(v, 120)), address: pick('address', (v) => str(v, 240)), mapUrl: pick('mapUrl', httpUrl),
     dress: pick('dress', (v) => oneLine(v, 120)), itinerary: pick('itinerary', itin),
     itineraryOnline: pick('itineraryOnline', itin) ?? [],
+    startOnline: pick('startOnline', hhmm) ?? '', endOnline: pick('endOnline', hhmm) ?? '', deTime: pick('deTime', (v) => v === true) ?? false,
     song: pick('song', (v) => { const u = httpUrl(v); return u && songEmbed(u) ? u : ''; }),
     rsvpBy: pick('rsvpBy', isoDate), budget: pick('budget', (v) => oneLine(v, 40)), note: pick('note', (v) => str(v, 400)),
     music: pick('music', (v) => v !== false && v !== 'off'),

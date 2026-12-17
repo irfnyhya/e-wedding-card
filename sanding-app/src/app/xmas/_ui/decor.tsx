@@ -123,7 +123,7 @@ export function Garland({ className = '' }: { className?: string }) {
 }
 
 /** A maroon wax seal with the TNEX logo pressed in gold, for the top of the card arch: wavy wax edge, a thin gold ring,
- *  a raised centre. The logo is the company's own (public/assets/xmas/tnex-logo-gold.png, recoloured from the original).
+ *  a raised centre. The logo is the company's own (public/assets/xmas/tnex-logo.png, in its own colours on a cream centre).
  *  Same 120 x 130 frame as the wreath it replaced. */
 export function TnexSeal({ className = '' }: { className?: string }) {
   const cx = 60, cy = 64, n = 9;
@@ -136,14 +136,12 @@ export function TnexSeal({ className = '' }: { className?: string }) {
     <svg className={'xm-wreath xm-seal-top ' + className} viewBox="0 0 120 130" aria-hidden="true">
       <defs>
         <radialGradient id="xm-seal-wax" cx="38%" cy="32%" r="75%"><stop offset="0" stopColor="#a8384b" /><stop offset=".55" stopColor="#7a1f35" /><stop offset="1" stopColor="#4a1220" /></radialGradient>
-        <radialGradient id="xm-seal-core" cx="50%" cy="40%" r="65%"><stop offset="0" stopColor="#8c2a3e" /><stop offset="1" stopColor="#5e1828" /></radialGradient>
-        <filter id="xm-seal-press" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.2" stdDeviation=".6" floodColor="#2a0810" floodOpacity=".7" /></filter>
+        <radialGradient id="xm-seal-core" cx="50%" cy="40%" r="65%"><stop offset="0" stopColor="#fffdf6" /><stop offset="1" stopColor="#efe3c8" /></radialGradient>
       </defs>
       <path d={edge + 'Z'} fill="url(#xm-seal-wax)" />
       <circle cx={cx} cy={cy} r="42" fill="none" stroke="#e9c15a" strokeWidth="1.6" opacity=".95" />
       <circle cx={cx} cy={cy} r="39.5" fill="url(#xm-seal-core)" />
-      <path d={`M${cx - 30} ${cy - 22}Q${cx} ${cy - 38} ${cx + 30} ${cy - 22}`} fill="none" stroke="#fff" strokeOpacity=".14" strokeWidth="3" strokeLinecap="round" />
-      <image href="/assets/xmas/tnex-logo-gold.png" x={cx - 33} y={cy - 7.5} width="66" height="15.05" filter="url(#xm-seal-press)" />
+      <image href="/assets/xmas/tnex-logo.png" x={cx - 32} y={cy - 7.67} width="64" height="15.33" />
     </svg>
   );
 }

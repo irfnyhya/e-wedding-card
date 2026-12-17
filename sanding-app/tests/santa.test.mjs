@@ -415,3 +415,19 @@ test('two invitations: online guests get their own itinerary and only the games 
   assert.deepEqual(forGuest(d, false).itinerary, [{ time: '12:00', item: 'Lunch' }], 'guests at the venue keep the main one');
   assert.deepEqual(d.games.map((g) => g.name), ['Gift exchange', 'Online quiz', 'Carols', 'Bingo'], 'saving the itinerary keeps the games');
 });
+
+test('online guests: own start and end, and German time worked out from Malaysia time', async () => {
+  const { forGuest, asHHMM, germanTime, germanText } = await import('../src/lib/santa/text.ts');
+  const d = cleanDetails({ start: '12:00', end: '15:30', startOnline: '14:30', endOnline: '25:00', deTime: true });
+  assert.equal(d.endOnline, '', 'a bad time is dropped'); assert.equal(d.deTime, true);
+  assert.equal(cleanDetails({}).deTime, false); assert.equal(cleanDetails({}).startOnline, '');
+  assert.deepEqual([forGuest(d, true).start, forGuest(d, true).end], ['14:30', '15:30'], 'an empty online time falls back to the main one');
+  assert.deepEqual([forGuest(d, false).start, forGuest(d, false).end], ['12:00', '15:30']);
+  assert.equal(asHHMM('14.30'), '14:30'); assert.equal(asHHMM('9:05'), '09:05'); assert.equal(asHHMM('2 pm'), ''); assert.equal(asHHMM('24:00'), '');
+  assert.equal(germanTime('14:30', '2027-01-07'), '07:30', 'winter: 7 hours behind Malaysia');
+  assert.equal(germanTime('14:30', '2027-07-07'), '08:30', 'summer: 6 hours behind');
+  assert.equal(germanTime('05:00', '2027-01-07'), '22:00', 'wraps to the evening before');
+  assert.equal(germanTime('later', '2027-01-07'), '');
+  assert.equal(germanText('13:45 - 14:00', '2027-01-07', 'en'), '6:45 am - 7 am');
+  assert.equal(germanText('after lunch', '2027-01-07', 'en'), '');
+});
