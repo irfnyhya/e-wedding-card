@@ -393,3 +393,25 @@ test('closing title: per-card text, else New Year for a January party, else Merr
   const old = cleanDetails({}); delete old.endTitle;
   assert.equal(cleanDetails({ venue: 'TBC' }, old).endTitle, '', 'older cards get the default');
 });
+
+test('two invitations: online guests get their own itinerary and only the games meant for them', async () => {
+  const { forGuest } = await import('../src/lib/santa/text.ts');
+  assert.deepEqual(cleanDetails({}).itineraryOnline, [], 'no online itinerary until someone writes one');
+  const old = { ...cleanDetails({}) }; delete old.itineraryOnline;
+  assert.deepEqual(cleanDetails({ title: 'x' }, old).itineraryOnline, [], 'a card saved before it existed gets an empty list');
+  const { store, key, id } = await party(2);
+  await saveDetails(store, key, { details: {
+    askWhere: true, itinerary: [{ time: '12:00', item: 'Lunch' }],
+    games: [{ name: 'Gift exchange', who: 'my' }, { name: 'Online quiz', who: 'online' }, { name: 'Carols', who: 'all' }, { name: 'Bingo', who: 'nobody' }],
+  } });
+  let d = (await publicView(store, id, day)).details;
+  assert.deepEqual(d.games.map((g) => g.who), ['my', 'online', undefined, undefined], 'everyone is stored as no value; unknown values mean everyone');
+  assert.deepEqual(forGuest(d, false).games.map((g) => g.name), ['Gift exchange', 'Carols', 'Bingo']);
+  assert.deepEqual(forGuest(d, true).games.map((g) => g.name), ['Online quiz', 'Carols', 'Bingo']);
+  assert.deepEqual(forGuest(d, true).itinerary, [{ time: '12:00', item: 'Lunch' }], 'no online itinerary: online guests see the main one');
+  await saveDetails(store, key, { details: { itineraryOnline: [{ time: '13:00', item: 'Join the call' }, { time: '', item: '' }] } });
+  d = (await publicView(store, id, day)).details;
+  assert.deepEqual(forGuest(d, true).itinerary, [{ time: '13:00', item: 'Join the call' }], 'blank rows are dropped');
+  assert.deepEqual(forGuest(d, false).itinerary, [{ time: '12:00', item: 'Lunch' }], 'guests at the venue keep the main one');
+  assert.deepEqual(d.games.map((g) => g.name), ['Gift exchange', 'Online quiz', 'Carols', 'Bingo'], 'saving the itinerary keeps the games');
+});

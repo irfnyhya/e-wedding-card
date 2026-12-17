@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import type { Design, Details, Game } from '@/lib/santa/core';
+import type { Design, Details, Game, GameWho, ItineraryItem } from '@/lib/santa/core';
 import { fmtDate, fmtTime, type Lang, endTitleOf } from '@/lib/santa/text';
 import { CopyBtn, Sprig, Star } from './bits';
 import { backgroundYtId } from '@/lib/santa/music-core';
@@ -85,6 +85,8 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
   const setGames = (list: Game[]) => set('games', list);
   const setGame = (i: number, patch: Partial<Game>) => setGames(games.map((g, j) => (j === i ? { ...g, ...patch } : g)));
   const moveGame = (i: number, by: -1 | 1) => { const l = games.slice(); [l[i], l[i + by]] = [l[i + by], l[i]]; setGames(l); };
+  const online: ItineraryItem[] = d.itineraryOnline || [];
+  const setOnline = (list: ItineraryItem[]) => set('itineraryOnline', list);
   const n = v.members.length;
   const when = [fmtDate(d.date, msgLang), [fmtTime(d.start, msgLang), fmtTime(d.end, msgLang)].filter(Boolean).join(' – ')].filter(Boolean).join(', ');
 
@@ -259,6 +261,24 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
           </ul>
           {d.itinerary.length < 15 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => set('itinerary', [...d.itinerary, { time: '', item: '' }])}>+ Add a row</button>}
 
+          {d.askWhere && <>
+            <h3 className="xm-sub">Online itinerary</h3>
+            <p className="xm-hint">What guests who answer “not in Malaysia” see instead of the itinerary above. Leave it empty to show them the same one.</p>
+            <ul className="xm-itin-edit">
+              {online.map((it, i) => (
+                <li key={i}>
+                  <input aria-label="Online time" className="xm-it-t" value={it.time} maxLength={20} onChange={(e) => setOnline(online.map((x, j) => (j === i ? { ...x, time: e.target.value } : x)))} />
+                  <input aria-label="What happens online" value={it.item} maxLength={90} onChange={(e) => setOnline(online.map((x, j) => (j === i ? { ...x, item: e.target.value } : x)))} />
+                  <button type="button" className="xm-x" aria-label="Remove online row" onClick={() => setOnline(online.filter((_, j) => j !== i))}>×</button>
+                </li>
+              ))}
+            </ul>
+            <div className="xm-row">
+              {online.length < 15 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setOnline([...online, { time: '', item: '' }])}>+ Add a row</button>}
+              {online.length === 0 && d.itinerary.length > 0 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setOnline(d.itinerary.map((x) => ({ ...x })))}>Copy the itinerary above to start</button>}
+            </div>
+          </>}
+
           <h3 className="xm-sub">Game details</h3>
           <p className="xm-hint">Optional. Fill these in whenever the games are decided; the card shows them in this order, and “Details coming soon” until then. Anyone with this organiser link can edit them.</p>
           <ol className="xm-games-edit">
@@ -279,6 +299,15 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
                   </div>
                   <F label="How to play"><textarea rows={4} maxLength={800} value={g.rules} onChange={(e) => setGame(i, { rules: e.target.value })} placeholder="Teams, rules, how the winner is picked…" /></F>
                   <F label="What to bring (optional)"><input value={g.bring} maxLength={160} onChange={(e) => setGame(i, { bring: e.target.value })} placeholder="e.g. your phone, a pen" /></F>
+                  {d.askWhere && (
+                    <F label="Who sees this game">
+                      <select value={g.who || 'all'} onChange={(e) => setGame(i, { who: e.target.value as GameWho })}>
+                        <option value="all">Everyone</option>
+                        <option value="my">Guests in Malaysia only (at the venue)</option>
+                        <option value="online">Online guests only</option>
+                      </select>
+                    </F>
+                  )}
                 </div>
               </li>
             ))}

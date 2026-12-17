@@ -1,5 +1,15 @@
 // Words for the Christmas card pages, Malay and English. Client-safe (no server imports).
+import type { Details, Game, ItineraryItem } from './core';
 export type Lang = 'en' | 'ms';
+
+/** What one kind of guest sees on an askWhere card: their itinerary and only the games meant for them. */
+export function forGuest(d: Pick<Details, 'itinerary' | 'itineraryOnline' | 'games'>, online: boolean): { itinerary: ItineraryItem[]; games: Game[] } {
+  const own = d.itineraryOnline ?? [];
+  return {
+    itinerary: online && own.length ? own : d.itinerary,
+    games: (d.games ?? []).filter((g) => !g.who || g.who === 'all' || g.who === (online ? 'online' : 'my')),
+  };
+}
 
 export const TX = {
   en: {

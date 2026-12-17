@@ -13,12 +13,18 @@ import { createHash, randomBytes, randomInt } from 'node:crypto';
 
 // ---------------------------------------------------------------- types
 export type ItineraryItem = { time: string; item: string };
-export type Game = { name: string; time: string; rules: string; bring: string };
+/** who a game is shown to when the card asks "Are you in Malaysia?": 'my' = guests at the venue, 'online' = online guests */
+export type GameWho = 'all' | 'my' | 'online';
+/** `who` is left out for 'all', so games saved before it existed mean everyone */
+export type Game = { name: string; time: string; rules: string; bring: string; who?: GameWho };
 export const MAX_GAMES = 6;
 export type Details = {
   title: string; host: string; date: string; start: string; end: string;
   venue: string; address: string; mapUrl: string; dress: string;
-  itinerary: ItineraryItem[]; song: string; rsvpBy: string; budget: string; note: string;
+  itinerary: ItineraryItem[];
+  /** the itinerary online guests see instead (askWhere cards); [] = the same one as everybody */
+  itineraryOnline: ItineraryItem[];
+  song: string; rsvpBy: string; budget: string; note: string;
   /** background music: a built-in carol, or the organiser's YouTube link played by a hidden player */
   music: boolean; musicYt: string;
   lang: 'en' | 'ms';
@@ -170,7 +176,7 @@ export const DEFAULT_DETAILS: Details = {
     { time: '15:00', item: 'Photos & goodbye' },
   ],
   song: '', rsvpBy: '2027-01-04', budget: 'RM30–50', note: '', music: true, musicYt: '', lang: 'en', design: 'xmas',
-  games: [], meetUrl: '', askWhere: false, hintMode: 'wish', endTitle: '',
+  games: [], itineraryOnline: [], meetUrl: '', askWhere: false, hintMode: 'wish', endTitle: '',
 };
 
 /** A YouTube watch / youtu.be / shorts / embed / music.youtube.com link with an 11-character video id. */
@@ -187,6 +193,7 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
     date: pick('date', isoDate), start: pick('start', hhmm), end: pick('end', hhmm),
     venue: pick('venue', (v) => oneLine(v, 120)), address: pick('address', (v) => str(v, 240)), mapUrl: pick('mapUrl', httpUrl),
     dress: pick('dress', (v) => oneLine(v, 120)), itinerary: pick('itinerary', itin),
+    itineraryOnline: pick('itineraryOnline', itin) ?? [],
     song: pick('song', (v) => { const u = httpUrl(v); return u && songEmbed(u) ? u : ''; }),
     rsvpBy: pick('rsvpBy', isoDate), budget: pick('budget', (v) => oneLine(v, 40)), note: pick('note', (v) => str(v, 400)),
     music: pick('music', (v) => v !== false && v !== 'off'),
@@ -203,7 +210,8 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
 }
 const cleanGame = (x: unknown): Game => {
   const g = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
-  return { name: oneLine(g.name, 80), time: oneLine(g.time, 40), rules: str(g.rules, 800), bring: oneLine(g.bring, 160) };
+  const who = g.who === 'my' || g.who === 'online' ? { who: g.who as GameWho } : {};
+  return { name: oneLine(g.name, 80), time: oneLine(g.time, 40), rules: str(g.rules, 800), bring: oneLine(g.bring, 160), ...who };
 };
 const cleanGames = (v: unknown): Game[] => (Array.isArray(v) ? v : []).slice(0, MAX_GAMES).map(cleanGame)
   .filter((g) => g.name || g.time || g.rules || g.bring);

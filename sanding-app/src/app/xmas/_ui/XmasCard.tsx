@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Details } from '@/lib/santa/core';
-import { endTitleOf, fmtDate, fmtTime, gcalUrl, TX } from '@/lib/santa/text';
+import { endTitleOf, fmtDate, fmtTime, forGuest, gcalUrl, TX } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
 import { MusicButton, useCardMusic } from './music';
@@ -23,7 +23,11 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
   const ask = !!v.details.askWhere;
   const away = ask && where === 'away';
   const meetOk = !!v.details.meetUrl && /^https:\/\//.test(v.details.meetUrl);
-  const d = away ? { ...v.details, venue: L.online, address: meetOk ? v.details.meetUrl : '', mapUrl: '' } : v.details;
+  // an askWhere card has two versions: each guest gets their own itinerary and only the games meant for them
+  const mine = ask ? forGuest(v.details, away) : { itinerary: v.details.itinerary, games: v.details.games || [] };
+  const d = { ...(away ? { ...v.details, venue: L.online, address: meetOk ? v.details.meetUrl : '', mapUrl: '' } : v.details), ...mine };
+  // games exist, but none for this guest: leave the section out instead of saying "coming soon"
+  const noGamesForMe = mine.games.length === 0 && (v.details.games || []).length > 0;
   const time = [fmtTime(d.start, lang), fmtTime(d.end, lang)].filter(Boolean).join(' – ');
   const cal = gcalUrl(d);
   const [opened, setOpened] = useState(preview);
@@ -116,7 +120,7 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
             </section>
           )}
 
-          <GameDetails d={d} lang={lang} design={design} />
+          {!noGamesForMe && <GameDetails d={d} lang={lang} design={design} />}
 
 
           <div className="xm-card-foot" data-rv>
