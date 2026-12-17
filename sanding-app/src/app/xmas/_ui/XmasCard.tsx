@@ -115,7 +115,7 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
               <HollyH design={design}>{L.itinerary}</HollyH>
               <ol className="xm-itin">
                 {d.itinerary.map((it, i) => (
-                  <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{clock(it.time)}{de && germanTime(it.time, d.date) && <span className="xm-itin-de">{fmtTime(germanTime(it.time, d.date), lang)} DE</span>}</span><span className="xm-itin-i">{it.item}</span></li>
+                  <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{clock(it.time)}{de && germanTime(it.time, d.date) && <span className="xm-itin-de">{fmtTime(germanTime(it.time, d.date), lang)} DE</span>}</span><span className="xm-itin-i">{it.item}{it.sub && it.sub.length > 0 && <ol className="xm-itin-sub">{it.sub.map((x, k) => <li key={k}>{x}</li>)}</ol>}</span></li>
                 ))}
               </ol>
             </section>

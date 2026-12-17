@@ -87,6 +87,8 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
   const moveGame = (i: number, by: -1 | 1) => { const l = games.slice(); [l[i], l[i + by]] = [l[i + by], l[i]]; setGames(l); };
   const online: ItineraryItem[] = d.itineraryOnline || [];
   const setOnline = (list: ItineraryItem[]) => set('itineraryOnline', list);
+  // the names of the games one kind of guest sees, to drop into an itinerary row's list
+  const gameNames = (who: 'my' | 'online') => (d.games || []).filter((g) => g.name.trim() && (!d.askWhere || !g.who || g.who === 'all' || g.who === who)).map((g) => g.name.trim());
   const n = v.members.length;
   const when = [fmtDate(d.date, msgLang), [fmtTime(d.start, msgLang), fmtTime(d.end, msgLang)].filter(Boolean).join(' – ')].filter(Boolean).join(', ');
 
@@ -258,33 +260,13 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
 
           <h3 className="xm-sub">Itinerary</h3>
           <p className="xm-hint">Shown on the card as the Itinerary, in this order. New cards start with arrival, lunch, Secret Santa, games, prize giving and goodbye.</p>
-          <ul className="xm-itin-edit">
-            {d.itinerary.map((it, i) => (
-              <li key={i}>
-                <input aria-label="Time" className="xm-it-t" value={it.time} maxLength={20} onChange={(e) => set('itinerary', d.itinerary.map((x, j) => (j === i ? { ...x, time: e.target.value } : x)))} />
-                <input aria-label="What happens" value={it.item} maxLength={90} onChange={(e) => set('itinerary', d.itinerary.map((x, j) => (j === i ? { ...x, item: e.target.value } : x)))} />
-                <button type="button" className="xm-x" aria-label="Remove row" onClick={() => set('itinerary', d.itinerary.filter((_, j) => j !== i))}>×</button>
-              </li>
-            ))}
-          </ul>
-          {d.itinerary.length < 15 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => set('itinerary', [...d.itinerary, { time: '', item: '' }])}>+ Add a row</button>}
+          <ItinEdit list={d.itinerary} setList={(l) => set('itinerary', l)} gameNames={gameNames('my')} />
 
           {d.askWhere && <>
             <h3 className="xm-sub">Online itinerary</h3>
             <p className="xm-hint">What guests who answer “not in Malaysia” see instead of the itinerary above. Leave it empty to show them the same one.</p>
-            <ul className="xm-itin-edit">
-              {online.map((it, i) => (
-                <li key={i}>
-                  <input aria-label="Online time" className="xm-it-t" value={it.time} maxLength={20} onChange={(e) => setOnline(online.map((x, j) => (j === i ? { ...x, time: e.target.value } : x)))} />
-                  <input aria-label="What happens online" value={it.item} maxLength={90} onChange={(e) => setOnline(online.map((x, j) => (j === i ? { ...x, item: e.target.value } : x)))} />
-                  <button type="button" className="xm-x" aria-label="Remove online row" onClick={() => setOnline(online.filter((_, j) => j !== i))}>×</button>
-                </li>
-              ))}
-            </ul>
-            <div className="xm-row">
-              {online.length < 15 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setOnline([...online, { time: '', item: '' }])}>+ Add a row</button>}
-              {online.length === 0 && d.itinerary.length > 0 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setOnline(d.itinerary.map((x) => ({ ...x })))}>Copy the itinerary above to start</button>}
-            </div>
+            <ItinEdit list={online} setList={setOnline} gameNames={gameNames('online')} online
+              extra={online.length === 0 && d.itinerary.length > 0 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setOnline(d.itinerary.map((x) => ({ ...x })))}>Copy the itinerary above to start</button>} />
           </>}
 
           <h3 className="xm-sub">Game details</h3>
@@ -330,6 +312,41 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
         </section>
       </main>
     </div>
+  );
+}
+
+/** One itinerary list: time, what happens, and an optional numbered list under a row (speakers in order, the games). */
+function ItinEdit({ list, setList, gameNames, online = false, extra }: { list: ItineraryItem[]; setList: (l: ItineraryItem[]) => void; gameNames: string[]; online?: boolean; extra?: React.ReactNode }) {
+  const patch = (i: number, p: Partial<ItineraryItem>) => setList(list.map((x, j) => (j === i ? { ...x, ...p } : x)));
+  const pre = online ? 'Online ' : '';
+  return (
+    <>
+      <ul className="xm-itin-edit">
+        {list.map((it, i) => (
+          <li key={i}>
+            <input aria-label={pre + 'Time'} className="xm-it-t" value={it.time} maxLength={20} onChange={(e) => patch(i, { time: e.target.value })} />
+            <input aria-label={pre + 'What happens'} value={it.item} maxLength={90} onChange={(e) => patch(i, { item: e.target.value })} />
+            <button type="button" className="xm-x" aria-label={`Remove ${pre.toLowerCase()}row`} onClick={() => setList(list.filter((_, j) => j !== i))}>×</button>
+            {it.sub ? (
+              <div className="xm-it-sub">
+                <label className="xm-field"><span>List under this row, one per line (e.g. the speakers in order, or the games)</span>
+                  <textarea aria-label={pre + 'List under this row'} rows={Math.max(3, it.sub.length + 1)} value={it.sub.join('\n')} onChange={(e) => patch(i, { sub: e.target.value.split('\n').slice(0, 12).map((x) => x.slice(0, 90)) })} /></label>
+                <div className="xm-row">
+                  {gameNames.length > 0 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => patch(i, { sub: gameNames })}>Fill in the game names</button>}
+                  <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setList(list.map((x, j) => (j === i ? { time: x.time, item: x.item } : x)))}>Remove the list</button>
+                </div>
+              </div>
+            ) : (
+              <button type="button" className="xm-it-add" onClick={() => patch(i, { sub: [] })}>+ Add a list under this row (speakers, games…)</button>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div className="xm-row">
+        {list.length < 15 && <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setList([...list, { time: '', item: '' }])}>+ Add a row</button>}
+        {extra}
+      </div>
+    </>
   );
 }
 

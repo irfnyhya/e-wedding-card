@@ -12,7 +12,9 @@
 import { createHash, randomBytes, randomInt } from 'node:crypto';
 
 // ---------------------------------------------------------------- types
-export type ItineraryItem = { time: string; item: string };
+/** `sub` is an optional numbered list under the row (speakers in order, the games…); left out when empty */
+export type ItineraryItem = { time: string; item: string; sub?: string[] };
+export const MAX_ITIN_SUB = 12;
 /** who a game is shown to when the card asks "Are you in Malaysia?": 'my' = guests at the venue, 'online' = online guests */
 export type GameWho = 'all' | 'my' | 'online';
 /** `who` is left out for 'all', so games saved before it existed mean everyone */
@@ -190,8 +192,12 @@ export function cleanDetails(raw: unknown, base: Details = DEFAULT_DETAILS): Det
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const pick = <K extends keyof Details>(k: K, f: (v: unknown) => Details[K]) => (k in r ? f(r[k]) : base[k]);
   const itin = (v: unknown): ItineraryItem[] => (Array.isArray(v) ? v : []).slice(0, 15)
-    .map((x) => ({ time: oneLine((x as ItineraryItem)?.time, 20), item: oneLine((x as ItineraryItem)?.item, 90) }))
-    .filter((x) => x.time || x.item);
+    .map((x) => {
+      const raw = (x as ItineraryItem)?.sub;
+      const sub = (Array.isArray(raw) ? raw : []).map((s) => oneLine(s, 90)).filter(Boolean).slice(0, MAX_ITIN_SUB);
+      return { time: oneLine((x as ItineraryItem)?.time, 20), item: oneLine((x as ItineraryItem)?.item, 90), ...(sub.length ? { sub } : {}) };
+    })
+    .filter((x) => x.time || x.item || x.sub);
   return {
     title: pick('title', (v) => oneLine(v, 80) || base.title), host: pick('host', (v) => oneLine(v, 80)),
     date: pick('date', isoDate), start: pick('start', hhmm), end: pick('end', hhmm),

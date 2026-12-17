@@ -431,3 +431,20 @@ test('online guests: own start and end, and German time worked out from Malaysia
   assert.equal(germanText('13:45 - 14:00', '2027-01-07', 'en'), '6:45 am - 7 am');
   assert.equal(germanText('after lunch', '2027-01-07', 'en'), '');
 });
+
+test('itinerary: a row can carry a numbered list (speakers in order, the games)', () => {
+  const d = cleanDetails({ itinerary: [
+    { time: '13:45', item: 'Games', sub: ['Heads Up!', '  ', 'Who is most\nlikely to?', 'x'.repeat(200)] },
+    { time: '14:45', item: 'Management speech', sub: [] },
+    { time: '15:00', item: 'Closing', sub: 'not a list' },
+    { time: '', item: '', sub: ['Only a list'] },
+    { time: '16:00', item: 'Long', sub: Array(30).fill('a') },
+  ] }).itinerary;
+  assert.deepEqual(d[0].sub.slice(0, 2), ['Heads Up!', 'Who is most likely to?'], 'blank lines go, each entry is one line');
+  assert.equal(d[0].sub[2].length, 90);
+  assert.deepEqual(d[1], { time: '14:45', item: 'Management speech' }, 'an empty list is not stored');
+  assert.deepEqual(d[2], { time: '15:00', item: 'Closing' });
+  assert.deepEqual(d[3].sub, ['Only a list'], 'a row with only a list is kept');
+  assert.equal(d[4].sub.length, 12, 'at most 12 entries');
+  assert.deepEqual(cleanDetails({ itineraryOnline: [{ time: '14:30', item: 'Online game', sub: ['Quiz'] }] }).itineraryOnline[0].sub, ['Quiz'], 'the online itinerary takes lists too');
+});
