@@ -49,7 +49,7 @@
 .xm-berry{fill:var(--wine)}
 
 .xm-facts{margin:18px 4px 0; padding:0}
-.xm-facts > div{display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; padding:13px 0; border-top:1px solid var(--line)}
+.xm-facts > div{display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; align-items:baseline; padding:13px 0; border-top:1px solid var(--line)}
 .xm-facts > div:last-child{border-bottom:1px solid var(--line)}
 .xm-facts dt{font:500 10.5px/1.9 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
 .xm-facts dd{margin:0; font:500 19px/1.3 var(--serif); color:var(--ink)}
@@ -341,11 +341,11 @@
 .xm-hh{width:30px; height:22px; overflow:visible; flex-shrink:0}
 .xm-treerow{display:block; width:140px; height:34px; color:var(--gold); margin-bottom:4px}
 /* programme dots become little baubles */
-.xm-itin li::before{width:10px; height:11px; left:73.5px; top:12px; border:0; border-radius:50%; background:radial-gradient(circle at 35% 30%, #db656f, #752329 55%, #461418)}
+.xm-itin li::before{width:10px; height:11px; left:73.5px; top:14px; border:0; border-radius:50%; background:radial-gradient(circle at 35% 30%, #db656f, #752329 55%, #461418)}
 .xm-itin li:nth-child(even)::before{background:radial-gradient(circle at 35% 30%, #fff0be, #e0b34a 50%, #99731d)}
 .xm-sec.is-in .xm-itin li::before{background:radial-gradient(circle at 35% 30%, #db656f, #752329 55%, #461418)}
 .xm-sec.is-in .xm-itin li:nth-child(even)::before{background:radial-gradient(circle at 35% 30%, #fff0be, #e0b34a 50%, #99731d)}
-.xm-itin li::after{content:""; position:absolute; left:76.5px; top:9px; width:4px; height:3px; border-radius:1px; background:#d7ad49}
+.xm-itin li::after{content:""; position:absolute; left:76.5px; top:11px; width:4px; height:3px; border-radius:1px; background:#d7ad49}
 /* tag hangs on twine with a sprig of holly */
 .xm-twine{position:absolute; left:50%; top:-56px; width:2px; height:76px; margin-left:-1px; background:repeating-linear-gradient(180deg, #e2c461 0 3px, #957938 3px 5px); z-index:1}
 .xm-tag-holly{position:absolute; top:6px; left:calc(50% + 10px); width:64px; pointer-events:none}
@@ -472,7 +472,7 @@
 .xm-hh-deco{width:30px; height:12px; color:var(--gold)}
 .xm-t-newyear .xm-itin-i{font:400 17px/1.3 var(--serif)}
 .xm-t-newyear .xm-itin li::before,.xm-t-newyear .xm-sec.is-in .xm-itin li::before,.xm-t-newyear .xm-itin li:nth-child(even)::before,.xm-t-newyear .xm-sec.is-in .xm-itin li:nth-child(even)::before{
-  width:8px; height:8px; left:74.5px; top:13px; border-radius:1px; rotate:45deg; background:linear-gradient(135deg, #ffe48c, #b3861d)}
+  width:8px; height:8px; left:74.5px; top:15.5px; border-radius:1px; rotate:45deg; background:linear-gradient(135deg, #ffe48c, #b3861d)}
 .xm-t-newyear .xm-itin li::after{display:none}
 .xm-t-newyear .xm-itin::before{border-left-color:rgba(192,149,48,.6)}
 .xm-t-newyear .xm-btn-wine{background:var(--wine); color:#ffe9a2}
@@ -638,7 +638,7 @@
 .xm-game-box{margin:8px 2px 0; padding:18px 18px 6px; border:1px solid var(--line); border-radius:4px; background:linear-gradient(180deg, rgba(250,222,133,.16), rgba(250,222,133,.06))}
 .xm-game-name{margin:0 0 10px; text-align:center; font:500 24px/1.15 var(--serif); color:var(--wine); text-wrap:balance}
 .xm-game-facts{margin:0}
-.xm-game-facts > div{display:grid; grid-template-columns:7.2em 1fr; gap:10px; padding:10px 0; border-top:1px solid var(--line)}
+.xm-game-facts > div{display:grid; grid-template-columns:7.2em 1fr; gap:10px; align-items:baseline; padding:10px 0; border-top:1px solid var(--line)}
 .xm-game-facts dt{font:500 11px/1.6 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
 .xm-game-facts dd{margin:0; font:400 17px/1.45 var(--serif); color:var(--ink)}
 .xm-game-rules{white-space:pre-line}
