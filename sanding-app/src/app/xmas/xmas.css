@@ -66,6 +66,8 @@
 .xm-itin-sub{display:grid; gap:3px; margin:5px 0 3px; font:400 14px/1.45 var(--sans); color:var(--muted)}
 .xm-itin-sub > span{display:grid; grid-template-columns:1.5em 1fr}
 .xm-itin-n{font-variant-numeric:tabular-nums}
+/* the Malay part of the day under the clock time: same colour and weight as the time, only smaller */
+.xm-itin-p{display:block; font-size:11px; line-height:1.3; letter-spacing:.03em; white-space:normal}
 .xm-itin-de{display:block; font-weight:400; font-size:11px; line-height:1.3; letter-spacing:.03em; color:var(--muted); white-space:normal}
 .xm-tz{font:400 14px/1.45 var(--sans); color:var(--muted)}
 

@@ -35,7 +35,7 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
   // Malay times are long ("12:10 tengah hari") and the time column is narrow: the part of the day goes on a line of its own
   const itinTime = (t: string) => {
     const s = clock(t), cut = lang === 'ms' && asHHMM(t) ? s.indexOf(' ') : -1;
-    return cut < 0 ? s : <>{s.slice(0, cut)}<span className="xm-itin-de">{s.slice(cut + 1)}</span></>;
+    return cut < 0 ? s : <>{s.slice(0, cut)}<span className="xm-itin-p">{s.slice(cut + 1)}</span></>;
   };
   const timeDe = de ? [d.start, d.end].map((t) => fmtTime(germanTime(t, d.date), lang)).filter(Boolean).join(' – ') : '';
   // one calendar entry per kind of guest: the venue and its times, or the meeting link and the online times
