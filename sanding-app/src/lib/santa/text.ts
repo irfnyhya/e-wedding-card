@@ -16,6 +16,7 @@ export const TX = {
   en: {
     invited: 'You are invited to', host: 'Hosted by', date: 'Date', time: 'Time', venue: 'Venue', dress: 'Dress code',
     itinerary: 'Itinerary', song: 'Our song for the party', openMap: 'Open in Maps', rsvpBy: 'Kindly sign up by',
+    addCal: 'Add to Teams / Outlook calendar', addIcs: 'or download a calendar file (.ics)', calJoin: 'Join the online meeting', calMap: 'Map',
     meet: 'Join the online meeting', meetNote: 'For anyone joining from afar',
     // cards set to ask for an interest or theme instead of a wishlist
     theme: { wish: 'Gift hint (your interest or theme)', wishPh: 'e.g. travel, coffee, gaming, plants', wishNote: 'Your Secret Santa picks a gift around this.',
@@ -51,6 +52,7 @@ export const TX = {
   ms: {
     invited: 'Anda dijemput ke', host: 'Dianjurkan oleh', date: 'Tarikh', time: 'Masa', venue: 'Tempat', dress: 'Kod pakaian',
     itinerary: 'Aturcara', song: 'Lagu untuk majlis', openMap: 'Buka di Maps', rsvpBy: 'Sila daftar sebelum',
+    addCal: 'Tambah ke kalendar Teams / Outlook', addIcs: 'atau muat turun fail kalendar (.ics)', calJoin: 'Sertai mesyuarat dalam talian', calMap: 'Peta',
     meet: 'Sertai mesyuarat dalam talian', meetNote: 'Untuk yang sertai dari jauh',
     theme: { wish: 'Petunjuk hadiah (minat atau tema anda)', wishPh: 'cth. melancong, kopi, permainan video, pokok', wishNote: 'Secret Santa anda pilih hadiah berkaitan.',
       theirWish: 'Minat atau tema mereka', noWish: 'Tiada tema diberi. Hadiah yang bermakna dalam bajet pun sudah cukup!', myWish: 'Minat atau tema anda (yang Secret Santa anda nampak)' },
@@ -113,6 +115,37 @@ export function fmtTime(hhmm: string, lang: Lang) {
   const h12 = ((h + 11) % 12) + 1, mm = m ? `:${String(m).padStart(2, '0')}` : '';
   if (lang === 'ms') return `${h12}${mm} ${h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam'}`;
   return `${h12}${mm} ${h < 12 ? 'am' : 'pm'}`;
+}
+
+/** One calendar entry for the party, as this guest sees it (venue or online, their own times and itinerary). */
+export type CalEvent = { uid: string; title: string; date: string; start: string; end: string; location: string; lines: string[] };
+/** Start and end as instants. Times are Malaysia time (UTC+8, no summer time); no usable end means one hour. */
+function calSpan(e: Pick<CalEvent, 'date' | 'start' | 'end'>) {
+  const s = asHHMM(e.start), en = asHHMM(e.end);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !s) return null;
+  const from = new Date(`${e.date}T${s}:00+08:00`), to = en ? new Date(`${e.date}T${en}:00+08:00`) : from;
+  if (isNaN(from.getTime())) return null;
+  return { from, to: to > from ? to : new Date(from.getTime() + 3600e3) };
+}
+/** Opens a new, filled-in event in Outlook on the web: the same calendar Microsoft Teams shows. '' without a date and start. */
+export function outlookUrl(e: CalEvent) {
+  const span = calSpan(e); if (!span) return '';
+  const myt = (d: Date) => new Date(d.getTime() + 8 * 3600e3).toISOString().slice(0, 19) + '+08:00';
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const q = new URLSearchParams({ path: '/calendar/action/compose', rru: 'addevent', subject: e.title, startdt: myt(span.from), enddt: myt(span.to), location: e.location, body: e.lines.map((l) => esc(l).replace(/^ +/, (m) => '&nbsp;'.repeat(m.length))).join('<br>') });
+  return `https://outlook.office.com/calendar/0/deeplink/compose?${q}`;
+}
+/** The same event as an iCalendar file, for Outlook on the desktop and any other calendar. '' without a date and start. */
+export function icsFile(e: CalEvent, now = new Date()) {
+  const span = calSpan(e); if (!span) return '';
+  const utc = (d: Date) => d.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const esc = (t: string) => t.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
+  // lines longer than 75 bytes are folded onto the next line with a leading space (RFC 5545)
+  const fold = (l: string) => { const out: string[] = []; let cur = '', n = 0; for (const ch of l) { const b = new TextEncoder().encode(ch).length; if (n + b > 73) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } out.push(cur); return out.join('\r\n'); };
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sanding//Christmas card//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:${e.uid}`, `DTSTAMP:${utc(now)}`, `DTSTART:${utc(span.from)}`, `DTEND:${utc(span.to)}`,
+    `SUMMARY:${esc(e.title)}`, ...(e.location ? [`LOCATION:${esc(e.location)}`] : []), ...(e.lines.length ? [`DESCRIPTION:${esc(e.lines.join('\n'))}`] : []),
+    'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
 }
 
 export function copyText(text: string) {

@@ -79,6 +79,8 @@
 .xm-card-foot{margin-top:26px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center}
 .xm-rsvp{font:400 15px/1.4 var(--sans); color:var(--muted); margin:0}
 .xm-rsvp strong{color:var(--wine); font-weight:500}
+.xm-cal-ics{background:none; border:0; padding:2px 4px; margin-top:-6px; font:400 13px/1.4 var(--sans); color:var(--muted); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.xm-cal-ics:hover{color:var(--wine)}
 
 /* buttons */
 .xm-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:12px 22px; border-radius:999px; border:1px solid transparent;

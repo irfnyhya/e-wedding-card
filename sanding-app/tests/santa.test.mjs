@@ -448,3 +448,20 @@ test('itinerary: a row can carry a numbered list (speakers in order, the games)'
   assert.equal(d[4].sub.length, 12, 'at most 12 entries');
   assert.deepEqual(cleanDetails({ itineraryOnline: [{ time: '14:30', item: 'Online game', sub: ['Quiz'] }] }).itineraryOnline[0].sub, ['Quiz'], 'the online itinerary takes lists too');
 });
+
+test('calendar: Outlook / Teams link and .ics file carry the guest\'s own times in Malaysia time', async () => {
+  const { outlookUrl, icsFile } = await import('../src/lib/santa/text.ts');
+  const e = { uid: 'abc-online@xmas-card', title: 'Party, 2027; fun', date: '2027-01-07', start: '14:30', end: '15:30', location: 'https://teams.example/meet', lines: ['Join: https://teams.example/meet', '', '2:30 pm  Quiz <b>'] };
+  const u = new URL(outlookUrl(e));
+  assert.equal(u.origin + u.pathname, 'https://outlook.office.com/calendar/0/deeplink/compose');
+  assert.equal(u.searchParams.get('startdt'), '2027-01-07T14:30:00+08:00'); assert.equal(u.searchParams.get('enddt'), '2027-01-07T15:30:00+08:00');
+  assert.equal(u.searchParams.get('subject'), 'Party, 2027; fun'); assert.equal(u.searchParams.get('location'), 'https://teams.example/meet');
+  assert.ok(u.searchParams.get('body').includes('Quiz &lt;b&gt;'), 'the body is escaped');
+  const ics = icsFile(e, new Date('2026-12-18T00:00:00Z'));
+  assert.ok(ics.includes('DTSTART:20270107T063000Z') && ics.includes('DTEND:20270107T073000Z'), '14:30 in Malaysia is 06:30 UTC');
+  assert.ok(ics.includes('SUMMARY:Party\\, 2027\\; fun') && ics.includes('UID:abc-online@xmas-card') && ics.endsWith('END:VCALENDAR\r\n'));
+  assert.ok(ics.split('\r\n').every((l) => Buffer.byteLength(l) <= 75), 'long lines are folded');
+  assert.equal(new URL(outlookUrl({ ...e, end: '' })).searchParams.get('enddt'), '2027-01-07T15:30:00+08:00', 'no end time means one hour');
+  assert.equal(new URL(outlookUrl({ ...e, start: '23:30', end: '' })).searchParams.get('enddt'), '2027-01-08T00:30:00+08:00', 'and it can run past midnight');
+  assert.equal(outlookUrl({ ...e, date: '' }), ''); assert.equal(icsFile({ ...e, start: '' }), '');
+});

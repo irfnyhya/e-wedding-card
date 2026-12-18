@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Details } from '@/lib/santa/core';
-import { asHHMM, endTitleOf, fmtDate, fmtTime, forGuest, germanText, germanTime, TX } from '@/lib/santa/text';
+import { asHHMM, endTitleOf, fmtDate, fmtTime, forGuest, germanText, germanTime, icsFile, outlookUrl, TX, type CalEvent } from '@/lib/santa/text';
 import { CopyBtn, LangToggle, Snow, Sprig, useLang } from './bits';
 import { Baubles, Bokeh, Gifts, Intro, useReveal } from './motion';
 import { MusicButton, useCardMusic } from './music';
@@ -33,6 +33,25 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
   const de = away && !!v.details.deTime;
   const clock = (t: string) => fmtTime(asHHMM(t) || t, lang);
   const timeDe = de ? [d.start, d.end].map((t) => fmtTime(germanTime(t, d.date), lang)).filter(Boolean).join(' – ') : '';
+  // one calendar entry per kind of guest: the venue and its times, or the meeting link and the online times
+  const online = away || (!ask && !d.venue && meetOk);
+  const calEvent: CalEvent = {
+    uid: `${v.id}-${online ? 'online' : 'venue'}@xmas-card`, title: d.title, date: d.date, start: d.start, end: d.end,
+    location: online ? (meetOk ? v.details.meetUrl : L.online) : [v.details.venue, v.details.address].filter(Boolean).join(', '),
+    lines: [
+      ...(online || !ask ? (meetOk ? [`${L.calJoin}: ${v.details.meetUrl}`] : []) : []),
+      ...(!online && v.details.mapUrl ? [`${L.calMap}: ${v.details.mapUrl}`] : []),
+      ...(d.dress ? [`${L.dress}: ${d.dress}`] : []),
+      ...(d.itinerary.length ? ['', `${L.itinerary}:`] : []),
+      ...d.itinerary.flatMap((it) => [[clock(it.time), it.item].filter(Boolean).join('  '), ...(it.sub || []).map((x, k) => `   ${k + 1}. ${x}`)]),
+    ],
+  };
+  const calUrl = outlookUrl(calEvent);
+  const saveIcs = () => {
+    const url = URL.createObjectURL(new Blob([icsFile(calEvent)], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = (d.title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'party') + '.ics';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
   const [opened, setOpened] = useState(preview);
   const ref = useReveal(opened);
   const music = useCardMusic(!preview && d.music !== false, d.musicYt || '', d.song || '');
@@ -127,6 +146,10 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
             {xm ? <TreeRow /> : ny ? <DecoRule /> : <Sprig />}
             {/* the sign-up date is for the Secret Santa, which online guests are not in */}
             {d.rsvpBy && !away && <p className="xm-rsvp">{L.rsvpBy} <strong>{fmtDate(d.rsvpBy, lang, false)}</strong></p>}
+            {calUrl && <>
+              <a className="xm-btn xm-btn-ghost xm-btn-sm" href={calUrl} target="_blank" rel="noopener noreferrer">{L.addCal}</a>
+              <button type="button" className="xm-cal-ics" onClick={saveIcs}>{L.addIcs}</button>
+            </>}
           </div>
         </article>
 
