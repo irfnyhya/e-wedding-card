@@ -32,6 +32,11 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
   // online guests can get every time in German time as well
   const de = away && !!v.details.deTime;
   const clock = (t: string) => fmtTime(asHHMM(t) || t, lang);
+  // Malay times are long ("12:10 tengah hari") and the time column is narrow: the part of the day goes on a line of its own
+  const itinTime = (t: string) => {
+    const s = clock(t), cut = lang === 'ms' && asHHMM(t) ? s.indexOf(' ') : -1;
+    return cut < 0 ? s : <>{s.slice(0, cut)}<span className="xm-itin-de">{s.slice(cut + 1)}</span></>;
+  };
   const timeDe = de ? [d.start, d.end].map((t) => fmtTime(germanTime(t, d.date), lang)).filter(Boolean).join(' – ') : '';
   // one calendar entry per kind of guest: the venue and its times, or the meeting link and the online times
   const online = away || (!ask && !d.venue && meetOk);
@@ -133,7 +138,7 @@ export default function XmasCard({ v, preview = false }: { v: CardView; preview?
               <HollyH design={design}>{L.itinerary}</HollyH>
               <ol className="xm-itin">
                 {d.itinerary.map((it, i) => (
-                  <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{clock(it.time)}{de && germanTime(it.time, d.date) && <span className="xm-itin-de">{fmtTime(germanTime(it.time, d.date), lang)} DE</span>}</span><span className="xm-itin-i">{it.item}{it.sub && it.sub.length > 0 && <span className="xm-itin-sub" role="list">{it.sub.map((x, k) => <span key={k} role="listitem"><span className="xm-itin-n">{k + 1}.</span><span>{x}</span></span>)}</span>}</span></li>
+                  <li key={i} style={{ '--i': i } as React.CSSProperties}><span className="xm-itin-t">{itinTime(it.time)}{de && germanTime(it.time, d.date) && <span className="xm-itin-de">{fmtTime(germanTime(it.time, d.date), lang)} DE</span>}</span><span className="xm-itin-i">{it.item}{it.sub && it.sub.length > 0 && <span className="xm-itin-sub" role="list">{it.sub.map((x, k) => <span key={k} role="listitem"><span className="xm-itin-n">{k + 1}.</span><span>{x}</span></span>)}</span>}</span></li>
                 ))}
               </ol>
             </section>
