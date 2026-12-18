@@ -51,6 +51,11 @@ function supabaseStore(): SantaStore {
       must(await db.from('xmas_members').delete().eq('event_id', eventId));
       must(await db.from('xmas_events').update({ drawn_at: null, draw_round: 0 }).eq('id', eventId));
     },
+    async undoDraw(eventId) {
+      // Receivers first: while drawn_at is still set nobody can join in between, so no half-cleared draw is ever open.
+      must(await db.from('xmas_members').update({ receiver_id: null }).eq('event_id', eventId));
+      must(await db.from('xmas_events').update({ drawn_at: null, draw_round: 0 }).eq('id', eventId));
+    },
     async applyDraw(eventId, pairs, drawnAt, expect) {
       return !!must(await db.rpc('xmas_apply_draw', { p_event: eventId, p_pairs: pairs, p_drawn_at: drawnAt, p_expect: expect }));
     },

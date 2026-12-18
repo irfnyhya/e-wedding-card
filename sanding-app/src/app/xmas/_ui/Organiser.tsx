@@ -22,7 +22,7 @@ const DESIGN_LIST: { id: Design; name: string; note: string }[] = [
 
 const ERR: Record<string, string> = {
   too_few: 'You need at least 2 people to draw.', already_drawn: 'Already drawn. Use Redraw to reshuffle.',
-  drawn: 'The draw is done, so people can no longer be removed. Redraw after changes instead.',
+  drawn: 'The draw is done, so people can no longer be removed. Undo the draw first, or redraw after changes.', not_drawn: 'There is no draw to undo.',
   rate: 'Too many actions. Wait a few minutes.', not_found: 'This organiser link is not valid.', generic: 'Something went wrong. Try again.',
 };
 
@@ -34,6 +34,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
   const [busy, setBusy] = useState(''), [msg, setMsg] = useState(''), [err, setErr] = useState('');
   const [confirmRedraw, setConfirmRedraw] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmUndo, setConfirmUndo] = useState(false);
   const [msgLang, setMsgLang] = useState<Lang>(initial.details.lang);
   const [origin, setOrigin] = useState('');
   // warn when the background YouTube song will not play in the card on phones
@@ -63,6 +64,7 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
     return true;
   }
   const save = async () => { if (await act('save', { details: d, headcount: headcount ? Number(headcount) : null, autoDraw })) setMsg('Saved. The card shows the new details now.'); };
+  const undo = async () => { if (await act('undraw')) { setConfirmUndo(false); setConfirmRedraw(false); setMsg('Draw undone. Everyone is still on the list and sign-ups are open again. Press Draw now when everyone is in.'); } };
   const reset = async () => { if (await act('reset')) { setConfirmReset(false); setConfirmRedraw(false); setMsg('Reset. Everyone was removed and the draw is undone. Share the card link to start again.'); } };
   // One tap changes the card's look straight away; only the design is sent, so unsaved edits below stay in the form.
   const pickDesign = async (design: Design) => {
@@ -176,8 +178,19 @@ export default function Organiser({ initial, orgKey }: { initial: OrgView; orgKe
             <>
               <p className="xm-ok">✓ Drawn {new Date(v.drawnAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' })}{v.drawRound > 1 ? ` (draw ${v.drawRound})` : ''}. Sign-ups are closed and the matches are locked.</p>
               <p className="xm-small">Nobody, including you, sees the full list of who drew whom. Each person sees only their own match on their link.</p>
-              {!confirmRedraw ? (
-                <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setConfirmRedraw(true)}>Redraw…</button>
+              {confirmUndo ? (
+                <div className="xm-confirm">
+                  <p><strong>Undo the draw?</strong> All {n} people stay on the list with their hints and their private links. The matches are cleared and sign-ups open again, so more people can join. Anyone who already opened their link will see “not drawn yet”, then a new name after the next draw.</p>
+                  <div className="xm-row">
+                    <button type="button" className="xm-btn xm-btn-wine xm-btn-sm" disabled={!!busy} onClick={undo}>{busy === 'undraw' ? 'Undoing…' : 'Yes, undo the draw'}</button>
+                    <button type="button" className="xm-btn xm-btn-ghost xm-btn-sm" onClick={() => setConfirmUndo(false)}>Cancel</button>
+                  </div>
+                </div>
+              ) : !confirmRedraw ? (
+                <div className="xm-row">
+                  <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setConfirmRedraw(true)}>Redraw…</button>
+                  <button type="button" className="xm-btn xm-btn-quiet xm-btn-sm" onClick={() => setConfirmUndo(true)}>Undo the draw…</button>
+                </div>
               ) : (
                 <div className="xm-confirm">
                   <p><strong>Redraw everyone?</strong> All matches change. Anyone who already opened their link will see a new name. Links stay the same.</p>

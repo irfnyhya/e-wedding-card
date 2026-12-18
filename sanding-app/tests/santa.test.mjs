@@ -465,3 +465,26 @@ test('calendar: Outlook / Teams link and .ics file carry the guest\'s own times 
   assert.equal(new URL(outlookUrl({ ...e, start: '23:30', end: '' })).searchParams.get('enddt'), '2027-01-08T00:30:00+08:00', 'and it can run past midnight');
   assert.equal(outlookUrl({ ...e, date: '' }), ''); assert.equal(icsFile({ ...e, start: '' }), '');
 });
+
+test('flow: undoing the draw keeps everyone, clears the matches and reopens sign-ups', async () => {
+  const { undoDraw } = await import('../src/lib/santa/core.ts');
+  const { store, key, id, tokens } = await party(4);
+  await assert.rejects(undoDraw(store, key), { code: 'not_drawn' }, 'nothing to undo before a draw');
+  await organiserDraw(store, key);
+  await assert.rejects(undoDraw(store, 'A'.repeat(32)), { code: 'not_found' }, 'needs the organiser key');
+  const before = await organiserView(store, key);
+  await undoDraw(store, key);
+  const after = await organiserView(store, key);
+  assert.equal(after.drawnAt, null); assert.equal(after.drawRound, 0);
+  assert.deepEqual(after.members, before.members, 'same people, hints and private links');
+  assert.ok(store.data.members.every((m) => m.receiverId === null), 'no match is left behind');
+  for (const t of tokens) { const r = await reveal(store, t); assert.equal(r.drawn, false); assert.equal(r.receiver, null); }
+  assert.equal((await publicView(store, id, day)).open, true, 'sign-ups are open again');
+  await signup(store, id, { name: 'Latecomer', wish: '', wish2027: 'more time' }, day);
+  await removeMember(store, key, after.members[0].id);
+  await organiserDraw(store, key);
+  const again = await organiserView(store, key);
+  assert.equal(again.members.length, 4); assert.equal(again.drawRound, 1, 'the next draw counts as a first draw');
+  const ids = store.data.members.map((m) => m.id);
+  assert.ok(isValidDraw(ids, store.data.members.map((m) => ({ giverId: m.id, receiverId: m.receiverId }))), 'and it is a valid draw of the new group');
+});
